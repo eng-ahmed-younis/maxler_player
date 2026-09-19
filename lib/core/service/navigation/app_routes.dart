@@ -3,6 +3,8 @@ abstract final class AppRoutes {
   static const onboarding = '/onboarding';
   static const home = '/home';
   static const permissions = '/permissions';
+  static const settings = '/settings';
+  static const about = '/about';
 
 
 }

@@ -1,14 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:maxler_player/core/constants/app_assets.dart';
+import 'package:maxler_player/core/service/di/service_locator.dart';
+import 'package:maxler_player/core/service/navigation/app_routes.dart';
+import 'package:maxler_player/core/service/permission/api/permission_manager.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/features/permissions/bloc/permission_bloc.dart';
+
+import '../../core/utils/app_side_effect.dart';
 
 class PermissionScreen extends StatelessWidget {
   const PermissionScreen({super.key});
+
+  void _onStateChanged(BuildContext context, PermissionState state) {
+    if (state.effect == AppSideEffect.navigate) {
+      switch (state.navigation) {
+        case PermissionNavigation.navigateToHome:
+          context.go(AppRoutes.home);
+          break;
+        case PermissionNavigation.openSettings:
+          serviceLocator<PermissionManager>().openAppSettings();
+          break;
+        case PermissionNavigation.none:
+          break;
+      }
+    } else if (state.effect == AppSideEffect.openSettings) {
+      serviceLocator<PermissionManager>().openAppSettings();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -16,56 +41,62 @@ class PermissionScreen extends StatelessWidget {
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: AppSystemBarStyle.dark,
-      child: Scaffold(
-        backgroundColor: const Color(0xFF131313),
-        body: SafeArea(
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                const SizedBox(height: 16),
-                _buildHeader(context, appColors),
-                _buildBannerImage(),
-                _buildTitleAndDescription(context, appColors),
-                SizedBox(height: 24.h),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: Column(
-                    children: [
-                      _buildFeatureCard(
-                        appColors: appColors,
-                        icon: Icons.folder_shared_outlined,
-                        title: context.l10n.permissionFeature1Title,
-                        subtitle: context.l10n.permissionFeature1Subtitle,
-                        trailingIcon: Icons.check_circle_outline,
-                      ),
-                      SizedBox(height: 12.h),
-                      _buildFeatureCard(
-                        appColors: appColors,
-                        icon: Icons.speed_rounded,
-                        title: context.l10n.permissionFeature2Title,
-                        subtitle: context.l10n.permissionFeature2Subtitle,
-                        trailingIcon: Icons.auto_awesome,
-                      ),
-                      SizedBox(height: 12.h),
-                      _buildFeatureCard(
-                        appColors: appColors,
-                        icon: Icons.verified_user_outlined,
-                        title: context.l10n.permissionFeature3Title,
-                        subtitle: context.l10n.permissionFeature3Subtitle,
-                        trailingIcon: Icons.shield_outlined,
-                      ),
-                      SizedBox(height: 24.h),
-                      _buildInfoBanner(context, appColors),
-                      SizedBox(height: 24.h),
-                      _buildAllowButton(context, appColors),
-                      SizedBox(height: 16.h),
-                      _buildContinueWithoutPermission(context, appColors),
-                      SizedBox(height: 32.h),
-                    ],
+      child: BlocListener<PermissionBloc, PermissionState>(
+        listenWhen: (previous, current) => previous.effectId != current.effectId,
+        listener: (context, state) {
+          _onStateChanged(context, state);
+        },
+        child: Scaffold(
+          backgroundColor: appColors.surface,
+          body: SafeArea(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const SizedBox(height: 16),
+                  _buildHeader(context, appColors),
+                  _buildBannerImage(),
+                  _buildTitleAndDescription(context, appColors),
+                  SizedBox(height: 24.h),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: Column(
+                      children: [
+                        _buildFeatureCard(
+                          appColors: appColors,
+                          icon: Icons.folder_shared_outlined,
+                          title: context.l10n.permissionFeature1Title,
+                          subtitle: context.l10n.permissionFeature1Subtitle,
+                          trailingIcon: Icons.check_circle_outline,
+                        ),
+                        SizedBox(height: 12.h),
+                        _buildFeatureCard(
+                          appColors: appColors,
+                          icon: Icons.speed_rounded,
+                          title: context.l10n.permissionFeature2Title,
+                          subtitle: context.l10n.permissionFeature2Subtitle,
+                          trailingIcon: Icons.auto_awesome,
+                        ),
+                        SizedBox(height: 12.h),
+                        _buildFeatureCard(
+                          appColors: appColors,
+                          icon: Icons.verified_user_outlined,
+                          title: context.l10n.permissionFeature3Title,
+                          subtitle: context.l10n.permissionFeature3Subtitle,
+                          trailingIcon: Icons.shield_outlined,
+                        ),
+                        SizedBox(height: 24.h),
+                        _buildInfoBanner(context, appColors),
+                        SizedBox(height: 24.h),
+                        _buildAllowButton(context, appColors),
+                        SizedBox(height: 16.h),
+                        _buildContinueWithoutPermission(context, appColors),
+                        SizedBox(height: 32.h),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -125,7 +156,9 @@ class PermissionScreen extends StatelessWidget {
           Material(
             color: Colors.transparent,
             child: InkWell(
-              onTap: () {},
+              onTap: () {
+                context.read<PermissionBloc>().add(const PermissionEvent.skipPermission());
+              },
               borderRadius: BorderRadius.circular(50.r),
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
@@ -207,7 +240,7 @@ class PermissionScreen extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1A1A),
+        color: appColors.surfaceContainerLow,
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
           color: appColors.outline.withValues(alpha: 0.1),
@@ -220,7 +253,7 @@ class PermissionScreen extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(10.r),
             decoration: BoxDecoration(
-              color: const Color(0xFF232323),
+              color: appColors.surfaceContainer,
               borderRadius: BorderRadius.circular(12.r),
               border: Border.all(
                 color: appColors.primaryGold.withValues(alpha: 0.2),
@@ -278,7 +311,7 @@ class PermissionScreen extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       decoration: BoxDecoration(
-        color: const Color(0xFF1E1A16),
+        color: appColors.surfaceContainerLow,
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(
           color: appColors.outline.withValues(alpha: 0.1),
@@ -342,7 +375,9 @@ class PermissionScreen extends StatelessWidget {
         color: appColors.primaryGold,
         borderRadius: BorderRadius.circular(18.r),
         child: InkWell(
-          onTap: () {},
+          onTap: () {
+            context.read<PermissionBloc>().add(const PermissionEvent.requestPermission());
+          },
           borderRadius: BorderRadius.circular(18.r),
           child: Center(
             child: Row(
@@ -372,7 +407,9 @@ class PermissionScreen extends StatelessWidget {
 
   Widget _buildContinueWithoutPermission(BuildContext context, AppThemeColors appColors) {
     return GestureDetector(
-      onTap: () {},
+      onTap: () {
+        context.read<PermissionBloc>().add(const PermissionEvent.skipPermission());
+      },
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: 8.h),
         child: Text(

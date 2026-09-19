@@ -11,32 +11,32 @@ class LocalStorageService implements StorageService {
 
   @override
   Future<void> setHasCompletedOnboarding(bool value) async {
-    await _prefs.setBool(LocalStorageKeys.hasCompletedOnboarding, value);
+    await _prefs.setBool(LocalStorageKeys.hasCompletedOnboardingKey, value);
   }
 
   @override
   Future<bool> getHasCompletedOnboarding() async {
-    return await _prefs.getBool(LocalStorageKeys.hasCompletedOnboarding) ?? false;
+    return await _prefs.getBool(LocalStorageKeys.hasCompletedOnboardingKey) ?? false;
   }
 
   @override
   Future<void> setThemeMode(String mode) async {
-    await _prefs.setString(LocalStorageKeys.themeMode, mode);
+    await _prefs.setString(LocalStorageKeys.themeModeKey, mode);
   }
 
   @override
   Future<String> getThemeMode() async {
-    return await _prefs.getString(LocalStorageKeys.themeMode) ?? 'system';
+    return await _prefs.getString(LocalStorageKeys.themeModeKey) ?? 'system';
   }
 
   @override
   Future<void> setLanguageCode(String languageCode) async {
-    await _prefs.setString(LocalStorageKeys.languageCode, languageCode);
+    await _prefs.setString(LocalStorageKeys.languageCodekey, languageCode);
   }
 
   @override
   Future<String?> getLanguageCode() async {
-    return await _prefs.getString(LocalStorageKeys.languageCode);
+    return await _prefs.getString(LocalStorageKeys.languageCodekey);
   }
 
   @override

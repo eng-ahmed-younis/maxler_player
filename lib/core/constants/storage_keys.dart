@@ -1,7 +1,8 @@
 abstract final class LocalStorageKeys {
   LocalStorageKeys._();
 
-  static const String hasCompletedOnboarding = 'has_completed_onboarding';
-  static const String themeMode = 'theme_mode';
-  static const String languageCode = 'language_code';
+  static const String hasCompletedOnboardingKey = 'has_completed_onboarding_key';
+  static const String themeModeKey = 'theme_mode_key';
+  static const String languageCodekey = 'language_code_key';
+  static const String permissionsKey = 'permissions_key';
 }

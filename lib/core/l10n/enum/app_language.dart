@@ -14,7 +14,7 @@ enum AppLanguage {
   static AppLanguage fromCode(String? code) {
     return AppLanguage.values.firstWhere(
       (lang) => lang.code == code,
-      orElse: () => AppLanguage.arabic,
+      orElse: () => AppLanguage.english,
     );
   }
 }

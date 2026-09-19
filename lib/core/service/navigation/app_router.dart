@@ -1,23 +1,25 @@
 import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
-import 'package:maxler_player/core/service/storage/storage_service.dart';
 import 'package:maxler_player/features/on_board/bloc/on_board_bloc.dart';
+import 'package:maxler_player/features/permissions/bloc/permission_bloc.dart';
 import 'package:maxler_player/features/permissions/permission_screen.dart';
+import 'package:maxler_player/features/splash/bloc/splash_bloc.dart';
 
+import '../../../features/home/home_scree.dart';
 import '../../../features/on_board/on_board_screen.dart';
 import '../../../features/splash/splash_screen.dart';
 import 'app_routes.dart';
 
 GoRouter createAppRouter() {
   return GoRouter(
-    initialLocation: AppRoutes.permissions,
+    initialLocation: AppRoutes.splash,
     routes: [
-      // Define your app routes here
       GoRoute(
         path: AppRoutes.splash,
-        builder: (context, state) => SplashScreen(
-          storageService: serviceLocator<StorageService>(),
+        builder: (context, state) => BlocProvider(
+          create: (context) => serviceLocator<SplashBloc>(),
+          child: const SplashScreen(),
         ),
       ),
       GoRoute(
@@ -29,7 +31,14 @@ GoRouter createAppRouter() {
       ),
       GoRoute(
         path: AppRoutes.permissions,
-        builder: (context, state) => PermissionScreen(),
+        builder: (context, state) => BlocProvider(
+          create: (context) => serviceLocator<PermissionBloc>(),
+          child: const PermissionScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.home,
+        builder: (context, state) => const HomeScreen(),
       ),
     ],
   );

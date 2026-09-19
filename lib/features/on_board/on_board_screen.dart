@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:maxler_player/core/service/navigation/app_routes.dart';
+import 'package:maxler_player/core/utils/app_side_effect.dart';
 import 'package:maxler_player/features/on_board/bloc/on_board_bloc.dart';
 import 'package:maxler_player/features/on_board/pages/on_boarding_one.dart';
 import 'package:maxler_player/features/on_board/pages/on_boarding_two.dart';
@@ -59,6 +60,23 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     super.dispose();
   }
 
+  void _onStateChanged(BuildContext context, OnBoardState state) {
+    if (state.effect == AppSideEffect.navigate) {
+      switch (state.navigation) {
+        case OnBoardNavigation.navigateToHome:
+          context.go(AppRoutes.home);
+          break;
+        case OnBoardNavigation.navigateToPermission:
+          context.go(AppRoutes.permissions);
+          break;
+        case OnBoardNavigation.none:
+          break;
+      }
+    }
+  }
+
+
+
   @override
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -66,9 +84,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       child: BlocConsumer<OnBoardBloc, OnBoardState>(
         listenWhen: (previous, current) => previous.effectId != current.effectId,
         listener: (context, state) {
-          if (state.effect == OnBoardEffect.navigateToHome) {
-            context.go(AppRoutes.home);
-          }
+          _onStateChanged(context, state);
         },
         builder: (context, state) {
           final currentPage = state.currentPage;

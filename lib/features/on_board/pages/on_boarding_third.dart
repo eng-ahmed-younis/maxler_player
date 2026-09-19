@@ -27,14 +27,14 @@ class OnBoardingThird extends StatelessWidget {
     final appColors = context.appColors;
 
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
           colors: [
-            Color(0xFF191612),
-            Color(0xFF0B0B0A),
-            Color(0xFF000000),
+            appColors.surfaceContainerLow,
+            appColors.surfaceContainerLowest,
+            Colors.black,
           ],
         ),
       ),
