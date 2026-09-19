@@ -1,0 +1,42 @@
+{
+  "@@locale": "en",
+
+  "skip": "Skip",
+  "next": "Next",
+  "getStarted": "Get Started",
+  "skipForNow": "Skip for now",
+
+  "onboarding1Title1": "Your music,\n",
+  "onboarding1Title2": "always with you.",
+  "onboarding1Subtitle": "Play songs stored on your device anytime with\ncrystal-clear local audio playback.",
+
+  "onboarding2Badge": "LOCAL MEDIA HUB",
+  "onboarding2Title": "Your videos, instantly\nready",
+  "onboarding2Subtitle": "Watch your local videos with smooth playback.\nZero lag decoding, high-framerate support, and intuitive one-handed gestures.",
+
+  "onboarding3Step": "STEP 3 OF 3",
+  "onboarding3Title": "Your media stays private",
+  "onboarding3Subtitle": "Maxler Player plays files directly from your device.",
+  "onboarding3Feature1Title": "100% Offline",
+  "onboarding3Feature1Subtitle": "All playback logic runs locally. Files are indexed strictly on your hardware.",
+  "onboarding3Feature2Title": "Zero Cloud Uploads",
+  "onboarding3Feature2Subtitle": "Zero external syncing, no background daemons, and no remote data transfers.",
+  "onboarding3Feature3Title": "Full Device Control",
+  "onboarding3Feature3Subtitle": "No telemetry, no analytics SDKs, and no listening behavior surveillance.",
+  "exploreDemo": "Explore Offline Demo Mode",
+
+  "permissionAppTitle": "MAXLER PLAYER",
+  "permissionAppSubtitle": "Audio & Video Engine",
+  "permissionTitle": "Allow Media Access",
+  "permissionSubtitle": "To play your local music and video files, Maxler Player requires access to your device storage.",
+  "permissionFeature1Title": "Local Files Only",
+  "permissionFeature1Subtitle": "Maxler Player scans your offline songs and videos. Your media stays 100% on your device.",
+  "permissionFeature2Title": "Bit-Perfect & Fast Scanning",
+  "permissionFeature2Subtitle": "Instantly indexes audio formats (FLAC, MP3, WAV) and video libraries with zero lag.",
+  "permissionFeature3Title": "Complete Privacy Guarantee",
+  "permissionFeature3Subtitle": "Zero tracking, no telemetry, no cloud uploads, no account required.",
+  "permissionInfoPrefix": "You can change or revoke access anytime in your ",
+  "permissionInfoHighlight": "Device Settings",
+  "allowMediaAccess": "Allow Media Access",
+  "continueWithoutPermission": "Continue without permission"
+}

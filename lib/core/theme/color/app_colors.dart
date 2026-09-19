@@ -1,0 +1,82 @@
+import 'package:flutter/material.dart';
+
+// A static utility class containing raw color constants
+final class AppColors {
+  AppColors._();
+
+  // Core & Surface Colors from YAML
+  static const Color surface = Color(0xFF131313);
+  static const Color surfaceDim = Color(0xFF131313);
+  static const Color surfaceBright = Color(0xFF3a3939);
+  static const Color surfaceContainerLowest = Color(0xFF0e0e0e);
+  static const Color surfaceContainerLow = Color(0xFF1c1b1b);
+  static const Color surfaceContainer = Color(0xFF201f1f);
+  static const Color surfaceContainerHigh = Color(0xFF2a2a2a);
+  static const Color surfaceContainerHighest = Color(0xFF353534);
+  static const Color onSurface = Color(0xFFe5e2e1);
+  static const Color onSurfaceVariant = Color(0xFFd0c5af);
+  static const Color inverseSurface = Color(0xFFe5e2e1);
+  static const Color inverseOnSurface = Color(0xFF313030);
+  static const Color outline = Color(0xFF99907c);
+  static const Color outlineVariant = Color(0xFF4d4635);
+  static const Color surfaceTint = Color(0xFFe9c349);
+  
+  // Primary
+  static const Color primary = Color(0xFFf2ca50);
+  static const Color onPrimary = Color(0xFF3c2f00);
+  static const Color primaryContainer = Color(0xFFd4af37);
+  static const Color onPrimaryContainer = Color(0xFF554300);
+  static const Color inversePrimary = Color(0xFF735c00);
+
+  // Secondary
+  static const Color secondary = Color(0xFFc8c6c5);
+  static const Color onSecondary = Color(0xFF303030);
+  static const Color secondaryContainer = Color(0xFF474746);
+  static const Color onSecondaryContainer = Color(0xFFb7b5b4);
+
+  // Tertiary
+  static const Color tertiary = Color(0xFFebcc6a);
+  static const Color onTertiary = Color(0xFF3c2f00);
+  static const Color tertiaryContainer = Color(0xFFceb052);
+  static const Color onTertiaryContainer = Color(0xFF544300);
+
+  // Error
+  static const Color error = Color(0xFFffb4ab);
+  static const Color onError = Color(0xFF690005);
+  static const Color errorContainer = Color(0xFF93000a);
+  static const Color onErrorContainer = Color(0xFFffdad6);
+
+  // Fixed
+  static const Color primaryFixed = Color(0xFFffe088);
+  static const Color primaryFixedDim = Color(0xFFe9c349);
+  static const Color onPrimaryFixed = Color(0xFF241a00);
+  static const Color onPrimaryFixedVariant = Color(0xFF574500);
+
+  static const Color secondaryFixed = Color(0xFFe5e2e1);
+  static const Color secondaryFixedDim = Color(0xFFc8c6c5);
+  static const Color onSecondaryFixed = Color(0xFF1b1c1c);
+  static const Color onSecondaryFixedVariant = Color(0xFF474746);
+
+  static const Color tertiaryFixed = Color(0xFFffe083);
+  static const Color tertiaryFixedDim = Color(0xFFe3c463);
+  static const Color onTertiaryFixed = Color(0xFF231b00);
+  static const Color onTertiaryFixedVariant = Color(0xFF564500);
+
+  // Background & Variant
+  static const Color background = Color(0xFF131313);
+  static const Color onBackground = Color(0xFFe5e2e1);
+  static const Color surfaceVariant = Color(0xFF353534);
+
+  // Brand / Design System Specific Additions
+  static const Color primaryGold = Color(0xFFD4AF37);
+  static const Color primaryGoldLight = Color(0xFFE6C766);
+  static const Color primaryGoldDark = Color(0xFFA8841F);
+  static const Color goldAccent = Color(0xFFF2CB63);
+  static const Color textPrimary = Color(0xFFF5F5F5);
+  static const Color textSecondary = Color(0xFFA8A8A8);
+  static const Color textDisabled = Color(0xFF666666);
+  static const Color divider = Color(0xFF303030);
+  static const Color success = Color(0xFF4CAF72);
+  static const Color warning = Color(0xFFE0A93A);
+  static const Color errorState = Color(0xFFE05A5A);
+}

@@ -1,0 +1,389 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/constants/app_assets.dart';
+import 'package:maxler_player/core/theme/app_theme_colors.dart';
+import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
+import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+
+class PermissionScreen extends StatelessWidget {
+  const PermissionScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final appColors = context.appColors;
+
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: AppSystemBarStyle.dark,
+      child: Scaffold(
+        backgroundColor: const Color(0xFF131313),
+        body: SafeArea(
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                const SizedBox(height: 16),
+                _buildHeader(context, appColors),
+                _buildBannerImage(),
+                _buildTitleAndDescription(context, appColors),
+                SizedBox(height: 24.h),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Column(
+                    children: [
+                      _buildFeatureCard(
+                        appColors: appColors,
+                        icon: Icons.folder_shared_outlined,
+                        title: context.l10n.permissionFeature1Title,
+                        subtitle: context.l10n.permissionFeature1Subtitle,
+                        trailingIcon: Icons.check_circle_outline,
+                      ),
+                      SizedBox(height: 12.h),
+                      _buildFeatureCard(
+                        appColors: appColors,
+                        icon: Icons.speed_rounded,
+                        title: context.l10n.permissionFeature2Title,
+                        subtitle: context.l10n.permissionFeature2Subtitle,
+                        trailingIcon: Icons.auto_awesome,
+                      ),
+                      SizedBox(height: 12.h),
+                      _buildFeatureCard(
+                        appColors: appColors,
+                        icon: Icons.verified_user_outlined,
+                        title: context.l10n.permissionFeature3Title,
+                        subtitle: context.l10n.permissionFeature3Subtitle,
+                        trailingIcon: Icons.shield_outlined,
+                      ),
+                      SizedBox(height: 24.h),
+                      _buildInfoBanner(context, appColors),
+                      SizedBox(height: 24.h),
+                      _buildAllowButton(context, appColors),
+                      SizedBox(height: 16.h),
+                      _buildContinueWithoutPermission(context, appColors),
+                      SizedBox(height: 32.h),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeader(BuildContext context, AppThemeColors appColors) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: EdgeInsets.all(6.r),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: appColors.primaryGold.withValues(alpha: 0.5),
+                    width: 1.5,
+                  ),
+                  color: appColors.primaryGold.withValues(alpha: 0.1),
+                ),
+                child: Icon(
+                  Icons.shield_rounded,
+                  color: appColors.primaryGold,
+                  size: 30.sp,
+                ),
+              ),
+              SizedBox(width: 12.w),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.l10n.permissionAppTitle,
+                    style: TextStyle(
+                      color: appColors.primaryGold,
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 1.2,
+                    ),
+                  ),
+                  Text(
+                    context.l10n.permissionAppSubtitle,
+                    style: TextStyle(
+                      color: appColors.textSecondary,
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: () {},
+              borderRadius: BorderRadius.circular(50.r),
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(50.r),
+                  border: Border.all(
+                    color: appColors.outline.withValues(alpha: 0.2),
+                    width: 1,
+                  ),
+                ),
+                child: Text(
+                  context.l10n.skipForNow,
+                  style: TextStyle(
+                    color: appColors.textSecondary,
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBannerImage() {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+      child: ClipRRect(
+        child: Image.asset(
+          AppAssets.permissionBanner,
+          width: double.infinity,
+          fit: BoxFit.fill,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTitleAndDescription(BuildContext context, AppThemeColors appColors) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 24.w),
+      child: Column(
+        children: [
+          SizedBox(height: 8.h),
+          Text(
+            context.l10n.permissionTitle,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: appColors.textPrimary,
+              fontSize: 28.sp,
+              fontWeight: FontWeight.w700,
+              letterSpacing: -0.5,
+            ),
+          ),
+          SizedBox(height: 12.h),
+          Text(
+            context.l10n.permissionSubtitle,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: appColors.textSecondary,
+              fontSize: 14.sp,
+              fontWeight: FontWeight.w400,
+              height: 1.4,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFeatureCard({
+    required AppThemeColors appColors,
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required IconData trailingIcon,
+  }) {
+    return Container(
+      padding: EdgeInsets.all(16.r),
+      decoration: BoxDecoration(
+        color: const Color(0xFF1A1A1A),
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(
+          color: appColors.outline.withValues(alpha: 0.1),
+          width: 1,
+        ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: EdgeInsets.all(10.r),
+            decoration: BoxDecoration(
+              color: const Color(0xFF232323),
+              borderRadius: BorderRadius.circular(12.r),
+              border: Border.all(
+                color: appColors.primaryGold.withValues(alpha: 0.2),
+                width: 1,
+              ),
+            ),
+            child: Icon(
+              icon,
+              color: appColors.primaryGold,
+              size: 22.sp,
+            ),
+          ),
+          SizedBox(width: 16.w),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Text(
+                      title,
+                      style: TextStyle(
+                        color: appColors.textPrimary,
+                        fontSize: 15.sp,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    SizedBox(width: 6.w),
+                    Icon(
+                      trailingIcon,
+                      color: appColors.primaryGold,
+                      size: 14.sp,
+                    ),
+                  ],
+                ),
+                SizedBox(height: 6.h),
+                Text(
+                  subtitle,
+                  style: TextStyle(
+                    color: appColors.textSecondary,
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w400,
+                    height: 1.4,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildInfoBanner(BuildContext context, AppThemeColors appColors) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+      decoration: BoxDecoration(
+        color: const Color(0xFF1E1A16),
+        borderRadius: BorderRadius.circular(12.r),
+        border: Border.all(
+          color: appColors.outline.withValues(alpha: 0.1),
+          width: 1,
+        ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            Icons.info_outline_rounded,
+            color: appColors.primaryGold,
+            size: 18.sp,
+          ),
+          SizedBox(width: 12.w),
+          Expanded(
+            child: RichText(
+              text: TextSpan(
+                style: TextStyle(
+                  color: appColors.textSecondary,
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w400,
+                  height: 1.4,
+                ),
+                children: [
+                  TextSpan(
+                    text: context.l10n.permissionInfoPrefix,
+                  ),
+                  TextSpan(
+                    text: context.l10n.permissionInfoHighlight,
+                    style: TextStyle(
+                      color: appColors.textPrimary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const TextSpan(text: '.'),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAllowButton(BuildContext context, AppThemeColors appColors) {
+    return Container(
+      width: double.infinity,
+      height: 56.h,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(18.r),
+        boxShadow: [
+          BoxShadow(
+            color: appColors.primaryGold.withValues(alpha: 0.25),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Material(
+        color: appColors.primaryGold,
+        borderRadius: BorderRadius.circular(18.r),
+        child: InkWell(
+          onTap: () {},
+          borderRadius: BorderRadius.circular(18.r),
+          child: Center(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.folder_open_rounded,
+                  color: Colors.black,
+                  size: 22.sp,
+                ),
+                SizedBox(width: 10.w),
+                Text(
+                  context.l10n.allowMediaAccess,
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildContinueWithoutPermission(BuildContext context, AppThemeColors appColors) {
+    return GestureDetector(
+      onTap: () {},
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 8.h),
+        child: Text(
+          context.l10n.continueWithoutPermission,
+          style: TextStyle(
+            color: appColors.textSecondary,
+            fontSize: 13.sp,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ),
+    );
+  }
+}

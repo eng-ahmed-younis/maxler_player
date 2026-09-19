@@ -1,0 +1,42 @@
+{
+  "@@locale": "ar",
+
+  "skip": "تخطي",
+  "next": "التالي",
+  "getStarted": "البدء",
+  "skipForNow": "تخطي الآن",
+
+  "onboarding1Title1": "موسيقاك،\n",
+  "onboarding1Title2": "دائماً معك.",
+  "onboarding1Subtitle": "قم بتشغيل الأغاني المخزنة على جهازك في أي وقت\nبصوت محلي فائق الوضوح.",
+
+  "onboarding2Badge": "مركز الوسائط المحلي",
+  "onboarding2Title": "مقاطع الفيديو الخاصة بك،\nجاهزة فوراً",
+  "onboarding2Subtitle": "شاهد مقاطع الفيديو المحلية الخاصة بك بسلاسة.\nفك تشفير بدون تأخير، ودعم معدل إطارات عالٍ، وإيماءات بديهية بيد واحدة.",
+
+  "onboarding3Step": "الخطوة ٣ من ٣",
+  "onboarding3Title": "الوسائط الخاصة بك تبقى خاصة",
+  "onboarding3Subtitle": "يقوم تطبيق ماكسلر بتشغيل الملفات مباشرة من جهازك.",
+  "onboarding3Feature1Title": "١٠٠٪ بدون إنترنت",
+  "onboarding3Feature1Subtitle": "تعمل جميع عمليات التشغيل محليًا. تتم فهرسة الملفات بدقة على جهازك.",
+  "onboarding3Feature2Title": "بدون رفع للسحابة",
+  "onboarding3Feature2Subtitle": "لا يوجد مزامنة خارجية، ولا عمليات في الخلفية، ولا نقل بيانات عن بُعد.",
+  "onboarding3Feature3Title": "تحكم كامل بالجهاز",
+  "onboarding3Feature3Subtitle": "بدون تتبع، وبدون حزم تحليلات، وبدون مراقبة لسلوك الاستماع.",
+  "exploreDemo": "استكشف وضع التجربة بدون إنترنت",
+
+  "permissionAppTitle": "مشغل ماكسلر",
+  "permissionAppSubtitle": "محرك الصوت والفيديو",
+  "permissionTitle": "السماح بالوصول للوسائط",
+  "permissionSubtitle": "لتشغيل ملفات الموسيقى والفيديو المحلية، يحتاج مشغل ماكسلر إلى الوصول لمساحة تخزين جهازك.",
+  "permissionFeature1Title": "ملفات محلية فقط",
+  "permissionFeature1Subtitle": "يقوم المشغل بمسح أغانيك وفيديوهاتك. تبقى وسائطك بنسبة ١٠٠٪ على جهازك.",
+  "permissionFeature2Title": "مسح سريع ومثالي",
+  "permissionFeature2Subtitle": "يفهرس تنسيقات الصوت ومكتبات الفيديو فوراً وبدون أي تأخير.",
+  "permissionFeature3Title": "ضمان الخصوصية الكاملة",
+  "permissionFeature3Subtitle": "بدون تتبع، وبدون رفع سحابي، ولا يتطلب أي حساب.",
+  "permissionInfoPrefix": "يمكنك تغيير أو إلغاء الوصول في أي وقت من خلال ",
+  "permissionInfoHighlight": "إعدادات الجهاز",
+  "allowMediaAccess": "السماح بالوصول للوسائط",
+  "continueWithoutPermission": "المتابعة بدون إذن"
+}
