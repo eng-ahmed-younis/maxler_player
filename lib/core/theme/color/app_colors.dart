@@ -19,14 +19,14 @@ final class AppColors {
   static const Color inverseOnSurface = Color(0xFF313030);
   static const Color outline = Color(0xFF99907c);
   static const Color outlineVariant = Color(0xFF4d4635);
-  static const Color surfaceTint = Color(0xFFe9c349);
+  static const Color surfaceTint = Color(0xFFD4B03F);
 
   // Primary
-  static const Color primary = Color(0xFFC8A238);
+  static const Color primary = Color(0xFFB39235);
   static const Color onPrimary = Color(0xFF131313);
-  static const Color primaryContainer = Color(0xFFC8A238);
+  static const Color primaryContainer = Color(0xFFB39235);
   static const Color onPrimaryContainer = Color(0xFF554300);
-  static const Color inversePrimary = Color(0xFF735c00);
+  static const Color inversePrimary = Color(0xFF664F00);
 
   // Secondary
   static const Color secondary = Color(0xFFc8c6c5);
@@ -35,9 +35,9 @@ final class AppColors {
   static const Color onSecondaryContainer = Color(0xFFb7b5b4);
 
   // Tertiary
-  static const Color tertiary = Color(0xFFebcc6a);
+  static const Color tertiary = Color(0xFFD8B95E);
   static const Color onTertiary = Color(0xFF3c2f00);
-  static const Color tertiaryContainer = Color(0xFFceb052);
+  static const Color tertiaryContainer = Color(0xFFBD9E47);
   static const Color onTertiaryContainer = Color(0xFF544300);
 
   // Error
@@ -47,8 +47,8 @@ final class AppColors {
   static const Color onErrorContainer = Color(0xFFffdad6);
 
   // Fixed
-  static const Color primaryFixed = Color(0xFFffe088);
-  static const Color primaryFixedDim = Color(0xFFe9c349);
+  static const Color primaryFixed = Color(0xFFF2D379);
+  static const Color primaryFixedDim = Color(0xFFD4B03F);
   static const Color onPrimaryFixed = Color(0xFF241a00);
   static const Color onPrimaryFixedVariant = Color(0xFF574500);
 
@@ -57,8 +57,8 @@ final class AppColors {
   static const Color onSecondaryFixed = Color(0xFF1b1c1c);
   static const Color onSecondaryFixedVariant = Color(0xFF474746);
 
-  static const Color tertiaryFixed = Color(0xFFffe083);
-  static const Color tertiaryFixedDim = Color(0xFFe3c463);
+  static const Color tertiaryFixed = Color(0xFFF2D376);
+  static const Color tertiaryFixedDim = Color(0xFFCDB059);
   static const Color onTertiaryFixed = Color(0xFF231b00);
   static const Color onTertiaryFixedVariant = Color(0xFF564500);
 
@@ -68,10 +68,10 @@ final class AppColors {
   static const Color surfaceVariant = Color(0xFF353534);
 
   // Brand / Design System Specific Additions (Softer, Eye-Friendly Gold Palette)
-  static const Color primaryGold = Color(0xFFC8A238);
-  static const Color primaryGoldLight = Color(0xFFD8B248);
-  static const Color primaryGoldDark = Color(0xFF9E7B21);
-  static const Color goldAccent = Color(0xFFDCAE47);
+  static const Color primaryGold = Color(0xFFB39235);
+  static const Color primaryGoldLight = Color(0xFFC7A543);
+  static const Color primaryGoldDark = Color(0xFF8C6D1F);
+  static const Color goldAccent = Color(0xFFC4A23D);
   static const Color textPrimary = Color(0xFFF5F5F5);
   static const Color textSecondary = Color(0xFFA8A8A8);
   static const Color textDisabled = Color(0xFF666666);

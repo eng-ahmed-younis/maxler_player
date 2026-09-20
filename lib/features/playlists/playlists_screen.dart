@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:maxler_player/core/service/navigation/app_routes.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_bloc.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_event.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_state.dart';
@@ -31,12 +33,16 @@ class PlaylistsScreen extends StatelessWidget {
                 onViewToggleTap: () {
                   playlistsBloc.add(const PlaylistsEvent.toggleViewMode());
                 },
-                onNewPlaylistTap: () {
-                  playlistsBloc.add(
-                    const PlaylistsEvent.createPlaylist(
-                      name: 'New Custom Set',
-                    ),
-                  );
+                onNewPlaylistTap: () async {
+                  final result = await CreatePlaylistBottomSheet.show(context: context);
+                  if (result != null) {
+                    playlistsBloc.add(
+                      PlaylistsEvent.createPlaylist(
+                        name: result.name,
+                        formatTag: result.formatTag,
+                      ),
+                    );
+                  }
                 },
               ),
               SizedBox(height: 20.h),
@@ -44,7 +50,9 @@ class PlaylistsScreen extends StatelessWidget {
               // 2. Smart Crates Section (✨ Smart Crates | ON-DEVICE)
               SmartCratesSection(
                 onCrateTap: (crateId) {
-                  // Handle smart crate selection
+                  if (crateId == 'favorites') {
+                    context.push(AppRoutes.favorites);
+                  }
                 },
               ),
               SizedBox(height: 20.h),

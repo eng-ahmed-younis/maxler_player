@@ -1,11 +1,14 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/service/media/model/local_video_file.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
 
 class VideoPlayerScreen extends StatefulWidget {
@@ -28,6 +31,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   BoxFit _boxFit = BoxFit.contain;
   double _volume = 1.0;
   Timer? _hideControlsTimer;
+  Timer? _seekFeedbackTimer;
+  bool _showSeekFeedback = false;
+  String _seekFeedbackText = '';
 
   final List<double> _speeds = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
 
@@ -148,6 +154,19 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         .clamp(0, totalMs);
     _controller!.seekTo(Duration(milliseconds: targetMs));
     _startHideControlsTimer();
+
+    setState(() {
+      _showSeekFeedback = true;
+      _seekFeedbackText = seconds > 0 ? '+$seconds s' : '$seconds s';
+    });
+    _seekFeedbackTimer?.cancel();
+    _seekFeedbackTimer = Timer(const Duration(milliseconds: 600), () {
+      if (mounted) {
+        setState(() {
+          _showSeekFeedback = false;
+        });
+      }
+    });
   }
 
   void _cycleSpeed() {
@@ -175,9 +194,35 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     _startHideControlsTimer();
   }
 
+  Future<void> _shareVideo() async {
+    try {
+      final path = widget.videoFile.path;
+      if (path.startsWith('http://') || path.startsWith('https://')) {
+        await SharePlus.instance.share(
+          ShareParams(uri: Uri.parse(path)),
+        );
+      } else {
+        await SharePlus.instance.share(
+          ShareParams(
+            files: [XFile(path)],
+            text: widget.videoFile.title,
+          ),
+        );
+      }
+      _startHideControlsTimer();
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Could not share video: $e')),
+        );
+      }
+    }
+  }
+
   @override
   void dispose() {
     _hideControlsTimer?.cancel();
+    _seekFeedbackTimer?.cancel();
     if (_controller != null) {
       _controller!.removeListener(_onPlayerStateChanged);
       _controller!.dispose();
@@ -242,42 +287,98 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
               ),
             ],
 
-            // 3. Animated Overlay Controls
+            // 3. Double-tap Seek Visual Feedback Badge
+            if (_showSeekFeedback)
+              Center(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(24.r),
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+                    child: Container(
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.65),
+                        borderRadius: BorderRadius.circular(24.r),
+                        border: Border.all(
+                          color: appColors.primaryGold.withValues(alpha: 0.6),
+                          width: 1.5,
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: appColors.primaryGold.withValues(alpha: 0.25),
+                            blurRadius: 16,
+                          ),
+                        ],
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            _seekFeedbackText.startsWith('+')
+                                ? Icons.forward_10_rounded
+                                : Icons.replay_10_rounded,
+                            color: appColors.primaryGold,
+                            size: 26.sp,
+                          ),
+                          SizedBox(width: 8.w),
+                          Text(
+                            _seekFeedbackText,
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16.sp,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 0.5,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+
+            // 4. Animated Frosted Glass Overlay Controls
             if (!_hasError)
               AnimatedOpacity(
                 opacity: _showControls ? 1.0 : 0.0,
                 duration: const Duration(milliseconds: 250),
                 child: IgnorePointer(
                   ignoring: !_showControls,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.black.withValues(alpha: 0.75),
-                          Colors.black.withValues(alpha: 0.15),
-                          Colors.black.withValues(alpha: 0.85),
-                        ],
-                      ),
-                    ),
-                    child: SafeArea(
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 20.w, vertical: 12.h),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            _buildTopControls(appColors),
-                            if (!_isLocked)
-                              _buildCenterControls(appColors)
-                            else
-                              const SizedBox.shrink(),
-                            if (!_isLocked)
-                              _buildBottomControls(appColors)
-                            else
-                              _buildLockedBottomBar(appColors),
-                          ],
+                  child: ClipRect(
+                    child: BackdropFilter(
+                      filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              Colors.black.withValues(alpha: 0.75),
+                              Colors.black.withValues(alpha: 0.2),
+                              Colors.black.withValues(alpha: 0.85),
+                            ],
+                          ),
+                        ),
+                        child: SafeArea(
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 20.w, vertical: 12.h),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                _buildTopControls(appColors),
+                                if (!_isLocked)
+                                  _buildCenterControls(appColors)
+                                else
+                                  const SizedBox.shrink(),
+                                if (!_isLocked)
+                                  _buildBottomControls(appColors)
+                                else
+                                  _buildLockedBottomBar(appColors),
+                              ],
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -292,60 +393,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
 
   Widget _buildLoadingState(AppThemeColors appColors) {
     return Container(
-      color: const Color(0xFF0F0E0C),
-      child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 56.r,
-              height: 56.r,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: appColors.surfaceContainerLow,
-                border: Border.all(
-                  color: appColors.primaryGold.withValues(alpha: 0.4),
-                  width: 1.5,
-                ),
-              ),
-              child: Center(
-                child: CircularProgressIndicator(
-                  color: appColors.primaryGold,
-                  strokeWidth: 2.5,
-                ),
-              ),
-            ),
-            SizedBox(height: 16.h),
-            Text(
-              '100% ON-DEVICE DECODING',
-              style: TextStyle(
-                color: appColors.primaryGold,
-                fontSize: 11.sp,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 1.2,
-              ),
-            ),
-            SizedBox(height: 4.h),
-            Text(
-              widget.videoFile.title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: appColors.textPrimary,
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildErrorState(AppThemeColors appColors) {
-    return Container(
-      color: const Color(0xFF0F0E0C),
-      padding: EdgeInsets.all(24.r),
+      color: const Color(0xFF0B0A08),
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -357,24 +405,94 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                 shape: BoxShape.circle,
                 color: appColors.surfaceContainerLow,
                 border: Border.all(
-                  color: appColors.errorState.withValues(alpha: 0.5),
-                  width: 1.5,
+                  color: appColors.primaryGold.withValues(alpha: 0.5),
+                  width: 2,
                 ),
+                boxShadow: [
+                  BoxShadow(
+                    color: appColors.primaryGold.withValues(alpha: 0.3),
+                    blurRadius: 24,
+                    spreadRadius: 4,
+                  ),
+                ],
+              ),
+              child: Center(
+                child: CircularProgressIndicator(
+                  color: appColors.primaryGold,
+                  strokeWidth: 3,
+                ),
+              ),
+            ),
+            SizedBox(height: 20.h),
+            Text(
+              context.l10n.onDeviceDecoding,
+              style: TextStyle(
+                color: appColors.primaryGold,
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 1.5,
+              ),
+            ),
+            SizedBox(height: 6.h),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 32.w),
+              child: Text(
+                widget.videoFile.title,
+                maxLines: 1,
+                textAlign: TextAlign.center,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: appColors.textPrimary,
+                  fontSize: 15.sp,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildErrorState(AppThemeColors appColors) {
+    return Container(
+      color: const Color(0xFF0B0A08),
+      padding: EdgeInsets.all(24.r),
+      child: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 72.r,
+              height: 72.r,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: appColors.surfaceContainerLow,
+                border: Border.all(
+                  color: appColors.errorState.withValues(alpha: 0.6),
+                  width: 2,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: appColors.errorState.withValues(alpha: 0.25),
+                    blurRadius: 20,
+                  ),
+                ],
               ),
               child: Center(
                 child: Icon(
                   Icons.video_camera_back_outlined,
                   color: appColors.errorState,
-                  size: 32.sp,
+                  size: 36.sp,
                 ),
               ),
             ),
-            SizedBox(height: 16.h),
+            SizedBox(height: 20.h),
             Text(
-              'Unable to Play Video',
+              context.l10n.unableToPlayVideo,
               style: TextStyle(
                 color: appColors.textPrimary,
-                fontSize: 18.sp,
+                fontSize: 20.sp,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -382,28 +500,46 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
             Text(
               _errorMessage.isNotEmpty
                   ? _errorMessage
-                  : 'The video file or source stream is currently inaccessible.',
+                  : context.l10n.videoInaccessible,
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: appColors.textSecondary,
-                fontSize: 12.sp,
+                fontSize: 13.sp,
                 height: 1.4,
               ),
             ),
-            SizedBox(height: 24.h),
+            SizedBox(height: 28.h),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 OutlinedButton.icon(
                   onPressed: () => Navigator.of(context).pop(),
+                  style: OutlinedButton.styleFrom(
+                    side: BorderSide(
+                        color: appColors.outline.withValues(alpha: 0.3)),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16.r),
+                    ),
+                  ),
                   icon: const Icon(Icons.arrow_back_rounded),
-                  label: const Text('Go Back'),
+                  label: Text(context.l10n.goBack),
                 ),
-                SizedBox(width: 12.w),
+                SizedBox(width: 14.w),
                 ElevatedButton.icon(
                   onPressed: _initPlayer,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: appColors.primaryGold,
+                    foregroundColor: Colors.black,
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16.r),
+                    ),
+                  ),
                   icon: const Icon(Icons.refresh_rounded),
-                  label: const Text('Retry'),
+                  label: Text(context.l10n.retry),
                 ),
               ],
             ),
@@ -417,13 +553,13 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     return Row(
       children: [
         Container(
-          width: 40.r,
-          height: 40.r,
+          width: 42.r,
+          height: 42.r,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Colors.black.withValues(alpha: 0.5),
+            color: Colors.black.withValues(alpha: 0.6),
             border: Border.all(
-              color: Colors.white.withValues(alpha: 0.15),
+              color: Colors.white.withValues(alpha: 0.2),
               width: 1,
             ),
           ),
@@ -433,7 +569,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
             onPressed: () => Navigator.of(context).pop(),
           ),
         ),
-        SizedBox(width: 12.w),
+        SizedBox(width: 14.w),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -444,22 +580,23 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: Colors.white,
-                  fontSize: 15.sp,
+                  fontSize: 16.sp,
                   fontWeight: FontWeight.w700,
+                  letterSpacing: 0.3,
                 ),
               ),
-              SizedBox(height: 2.h),
+              SizedBox(height: 3.h),
               Row(
                 children: [
                   Container(
                     padding:
-                        EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
+                        EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
                     decoration: BoxDecoration(
                       color: appColors.primaryGold.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(4.r),
+                      borderRadius: BorderRadius.circular(6.r),
                       border: Border.all(
                         color: appColors.primaryGold.withValues(alpha: 0.5),
-                        width: 0.5,
+                        width: 0.8,
                       ),
                     ),
                     child: Text(
@@ -468,6 +605,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                         color: appColors.primaryGold,
                         fontSize: 10.sp,
                         fontWeight: FontWeight.w800,
+                        letterSpacing: 0.5,
                       ),
                     ),
                   ),
@@ -485,6 +623,24 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
             ],
           ),
         ),
+        SizedBox(width: 12.w),
+        Container(
+          width: 42.r,
+          height: 42.r,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: Colors.black.withValues(alpha: 0.6),
+            border: Border.all(
+              color: Colors.white.withValues(alpha: 0.2),
+              width: 1,
+            ),
+          ),
+          child: IconButton(
+            padding: EdgeInsets.zero,
+            icon: const Icon(Icons.share_rounded, color: Colors.white, size: 20),
+            onPressed: _shareVideo,
+          ),
+        ),
       ],
     );
   }
@@ -498,13 +654,13 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         GestureDetector(
           onTap: () => _seekRelative(-10),
           child: Container(
-            width: 48.r,
-            height: 48.r,
+            width: 50.r,
+            height: 50.r,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: Colors.black.withValues(alpha: 0.5),
+              color: Colors.black.withValues(alpha: 0.6),
               border: Border.all(
-                color: Colors.white.withValues(alpha: 0.2),
+                color: Colors.white.withValues(alpha: 0.25),
                 width: 1,
               ),
             ),
@@ -512,12 +668,12 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
               child: Icon(
                 Icons.replay_10_rounded,
                 color: Colors.white,
-                size: 26.sp,
+                size: 28.sp,
               ),
             ),
           ),
         ),
-        SizedBox(width: 32.w),
+        SizedBox(width: 36.w),
         GestureDetector(
           onTap: () {
             if (_controller != null) {
@@ -532,16 +688,16 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
             }
           },
           child: Container(
-            width: 64.r,
-            height: 64.r,
+            width: 72.r,
+            height: 72.r,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: appColors.primaryGold,
               boxShadow: [
                 BoxShadow(
-                  color: appColors.primaryGold.withValues(alpha: 0.4),
-                  blurRadius: 20,
-                  spreadRadius: 2,
+                  color: appColors.primaryGold.withValues(alpha: 0.45),
+                  blurRadius: 24,
+                  spreadRadius: 4,
                 ),
               ],
             ),
@@ -549,22 +705,22 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
               child: Icon(
                 isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
                 color: Colors.black,
-                size: 36.sp,
+                size: 40.sp,
               ),
             ),
           ),
         ),
-        SizedBox(width: 32.w),
+        SizedBox(width: 36.w),
         GestureDetector(
           onTap: () => _seekRelative(10),
           child: Container(
-            width: 48.r,
-            height: 48.r,
+            width: 50.r,
+            height: 50.r,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: Colors.black.withValues(alpha: 0.5),
+              color: Colors.black.withValues(alpha: 0.6),
               border: Border.all(
-                color: Colors.white.withValues(alpha: 0.2),
+                color: Colors.white.withValues(alpha: 0.25),
                 width: 1,
               ),
             ),
@@ -572,7 +728,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
               child: Icon(
                 Icons.forward_10_rounded,
                 color: Colors.white,
-                size: 26.sp,
+                size: 28.sp,
               ),
             ),
           ),
@@ -601,18 +757,18 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 12.sp,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w700,
               ),
             ),
             Expanded(
               child: SliderTheme(
                 data: SliderThemeData(
-                  trackHeight: 4.h,
+                  trackHeight: 5.h,
                   activeTrackColor: appColors.primaryGold,
                   inactiveTrackColor: Colors.white24,
                   thumbColor: appColors.primaryGold,
-                  thumbShape: RoundSliderThumbShape(enabledThumbRadius: 6.r),
-                  overlayColor: appColors.primaryGold.withValues(alpha: 0.2),
+                  thumbShape: RoundSliderThumbShape(enabledThumbRadius: 7.r),
+                  overlayColor: appColors.primaryGold.withValues(alpha: 0.25),
                 ),
                 child: Slider(
                   value: progress,
@@ -631,12 +787,12 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
               style: TextStyle(
                 color: appColors.textSecondary,
                 fontSize: 12.sp,
-                fontWeight: FontWeight.w500,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ],
         ),
-        SizedBox(height: 8.h),
+        SizedBox(height: 10.h),
 
         // Bottom Actions Row: Volume, Speed, Cover Style & Lock
         Row(
@@ -653,25 +809,36 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                   _startHideControlsTimer();
                 }
               },
-              child: Row(
-                children: [
-                  Icon(
-                    _volume == 0
-                        ? Icons.volume_off_rounded
-                        : Icons.volume_up_rounded,
-                    color: appColors.primaryGold,
-                    size: 20.sp,
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+                decoration: BoxDecoration(
+                  color: Colors.black.withValues(alpha: 0.5),
+                  borderRadius: BorderRadius.circular(16.r),
+                  border: Border.all(
+                    color: appColors.primaryGold.withValues(alpha: 0.3),
+                    width: 1,
                   ),
-                  SizedBox(width: 6.w),
-                  Text(
-                    _volume == 0 ? 'Muted' : 'Audio ON',
-                    style: TextStyle(
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      _volume == 0
+                          ? Icons.volume_off_rounded
+                          : Icons.volume_up_rounded,
                       color: appColors.primaryGold,
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w600,
+                      size: 18.sp,
                     ),
-                  ),
-                ],
+                    SizedBox(width: 6.w),
+                    Text(
+                      _volume == 0 ? context.l10n.muted : context.l10n.audioOn,
+                      style: TextStyle(
+                        color: appColors.primaryGold,
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
 
@@ -684,7 +851,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                   onTap: _cycleSpeed,
                   child: Container(
                     padding:
-                        EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
                     decoration: BoxDecoration(
                       color: Colors.black.withValues(alpha: 0.6),
                       borderRadius: BorderRadius.circular(18.r),
@@ -720,7 +887,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                   onTap: _cycleBoxFit,
                   child: Container(
                     padding:
-                        EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
                     decoration: BoxDecoration(
                       color: Colors.black.withValues(alpha: 0.6),
                       borderRadius: BorderRadius.circular(18.r),
@@ -761,7 +928,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                 });
               },
               child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
                 decoration: BoxDecoration(
                   color: Colors.black.withValues(alpha: 0.6),
                   borderRadius: BorderRadius.circular(18.r),
@@ -779,11 +946,11 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                     ),
                     SizedBox(width: 4.w),
                     Text(
-                      'Lock',
+                      context.l10n.lock,
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 11.sp,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ],
@@ -798,44 +965,50 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
 
   Widget _buildLockedBottomBar(AppThemeColors appColors) {
     return Center(
-      child: GestureDetector(
-        onTap: () {
-          setState(() {
-            _isLocked = false;
-            _showControls = true;
-          });
-          _startHideControlsTimer();
-        },
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-          decoration: BoxDecoration(
-            color: appColors.primaryGold,
-            borderRadius: BorderRadius.circular(20.r),
-            boxShadow: [
-              BoxShadow(
-                color: appColors.primaryGold.withValues(alpha: 0.4),
-                blurRadius: 12,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(20.r),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+          child: GestureDetector(
+            onTap: () {
+              setState(() {
+                _isLocked = false;
+                _showControls = true;
+              });
+              _startHideControlsTimer();
+            },
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+              decoration: BoxDecoration(
+                color: appColors.primaryGold,
+                borderRadius: BorderRadius.circular(20.r),
+                boxShadow: [
+                  BoxShadow(
+                    color: appColors.primaryGold.withValues(alpha: 0.4),
+                    blurRadius: 16,
+                  ),
+                ],
               ),
-            ],
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                Icons.lock_open_rounded,
-                color: Colors.black,
-                size: 18.sp,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.lock_open_rounded,
+                    color: Colors.black,
+                    size: 18.sp,
+                  ),
+                  SizedBox(width: 6.w),
+                  Text(
+                    context.l10n.unlockControls,
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ],
               ),
-              SizedBox(width: 6.w),
-              Text(
-                'Unlock Controls',
-                style: TextStyle(
-                  color: Colors.black,
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ],
+            ),
           ),
         ),
       ),

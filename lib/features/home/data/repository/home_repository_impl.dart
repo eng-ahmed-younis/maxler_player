@@ -1,6 +1,9 @@
 import 'package:injectable/injectable.dart';
+import 'package:maxler_player/core/constants/sort/audio_sort_order.dart';
+import 'package:maxler_player/core/constants/sort/audio_sort_type.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/service/media/model/local_video_file.dart';
+import 'package:maxler_player/core/utils/default_values.dart';
 import 'package:maxler_player/features/home/data/datasource/home_local_datasource.dart';
 import 'package:maxler_player/features/home/domain/repository/home_repository.dart';
 
@@ -11,8 +14,11 @@ class HomeRepositoryImpl implements HomeRepository {
   HomeRepositoryImpl(this._localDataSource);
 
   @override
-  Future<List<LocalAudioTrack>> getAudioTracks() {
-    return _localDataSource.getAudioTracks();
+  Future<List<LocalAudioTrack>> getAudioTracks({
+    AudioSortType sortType = DefaultValues.defaultAudioSortType,
+    AudioSortOrder sortOrder = DefaultValues.defaultAudioSortOrder,
+  }) {
+    return _localDataSource.getAudioTracks(sortType: sortType, sortOrder: sortOrder);
   }
 
   @override
@@ -55,5 +61,23 @@ class HomeRepositoryImpl implements HomeRepository {
     final audioCount = await _localDataSource.getAudioCount();
     final videoCount = await _localDataSource.getVideoCount();
     return (audioCount: audioCount, videoCount: videoCount);
+  }
+
+  @override
+  Future<LocalVideoFile> renameVideo({
+    required LocalVideoFile video,
+    required String newName,
+  }) {
+    return _localDataSource.renameVideo(video: video, newName: newName);
+  }
+
+  @override
+  Future<void> deleteVideo({required LocalVideoFile video}) {
+    return _localDataSource.deleteVideo(video: video);
+  }
+
+  @override
+  void clearCache() {
+    _localDataSource.clearCache();
   }
 }

@@ -1,3 +1,5 @@
+export 'home_scanning_banner.dart';
+
 // First-Run / Unindexed Media Sections
 export 'first_run/home_acoustic_test_card.dart';
 export 'first_run/home_craftsmanship_principles_card.dart';

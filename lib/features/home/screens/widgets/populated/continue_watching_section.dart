@@ -5,6 +5,7 @@ import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/videos/video_player_screen.dart';
+import 'package:maxler_player/features/videos/widgets/video_options_sheet.dart';
 
 class ContinueWatchingSection extends StatelessWidget {
   final List<LocalVideoFile> videos;
@@ -214,7 +215,7 @@ class ContinueWatchingSection extends StatelessWidget {
                       ),
                     ),
                     Positioned(
-                      top: 10.h,
+                      bottom: 10.h,
                       right: 10.w,
                       child: Container(
                         padding: EdgeInsets.symmetric(
@@ -293,10 +294,13 @@ class ContinueWatchingSection extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Icon(
-                    Icons.more_vert_rounded,
-                    color: appColors.textSecondary,
-                    size: 20.sp,
+                  GestureDetector(
+                    onTap: () => VideoOptionsSheet.show(context, video),
+                    child: Icon(
+                      Icons.more_vert_rounded,
+                      color: appColors.textSecondary,
+                      size: 20.sp,
+                    ),
                   ),
                 ],
               ),

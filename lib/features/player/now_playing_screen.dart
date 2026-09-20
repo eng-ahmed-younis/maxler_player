@@ -1,8 +1,12 @@
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:on_audio_query/on_audio_query.dart';
+import 'package:maxler_player/core/database/usecase/is_favorite_use_case.dart';
+import 'package:maxler_player/core/database/usecase/toggle_favorite_use_case.dart';
 import 'package:maxler_player/core/service/audio/api/audio_player_service.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/navigation/app_routes.dart';
@@ -36,6 +40,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
   bool _isRepeat = false;
   bool _isFavorite = false;
   String _sleepTimerText = '30 min';
+  String? _lastCheckedSongId;
 
   void _showSnackBar(String message) {
     ScaffoldMessenger.of(context).clearSnackBars();
@@ -45,6 +50,19 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
         duration: const Duration(seconds: 2),
       ),
     );
+  }
+
+  Future<void> _checkFavorite(String? songId) async {
+    if (songId == null || songId == _lastCheckedSongId) return;
+    _lastCheckedSongId = songId;
+    try {
+      final isFav = await serviceLocator<IsFavoriteUseCase>().execute(songId);
+      if (mounted) {
+        setState(() {
+          _isFavorite = isFav;
+        });
+      }
+    } catch (_) {}
   }
 
   @override
@@ -57,6 +75,9 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
       child: BlocBuilder<HomeBloc, HomeState>(
         builder: (context, state) {
           final activeTrack = state.activePlayingTrack;
+          if (activeTrack != null) {
+            _checkFavorite(activeTrack.id.toString());
+          }
           final isPlaying = state.isAudioPlaying;
 
           final title = activeTrack?.title ?? 'Aura Nova';
@@ -68,199 +89,270 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
 
           return Scaffold(
             backgroundColor: appColors.surface,
-            body: SafeArea(
-              child: Column(
-                children: [
-                  // Top Bar Header
-                  _buildTopBar(
-                    context,
-                    appColors,
-                    title: title,
-                    artist: artist,
-                  ),
-                  SizedBox(height: 8.h),
-
-                  // Scrollable Center Body
-                  Expanded(
-                    child: SingleChildScrollView(
-                      physics: const BouncingScrollPhysics(),
-                      child: Column(
-                        children: [
-                          SizedBox(height: 4.h),
-
-                          // Center Artwork Card with Glow
-                          NowPlayingAlbumCard(
-                            formatSpec: formatSpec,
-                            isPlaying: isPlaying,
-                          ),
-                          SizedBox(height: 16.h),
-
-                          // Track Metadata Info & Favorite Button
-                          NowPlayingTrackInfo(
-                            title: title,
-                            artist: artist,
-                            album: album,
-                            badgeText: context.l10n.losslessBadge,
-                            isFavorite: _isFavorite,
-                            onFavoriteToggle: () {
-                              setState(() {
-                                _isFavorite = !_isFavorite;
-                              });
-                              _showSnackBar(
-                                _isFavorite
-                                    ? 'Added to Favorites'
-                                    : 'Removed from Favorites',
-                              );
-                            },
-                          ),
-                          SizedBox(height: 8.h),
-
-                          // Real-time Progress Bar & Time Labels
-                          StreamBuilder<Duration>(
-                            stream: audioPlayerService.positionStream,
-                            builder: (context, positionSnapshot) {
-                              return StreamBuilder<Duration?>(
-                                stream: audioPlayerService.durationStream,
-                                builder: (context, durationSnapshot) {
-                                  final currentPosMs = (positionSnapshot
-                                              .data?.inMilliseconds ??
-                                          0)
-                                      .toDouble();
-
-                                  final fallbackDurationMs =
-                                      activeTrack?.durationMs != null &&
-                                              activeTrack!.durationMs > 0
-                                          ? activeTrack.durationMs.toDouble()
-                                          : 242000.0;
-
-                                  final totalDurationMs = durationSnapshot
-                                              .data?.inMilliseconds !=
-                                          null
-                                      ? durationSnapshot.data!.inMilliseconds
-                                          .toDouble()
-                                      : fallbackDurationMs;
-
-                                  return NowPlayingProgressBar(
-                                    currentPositionMs: currentPosMs,
-                                    totalDurationMs: totalDurationMs,
-                                    onSeek: (newPosMs) {
-                                      context.read<HomeBloc>().add(
-                                            HomeEvent.seekTo(
-                                              position: Duration(
-                                                milliseconds: newPosMs.round(),
-                                              ),
-                                            ),
-                                          );
-                                    },
-                                  );
-                                },
-                              );
-                            },
-                          ),
-                          SizedBox(height: 4.h),
-
-                          // Audio Volume Control Bar
-                          StreamBuilder<double>(
-                            stream: audioPlayerService.volumeStream,
-                            initialData: state.volume,
-                            builder: (context, volumeSnapshot) {
-                              final currentVol =
-                                  volumeSnapshot.data ?? state.volume;
-
-                              return NowPlayingVolumeBar(
-                                volume: currentVol,
-                                onVolumeChanged: (newVol) {
-                                  context.read<HomeBloc>().add(
-                                        HomeEvent.setVolume(volume: newVol),
-                                      );
-                                },
-                              );
-                            },
-                          ),
-                          SizedBox(height: 8.h),
-
-                          // Playback Controls Row (Shuffle, Previous, Play/Pause, Next, Repeat)
-                          NowPlayingControls(
-                            isPlaying: isPlaying,
-                            isShuffle: _isShuffle,
-                            isRepeat: _isRepeat,
-                            onPlayPausePressed: () {
-                              context
-                                  .read<HomeBloc>()
-                                  .add(const HomeEvent.togglePlayPause());
-                            },
-                            onPreviousPressed: () {
-                              context
-                                  .read<HomeBloc>()
-                                  .add(const HomeEvent.playPreviousTrack());
-                            },
-                            onNextPressed: () {
-                              context
-                                  .read<HomeBloc>()
-                                  .add(const HomeEvent.playNextTrack());
-                            },
-                            onShuffleToggle: () {
-                              setState(() {
-                                _isShuffle = !_isShuffle;
-                              });
-                              _showSnackBar(
-                                _isShuffle ? 'Shuffle On' : 'Shuffle Off',
-                              );
-                            },
-                            onRepeatToggle: () {
-                              setState(() {
-                                _isRepeat = !_isRepeat;
-                              });
-                              _showSnackBar(
-                                _isRepeat ? 'Repeat All' : 'Repeat Off',
-                              );
-                            },
-                          ),
-                          SizedBox(height: 12.h),
-
-                          // Quick Action Pills
-                          NowPlayingQuickPills(
-                            eqPreset: context.l10n.eqPreset,
-                            sleepTimerText: _sleepTimerText,
-                            onEqPressed: () {
-                              NowPlayingEqSheet.show(context);
-                            },
-                            onTimerPressed: () {
-                              NowPlayingTimerSheet.show(
-                                context,
-                                onTimerSelected: (timer) {
-                                  setState(() {
-                                    _sleepTimerText = timer;
-                                  });
-                                  _showSnackBar('Sleep Timer set to: $timer');
-                                },
-                              );
-                            },
-                            onLyricsPressed: () {
-                              NowPlayingLyricsSheet.show(
-                                context,
-                                title: title,
-                                artist: artist,
-                              );
-                            },
-                          ),
-                          SizedBox(height: 12.h),
-                        ],
+            body: Stack(
+              children: [
+                // 1. Blurred Ambient Album Art Background
+                if (activeTrack != null)
+                  Positioned.fill(
+                    child: ImageFiltered(
+                      imageFilter: ImageFilter.blur(sigmaX: 55, sigmaY: 55),
+                      child: QueryArtworkWidget(
+                        id: activeTrack.id,
+                        type: ArtworkType.AUDIO,
+                        artworkWidth: double.infinity,
+                        artworkHeight: double.infinity,
+                        artworkFit: BoxFit.cover,
+                        nullArtworkWidget: Container(color: appColors.surface),
                       ),
                     ),
                   ),
 
-                  // Bottom Up Next Queue Hint Bar
-                  NowPlayingUpNextHint(
-                    queueCount: state.audioTracks.isNotEmpty
-                        ? state.audioTracks.length
-                        : 14,
-                    onTap: () {
-                      NowPlayingQueueSheet.show(context);
-                    },
+                // Dark Gradient Overlay for Legibility
+                Positioned.fill(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Colors.black.withValues(alpha: 0.65),
+                          Colors.black.withValues(alpha: 0.84),
+                          Colors.black.withValues(alpha: 0.96),
+                        ],
+                      ),
+                    ),
                   ),
-                ],
-              ),
+                ),
+
+                // 2. Foreground Content
+                SafeArea(
+                  child: Column(
+                    children: [
+                      // Top Bar Header
+                      _buildTopBar(
+                        context,
+                        appColors,
+                        title: title,
+                        artist: artist,
+                      ),
+                      SizedBox(height: 8.h),
+
+                      // Scrollable Center Body
+                      Expanded(
+                        child: SingleChildScrollView(
+                          physics: const BouncingScrollPhysics(),
+                          child: Column(
+                            children: [
+                              SizedBox(height: 4.h),
+
+                              // Center Artwork Card with Glow
+                              NowPlayingAlbumCard(
+                                activeTrack: activeTrack,
+                                formatSpec: formatSpec,
+                                isPlaying: isPlaying,
+                              ),
+                              SizedBox(height: 16.h),
+
+                              // Track Metadata Info & Favorite Button
+                              NowPlayingTrackInfo(
+                                title: title,
+                                artist: artist,
+                                album: album,
+                                badgeText: context.l10n.losslessBadge,
+                                isFavorite: _isFavorite,
+                                onFavoriteToggle: () async {
+                                  if (activeTrack != null) {
+                                    try {
+                                      await serviceLocator<ToggleFavoriteUseCase>().execute(
+                                        songId: activeTrack.id.toString(),
+                                        title: activeTrack.title,
+                                        artist: activeTrack.artist,
+                                      );
+                                      final isFav = await serviceLocator<IsFavoriteUseCase>().execute(activeTrack.id.toString());
+                                      setState(() {
+                                        _isFavorite = isFav;
+                                      });
+                                      _showSnackBar(
+                                        _isFavorite
+                                            ? 'Added to Favorites'
+                                            : 'Removed from Favorites',
+                                      );
+                                    } catch (e) {
+                                      _showSnackBar('Failed to update favorite');
+                                    }
+                                  }
+                                },
+                              ),
+                              SizedBox(height: 8.h),
+
+                              // Real-time Progress Bar & Time Labels
+                              StreamBuilder<Duration>(
+                                stream: audioPlayerService.positionStream,
+                                builder: (context, positionSnapshot) {
+                                  return StreamBuilder<Duration?>(
+                                    stream: audioPlayerService.durationStream,
+                                    builder: (context, durationSnapshot) {
+                                      final currentPosMs = (positionSnapshot
+                                                  .data?.inMilliseconds ??
+                                              0)
+                                          .toDouble();
+
+                                      final fallbackDurationMs =
+                                          activeTrack?.durationMs != null &&
+                                                  activeTrack!.durationMs > 0
+                                              ? activeTrack.durationMs.toDouble()
+                                              : 242000.0;
+
+                                      final totalDurationMs = durationSnapshot
+                                                  .data?.inMilliseconds !=
+                                              null
+                                          ? durationSnapshot.data!.inMilliseconds
+                                              .toDouble()
+                                          : fallbackDurationMs;
+
+                                      return NowPlayingProgressBar(
+                                        currentPositionMs: currentPosMs,
+                                        totalDurationMs: totalDurationMs,
+                                        onSeek: (newPosMs) {
+                                          context.read<HomeBloc>().add(
+                                                HomeEvent.seekTo(
+                                                  position: Duration(
+                                                    milliseconds: newPosMs.round(),
+                                                  ),
+                                                ),
+                                              );
+                                        },
+                                      );
+                                    },
+                                  );
+                                },
+                              ),
+                              SizedBox(height: 4.h),
+
+                              // Audio Volume Control Bar
+                              StreamBuilder<double>(
+                                stream: audioPlayerService.volumeStream,
+                                initialData: state.volume,
+                                builder: (context, volumeSnapshot) {
+                                  final currentVol =
+                                      volumeSnapshot.data ?? state.volume;
+
+                                  return NowPlayingVolumeBar(
+                                    volume: currentVol,
+                                    onVolumeChanged: (newVol) {
+                                      context.read<HomeBloc>().add(
+                                            HomeEvent.setVolume(volume: newVol),
+                                          );
+                                    },
+                                  );
+                                },
+                              ),
+                              SizedBox(height: 8.h),
+
+                              // Playback Controls Row (Shuffle, Previous, Play/Pause, Next, Repeat)
+                              NowPlayingControls(
+                                isPlaying: isPlaying,
+                                isShuffle: _isShuffle,
+                                isRepeat: _isRepeat,
+                                onPlayPausePressed: () {
+                                  context
+                                      .read<HomeBloc>()
+                                      .add(const HomeEvent.togglePlayPause());
+                                },
+                                onPreviousPressed: () {
+                                  context
+                                      .read<HomeBloc>()
+                                      .add(const HomeEvent.playPreviousTrack());
+                                },
+                                onNextPressed: () {
+                                  context
+                                      .read<HomeBloc>()
+                                      .add(const HomeEvent.playNextTrack());
+                                },
+                                onShuffleToggle: () {
+                                  setState(() {
+                                    _isShuffle = !_isShuffle;
+                                  });
+                                  _showSnackBar(
+                                    _isShuffle ? 'Shuffle On' : 'Shuffle Off',
+                                  );
+                                },
+                                onRepeatToggle: () {
+                                  setState(() {
+                                    _isRepeat = !_isRepeat;
+                                  });
+                                  _showSnackBar(
+                                    _isRepeat ? 'Repeat All' : 'Repeat Off',
+                                  );
+                                },
+                              ),
+                              SizedBox(height: 12.h),
+
+                              // Quick Action Pills
+                              NowPlayingQuickPills(
+                                eqPreset: context.l10n.eqPreset,
+                                sleepTimerText: _sleepTimerText,
+                                onEqPressed: () {
+                                  NowPlayingEqSheet.show(context);
+                                },
+                                onTimerPressed: () {
+                                  NowPlayingTimerSheet.show(
+                                    context,
+                                    onTimerSelected: (timer) {
+                                      setState(() {
+                                        _sleepTimerText = timer;
+                                      });
+                                      final audioService = serviceLocator<AudioPlayerService>();
+                                      if (timer == 'Off') {
+                                        audioService.setSleepTimer(null);
+                                        _showSnackBar('Sleep Timer turned off');
+                                      } else if (timer == '15 min') {
+                                        audioService.setSleepTimer(const Duration(minutes: 15));
+                                        _showSnackBar('Sleep Timer set to 15 minutes');
+                                      } else if (timer == '30 min') {
+                                        audioService.setSleepTimer(const Duration(minutes: 30));
+                                        _showSnackBar('Sleep Timer set to 30 minutes');
+                                      } else if (timer == '45 min') {
+                                        audioService.setSleepTimer(const Duration(minutes: 45));
+                                        _showSnackBar('Sleep Timer set to 45 minutes');
+                                      } else if (timer == '60 min') {
+                                        audioService.setSleepTimer(const Duration(minutes: 60));
+                                        _showSnackBar('Sleep Timer set to 60 minutes');
+                                      } else if (timer == 'End of Current Track') {
+                                        audioService.setSleepTimer(null, endOfTrack: true);
+                                        _showSnackBar('Sleep Timer set to end of current track');
+                                      }
+                                    },
+                                  );
+                                },
+                                onLyricsPressed: () {
+                                  NowPlayingLyricsSheet.show(
+                                    context,
+                                    track: activeTrack,
+                                    title: title,
+                                    artist: artist,
+                                  );
+                                },
+                              ),
+                              SizedBox(height: 12.h),
+                            ],
+                          ),
+                        ),
+                      ),
+
+                      // Bottom Up Next Queue Hint Bar
+                      NowPlayingUpNextHint(
+                        queueCount: state.audioTracks.isNotEmpty
+                            ? state.audioTracks.length
+                            : 14,
+                        onTap: () {
+                          NowPlayingQueueSheet.show(context);
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           );
         },

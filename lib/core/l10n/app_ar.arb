@@ -55,6 +55,13 @@
   },
   "shuffleMusic": "تشغيل عشوائي",
   "rescanStorage": "إعادة مسح التخزين",
+  "rescanSuccessMessage": "اكتمل مسح التخزين • تم استدعاء {tracks} مقطعاً و {videos} فيديو",
+  "@rescanSuccessMessage": {
+    "placeholders": {
+      "tracks": {"type": "String"},
+      "videos": {"type": "String"}
+    }
+  },
   "continueWatching": "متابعة المشاهدة",
   "inProgress": "{count} قيد التقدم",
   "@inProgress": {
@@ -102,6 +109,9 @@
   "navVideos": "الفيديوهات",
   "navPlaylists": "قوائم التشغيل",
   "navSettings": "الإعدادات",
+  "allSongs": "كل المقاطع",
+  "albums": "الألبومات",
+  "artists": "الفنانون",
 
   "offlineSanctuary": "ملاذ بدون إنترنت",
   "welcomeToMaxler": "مرحباً بك في ماكسلر",
@@ -154,6 +164,27 @@
   "filterAudioFlac": "صوتيات / FLAC",
   "filterVideos": "الفيديوهات",
   "filterFolders": "المجلدات",
+
+  "musicLibrary": "مكتبة الموسيقى",
+  "tracksAndAlbumsCount": "{tracks} مقطوعة • {albums} ألبوم",
+  "@tracksAndAlbumsCount": {
+    "placeholders": {
+      "tracks": {"type": "String"},
+      "albums": {"type": "String"}
+    }
+  },
+  "sortAudioLibrary": "ترتيب مكتبة الموسيقى",
+  "sortOrder": "ترتيب التصاعدي/التنازلي",
+  "sortCriteria": "معيار الترتيب",
+  "applySort": "تطبيق الترتيب",
+  "sortAscending": "تصاعدي",
+  "sortDescending": "تنازلي",
+  "sortDateAdded": "تاريخ الإضافة",
+  "sortTitle": "العنوان (أ-ي)",
+  "sortArtist": "اسم الفنان",
+  "sortAlbum": "اسم الألبوم",
+  "sortDuration": "المدة",
+  "sortFileSize": "حجم الملف",
 
   "nowPlayingTitle": "جاري التشغيل الآن",
   "playingFrom": "يتم التشغيل من {source}",
@@ -220,5 +251,115 @@
   },
   "batchEdit": "تعديل دفعة واحدة",
   "localMetadataBackup": "نسخ احتياطي للبيانات",
-  "localMetadataBackupDesc": "تصدير قواعد القوائم الذكية إلى ملفات M3U أو JSON"
+  "localMetadataBackupDesc": "تصدير قواعد القوائم الذكية إلى ملفات M3U أو JSON",
+
+  "onDeviceDecoding": "تفكيك التشفير ١٠٠٪ على الجهاز",
+  "unableToPlayVideo": "تعذر تشغيل الفيديو",
+  "videoInaccessible": "ملف الفيديو أو البث الحالي غير متاح.",
+  "goBack": "الرجوع",
+  "retry": "إعادة المحاولة",
+  "muted": "مكتوم",
+  "audioOn": "الصوت يعمل",
+  "lock": "قفل",
+  "unlockControls": "إلغاء قفل عناصر التحكم",
+  "addedToPlaylist": "تمت الإضافة إلى قائمة التشغيل",
+  "addToPlaylist": "إضافة إلى قائمة التشغيل",
+  "viewArtist": "عرض الفنان ({artist})",
+  "@viewArtist": {
+    "placeholders": {
+      "artist": {"type": "String"}
+    }
+  },
+  "viewAlbum": "عرض الألبوم",
+  "playTrack": "تشغيل المقطع",
+  "playVideo": "تشغيل الفيديو",
+  "shareVideo": "مشاركة الفيديو",
+  "renameVideo": "إعادة تسمية الفيديو",
+  "deleteVideo": "حذف الفيديو",
+  "trackInformation": "معلومات المقطع",
+  "cancel": "إلغاء",
+  "close": "إغلاق",
+  "delete": "حذف",
+  "rename": "إعادة تسمية",
+  "enterNewName": "أدخل الاسم الجديد",
+  "audioFormatSpecs": "تنسيق الصوت ومواصفات الوسائط",
+  "shareTrack": "مشاركة المقطع",
+  "deleteFromDeviceStorage": "حذف من ذاكرة الجهاز",
+
+  "audioEngineAndDsp": "محرك الصوت ومعالجة الإشارات",
+  "precisionGraphicEq": "معادل رسومي دقيق بـ 10 نطاقات",
+  "precisionGraphicEqDesc": "استجابة ترددية مخصصة ومنحنيات نغمة صوتية",
+  "bitPerfectOutput": "إخراج مباشر عالي الدقة (Bit-Perfect)",
+  "bitPerfectOutputDesc": "تجاوز مازج نظام أندرويد للحصول على المباشر للـ DAC",
+  "appearanceAndLanguage": "المظهر واللغة",
+  "appLanguage": "لغة التطبيق",
+  "privacyAndSystemGuarantees": "الخصوصية وضمانات النظام",
+  "offlineSanctuaryGuarantee": "ضمان الملاذ الخالي من الإنترنت بنسبة 100%",
+  "offlineSanctuaryGuaranteeDesc": "بدون تتبع، بدون مزامنة خلفية، وبدون حسابات سحابية",
+  "aboutMaxlerPlayer": "حول ماكسلر بلاير",
+  "aboutMaxlerPlayerDesc": "الإصدار 1.0.0 • محرك صوتي نقي",
+  "shareMaxlerPlayer": "مشاركة ماكسلر بلاير",
+  "scanToDownload": "امسح الرمز لتحميل التطبيق",
+  "versionInfo": "الإصدار {version}",
+  "@versionInfo": {
+    "placeholders": {
+      "version": {"type": "String"}
+    }
+  },
+  "followUs": "تابعنا",
+
+  "profileTitle": "الملف الشخصي",
+  "profileUserName": "أليكس (مستخدم محلي)",
+  "profileUserSubtitle": "مستودع التخزين المحلي • معزول بلا إنترنت 100%",
+  "editLocalAlias": "تعديل الاسم المستعار المحلي",
+  "localVaultStorage": "مستودع التخزين المحلي",
+  "indexed": "مفهرس",
+  "percentFull": "{percent}% ممتلئ",
+  "@percentFull": {
+    "placeholders": {
+      "percent": {"type": "String"}
+    }
+  },
+  "internalStorageSub": "/ 512 جيجابايت تخزين داخلي",
+  "profileLosslessMusic": "موسيقى بدون فقدان\n42.0 جيجابايت",
+  "profileCinemaAndVideo": "السينما والفيديو\n82.5 جيجابايت",
+  "profileFreeSpace": "مساحة فارغة\n387.5 جيجابايت",
+  "profileTracks": "مقاطع",
+  "profileTracksSubtitle": "~28 ميجابايت • 24/96 FLAC",
+  "profileVideos": "فيديوهات",
+  "profileVideosSubtitle": "~2.1 جيجابايت • 4K/1080p",
+  "profilePlaylists": "قوائم التشغيل",
+  "profilePlaylistsSubtitle": "M3U8 غير متصل",
+  "hardwareAndSignalChain": "الأجهزة وسلسلة الإشارات",
+  "usbOtgaAccess": "وصول مباشر للعتاد عبر USB-C OTG",
+  "bitPerfectBadge": "دقة البت",
+  "outputPipeline": "خط إخراج الإشارات:",
+  "directPcmVal": "مباشر PCM • 32-بت / 384 كيلوهرتز",
+  "mixerBypass": "تجاوز المازج:",
+  "mixerBypassVal": "نشط (تجاوز نظام فلينجر للصوت)",
+  "acousticPreferences": "التفضيلات الصوتية",
+  "dspEngine": "محرك المعالجة DSP",
+  "bitExactPass": "تمرير مطابق للبت",
+  "hardwareEqOff": "معادل الأجهزة مطفأ (بدون مرشح)",
+  "coreDecoder": "المحلل الرئيسي",
+  "ffmpegCore": "FFmpeg Core 6.1",
+  "ffmpegFormats": "FLAC • DSD128 • ALAC • Opus",
+  "hwAccActive": "تسريع الأجهزة • NEON SIMD نشط",
+  "vaultOperations": "عمليات المستودع",
+  "mountedVaultDirs": "مجلدات المستودع المثبتة",
+  "mountedDirsValue": "/storage/emulated/0/Music, /Movies (2 مسارات)",
+  "backupExportPlaylists": "نسخ احتياطي وتصدير قوائم التشغيل",
+  "backupExportValue": "ملفات .m3u8 محلية • 24 مجموعة",
+  "rescanMediaDirectory": "إعادة مسح مجلد الوسائط",
+  "rescanMediaValue": "تم مسح 1,518 ملف في 1.4 ثانية • اليوم 14:22",
+  "scanNow": "امسح الآن",
+  "vaultPrivacyGuarantee": "ضمان خصوصية المستودع",
+  "oneHundredPercentLocal": "محلي 100%",
+  "vaultPrivacyDesc": "يعمل ماكسلر بلاير بمعزل تام على هذا الجهاز. بدون تحليلات، بدون قياس عن بعد، بدون حسابات سحابية، وبدون اتصالات شبكية. مكتبتك وسجل استماعك يظلان ملكاً لك وحدك.",
+
+  "historyTitle": "سجل الاستماع والمشاهدة",
+  "recentActivity": "النشاط الأخير",
+  "clearHistory": "مسح السجل",
+  "noHistoryYet": "لم يتم تسجيل أي نشاط بعد",
+  "historySubtitle": "مقاطعك الصوتية ومقاطع الفيديو المشاهدة مؤخراً"
 }

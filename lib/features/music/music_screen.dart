@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
-import 'package:maxler_player/core/theme/app_theme_colors.dart';
-import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
-import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
+import 'package:maxler_player/features/home/screens/widgets/audio_sort_bottom_sheet.dart';
+import 'package:maxler_player/features/music/bloc/music_bloc.dart';
+import 'package:maxler_player/features/music/bloc/music_event.dart';
+import 'package:maxler_player/features/music/bloc/music_state.dart';
+import 'package:maxler_player/features/music/widgets/widgets.dart';
+
+import '../home/screens/bloc/home_bloc.dart';
 
 class MusicScreen extends StatefulWidget {
   final VoidCallback? onPlayTrack;
@@ -19,6 +22,13 @@ class MusicScreen extends StatefulWidget {
 class _MusicScreenState extends State<MusicScreen>
     with AutomaticKeepAliveClientMixin {
   int _selectedFilterIndex = 0;
+  final TextEditingController _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   @override
   bool get wantKeepAlive => true;
@@ -27,275 +37,135 @@ class _MusicScreenState extends State<MusicScreen>
   Widget build(BuildContext context) {
     super.build(context);
     final appColors = context.appColors;
+    final homeState = context.watch<HomeBloc>().state;
+    final activeTrack = homeState.activePlayingTrack;
+    final isAudioPlaying = homeState.isAudioPlaying;
 
-    final filters = [
-      context.l10n.seeAll,
-      context.l10n.hiResFlacs,
-      context.l10n.heavyRotation,
-      context.l10n.favorites,
-    ];
-
-    return BlocBuilder<HomeBloc, HomeState>(
-      buildWhen: (previous, current) =>
-          previous.audioTracks != current.audioTracks ||
-          previous.audioCount != current.audioCount,
+    return BlocBuilder<MusicBloc, MusicState>(
       builder: (context, state) {
-        final tracks = state.audioTracks;
+        final musicBloc = context.read<MusicBloc>();
+        var tracks = state.filteredTracks;
+
+        // Apply local category filter (All Songs, Albums, Artists, Folders)
+        if (_selectedFilterIndex == 1) {
+          tracks = List.from(tracks)..sort((a, b) => a.album.compareTo(b.album));
+        } else if (_selectedFilterIndex == 2) {
+          tracks = List.from(tracks)..sort((a, b) => a.artist.compareTo(b.artist));
+        } else if (_selectedFilterIndex == 3) {
+          tracks = List.from(tracks)..sort((a, b) => a.path.compareTo(b.path));
+        }
 
         return SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Filter Chips Row
-              SizedBox(
-                height: 40.h,
-                child: ListView.separated(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  scrollDirection: Axis.horizontal,
-                  itemCount: filters.length,
-                  separatorBuilder: (context, index) => SizedBox(width: 8.w),
-                  itemBuilder: (context, index) {
-                    final isSelected = index == _selectedFilterIndex;
-                    return GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          _selectedFilterIndex = index;
-                        });
-                      },
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 14.w,
-                          vertical: 8.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: isSelected
-                              ? appColors.primaryGold.withValues(alpha: 0.2)
-                              : appColors.surfaceContainerLow,
-                          borderRadius: BorderRadius.circular(20.r),
-                          border: Border.all(
-                            color: isSelected
-                                ? appColors.primaryGold
-                                : appColors.outline.withValues(alpha: 0.15),
-                            width: 1,
-                          ),
-                        ),
-                        child: Center(
-                          child: Text(
-                            filters[index],
-                            style: TextStyle(
-                              color: isSelected
-                                  ? appColors.primaryGold
-                                  : appColors.textSecondary,
-                              fontSize: 12.sp,
-                              fontWeight:
-                                  isSelected ? FontWeight.w700 : FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
+              SizedBox(height: 16.h),
+              MusicHeaderSection(audioCount: state.audioCount),
+              SizedBox(height: 16.h),
+              MusicSearchBar(
+                controller: _searchController,
+                onChanged: (query) {
+                  musicBloc.add(MusicEvent.searchMusic(query: query));
+                },
               ),
               SizedBox(height: 16.h),
-
-              // Header Bar (Tracks Count & Shuffle All)
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      context.l10n.tracksCount(
-                        tracks.isNotEmpty
-                            ? tracks.length.toString()
-                            : state.audioCount.toString(),
-                      ),
-                      style: TextStyle(
-                        color: appColors.textPrimary,
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        if (tracks.isNotEmpty) {
-                          context.read<HomeBloc>().add(HomeEvent.playTrack(
-                                track: tracks.first,
-                              ));
-                        } else {
-                          widget.onPlayTrack?.call();
-                        }
-                      },
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.shuffle_rounded,
-                            color: appColors.primaryGold,
-                            size: 18.sp,
-                          ),
-                          SizedBox(width: 6.w),
-                          Text(
-                            context.l10n.shuffleMusic,
-                            style: TextStyle(
-                              color: appColors.primaryGold,
-                              fontSize: 13.sp,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+              MusicFilterChips(
+                selectedIndex: _selectedFilterIndex,
+                onSelected: (index) {
+                  setState(() {
+                    _selectedFilterIndex = index;
+                  });
+                },
+              ),
+              SizedBox(height: 16.h),
+              MusicSortLayoutBar(
+                sortType: state.currentSortType,
+                sortOrder: state.currentSortOrder,
+                isGridView: state.isGridView,
+                onSortTap: () async {
+                  final result = await AudioSortBottomSheet.show(
+                    context: context,
+                    currentSortType: state.currentSortType,
+                    currentSortOrder: state.currentSortOrder,
+                  );
+                  if (result != null && context.mounted) {
+                    musicBloc.add(MusicEvent.sortAudioMedia(
+                          sortType: result.sortType,
+                          sortOrder: result.sortOrder,
+                        ));
+                  }
+                },
+                onToggleGrid: () {
+                  if (!state.isGridView) {
+                    musicBloc.add(const MusicEvent.toggleGridView());
+                  }
+                },
+                onToggleList: () {
+                  if (state.isGridView) {
+                    musicBloc.add(const MusicEvent.toggleGridView());
+                  }
+                },
               ),
               SizedBox(height: 12.h),
-
-              // Track List
               if (tracks.isEmpty)
-                Padding(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
-                  child: Center(
-                    child: Text(
-                      context.l10n.selectTrackOrScan,
-                      style: TextStyle(
-                        color: appColors.textSecondary,
-                        fontSize: 14.sp,
-                      ),
-                    ),
-                  ),
-                )
+                MusicEmptyState(appColors: appColors)
               else
-                ListView.separated(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  itemCount: tracks.length,
-                  separatorBuilder: (context, index) => SizedBox(height: 10.h),
-                  itemBuilder: (context, index) {
-                    final track = tracks[index];
-                    return _buildRealTrackCard(context, appColors, track);
-                  },
-                ),
+                state.isGridView
+                    ? GridView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          crossAxisSpacing: 12.w,
+                          mainAxisSpacing: 12.h,
+                          childAspectRatio: 0.8,
+                        ),
+                        itemCount: tracks.length,
+                        itemBuilder: (context, index) {
+                          final track = tracks[index];
+                          final isActive = activeTrack?.id == track.id;
+                          return MusicGridTrackCard(
+                            appColors: appColors,
+                            track: track,
+                            isActive: isActive,
+                            isPlaying: isActive && isAudioPlaying,
+                            onTap: () {
+                              musicBloc.add(MusicEvent.playTrack(track: track));
+                              context.read<HomeBloc>().add(HomeEvent.playTrack(track: track));
+                              widget.onPlayTrack?.call();
+                            },
+                          );
+                        },
+                      )
+                    : ListView.separated(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        itemCount: tracks.length,
+                        separatorBuilder: (context, index) => SizedBox(height: 10.h),
+                        itemBuilder: (context, index) {
+                          final track = tracks[index];
+                          final isActive = activeTrack?.id == track.id;
+                          return MusicTrackCard(
+                            appColors: appColors,
+                            track: track,
+                            isActive: isActive,
+                            isPlaying: isActive && isAudioPlaying,
+                            onTap: () {
+                              musicBloc.add(MusicEvent.playTrack(track: track));
+                              context.read<HomeBloc>().add(HomeEvent.playTrack(track: track));
+                              widget.onPlayTrack?.call();
+                            },
+                          );
+                        },
+                      ),
               SizedBox(height: 24.h),
             ],
           ),
         );
       },
-    );
-  }
-
-  Widget _buildRealTrackCard(
-    BuildContext context,
-    AppThemeColors appColors,
-    LocalAudioTrack track,
-  ) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
-      decoration: BoxDecoration(
-        color: appColors.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(14.r),
-        border: Border.all(
-          color: appColors.outline.withValues(alpha: 0.1),
-          width: 1,
-        ),
-      ),
-      child: Material(
-        color: Colors.transparent,
-        borderRadius: BorderRadius.circular(14.r),
-        child: InkWell(
-          onTap: () {
-            context.read<HomeBloc>().add(HomeEvent.playTrack(track: track));
-          },
-          borderRadius: BorderRadius.circular(14.r),
-          child: Row(
-            children: [
-              // Album Art Box
-              Container(
-                width: 46.r,
-                height: 46.r,
-                decoration: BoxDecoration(
-                  color: appColors.surfaceContainer,
-                  borderRadius: BorderRadius.circular(10.r),
-                  border: Border.all(
-                    color: appColors.primaryGold.withValues(alpha: 0.25),
-                    width: 1,
-                  ),
-                ),
-                child: Center(
-                  child: Icon(
-                    Icons.music_note_rounded,
-                    color: appColors.primaryGold,
-                    size: 22.sp,
-                  ),
-                ),
-              ),
-              SizedBox(width: 12.w),
-
-              // Title, Artist & Spec
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      track.title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: appColors.textPrimary,
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    SizedBox(height: 2.h),
-                    Text(
-                      '${track.artist} • ${track.album}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: appColors.textSecondary,
-                        fontSize: 11.sp,
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(width: 8.w),
-
-              // Format Tag Badge
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-                decoration: BoxDecoration(
-                  color: appColors.primaryGold.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(6.r),
-                  border: Border.all(
-                    color: appColors.primaryGold.withValues(alpha: 0.3),
-                    width: 0.8,
-                  ),
-                ),
-                child: Text(
-                  track.fileFormat.toUpperCase(),
-                  style: TextStyle(
-                    color: appColors.primaryGold,
-                    fontSize: 10.sp,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ),
-              SizedBox(width: 10.w),
-
-              Icon(
-                Icons.more_vert_rounded,
-                color: appColors.textSecondary,
-                size: 20.sp,
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }

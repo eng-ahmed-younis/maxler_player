@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/constants/sort/audio_sort_order.dart';
 import 'package:maxler_player/core/constants/sort/audio_sort_type.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 
 class AudioSortBottomSheetResult {
@@ -112,7 +113,7 @@ class _AudioSortBottomSheetState extends State<AudioSortBottomSheet> {
                       ),
                       SizedBox(width: 8.w),
                       Text(
-                        'Sort Audio Library',
+                        context.l10n.sortAudioLibrary,
                         style: TextStyle(
                           color: appColors.textPrimary,
                           fontSize: 18.sp,
@@ -135,7 +136,7 @@ class _AudioSortBottomSheetState extends State<AudioSortBottomSheet> {
 
               // Section 1: Sort Order (Ascending / Descending)
               Text(
-                'SORT ORDER',
+                context.l10n.sortOrder,
                 style: TextStyle(
                   color: appColors.primaryGold,
                   fontSize: 11.sp,
@@ -189,7 +190,7 @@ class _AudioSortBottomSheetState extends State<AudioSortBottomSheet> {
                               ),
                               SizedBox(width: 6.w),
                               Text(
-                                order.displayName,
+                                order.getLocalizedName(context.l10n),
                                 style: TextStyle(
                                   color: isSelected
                                       ? appColors.primaryGold
@@ -212,7 +213,7 @@ class _AudioSortBottomSheetState extends State<AudioSortBottomSheet> {
 
               // Section 2: Sort Criteria (AudioSortType)
               Text(
-                'SORT CRITERIA',
+                context.l10n.sortCriteria,
                 style: TextStyle(
                   color: appColors.primaryGold,
                   fontSize: 11.sp,
@@ -253,7 +254,7 @@ class _AudioSortBottomSheetState extends State<AudioSortBottomSheet> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          type.displayName,
+                          type.getLocalizedName(context.l10n),
                           style: TextStyle(
                             color: isSelected
                                 ? appColors.textPrimary
@@ -325,7 +326,7 @@ class _AudioSortBottomSheetState extends State<AudioSortBottomSheet> {
                     borderRadius: BorderRadius.circular(26.r),
                     child: Center(
                       child: Text(
-                        'Apply Sort',
+                        context.l10n.applySort,
                         style: TextStyle(
                           color: Colors.black,
                           fontSize: 15.sp,

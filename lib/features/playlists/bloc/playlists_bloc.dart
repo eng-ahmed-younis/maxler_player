@@ -1,12 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:maxler_player/core/database/usecase/get_all_playlists_use_case.dart';
+import 'package:maxler_player/core/database/usecase/create_playlist_use_case.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_event.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_state.dart';
 
 @injectable
 class PlaylistsBloc extends Bloc<PlaylistsEvent, PlaylistsState> {
-  PlaylistsBloc() : super(const PlaylistsState()) {
+  final GetAllPlaylistsUseCase _getAllPlaylistsUseCase;
+  final CreatePlaylistUseCase _createPlaylistUseCase;
+
+  PlaylistsBloc(
+    this._getAllPlaylistsUseCase,
+    this._createPlaylistUseCase,
+  ) : super(const PlaylistsState()) {
     on<LoadPlaylistsEvent>(_onLoadPlaylists);
     on<FilterPlaylistsEvent>(_onFilterPlaylists);
     on<TogglePlaylistsViewModeEvent>(_onToggleViewMode);
@@ -61,11 +69,33 @@ class PlaylistsBloc extends Bloc<PlaylistsEvent, PlaylistsState> {
     Emitter<PlaylistsState> emit,
   ) async {
     emit(state.copyWith(status: PlaylistsStatus.loading));
-    await Future.delayed(const Duration(milliseconds: 30));
-    emit(state.copyWith(
-      status: PlaylistsStatus.success,
-      customPlaylists: _defaultPlaylists,
-    ));
+    try {
+      final dbPlaylists = await _getAllPlaylistsUseCase.execute();
+      final customPlaylists = dbPlaylists
+          .map((p) => CustomPlaylistItemData(
+                title: p.name,
+                tracksInfo: '0 tracks · 0m · Custom Set',
+                badgeText: 'Saved in Database',
+                badgeIcon: Icons.storage_rounded,
+                formatTag: p.formatTag,
+                thumbnailIcon: Icons.queue_music_rounded,
+                thumbnailGradient: const [Color(0xFF262015), Color(0xFF12100A)],
+              ))
+          .toList();
+
+      final playlistsToUse =
+          customPlaylists.isEmpty ? _defaultPlaylists : customPlaylists;
+
+      emit(state.copyWith(
+        status: PlaylistsStatus.success,
+        customPlaylists: playlistsToUse,
+      ));
+    } catch (e) {
+      emit(state.copyWith(
+        status: PlaylistsStatus.success,
+        customPlaylists: _defaultPlaylists,
+      ));
+    }
   }
 
   void _onFilterPlaylists(
@@ -89,16 +119,23 @@ class PlaylistsBloc extends Bloc<PlaylistsEvent, PlaylistsState> {
     emit(state.copyWith(currentSortType: event.sortType));
   }
 
-  void _onCreatePlaylist(
+  Future<void> _onCreatePlaylist(
     CreatePlaylistEvent event,
     Emitter<PlaylistsState> emit,
-  ) {
+  ) async {
+    final playlistName =
+        event.name.isNotEmpty ? event.name : 'New Custom Playlist';
+    await _createPlaylistUseCase.execute(
+      name: playlistName,
+      formatTag: event.formatTag,
+    );
+
     final newPlaylist = CustomPlaylistItemData(
-      title: event.name.isNotEmpty ? event.name : 'New Custom Playlist',
+      title: playlistName,
       tracksInfo: '0 tracks · 0m · Custom Set',
       badgeText: 'Created Recently',
       badgeIcon: Icons.playlist_add_check_rounded,
-      formatTag: 'LOCAL',
+      formatTag: event.formatTag,
       thumbnailIcon: Icons.queue_music_rounded,
       thumbnailGradient: const [Color(0xFF262015), Color(0xFF12100A)],
     );

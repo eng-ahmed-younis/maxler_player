@@ -1,12 +1,17 @@
 import 'dart:async';
+import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:maxler_player/core/constants/sort/audio_sort_type.dart';
+import 'package:maxler_player/core/constants/sort/audio_sort_order.dart';
 import 'package:maxler_player/core/service/audio/api/audio_player_service.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/service/media/model/local_video_file.dart';
 import 'package:maxler_player/core/utils/app_side_effect.dart';
 import 'package:maxler_player/core/utils/default_values.dart';
+import 'package:maxler_player/core/database/usecase/record_play_use_case.dart';
 import 'package:maxler_player/features/home/domain/usecase/get_audio_tracks_use_case.dart';
 import 'package:maxler_player/features/home/domain/usecase/get_video_files_use_case.dart';
 import 'package:maxler_player/features/home/domain/usecase/search_media_use_case.dart';
@@ -20,6 +25,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   final GetVideoFilesUseCase _getVideoFilesUseCase;
   final SearchMediaUseCase _searchMediaUseCase;
   final AudioPlayerService _audioPlayerService;
+  final RecordPlayUseCase _recordPlayUseCase;
 
   StreamSubscription<PlayerState>? _playerStateSubscription;
   StreamSubscription<double>? _volumeSubscription;
@@ -29,9 +35,11 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     this._getVideoFilesUseCase,
     this._searchMediaUseCase,
     this._audioPlayerService,
+    this._recordPlayUseCase,
   ) : super(HomeState(volume: _audioPlayerService.volume)) {
     on<LoadHomeMediaEvent>(_onLoadHomeMedia);
     on<ScanDeviceStorageEvent>(_onScanDeviceStorage);
+    on<SortAudioMediaEvent>(_onSortAudioMedia);
     on<SearchHomeMediaEvent>(_onSearchMedia);
     on<PlayTrackEvent>(_onPlayTrack);
     on<TogglePlayPauseEvent>(_onTogglePlayPause);
@@ -41,6 +49,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<PlayPreviousTrackEvent>(_onPlayPreviousTrack);
     on<SeekToTrackEvent>(_onSeekTo);
     on<SetVolumeEvent>(_onSetVolume);
+    on<ToggleGridViewEvent>(_onToggleGridView);
+    on<RenameVideoEvent>(_onRenameVideo);
+    on<DeleteVideoEvent>(_onDeleteVideo);
 
     _listenToPlayerState();
   }
@@ -110,14 +121,23 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     ScanDeviceStorageEvent event,
     Emitter<HomeState> emit,
   ) async {
-    emit(state.copyWith(status: HomeStatus.loading));
-    await Future.delayed(const Duration(milliseconds: 16));
+    emit(state.copyWith(status: HomeStatus.loading, isScanning: true));
+
+    // Clear media cache to perform a fresh scan of device storage
+    _getAudioTracksUseCase.clearCache();
+
+    final stopwatch = Stopwatch()..start();
 
     try {
       final results = await Future.wait([
         _getAudioTracksUseCase.execute(),
         _getVideoFilesUseCase.execute(),
       ]);
+
+      final elapsed = stopwatch.elapsedMilliseconds;
+      if (elapsed < 800) {
+        await Future.delayed(Duration(milliseconds: 800 - elapsed));
+      }
 
       final audioTracks = results[0] as List<LocalAudioTrack>;
       final videoFiles = results[1] as List<LocalVideoFile>;
@@ -126,6 +146,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
       emit(state.copyWith(
         status: HomeStatus.success,
+        isScanning: false,
         isFirstRunEmpty: !hasMedia,
         audioCount: audioTracks.length,
         videoCount: videoFiles.length,
@@ -135,6 +156,34 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         recentVideos: videoFiles.take(10).toList(),
         activePlayingTrack: state.activePlayingTrack ??
             (audioTracks.isNotEmpty ? audioTracks.first : null),
+        effect: AppSideEffect.showMessage,
+        effectId: DateTime.now().millisecondsSinceEpoch,
+      ));
+    } catch (e) {
+      emit(state.copyWith(
+        status: HomeStatus.error,
+        isScanning: false,
+        errorMessage: e.toString(),
+      ));
+    }
+  }
+
+  Future<void> _onSortAudioMedia(
+    SortAudioMediaEvent event,
+    Emitter<HomeState> emit,
+  ) async {
+    emit(state.copyWith(status: HomeStatus.loading));
+    try {
+      final sortedAudioTracks = await _getAudioTracksUseCase.execute(
+        sortType: event.sortType,
+        sortOrder: event.sortOrder,
+      );
+
+      emit(state.copyWith(
+        status: HomeStatus.success,
+        currentSortType: event.sortType,
+        currentSortOrder: event.sortOrder,
+        audioTracks: sortedAudioTracks,
       ));
     } catch (e) {
       emit(state.copyWith(
@@ -166,6 +215,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       isFirstRunEmpty: false,
     ));
     await _audioPlayerService.playTrack(event.track);
+    try {
+      await _recordPlayUseCase.execute(songId: event.track.id.toString());
+    } catch (_) {}
   }
 
   Future<void> _onTogglePlayPause(
@@ -191,6 +243,13 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     emit(state.copyWith(
       isFirstRunEmpty: !state.isFirstRunEmpty,
     ));
+  }
+
+  void _onToggleGridView(
+    ToggleGridViewEvent event,
+    Emitter<HomeState> emit,
+  ) {
+    emit(state.copyWith(isGridView: !state.isGridView));
   }
 
   Future<void> _onPlayNextTrack(
@@ -241,6 +300,84 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     emit(state.copyWith(volume: clamped));
     if ((_audioPlayerService.volume - clamped).abs() > 0.001) {
       await _audioPlayerService.setVolume(clamped);
+    }
+  }
+
+  Future<void> _onRenameVideo(
+    RenameVideoEvent event,
+    Emitter<HomeState> emit,
+  ) async {
+    try {
+      final updatedVideo = await _getVideoFilesUseCase.renameVideo(
+        video: event.video,
+        newName: event.newName,
+      );
+
+      final updatedVideos = state.videoFiles.map((v) {
+        if (v.id == event.video.id || v.path == event.video.path) {
+          return updatedVideo;
+        }
+        return v;
+      }).where((v) {
+        if (!v.path.startsWith('http://') && !v.path.startsWith('https://')) {
+          return File(v.path).existsSync();
+        }
+        return true;
+      }).toList();
+
+      final updatedRecentVideos = state.recentVideos.map((v) {
+        if (v.id == event.video.id || v.path == event.video.path) {
+          return updatedVideo;
+        }
+        return v;
+      }).where((v) {
+        if (!v.path.startsWith('http://') && !v.path.startsWith('https://')) {
+          return File(v.path).existsSync();
+        }
+        return true;
+      }).toList();
+
+      emit(state.copyWith(
+        status: HomeStatus.success,
+        videoFiles: updatedVideos,
+        recentVideos: updatedRecentVideos,
+      ));
+    } catch (e) {
+      emit(state.copyWith(
+        status: HomeStatus.error,
+        errorMessage: 'Failed to rename video: $e',
+      ));
+    }
+  }
+
+  Future<void> _onDeleteVideo(
+    DeleteVideoEvent event,
+    Emitter<HomeState> emit,
+  ) async {
+    try {
+      await _getVideoFilesUseCase.deleteVideo(video: event.video);
+
+      final updatedVideos = state.videoFiles
+          .where((v) => v.id != event.video.id && v.path != event.video.path)
+          .toList();
+
+      final updatedRecentVideos = state.recentVideos
+          .where((v) => v.id != event.video.id && v.path != event.video.path)
+          .toList();
+
+      final newCount = (state.videoCount - 1).clamp(0, 999999);
+
+      emit(state.copyWith(
+        status: HomeStatus.success,
+        videoFiles: updatedVideos,
+        recentVideos: updatedRecentVideos,
+        videoCount: newCount,
+      ));
+    } catch (e) {
+      emit(state.copyWith(
+        status: HomeStatus.error,
+        errorMessage: 'Failed to delete video: $e',
+      ));
     }
   }
 }

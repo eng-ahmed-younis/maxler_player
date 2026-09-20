@@ -1,7 +1,8 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:math';
-import 'dart:typed_data';
 import 'package:audio_session/audio_session.dart';
+import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
@@ -13,6 +14,11 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   final AudioPlayer _player;
   LocalAudioTrack? _currentTrack;
   bool _isSessionConfigured = false;
+
+  Timer? _sleepTimer;
+  Duration? _remainingSleepTime;
+  final _sleepTimerController = StreamController<Duration?>.broadcast();
+  StreamSubscription<PlayerState>? _sleepPlayerStateSub;
 
   AudioPlayerServiceImpl(this._player);
 
@@ -46,26 +52,29 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
       await _ensureAudioSessionConfigured();
       _currentTrack = track;
 
-      final file = File(track.path);
-      if (await file.exists()) {
-        await _player.setAudioSource(AudioSource.uri(Uri.file(track.path)));
-      } else if (track.path.startsWith('http://') ||
+      if (track.path.startsWith('content://') ||
+          track.path.startsWith('http://') ||
           track.path.startsWith('https://')) {
         await _player.setAudioSource(AudioSource.uri(Uri.parse(track.path)));
+      } else if (track.path.isNotEmpty) {
+        final file = File(track.path);
+        if (await file.exists()) {
+          await _player.setAudioSource(AudioSource.uri(Uri.file(track.path)));
+        } else {
+          // Try parsing path as URI directly
+          await _player.setAudioSource(
+            AudioSource.uri(Uri.parse(track.path)),
+          );
+        }
       } else {
-        // If file doesn't exist on disk, generate and play synthetic 1kHz test tone
+        // If path is empty, play 1kHz test tone
         final testFile = await _generate1kHzTestToneFile();
         await _player.setAudioSource(AudioSource.uri(Uri.file(testFile.path)));
       }
 
       await _player.play();
     } catch (e) {
-      // Fallback: play synthetic test tone if native codec/file fails
-      try {
-        final testFile = await _generate1kHzTestToneFile();
-        await _player.setAudioSource(AudioSource.uri(Uri.file(testFile.path)));
-        await _player.play();
-      } catch (_) {}
+      debugPrint('AudioPlayerServiceImpl: Error playing track ${track.title}: $e');
     }
   }
 
@@ -131,6 +140,52 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   @override
   Future<void> setVolume(double volume) async {
     await _player.setVolume(volume.clamp(0.0, 1.0));
+  }
+
+  @override
+  Stream<Duration?> get sleepTimerStream => _sleepTimerController.stream;
+
+  @override
+  Duration? get remainingSleepTime => _remainingSleepTime;
+
+  @override
+  void setSleepTimer(Duration? duration, {bool endOfTrack = false}) {
+    _sleepTimer?.cancel();
+    _sleepTimer = null;
+    _sleepPlayerStateSub?.cancel();
+    _sleepPlayerStateSub = null;
+    _remainingSleepTime = duration;
+
+    if (duration == null && !endOfTrack) {
+      _remainingSleepTime = null;
+      _sleepTimerController.add(null);
+      return;
+    }
+
+    if (endOfTrack) {
+      _sleepTimerController.add(const Duration(seconds: -1));
+      _sleepPlayerStateSub = _player.playerStateStream.listen((state) async {
+        if (state.processingState == ProcessingState.completed) {
+          await pause();
+          setSleepTimer(null);
+        }
+      });
+      return;
+    }
+
+    if (duration != null) {
+      _sleepTimerController.add(duration);
+      _sleepTimer = Timer.periodic(const Duration(seconds: 1), (timer) async {
+        if (_remainingSleepTime == null || _remainingSleepTime! <= Duration.zero) {
+          timer.cancel();
+          await pause();
+          setSleepTimer(null);
+        } else {
+          _remainingSleepTime = _remainingSleepTime! - const Duration(seconds: 1);
+          _sleepTimerController.add(_remainingSleepTime);
+        }
+      });
+    }
   }
 
   Future<File> _generate1kHzTestToneFile() async {

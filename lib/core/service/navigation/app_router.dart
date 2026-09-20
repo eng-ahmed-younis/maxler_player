@@ -10,10 +10,16 @@ import 'package:maxler_player/features/permissions/bloc/permission_bloc.dart';
 import 'package:maxler_player/features/permissions/permission_screen.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_bloc.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_event.dart';
+import 'package:maxler_player/features/music/bloc/music_bloc.dart';
+import 'package:maxler_player/features/music/bloc/music_event.dart';
 import 'package:maxler_player/features/player/now_playing_screen.dart';
+import 'package:maxler_player/features/profile/profile_screen.dart';
+import 'package:maxler_player/features/history/history_screen.dart';
+import 'package:maxler_player/features/favorites/favorites_screen.dart';
 import 'package:maxler_player/features/splash/bloc/splash_bloc.dart';
 import 'package:maxler_player/features/splash/splash_screen.dart';
 import 'package:maxler_player/features/videos/video_player_screen.dart';
+import 'package:maxler_player/features/about/about_screen.dart';
 
 import 'app_routes.dart';
 
@@ -42,6 +48,10 @@ GoRouter createAppRouter() {
           child: const PermissionScreen(),
         ),
       ),
+      GoRoute(
+        path: AppRoutes.about,
+        builder: (context, state) => const AboutScreen(),
+      ),
       ShellRoute(
         builder: (context, state, child) {
           return MultiBlocProvider(
@@ -52,6 +62,10 @@ GoRouter createAppRouter() {
               BlocProvider(
                 create: (context) =>
                     serviceLocator<PlaylistsBloc>()..add(const LoadPlaylistsEvent()),
+              ),
+              BlocProvider(
+                create: (context) =>
+                    serviceLocator<MusicBloc>()..add(const MusicEvent.loadMusic()),
               ),
             ],
             child: child,
@@ -72,6 +86,18 @@ GoRouter createAppRouter() {
               final videoFile = state.extra as LocalVideoFile;
               return VideoPlayerScreen(videoFile: videoFile);
             },
+          ),
+          GoRoute(
+            path: AppRoutes.profile,
+            builder: (context, state) => const ProfileScreen(),
+          ),
+          GoRoute(
+            path: AppRoutes.history,
+            builder: (context, state) => const HistoryScreen(),
+          ),
+          GoRoute(
+            path: AppRoutes.favorites,
+            builder: (context, state) => const FavoritesScreen(),
           ),
         ],
       ),

@@ -11,8 +11,10 @@ sealed class PlaylistsEvent {
   const factory PlaylistsEvent.selectSortOrder({required String sortType}) =
       SelectPlaylistsSortOrderEvent;
 
-  const factory PlaylistsEvent.createPlaylist({required String name}) =
-      CreatePlaylistEvent;
+  const factory PlaylistsEvent.createPlaylist({
+    required String name,
+    required String formatTag,
+  }) = CreatePlaylistEvent;
 
   const factory PlaylistsEvent.playPlaylist({required String playlistTitle}) =
       PlayPlaylistEvent;
@@ -42,7 +44,11 @@ final class SelectPlaylistsSortOrderEvent extends PlaylistsEvent {
 
 final class CreatePlaylistEvent extends PlaylistsEvent {
   final String name;
-  const CreatePlaylistEvent({required this.name});
+  final String formatTag;
+  const CreatePlaylistEvent({
+    required this.name,
+    this.formatTag = 'LOCAL',
+  });
 }
 
 final class PlayPlaylistEvent extends PlaylistsEvent {

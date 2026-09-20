@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 
 class NowPlayingOptionsSheet extends StatelessWidget {
@@ -31,45 +32,45 @@ class NowPlayingOptionsSheet extends StatelessWidget {
     final options = [
       _OptionItem(
         icon: Icons.playlist_add_rounded,
-        label: 'Add to Playlist',
+        label: context.l10n.addToPlaylist,
         onTap: () {
           Navigator.pop(context);
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Added to Playlist')),
+            SnackBar(content: Text(context.l10n.addedToPlaylist)),
           );
         },
       ),
       _OptionItem(
         icon: Icons.person_outline_rounded,
-        label: 'View Artist ($artist)',
+        label: context.l10n.viewArtist(artist),
         onTap: () {
           Navigator.pop(context);
         },
       ),
       _OptionItem(
         icon: Icons.album_outlined,
-        label: 'View Album',
+        label: context.l10n.viewAlbum,
         onTap: () {
           Navigator.pop(context);
         },
       ),
       _OptionItem(
         icon: Icons.info_outline_rounded,
-        label: 'Audio Format & Media Specs (FLAC 96kHz/24-Bit)',
+        label: '${context.l10n.audioFormatSpecs} (FLAC 96kHz/24-Bit)',
         onTap: () {
           Navigator.pop(context);
         },
       ),
       _OptionItem(
         icon: Icons.share_outlined,
-        label: 'Share Track',
+        label: context.l10n.shareTrack,
         onTap: () {
           Navigator.pop(context);
         },
       ),
       _OptionItem(
         icon: Icons.delete_outline_rounded,
-        label: 'Delete from Device Storage',
+        label: context.l10n.deleteFromDeviceStorage,
         isDestructive: true,
         onTap: () {
           Navigator.pop(context);

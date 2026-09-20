@@ -152,6 +152,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rescanStorage => 'إعادة مسح التخزين';
 
   @override
+  String rescanSuccessMessage(String tracks, String videos) {
+    return 'اكتمل مسح التخزين • تم استدعاء $tracks مقطعاً و $videos فيديو';
+  }
+
+  @override
   String get continueWatching => 'متابعة المشاهدة';
 
   @override
@@ -223,6 +228,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get navSettings => 'الإعدادات';
+
+  @override
+  String get allSongs => 'كل المقاطع';
+
+  @override
+  String get albums => 'الألبومات';
+
+  @override
+  String get artists => 'الفنانون';
 
   @override
   String get offlineSanctuary => 'ملاذ بدون إنترنت';
@@ -374,6 +388,50 @@ class AppLocalizationsAr extends AppLocalizations {
   String get filterFolders => 'المجلدات';
 
   @override
+  String get musicLibrary => 'مكتبة الموسيقى';
+
+  @override
+  String tracksAndAlbumsCount(String tracks, String albums) {
+    return '$tracks مقطوعة • $albums ألبوم';
+  }
+
+  @override
+  String get sortAudioLibrary => 'ترتيب مكتبة الموسيقى';
+
+  @override
+  String get sortOrder => 'ترتيب التصاعدي/التنازلي';
+
+  @override
+  String get sortCriteria => 'معيار الترتيب';
+
+  @override
+  String get applySort => 'تطبيق الترتيب';
+
+  @override
+  String get sortAscending => 'تصاعدي';
+
+  @override
+  String get sortDescending => 'تنازلي';
+
+  @override
+  String get sortDateAdded => 'تاريخ الإضافة';
+
+  @override
+  String get sortTitle => 'العنوان (أ-ي)';
+
+  @override
+  String get sortArtist => 'اسم الفنان';
+
+  @override
+  String get sortAlbum => 'اسم الألبوم';
+
+  @override
+  String get sortDuration => 'المدة';
+
+  @override
+  String get sortFileSize => 'حجم الملف';
+
+  @override
   String get nowPlayingTitle => 'جاري التشغيل الآن';
 
   @override
@@ -464,4 +522,290 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get localMetadataBackupDesc =>
       'تصدير قواعد القوائم الذكية إلى ملفات M3U أو JSON';
+
+  @override
+  String get onDeviceDecoding => 'تفكيك التشفير ١٠٠٪ على الجهاز';
+
+  @override
+  String get unableToPlayVideo => 'تعذر تشغيل الفيديو';
+
+  @override
+  String get videoInaccessible => 'ملف الفيديو أو البث الحالي غير متاح.';
+
+  @override
+  String get goBack => 'الرجوع';
+
+  @override
+  String get retry => 'إعادة المحاولة';
+
+  @override
+  String get muted => 'مكتوم';
+
+  @override
+  String get audioOn => 'الصوت يعمل';
+
+  @override
+  String get lock => 'قفل';
+
+  @override
+  String get unlockControls => 'إلغاء قفل عناصر التحكم';
+
+  @override
+  String get addedToPlaylist => 'تمت الإضافة إلى قائمة التشغيل';
+
+  @override
+  String get addToPlaylist => 'إضافة إلى قائمة التشغيل';
+
+  @override
+  String viewArtist(String artist) {
+    return 'عرض الفنان ($artist)';
+  }
+
+  @override
+  String get viewAlbum => 'عرض الألبوم';
+
+  @override
+  String get playTrack => 'تشغيل المقطع';
+
+  @override
+  String get playVideo => 'تشغيل الفيديو';
+
+  @override
+  String get shareVideo => 'مشاركة الفيديو';
+
+  @override
+  String get renameVideo => 'إعادة تسمية الفيديو';
+
+  @override
+  String get deleteVideo => 'حذف الفيديو';
+
+  @override
+  String get trackInformation => 'معلومات المقطع';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get close => 'إغلاق';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get rename => 'إعادة تسمية';
+
+  @override
+  String get enterNewName => 'أدخل الاسم الجديد';
+
+  @override
+  String get audioFormatSpecs => 'تنسيق الصوت ومواصفات الوسائط';
+
+  @override
+  String get shareTrack => 'مشاركة المقطع';
+
+  @override
+  String get deleteFromDeviceStorage => 'حذف من ذاكرة الجهاز';
+
+  @override
+  String get audioEngineAndDsp => 'محرك الصوت ومعالجة الإشارات';
+
+  @override
+  String get precisionGraphicEq => 'معادل رسومي دقيق بـ 10 نطاقات';
+
+  @override
+  String get precisionGraphicEqDesc =>
+      'استجابة ترددية مخصصة ومنحنيات نغمة صوتية';
+
+  @override
+  String get bitPerfectOutput => 'إخراج مباشر عالي الدقة (Bit-Perfect)';
+
+  @override
+  String get bitPerfectOutputDesc =>
+      'تجاوز مازج نظام أندرويد للحصول على المباشر للـ DAC';
+
+  @override
+  String get appearanceAndLanguage => 'المظهر واللغة';
+
+  @override
+  String get appLanguage => 'لغة التطبيق';
+
+  @override
+  String get privacyAndSystemGuarantees => 'الخصوصية وضمانات النظام';
+
+  @override
+  String get offlineSanctuaryGuarantee =>
+      'ضمان الملاذ الخالي من الإنترنت بنسبة 100%';
+
+  @override
+  String get offlineSanctuaryGuaranteeDesc =>
+      'بدون تتبع، بدون مزامنة خلفية، وبدون حسابات سحابية';
+
+  @override
+  String get aboutMaxlerPlayer => 'حول ماكسلر بلاير';
+
+  @override
+  String get aboutMaxlerPlayerDesc => 'الإصدار 1.0.0 • محرك صوتي نقي';
+
+  @override
+  String get shareMaxlerPlayer => 'مشاركة ماكسلر بلاير';
+
+  @override
+  String get scanToDownload => 'امسح الرمز لتحميل التطبيق';
+
+  @override
+  String versionInfo(String version) {
+    return 'الإصدار $version';
+  }
+
+  @override
+  String get followUs => 'تابعنا';
+
+  @override
+  String get profileTitle => 'الملف الشخصي';
+
+  @override
+  String get profileUserName => 'أليكس (مستخدم محلي)';
+
+  @override
+  String get profileUserSubtitle =>
+      'مستودع التخزين المحلي • معزول بلا إنترنت 100%';
+
+  @override
+  String get editLocalAlias => 'تعديل الاسم المستعار المحلي';
+
+  @override
+  String get localVaultStorage => 'مستودع التخزين المحلي';
+
+  @override
+  String get indexed => 'مفهرس';
+
+  @override
+  String percentFull(String percent) {
+    return '$percent% ممتلئ';
+  }
+
+  @override
+  String get internalStorageSub => '/ 512 جيجابايت تخزين داخلي';
+
+  @override
+  String get profileLosslessMusic => 'موسيقى بدون فقدان\n42.0 جيجابايت';
+
+  @override
+  String get profileCinemaAndVideo => 'السينما والفيديو\n82.5 جيجابايت';
+
+  @override
+  String get profileFreeSpace => 'مساحة فارغة\n387.5 جيجابايت';
+
+  @override
+  String get profileTracks => 'مقاطع';
+
+  @override
+  String get profileTracksSubtitle => '~28 ميجابايت • 24/96 FLAC';
+
+  @override
+  String get profileVideos => 'فيديوهات';
+
+  @override
+  String get profileVideosSubtitle => '~2.1 جيجابايت • 4K/1080p';
+
+  @override
+  String get profilePlaylists => 'قوائم التشغيل';
+
+  @override
+  String get profilePlaylistsSubtitle => 'M3U8 غير متصل';
+
+  @override
+  String get hardwareAndSignalChain => 'الأجهزة وسلسلة الإشارات';
+
+  @override
+  String get usbOtgaAccess => 'وصول مباشر للعتاد عبر USB-C OTG';
+
+  @override
+  String get bitPerfectBadge => 'دقة البت';
+
+  @override
+  String get outputPipeline => 'خط إخراج الإشارات:';
+
+  @override
+  String get directPcmVal => 'مباشر PCM • 32-بت / 384 كيلوهرتز';
+
+  @override
+  String get mixerBypass => 'تجاوز المازج:';
+
+  @override
+  String get mixerBypassVal => 'نشط (تجاوز نظام فلينجر للصوت)';
+
+  @override
+  String get acousticPreferences => 'التفضيلات الصوتية';
+
+  @override
+  String get dspEngine => 'محرك المعالجة DSP';
+
+  @override
+  String get bitExactPass => 'تمرير مطابق للبت';
+
+  @override
+  String get hardwareEqOff => 'معادل الأجهزة مطفأ (بدون مرشح)';
+
+  @override
+  String get coreDecoder => 'المحلل الرئيسي';
+
+  @override
+  String get ffmpegCore => 'FFmpeg Core 6.1';
+
+  @override
+  String get ffmpegFormats => 'FLAC • DSD128 • ALAC • Opus';
+
+  @override
+  String get hwAccActive => 'تسريع الأجهزة • NEON SIMD نشط';
+
+  @override
+  String get vaultOperations => 'عمليات المستودع';
+
+  @override
+  String get mountedVaultDirs => 'مجلدات المستودع المثبتة';
+
+  @override
+  String get mountedDirsValue =>
+      '/storage/emulated/0/Music, /Movies (2 مسارات)';
+
+  @override
+  String get backupExportPlaylists => 'نسخ احتياطي وتصدير قوائم التشغيل';
+
+  @override
+  String get backupExportValue => 'ملفات .m3u8 محلية • 24 مجموعة';
+
+  @override
+  String get rescanMediaDirectory => 'إعادة مسح مجلد الوسائط';
+
+  @override
+  String get rescanMediaValue => 'تم مسح 1,518 ملف في 1.4 ثانية • اليوم 14:22';
+
+  @override
+  String get scanNow => 'امسح الآن';
+
+  @override
+  String get vaultPrivacyGuarantee => 'ضمان خصوصية المستودع';
+
+  @override
+  String get oneHundredPercentLocal => 'محلي 100%';
+
+  @override
+  String get vaultPrivacyDesc =>
+      'يعمل ماكسلر بلاير بمعزل تام على هذا الجهاز. بدون تحليلات، بدون قياس عن بعد، بدون حسابات سحابية، وبدون اتصالات شبكية. مكتبتك وسجل استماعك يظلان ملكاً لك وحدك.';
+
+  @override
+  String get historyTitle => 'سجل الاستماع والمشاهدة';
+
+  @override
+  String get recentActivity => 'النشاط الأخير';
+
+  @override
+  String get clearHistory => 'مسح السجل';
+
+  @override
+  String get noHistoryYet => 'لم يتم تسجيل أي نشاط بعد';
+
+  @override
+  String get historySubtitle => 'مقاطعك الصوتية ومقاطع الفيديو المشاهدة مؤخراً';
 }

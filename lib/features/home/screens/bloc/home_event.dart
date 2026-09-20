@@ -5,9 +5,19 @@ sealed class HomeEvent {
 
   const factory HomeEvent.loadHomeMedia() = LoadHomeMediaEvent;
 
-  const factory HomeEvent.scanDeviceStorage() = ScanDeviceStorageEvent;
+  const factory HomeEvent.scanDeviceStorage({
+    AudioSortType? sortType,
+    AudioSortOrder? sortOrder,
+  }) = ScanDeviceStorageEvent;
+
+  const factory HomeEvent.sortAudioMedia({
+    required AudioSortType sortType,
+    required AudioSortOrder sortOrder,
+  }) = SortAudioMediaEvent;
 
   const factory HomeEvent.searchMedia({required String query}) = SearchHomeMediaEvent;
+
+  const factory HomeEvent.filterByCategory({required int categoryIndex}) = FilterByCategoryEvent;
 
   const factory HomeEvent.playTrack({required LocalAudioTrack track}) = PlayTrackEvent;
 
@@ -24,6 +34,12 @@ sealed class HomeEvent {
   const factory HomeEvent.seekTo({required Duration position}) = SeekToTrackEvent;
 
   const factory HomeEvent.setVolume({required double volume}) = SetVolumeEvent;
+
+  const factory HomeEvent.toggleGridView() = ToggleGridViewEvent;
+
+  const factory HomeEvent.renameVideo({required LocalVideoFile video, required String newName}) = RenameVideoEvent;
+
+  const factory HomeEvent.deleteVideo({required LocalVideoFile video}) = DeleteVideoEvent;
 }
 
 final class LoadHomeMediaEvent extends HomeEvent {
@@ -31,12 +47,25 @@ final class LoadHomeMediaEvent extends HomeEvent {
 }
 
 final class ScanDeviceStorageEvent extends HomeEvent {
-  const ScanDeviceStorageEvent();
+  final AudioSortType? sortType;
+  final AudioSortOrder? sortOrder;
+  const ScanDeviceStorageEvent({this.sortType, this.sortOrder});
+}
+
+final class SortAudioMediaEvent extends HomeEvent {
+  final AudioSortType sortType;
+  final AudioSortOrder sortOrder;
+  const SortAudioMediaEvent({required this.sortType, required this.sortOrder});
 }
 
 final class SearchHomeMediaEvent extends HomeEvent {
   final String query;
   const SearchHomeMediaEvent({required this.query});
+}
+
+final class FilterByCategoryEvent extends HomeEvent {
+  final int categoryIndex;
+  const FilterByCategoryEvent({required this.categoryIndex});
 }
 
 final class PlayTrackEvent extends HomeEvent {
@@ -73,4 +102,19 @@ final class SeekToTrackEvent extends HomeEvent {
 final class SetVolumeEvent extends HomeEvent {
   final double volume;
   const SetVolumeEvent({required this.volume});
+}
+
+final class ToggleGridViewEvent extends HomeEvent {
+  const ToggleGridViewEvent();
+}
+
+final class RenameVideoEvent extends HomeEvent {
+  final LocalVideoFile video;
+  final String newName;
+  const RenameVideoEvent({required this.video, required this.newName});
+}
+
+final class DeleteVideoEvent extends HomeEvent {
+  final LocalVideoFile video;
+  const DeleteVideoEvent({required this.video});
 }

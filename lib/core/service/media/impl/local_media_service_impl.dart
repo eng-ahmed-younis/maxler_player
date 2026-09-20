@@ -53,6 +53,12 @@ class LocalMediaServiceImpl implements LocalMediaService {
         : OrderType.DESC_OR_GREATER;
   }
 
+  @override
+  void clearCache() {
+    _cachedAudioTracks = null;
+    _cachedVideoFiles = null;
+  }
+
   Future<Uint8List?> _generateRealVideoThumbnail(String videoPath) async {
     try {
       if (videoPath.startsWith('http://') || videoPath.startsWith('https://')) {
@@ -87,16 +93,15 @@ class LocalMediaServiceImpl implements LocalMediaService {
 
     // 1. Query via OnAudioQuery
     try {
-      final permission = await _audioQuery.permissionsStatus();
-      if (permission) {
-        final songs = await _audioQuery.querySongs(
-          sortType: _mapSortType(sortType),
-          orderType: _mapSortOrder(sortOrder),
-          uriType: UriType.EXTERNAL,
-          ignoreCase: true,
-        );
+      final songs = await _audioQuery.querySongs(
+        sortType: _mapSortType(sortType),
+        orderType: _mapSortOrder(sortOrder),
+        uriType: UriType.EXTERNAL,
+        ignoreCase: true,
+      );
 
-        for (final song in songs) {
+      for (final song in songs) {
+        if (song.data.isNotEmpty) {
           tracksMap[song.data] = LocalAudioTrack(
             id: song.id,
             title: song.title.isNotEmpty ? song.title : 'Unknown Title',
@@ -117,7 +122,7 @@ class LocalMediaServiceImpl implements LocalMediaService {
       }
     } catch (_) {}
 
-    // 2. Direct filesystem directory scan
+    // 2. Direct filesystem directory scan (recursive search through audio folders)
     if (tracksMap.isEmpty) {
       try {
         final searchPaths = [
@@ -125,42 +130,50 @@ class LocalMediaServiceImpl implements LocalMediaService {
           '/storage/emulated/0/Download',
           '/storage/emulated/0/Downloads',
           '/storage/emulated/0/Podcasts',
+          '/storage/emulated/0/Audio',
+          '/storage/emulated/0/DCIM',
         ];
 
         final scanFutures = searchPaths.map((basePath) async {
           final dir = Directory(basePath);
           if (await dir.exists()) {
-            final entities = await dir.list(recursive: false).toList();
-            for (final entity in entities) {
-              if (entity is File) {
-                final path = entity.path.toLowerCase();
-                if (path.endsWith('.flac') ||
-                    path.endsWith('.mp3') ||
-                    path.endsWith('.wav') ||
-                    path.endsWith('.aac') ||
-                    path.endsWith('.m4a') ||
-                    path.endsWith('.ogg') ||
-                    path.endsWith('.dsd')) {
-                  if (!tracksMap.containsKey(entity.path)) {
-                    final name = entity.uri.pathSegments.last;
-                    final title = name
-                        .substring(0, name.lastIndexOf('.'))
-                        .replaceAll('_', ' ');
+            try {
+              await for (final entity in dir.list(recursive: true, followLinks: false)) {
+                if (entity is File) {
+                  final path = entity.path.toLowerCase();
+                  if (path.endsWith('.flac') ||
+                      path.endsWith('.mp3') ||
+                      path.endsWith('.wav') ||
+                      path.endsWith('.aac') ||
+                      path.endsWith('.m4a') ||
+                      path.endsWith('.ogg') ||
+                      path.endsWith('.opus') ||
+                      path.endsWith('.dsd')) {
+                    if (!tracksMap.containsKey(entity.path)) {
+                      final name = entity.uri.pathSegments.last;
+                      final title = name.contains('.')
+                          ? name.substring(0, name.lastIndexOf('.')).replaceAll('_', ' ')
+                          : name;
 
-                    tracksMap[entity.path] = LocalAudioTrack(
-                      id: entity.path.hashCode,
-                      title: title.isNotEmpty ? title : 'Local Track',
-                      artist: 'Local Artist',
-                      album: 'Local Storage',
-                      durationMs: 180000,
-                      path: entity.path,
-                      fileSize: 1000000,
-                      fileFormat: name.split('.').last,
-                    );
+                      tracksMap[entity.path] = LocalAudioTrack(
+                        id: entity.path.hashCode,
+                        title: title.isNotEmpty ? title : 'Local Track',
+                        artist: 'Local Storage',
+                        album: entity.parent.uri.pathSegments.isNotEmpty
+                            ? entity.parent.uri.pathSegments
+                                .where((s) => s.isNotEmpty)
+                                .last
+                            : 'Local Storage',
+                        durationMs: 180000,
+                        path: entity.path,
+                        fileSize: await entity.length(),
+                        fileFormat: name.split('.').last,
+                      );
+                    }
                   }
                 }
               }
-            }
+            } catch (_) {}
           }
         });
 
@@ -170,9 +183,7 @@ class LocalMediaServiceImpl implements LocalMediaService {
 
     final list = tracksMap.values.toList();
     if (list.isEmpty) {
-      final demoTracks = _getDemoAudioTracks();
-      _cachedAudioTracks = demoTracks;
-      return demoTracks;
+      return _getDemoAudioTracks();
     }
 
     final sortedList = await compute(_sortAudioTracksInIsolate, (
@@ -214,6 +225,12 @@ class LocalMediaServiceImpl implements LocalMediaService {
             final file = await asset.file;
             final path = file?.path;
             if (path != null && path.isNotEmpty) {
+              if (!path.startsWith('http://') &&
+                  !path.startsWith('https://') &&
+                  !File(path).existsSync()) {
+                continue;
+              }
+
               final titleName = asset.title ?? 'Video_${asset.id}.mp4';
 
               // Extract native video thumbnail bytes directly from asset or file
@@ -302,9 +319,7 @@ class LocalMediaServiceImpl implements LocalMediaService {
 
     final list = videosMap.values.toList();
     if (list.isEmpty) {
-      final demoVideos = _getDemoVideoFiles();
-      _cachedVideoFiles = demoVideos;
-      return demoVideos;
+      return _getDemoVideoFiles();
     }
 
     _cachedVideoFiles = list;
@@ -374,6 +389,115 @@ class LocalMediaServiceImpl implements LocalMediaService {
   Future<int> getVideoCount() async {
     final all = _cachedVideoFiles ?? await getVideoFiles();
     return all.length;
+  }
+
+  @override
+  Future<LocalVideoFile> renameVideo({
+    required LocalVideoFile video,
+    required String newName,
+  }) async {
+    final oldPath = video.path;
+    String newPath = oldPath;
+
+    // 1. Perform physical file rename if file exists locally
+    if (!oldPath.startsWith('http://') && !oldPath.startsWith('https://')) {
+      final oldFile = File(oldPath);
+      if (await oldFile.exists()) {
+        final lastSlash = oldPath.lastIndexOf('/');
+        final dir = lastSlash != -1 ? oldPath.substring(0, lastSlash) : '';
+        final lastDot = oldPath.lastIndexOf('.');
+        final ext = (lastDot != -1 && lastDot > lastSlash)
+            ? oldPath.substring(lastDot)
+            : '';
+
+        String targetName = newName;
+        if (ext.isNotEmpty &&
+            !newName.toLowerCase().endsWith(ext.toLowerCase())) {
+          targetName = '$newName$ext';
+        }
+
+        final targetPath =
+            dir.isNotEmpty ? '$dir/$targetName' : targetName;
+
+        if (targetPath != oldPath) {
+          try {
+            await oldFile.rename(targetPath);
+            newPath = targetPath;
+          } catch (_) {
+            try {
+              await oldFile.copy(targetPath);
+              await oldFile.delete();
+              newPath = targetPath;
+            } catch (_) {
+              // If file ops fail, keep original path
+            }
+          }
+        }
+      }
+
+      // Notify Android MediaScanner about the old and new files
+      try {
+        await _audioQuery.scanMedia(oldPath);
+        if (newPath != oldPath) {
+          await _audioQuery.scanMedia(newPath);
+        }
+      } catch (_) {}
+    }
+
+    final updatedVideo = LocalVideoFile(
+      id: video.id,
+      title: newName,
+      durationMs: video.durationMs,
+      path: newPath,
+      fileSize: video.fileSize,
+      resolution: video.resolution,
+      mimeType: video.mimeType,
+      tags: video.tags,
+      thumbnailBytes: video.thumbnailBytes,
+      thumbnailUrl: video.thumbnailUrl,
+    );
+
+    // 2. Update _cachedVideoFiles IN-PLACE and purge non-existent local files
+    if (_cachedVideoFiles != null) {
+      _cachedVideoFiles!.removeWhere((v) =>
+          !v.path.startsWith('http://') &&
+          !v.path.startsWith('https://') &&
+          v.path != newPath &&
+          !File(v.path).existsSync());
+
+      final index = _cachedVideoFiles!.indexWhere(
+          (v) => v.id == video.id || v.path == video.path || v.path == oldPath);
+      if (index != -1) {
+        _cachedVideoFiles![index] = updatedVideo;
+      } else {
+        _cachedVideoFiles!.add(updatedVideo);
+      }
+    }
+
+    return updatedVideo;
+  }
+
+  @override
+  Future<void> deleteVideo({required LocalVideoFile video}) async {
+    final path = video.path;
+
+    if (!path.startsWith('http://') && !path.startsWith('https://')) {
+      try {
+        final file = File(path);
+        if (await file.exists()) {
+          await file.delete();
+        }
+      } catch (_) {}
+
+      try {
+        await _audioQuery.scanMedia(path);
+      } catch (_) {}
+    }
+
+    if (_cachedVideoFiles != null) {
+      _cachedVideoFiles!.removeWhere(
+          (v) => v.id == video.id || v.path == video.path);
+    }
   }
 
   List<LocalAudioTrack> _getDemoAudioTracks() {

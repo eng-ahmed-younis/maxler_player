@@ -37,4 +37,16 @@ abstract class LocalMediaService {
 
   /// Returns total count of indexed video files.
   Future<int> getVideoCount();
+
+  /// Renames a video file on disk and updates in-memory cache.
+  Future<LocalVideoFile> renameVideo({
+    required LocalVideoFile video,
+    required String newName,
+  });
+
+  /// Deletes a video file from disk and updates in-memory cache.
+  Future<void> deleteVideo({required LocalVideoFile video});
+
+  /// Clears in-memory cached audio and video lists forcing a fresh device scan.
+  void clearCache();
 }

@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:maxler_player/core/constants/sort/audio_sort_order.dart';
-import 'package:maxler_player/core/constants/sort/audio_sort_type.dart';
 import 'package:maxler_player/core/service/navigation/app_routes.dart';
 import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/home/screens/home_screen.dart';
-import 'package:maxler_player/features/home/screens/widgets/audio_sort_bottom_sheet.dart';
 import 'package:maxler_player/features/main/widgets/main_bottom_nav_bar.dart';
 import 'package:maxler_player/features/main/widgets/main_mini_player.dart';
 import 'package:maxler_player/features/main/widgets/main_top_bar.dart';
@@ -28,8 +25,6 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   int _selectedNavIndex = 0;
-  AudioSortType _currentSortType = AudioSortType.dateAdded;
-  AudioSortOrder _currentSortOrder = AudioSortOrder.descending;
 
   String _getTopBarTitle(BuildContext context) {
     switch (_selectedNavIndex) {
@@ -45,23 +40,6 @@ class _MainScreenState extends State<MainScreen> {
         return context.l10n.navSettings;
       default:
         return context.l10n.homeTitle;
-    }
-  }
-
-  Future<void> _showSortBottomSheet(BuildContext context) async {
-    final homeBloc = context.read<HomeBloc>();
-    final result = await AudioSortBottomSheet.show(
-      context: context,
-      currentSortType: _currentSortType,
-      currentSortOrder: _currentSortOrder,
-    );
-
-    if (result != null) {
-      setState(() {
-        _currentSortType = result.sortType;
-        _currentSortOrder = result.sortOrder;
-      });
-      homeBloc.add(const HomeEvent.scanDeviceStorage());
     }
   }
 
@@ -81,23 +59,15 @@ class _MainScreenState extends State<MainScreen> {
             child: Column(
               children: [
                 // Top Bar container managing dynamic header title
-                MainTopBar(
-                  title: _getTopBarTitle(context),
-                  onSearchChanged: (query) {
-                    context
-                        .read<HomeBloc>()
-                        .add(HomeEvent.searchMedia(query: query));
-                  },
-                  onFilterPressed: () => _showSortBottomSheet(context),
-                  onProfilePressed: () {
-                    // Handle profile action
-                  },
-                  onFilterChipSelected: (chipIndex) {
-                    // Handle filter category chip selection
-                  },
-                ),
+                if (_selectedNavIndex != 4)
+                  MainTopBar(
+                    title: _getTopBarTitle(context),
+                    onProfilePressed: () {
+                      context.push(AppRoutes.profile);
+                    },
+                  ),
 
-                // Indexed Stack displaying active tab page body
+                // IndexedStack keeping active tabs alive without unnecessary rebuilds
                 Expanded(
                   child: IndexedStack(
                     index: _selectedNavIndex,
@@ -106,13 +76,7 @@ class _MainScreenState extends State<MainScreen> {
                       const HomeScreen(),
 
                       // Tab 1: Music Library
-                      MusicScreen(
-                        onPlayTrack: () {
-                          context
-                              .read<HomeBloc>()
-                              .add(const HomeEvent.scanDeviceStorage());
-                        },
-                      ),
+                      const MusicScreen(),
 
                       // Tab 2: Videos Deck
                       const VideosScreen(),
@@ -152,9 +116,9 @@ class _MainScreenState extends State<MainScreen> {
                             .add(const HomeEvent.togglePlayPause());
                       },
                       onSelectTrackPressed: () {
-                        context
-                            .read<HomeBloc>()
-                            .add(const HomeEvent.scanDeviceStorage());
+                        setState(() {
+                          _selectedNavIndex = 1;
+                        });
                       },
                     );
                   },
@@ -162,8 +126,6 @@ class _MainScreenState extends State<MainScreen> {
               ],
             ),
           ),
-
-          // Bottom Navigation Bar
           bottomNavigationBar: MainBottomNavBar(
             selectedIndex: _selectedNavIndex,
             onDestinationSelected: (index) {

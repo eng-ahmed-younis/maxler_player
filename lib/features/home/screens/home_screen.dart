@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:maxler_player/core/service/navigation/app_routes.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
+import 'package:maxler_player/core/utils/app_side_effect.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
+import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/home/screens/widgets/widgets.dart';
+import 'package:maxler_player/features/videos/video_player_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -21,14 +27,60 @@ class _HomeScreenState extends State<HomeScreen>
   Widget build(BuildContext context) {
     super.build(context);
 
-    return BlocBuilder<HomeBloc, HomeState>(
+    return BlocConsumer<HomeBloc, HomeState>(
+      listenWhen: (previous, current) =>
+          previous.effectId != current.effectId &&
+          current.effect == AppSideEffect.showMessage,
+      listener: (context, state) {
+        final appColors = context.appColors;
+        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            backgroundColor: appColors.surfaceContainerLow,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14.r),
+              side: BorderSide(
+                color: appColors.primaryGold.withValues(alpha: 0.4),
+                width: 1,
+              ),
+            ),
+            duration: const Duration(seconds: 3),
+            content: Row(
+              children: [
+                Icon(
+                  Icons.check_circle_rounded,
+                  color: appColors.primaryGold,
+                  size: 20.sp,
+                ),
+                SizedBox(width: 10.w),
+                Expanded(
+                  child: Text(
+                    context.l10n.rescanSuccessMessage(
+                      state.audioCount.toString(),
+                      state.videoCount.toString(),
+                    ),
+                    style: TextStyle(
+                      color: appColors.textPrimary,
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
       buildWhen: (previous, current) =>
+          previous.isScanning != current.isScanning ||
           previous.isFirstRunEmpty != current.isFirstRunEmpty ||
           previous.audioCount != current.audioCount ||
           previous.videoCount != current.videoCount ||
           previous.recentAudios != current.recentAudios ||
           previous.recentVideos != current.recentVideos,
       builder: (context, state) {
+        final appColors = context.appColors;
         final recentAudios = state.recentAudios.isNotEmpty
             ? state.recentAudios
             : state.audioTracks;
@@ -41,10 +93,19 @@ class _HomeScreenState extends State<HomeScreen>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // 0. Active Media Scanning Banner
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 300),
+                child: state.isScanning
+                    ? HomeScanningBanner(appColors: appColors)
+                    : const SizedBox.shrink(),
+              ),
+
               // 1. Greeting & Quick Action Header (Real counts & actions)
               HomeGreetingHeader(
                 tracksCount: state.audioCount,
                 videosCount: state.videoCount,
+                isScanning: state.isScanning,
                 onShufflePressed: () {
                   if (state.audioTracks.isNotEmpty) {
                     context.read<HomeBloc>().add(HomeEvent.playTrack(
@@ -69,7 +130,11 @@ class _HomeScreenState extends State<HomeScreen>
                 ContinueWatchingSection(
                   videos: recentVideos,
                   onVideoTap: (video) {
-                    // Handle video play
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => VideoPlayerScreen(videoFile: video),
+                      ),
+                    );
                   },
                 ),
                 SizedBox(height: 20.h),
@@ -94,7 +159,10 @@ class _HomeScreenState extends State<HomeScreen>
               // 4. Storage Vault Locations Grid
               HomeVaultLocationsSection(
                 onVaultTap: (vault) {
-                  // Handle vault navigation
+                  if (vault.title.toLowerCase().contains('favorite') ||
+                      vault.title.contains('المفضلة')) {
+                    context.push(AppRoutes.favorites);
+                  }
                 },
               ),
               SizedBox(height: 16.h),
@@ -102,9 +170,7 @@ class _HomeScreenState extends State<HomeScreen>
               // 5. Media Categories Section
               HomeMediaCategoriesSection(
                 onCategoryActionTap: (category) {
-                  context
-                      .read<HomeBloc>()
-                      .add(const HomeEvent.scanDeviceStorage());
+                  // Category action tap
                 },
               ),
               SizedBox(height: 16.h),

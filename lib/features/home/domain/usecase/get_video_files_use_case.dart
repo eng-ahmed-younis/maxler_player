@@ -12,4 +12,17 @@ class GetVideoFilesUseCase {
   Future<List<LocalVideoFile>> execute() {
     return _repository.getVideoFiles();
   }
+
+  /// Renames a local video file.
+  Future<LocalVideoFile> renameVideo({
+    required LocalVideoFile video,
+    required String newName,
+  }) {
+    return _repository.renameVideo(video: video, newName: newName);
+  }
+
+  /// Deletes a local video file.
+  Future<void> deleteVideo({required LocalVideoFile video}) {
+    return _repository.deleteVideo(video: video);
+  }
 }

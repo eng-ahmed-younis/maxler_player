@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:maxler_player/core/utils/app_side_effect.dart';
 import 'package:maxler_player/core/utils/default_values.dart';
@@ -22,6 +23,28 @@ class CustomPlaylistItemData {
     required this.thumbnailIcon,
     required this.thumbnailGradient,
   });
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CustomPlaylistItemData &&
+          runtimeType == other.runtimeType &&
+          title == other.title &&
+          tracksInfo == other.tracksInfo &&
+          badgeText == other.badgeText &&
+          badgeIcon == other.badgeIcon &&
+          formatTag == other.formatTag &&
+          thumbnailIcon == other.thumbnailIcon;
+
+  @override
+  int get hashCode => Object.hash(
+        title,
+        tracksInfo,
+        badgeText,
+        badgeIcon,
+        formatTag,
+        thumbnailIcon,
+      );
 }
 
 final class PlaylistsState {
@@ -76,6 +99,7 @@ final class PlaylistsState {
           selectedFilterIndex == other.selectedFilterIndex &&
           isGridView == other.isGridView &&
           currentSortType == other.currentSortType &&
+          listEquals(customPlaylists, other.customPlaylists) &&
           effect == other.effect &&
           effectId == other.effectId;
 
@@ -85,6 +109,7 @@ final class PlaylistsState {
         selectedFilterIndex,
         isGridView,
         currentSortType,
+        Object.hashAll(customPlaylists),
         effect,
         effectId,
       );

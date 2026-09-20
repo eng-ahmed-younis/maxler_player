@@ -152,6 +152,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rescanStorage => 'Rescan Storage';
 
   @override
+  String rescanSuccessMessage(String tracks, String videos) {
+    return 'Vault Scan Complete • Recalled $tracks tracks & $videos videos';
+  }
+
+  @override
   String get continueWatching => 'Continue Watching';
 
   @override
@@ -223,6 +228,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navSettings => 'Settings';
+
+  @override
+  String get allSongs => 'All Songs';
+
+  @override
+  String get albums => 'Albums';
+
+  @override
+  String get artists => 'Artists';
 
   @override
   String get offlineSanctuary => 'OFFLINE SANCTUARY';
@@ -374,6 +388,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filterFolders => 'Folders';
 
   @override
+  String get musicLibrary => 'Music Library';
+
+  @override
+  String tracksAndAlbumsCount(String tracks, String albums) {
+    return '$tracks Tracks • $albums Albums';
+  }
+
+  @override
+  String get sortAudioLibrary => 'Sort Audio Library';
+
+  @override
+  String get sortOrder => 'SORT ORDER';
+
+  @override
+  String get sortCriteria => 'SORT CRITERIA';
+
+  @override
+  String get applySort => 'Apply Sort';
+
+  @override
+  String get sortAscending => 'Ascending';
+
+  @override
+  String get sortDescending => 'Descending';
+
+  @override
+  String get sortDateAdded => 'Date Added';
+
+  @override
+  String get sortTitle => 'Title (A-Z)';
+
+  @override
+  String get sortArtist => 'Artist Name';
+
+  @override
+  String get sortAlbum => 'Album Name';
+
+  @override
+  String get sortDuration => 'Duration';
+
+  @override
+  String get sortFileSize => 'File Size';
+
+  @override
   String get nowPlayingTitle => 'NOW PLAYING';
 
   @override
@@ -464,4 +522,290 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get localMetadataBackupDesc =>
       'Export smart crate rules & playlist files to .M3U or JSON';
+
+  @override
+  String get onDeviceDecoding => '100% ON-DEVICE DECODING';
+
+  @override
+  String get unableToPlayVideo => 'Unable to Play Video';
+
+  @override
+  String get videoInaccessible =>
+      'The video file or source stream is currently inaccessible.';
+
+  @override
+  String get goBack => 'Go Back';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get muted => 'Muted';
+
+  @override
+  String get audioOn => 'Audio ON';
+
+  @override
+  String get lock => 'Lock';
+
+  @override
+  String get unlockControls => 'Unlock Controls';
+
+  @override
+  String get addedToPlaylist => 'Added to Playlist';
+
+  @override
+  String get addToPlaylist => 'Add to Playlist';
+
+  @override
+  String viewArtist(String artist) {
+    return 'View Artist ($artist)';
+  }
+
+  @override
+  String get viewAlbum => 'View Album';
+
+  @override
+  String get playTrack => 'Play Track';
+
+  @override
+  String get playVideo => 'Play Video';
+
+  @override
+  String get shareVideo => 'Share Video';
+
+  @override
+  String get renameVideo => 'Rename Video';
+
+  @override
+  String get deleteVideo => 'Delete Video';
+
+  @override
+  String get trackInformation => 'Track Information';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get rename => 'Rename';
+
+  @override
+  String get enterNewName => 'Enter new name';
+
+  @override
+  String get audioFormatSpecs => 'Audio Format & Media Specs';
+
+  @override
+  String get shareTrack => 'Share Track';
+
+  @override
+  String get deleteFromDeviceStorage => 'Delete from Device Storage';
+
+  @override
+  String get audioEngineAndDsp => 'Audio Engine & DSP';
+
+  @override
+  String get precisionGraphicEq => 'Precision 10-Band Graphic EQ';
+
+  @override
+  String get precisionGraphicEqDesc =>
+      'Custom frequency response & acoustic tone curves';
+
+  @override
+  String get bitPerfectOutput => 'Bit-Perfect Direct Output';
+
+  @override
+  String get bitPerfectOutputDesc =>
+      'Bypass Android system mixer for native DAC rate';
+
+  @override
+  String get appearanceAndLanguage => 'Appearance & Language';
+
+  @override
+  String get appLanguage => 'App Language';
+
+  @override
+  String get privacyAndSystemGuarantees => 'Privacy & System Guarantees';
+
+  @override
+  String get offlineSanctuaryGuarantee => '100% Offline Sanctuary Guarantee';
+
+  @override
+  String get offlineSanctuaryGuaranteeDesc =>
+      'Zero telemetry, no background sync, no cloud accounts';
+
+  @override
+  String get aboutMaxlerPlayer => 'About Maxler Player';
+
+  @override
+  String get aboutMaxlerPlayerDesc => 'Version 1.0.0 • Pure Acoustic Engine';
+
+  @override
+  String get shareMaxlerPlayer => 'Share Maxler Player';
+
+  @override
+  String get scanToDownload => 'Scan to download the app';
+
+  @override
+  String versionInfo(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get followUs => 'Follow Us';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get profileUserName => 'Alex (Local User)';
+
+  @override
+  String get profileUserSubtitle =>
+      'Local Storage Vault • Sandboxed 100% Offline';
+
+  @override
+  String get editLocalAlias => 'Edit Local Alias';
+
+  @override
+  String get localVaultStorage => 'Local Vault Storage';
+
+  @override
+  String get indexed => 'INDEXED';
+
+  @override
+  String percentFull(String percent) {
+    return '$percent% Full';
+  }
+
+  @override
+  String get internalStorageSub => '/ 512 GB Internal Storage';
+
+  @override
+  String get profileLosslessMusic => 'Lossless Music\n42.0 GB';
+
+  @override
+  String get profileCinemaAndVideo => 'Cinema & Video\n82.5 GB';
+
+  @override
+  String get profileFreeSpace => 'Free Space\n387.5 GB';
+
+  @override
+  String get profileTracks => 'Tracks';
+
+  @override
+  String get profileTracksSubtitle => '~28MB • 24/96 FLAC';
+
+  @override
+  String get profileVideos => 'Videos';
+
+  @override
+  String get profileVideosSubtitle => '~2.1GB • 4K/1080p';
+
+  @override
+  String get profilePlaylists => 'Playlists';
+
+  @override
+  String get profilePlaylistsSubtitle => 'M3U8 Offline';
+
+  @override
+  String get hardwareAndSignalChain => 'Hardware & Signal Chain';
+
+  @override
+  String get usbOtgaAccess => 'USB-C OTG Direct Hardware Access';
+
+  @override
+  String get bitPerfectBadge => 'BIT-PERFECT';
+
+  @override
+  String get outputPipeline => 'Output Pipeline:';
+
+  @override
+  String get directPcmVal => 'Direct PCM • 32-bit / 384 kHz';
+
+  @override
+  String get mixerBypass => 'Mixer Bypass:';
+
+  @override
+  String get mixerBypassVal => 'Active (Bypassing OS Audio Flinger)';
+
+  @override
+  String get acousticPreferences => 'Acoustic Preferences';
+
+  @override
+  String get dspEngine => 'DSP ENGINE';
+
+  @override
+  String get bitExactPass => 'Bit-Exact Pass';
+
+  @override
+  String get hardwareEqOff => 'Hardware EQ Off (Zero Filter)';
+
+  @override
+  String get coreDecoder => 'CORE DECODER';
+
+  @override
+  String get ffmpegCore => 'FFmpeg Core 6.1';
+
+  @override
+  String get ffmpegFormats => 'FLAC • DSD128 • ALAC • Opus';
+
+  @override
+  String get hwAccActive => 'Hardware ACC • NEON SIMD Active';
+
+  @override
+  String get vaultOperations => 'Vault Operations';
+
+  @override
+  String get mountedVaultDirs => 'Mounted Vault Directories';
+
+  @override
+  String get mountedDirsValue => '/storage/emulated/0/Music, /Movies (2 paths)';
+
+  @override
+  String get backupExportPlaylists => 'Backup & Export Playlists';
+
+  @override
+  String get backupExportValue => 'Local .m3u8 files • 24 curated sets';
+
+  @override
+  String get rescanMediaDirectory => 'Rescan Media Directory';
+
+  @override
+  String get rescanMediaValue => 'Scanned 1,518 files in 1.4s • Today 14:22';
+
+  @override
+  String get scanNow => 'Scan Now';
+
+  @override
+  String get vaultPrivacyGuarantee => 'Vault Privacy Guarantee';
+
+  @override
+  String get oneHundredPercentLocal => '100% LOCAL';
+
+  @override
+  String get vaultPrivacyDesc =>
+      'Maxler Player runs strictly isolated on this device. Zero analytics, no telemetry, no cloud accounts, and no network connections. Your library and listening history remain strictly yours.';
+
+  @override
+  String get historyTitle => 'Listening & Viewing History';
+
+  @override
+  String get recentActivity => 'Recent Activity';
+
+  @override
+  String get clearHistory => 'Clear History';
+
+  @override
+  String get noHistoryYet => 'No history recorded yet';
+
+  @override
+  String get historySubtitle =>
+      'Your recently played tracks and watched videos';
 }

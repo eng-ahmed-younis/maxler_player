@@ -356,6 +356,12 @@ abstract class AppLocalizations {
   /// **'Rescan Storage'**
   String get rescanStorage;
 
+  /// No description provided for @rescanSuccessMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Vault Scan Complete • Recalled {tracks} tracks & {videos} videos'**
+  String rescanSuccessMessage(String tracks, String videos);
+
   /// No description provided for @continueWatching.
   ///
   /// In en, this message translates to:
@@ -481,6 +487,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get navSettings;
+
+  /// No description provided for @allSongs.
+  ///
+  /// In en, this message translates to:
+  /// **'All Songs'**
+  String get allSongs;
+
+  /// No description provided for @albums.
+  ///
+  /// In en, this message translates to:
+  /// **'Albums'**
+  String get albums;
+
+  /// No description provided for @artists.
+  ///
+  /// In en, this message translates to:
+  /// **'Artists'**
+  String get artists;
 
   /// No description provided for @offlineSanctuary.
   ///
@@ -758,6 +782,90 @@ abstract class AppLocalizations {
   /// **'Folders'**
   String get filterFolders;
 
+  /// No description provided for @musicLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Music Library'**
+  String get musicLibrary;
+
+  /// No description provided for @tracksAndAlbumsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{tracks} Tracks • {albums} Albums'**
+  String tracksAndAlbumsCount(String tracks, String albums);
+
+  /// No description provided for @sortAudioLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort Audio Library'**
+  String get sortAudioLibrary;
+
+  /// No description provided for @sortOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'SORT ORDER'**
+  String get sortOrder;
+
+  /// No description provided for @sortCriteria.
+  ///
+  /// In en, this message translates to:
+  /// **'SORT CRITERIA'**
+  String get sortCriteria;
+
+  /// No description provided for @applySort.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply Sort'**
+  String get applySort;
+
+  /// No description provided for @sortAscending.
+  ///
+  /// In en, this message translates to:
+  /// **'Ascending'**
+  String get sortAscending;
+
+  /// No description provided for @sortDescending.
+  ///
+  /// In en, this message translates to:
+  /// **'Descending'**
+  String get sortDescending;
+
+  /// No description provided for @sortDateAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Date Added'**
+  String get sortDateAdded;
+
+  /// No description provided for @sortTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title (A-Z)'**
+  String get sortTitle;
+
+  /// No description provided for @sortArtist.
+  ///
+  /// In en, this message translates to:
+  /// **'Artist Name'**
+  String get sortArtist;
+
+  /// No description provided for @sortAlbum.
+  ///
+  /// In en, this message translates to:
+  /// **'Album Name'**
+  String get sortAlbum;
+
+  /// No description provided for @sortDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get sortDuration;
+
+  /// No description provided for @sortFileSize.
+  ///
+  /// In en, this message translates to:
+  /// **'File Size'**
+  String get sortFileSize;
+
   /// No description provided for @nowPlayingTitle.
   ///
   /// In en, this message translates to:
@@ -907,6 +1015,552 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Export smart crate rules & playlist files to .M3U or JSON'**
   String get localMetadataBackupDesc;
+
+  /// No description provided for @onDeviceDecoding.
+  ///
+  /// In en, this message translates to:
+  /// **'100% ON-DEVICE DECODING'**
+  String get onDeviceDecoding;
+
+  /// No description provided for @unableToPlayVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to Play Video'**
+  String get unableToPlayVideo;
+
+  /// No description provided for @videoInaccessible.
+  ///
+  /// In en, this message translates to:
+  /// **'The video file or source stream is currently inaccessible.'**
+  String get videoInaccessible;
+
+  /// No description provided for @goBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go Back'**
+  String get goBack;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @muted.
+  ///
+  /// In en, this message translates to:
+  /// **'Muted'**
+  String get muted;
+
+  /// No description provided for @audioOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio ON'**
+  String get audioOn;
+
+  /// No description provided for @lock.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock'**
+  String get lock;
+
+  /// No description provided for @unlockControls.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Controls'**
+  String get unlockControls;
+
+  /// No description provided for @addedToPlaylist.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to Playlist'**
+  String get addedToPlaylist;
+
+  /// No description provided for @addToPlaylist.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Playlist'**
+  String get addToPlaylist;
+
+  /// No description provided for @viewArtist.
+  ///
+  /// In en, this message translates to:
+  /// **'View Artist ({artist})'**
+  String viewArtist(String artist);
+
+  /// No description provided for @viewAlbum.
+  ///
+  /// In en, this message translates to:
+  /// **'View Album'**
+  String get viewAlbum;
+
+  /// No description provided for @playTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Play Track'**
+  String get playTrack;
+
+  /// No description provided for @playVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Play Video'**
+  String get playVideo;
+
+  /// No description provided for @shareVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Video'**
+  String get shareVideo;
+
+  /// No description provided for @renameVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename Video'**
+  String get renameVideo;
+
+  /// No description provided for @deleteVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Video'**
+  String get deleteVideo;
+
+  /// No description provided for @trackInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Track Information'**
+  String get trackInformation;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @rename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get rename;
+
+  /// No description provided for @enterNewName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter new name'**
+  String get enterNewName;
+
+  /// No description provided for @audioFormatSpecs.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio Format & Media Specs'**
+  String get audioFormatSpecs;
+
+  /// No description provided for @shareTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Track'**
+  String get shareTrack;
+
+  /// No description provided for @deleteFromDeviceStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete from Device Storage'**
+  String get deleteFromDeviceStorage;
+
+  /// No description provided for @audioEngineAndDsp.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio Engine & DSP'**
+  String get audioEngineAndDsp;
+
+  /// No description provided for @precisionGraphicEq.
+  ///
+  /// In en, this message translates to:
+  /// **'Precision 10-Band Graphic EQ'**
+  String get precisionGraphicEq;
+
+  /// No description provided for @precisionGraphicEqDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom frequency response & acoustic tone curves'**
+  String get precisionGraphicEqDesc;
+
+  /// No description provided for @bitPerfectOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Bit-Perfect Direct Output'**
+  String get bitPerfectOutput;
+
+  /// No description provided for @bitPerfectOutputDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Bypass Android system mixer for native DAC rate'**
+  String get bitPerfectOutputDesc;
+
+  /// No description provided for @appearanceAndLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance & Language'**
+  String get appearanceAndLanguage;
+
+  /// No description provided for @appLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'App Language'**
+  String get appLanguage;
+
+  /// No description provided for @privacyAndSystemGuarantees.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & System Guarantees'**
+  String get privacyAndSystemGuarantees;
+
+  /// No description provided for @offlineSanctuaryGuarantee.
+  ///
+  /// In en, this message translates to:
+  /// **'100% Offline Sanctuary Guarantee'**
+  String get offlineSanctuaryGuarantee;
+
+  /// No description provided for @offlineSanctuaryGuaranteeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Zero telemetry, no background sync, no cloud accounts'**
+  String get offlineSanctuaryGuaranteeDesc;
+
+  /// No description provided for @aboutMaxlerPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'About Maxler Player'**
+  String get aboutMaxlerPlayer;
+
+  /// No description provided for @aboutMaxlerPlayerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Version 1.0.0 • Pure Acoustic Engine'**
+  String get aboutMaxlerPlayerDesc;
+
+  /// No description provided for @shareMaxlerPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Maxler Player'**
+  String get shareMaxlerPlayer;
+
+  /// No description provided for @scanToDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan to download the app'**
+  String get scanToDownload;
+
+  /// No description provided for @versionInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String versionInfo(String version);
+
+  /// No description provided for @followUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow Us'**
+  String get followUs;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @profileUserName.
+  ///
+  /// In en, this message translates to:
+  /// **'Alex (Local User)'**
+  String get profileUserName;
+
+  /// No description provided for @profileUserSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Local Storage Vault • Sandboxed 100% Offline'**
+  String get profileUserSubtitle;
+
+  /// No description provided for @editLocalAlias.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Local Alias'**
+  String get editLocalAlias;
+
+  /// No description provided for @localVaultStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Local Vault Storage'**
+  String get localVaultStorage;
+
+  /// No description provided for @indexed.
+  ///
+  /// In en, this message translates to:
+  /// **'INDEXED'**
+  String get indexed;
+
+  /// No description provided for @percentFull.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% Full'**
+  String percentFull(String percent);
+
+  /// No description provided for @internalStorageSub.
+  ///
+  /// In en, this message translates to:
+  /// **'/ 512 GB Internal Storage'**
+  String get internalStorageSub;
+
+  /// No description provided for @profileLosslessMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'Lossless Music\n42.0 GB'**
+  String get profileLosslessMusic;
+
+  /// No description provided for @profileCinemaAndVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Cinema & Video\n82.5 GB'**
+  String get profileCinemaAndVideo;
+
+  /// No description provided for @profileFreeSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Free Space\n387.5 GB'**
+  String get profileFreeSpace;
+
+  /// No description provided for @profileTracks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracks'**
+  String get profileTracks;
+
+  /// No description provided for @profileTracksSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'~28MB • 24/96 FLAC'**
+  String get profileTracksSubtitle;
+
+  /// No description provided for @profileVideos.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos'**
+  String get profileVideos;
+
+  /// No description provided for @profileVideosSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'~2.1GB • 4K/1080p'**
+  String get profileVideosSubtitle;
+
+  /// No description provided for @profilePlaylists.
+  ///
+  /// In en, this message translates to:
+  /// **'Playlists'**
+  String get profilePlaylists;
+
+  /// No description provided for @profilePlaylistsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'M3U8 Offline'**
+  String get profilePlaylistsSubtitle;
+
+  /// No description provided for @hardwareAndSignalChain.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardware & Signal Chain'**
+  String get hardwareAndSignalChain;
+
+  /// No description provided for @usbOtgaAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'USB-C OTG Direct Hardware Access'**
+  String get usbOtgaAccess;
+
+  /// No description provided for @bitPerfectBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'BIT-PERFECT'**
+  String get bitPerfectBadge;
+
+  /// No description provided for @outputPipeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Output Pipeline:'**
+  String get outputPipeline;
+
+  /// No description provided for @directPcmVal.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct PCM • 32-bit / 384 kHz'**
+  String get directPcmVal;
+
+  /// No description provided for @mixerBypass.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixer Bypass:'**
+  String get mixerBypass;
+
+  /// No description provided for @mixerBypassVal.
+  ///
+  /// In en, this message translates to:
+  /// **'Active (Bypassing OS Audio Flinger)'**
+  String get mixerBypassVal;
+
+  /// No description provided for @acousticPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Acoustic Preferences'**
+  String get acousticPreferences;
+
+  /// No description provided for @dspEngine.
+  ///
+  /// In en, this message translates to:
+  /// **'DSP ENGINE'**
+  String get dspEngine;
+
+  /// No description provided for @bitExactPass.
+  ///
+  /// In en, this message translates to:
+  /// **'Bit-Exact Pass'**
+  String get bitExactPass;
+
+  /// No description provided for @hardwareEqOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardware EQ Off (Zero Filter)'**
+  String get hardwareEqOff;
+
+  /// No description provided for @coreDecoder.
+  ///
+  /// In en, this message translates to:
+  /// **'CORE DECODER'**
+  String get coreDecoder;
+
+  /// No description provided for @ffmpegCore.
+  ///
+  /// In en, this message translates to:
+  /// **'FFmpeg Core 6.1'**
+  String get ffmpegCore;
+
+  /// No description provided for @ffmpegFormats.
+  ///
+  /// In en, this message translates to:
+  /// **'FLAC • DSD128 • ALAC • Opus'**
+  String get ffmpegFormats;
+
+  /// No description provided for @hwAccActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardware ACC • NEON SIMD Active'**
+  String get hwAccActive;
+
+  /// No description provided for @vaultOperations.
+  ///
+  /// In en, this message translates to:
+  /// **'Vault Operations'**
+  String get vaultOperations;
+
+  /// No description provided for @mountedVaultDirs.
+  ///
+  /// In en, this message translates to:
+  /// **'Mounted Vault Directories'**
+  String get mountedVaultDirs;
+
+  /// No description provided for @mountedDirsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'/storage/emulated/0/Music, /Movies (2 paths)'**
+  String get mountedDirsValue;
+
+  /// No description provided for @backupExportPlaylists.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup & Export Playlists'**
+  String get backupExportPlaylists;
+
+  /// No description provided for @backupExportValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Local .m3u8 files • 24 curated sets'**
+  String get backupExportValue;
+
+  /// No description provided for @rescanMediaDirectory.
+  ///
+  /// In en, this message translates to:
+  /// **'Rescan Media Directory'**
+  String get rescanMediaDirectory;
+
+  /// No description provided for @rescanMediaValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanned 1,518 files in 1.4s • Today 14:22'**
+  String get rescanMediaValue;
+
+  /// No description provided for @scanNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Now'**
+  String get scanNow;
+
+  /// No description provided for @vaultPrivacyGuarantee.
+  ///
+  /// In en, this message translates to:
+  /// **'Vault Privacy Guarantee'**
+  String get vaultPrivacyGuarantee;
+
+  /// No description provided for @oneHundredPercentLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'100% LOCAL'**
+  String get oneHundredPercentLocal;
+
+  /// No description provided for @vaultPrivacyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Maxler Player runs strictly isolated on this device. Zero analytics, no telemetry, no cloud accounts, and no network connections. Your library and listening history remain strictly yours.'**
+  String get vaultPrivacyDesc;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening & Viewing History'**
+  String get historyTitle;
+
+  /// No description provided for @recentActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Activity'**
+  String get recentActivity;
+
+  /// No description provided for @clearHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear History'**
+  String get clearHistory;
+
+  /// No description provided for @noHistoryYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No history recorded yet'**
+  String get noHistoryYet;
+
+  /// No description provided for @historySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your recently played tracks and watched videos'**
+  String get historySubtitle;
 }
 
 class _AppLocalizationsDelegate

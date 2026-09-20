@@ -23,7 +23,7 @@ subprojects {
     afterEvaluate {
         val android = extensions.findByName("android") as? com.android.build.gradle.BaseExtension
         if (android != null) {
-            android.compileSdkVersion(35)
+            android.compileSdkVersion(36)
             if (android.namespace == null) {
                 android.namespace = "com.plugin.${project.name.replace("-", "_").replace(":", "_")}"
             }

@@ -55,6 +55,13 @@
   },
   "shuffleMusic": "Shuffle Music",
   "rescanStorage": "Rescan Storage",
+  "rescanSuccessMessage": "Vault Scan Complete • Recalled {tracks} tracks & {videos} videos",
+  "@rescanSuccessMessage": {
+    "placeholders": {
+      "tracks": {"type": "String"},
+      "videos": {"type": "String"}
+    }
+  },
   "continueWatching": "Continue Watching",
   "inProgress": "{count} in progress",
   "@inProgress": {
@@ -102,6 +109,9 @@
   "navVideos": "Videos",
   "navPlaylists": "Playlists",
   "navSettings": "Settings",
+  "allSongs": "All Songs",
+  "albums": "Albums",
+  "artists": "Artists",
 
   "offlineSanctuary": "OFFLINE SANCTUARY",
   "welcomeToMaxler": "Welcome to Maxler",
@@ -154,6 +164,27 @@
   "filterAudioFlac": "Audio / FLAC",
   "filterVideos": "Videos",
   "filterFolders": "Folders",
+
+  "musicLibrary": "Music Library",
+  "tracksAndAlbumsCount": "{tracks} Tracks • {albums} Albums",
+  "@tracksAndAlbumsCount": {
+    "placeholders": {
+      "tracks": {"type": "String"},
+      "albums": {"type": "String"}
+    }
+  },
+  "sortAudioLibrary": "Sort Audio Library",
+  "sortOrder": "SORT ORDER",
+  "sortCriteria": "SORT CRITERIA",
+  "applySort": "Apply Sort",
+  "sortAscending": "Ascending",
+  "sortDescending": "Descending",
+  "sortDateAdded": "Date Added",
+  "sortTitle": "Title (A-Z)",
+  "sortArtist": "Artist Name",
+  "sortAlbum": "Album Name",
+  "sortDuration": "Duration",
+  "sortFileSize": "File Size",
 
   "nowPlayingTitle": "NOW PLAYING",
   "playingFrom": "Playing from {source}",
@@ -220,5 +251,115 @@
   },
   "batchEdit": "Batch Edit",
   "localMetadataBackup": "Local Metadata Backup",
-  "localMetadataBackupDesc": "Export smart crate rules & playlist files to .M3U or JSON"
+  "localMetadataBackupDesc": "Export smart crate rules & playlist files to .M3U or JSON",
+
+  "onDeviceDecoding": "100% ON-DEVICE DECODING",
+  "unableToPlayVideo": "Unable to Play Video",
+  "videoInaccessible": "The video file or source stream is currently inaccessible.",
+  "goBack": "Go Back",
+  "retry": "Retry",
+  "muted": "Muted",
+  "audioOn": "Audio ON",
+  "lock": "Lock",
+  "unlockControls": "Unlock Controls",
+  "addedToPlaylist": "Added to Playlist",
+  "addToPlaylist": "Add to Playlist",
+  "viewArtist": "View Artist ({artist})",
+  "@viewArtist": {
+    "placeholders": {
+      "artist": {"type": "String"}
+    }
+  },
+  "viewAlbum": "View Album",
+  "playTrack": "Play Track",
+  "playVideo": "Play Video",
+  "shareVideo": "Share Video",
+  "renameVideo": "Rename Video",
+  "deleteVideo": "Delete Video",
+  "trackInformation": "Track Information",
+  "cancel": "Cancel",
+  "close": "Close",
+  "delete": "Delete",
+  "rename": "Rename",
+  "enterNewName": "Enter new name",
+  "audioFormatSpecs": "Audio Format & Media Specs",
+  "shareTrack": "Share Track",
+  "deleteFromDeviceStorage": "Delete from Device Storage",
+
+  "audioEngineAndDsp": "Audio Engine & DSP",
+  "precisionGraphicEq": "Precision 10-Band Graphic EQ",
+  "precisionGraphicEqDesc": "Custom frequency response & acoustic tone curves",
+  "bitPerfectOutput": "Bit-Perfect Direct Output",
+  "bitPerfectOutputDesc": "Bypass Android system mixer for native DAC rate",
+  "appearanceAndLanguage": "Appearance & Language",
+  "appLanguage": "App Language",
+  "privacyAndSystemGuarantees": "Privacy & System Guarantees",
+  "offlineSanctuaryGuarantee": "100% Offline Sanctuary Guarantee",
+  "offlineSanctuaryGuaranteeDesc": "Zero telemetry, no background sync, no cloud accounts",
+  "aboutMaxlerPlayer": "About Maxler Player",
+  "aboutMaxlerPlayerDesc": "Version 1.0.0 • Pure Acoustic Engine",
+  "shareMaxlerPlayer": "Share Maxler Player",
+  "scanToDownload": "Scan to download the app",
+  "versionInfo": "Version {version}",
+  "@versionInfo": {
+    "placeholders": {
+      "version": {"type": "String"}
+    }
+  },
+  "followUs": "Follow Us",
+
+  "profileTitle": "Profile",
+  "profileUserName": "Alex (Local User)",
+  "profileUserSubtitle": "Local Storage Vault • Sandboxed 100% Offline",
+  "editLocalAlias": "Edit Local Alias",
+  "localVaultStorage": "Local Vault Storage",
+  "indexed": "INDEXED",
+  "percentFull": "{percent}% Full",
+  "@percentFull": {
+    "placeholders": {
+      "percent": {"type": "String"}
+    }
+  },
+  "internalStorageSub": "/ 512 GB Internal Storage",
+  "profileLosslessMusic": "Lossless Music\n42.0 GB",
+  "profileCinemaAndVideo": "Cinema & Video\n82.5 GB",
+  "profileFreeSpace": "Free Space\n387.5 GB",
+  "profileTracks": "Tracks",
+  "profileTracksSubtitle": "~28MB • 24/96 FLAC",
+  "profileVideos": "Videos",
+  "profileVideosSubtitle": "~2.1GB • 4K/1080p",
+  "profilePlaylists": "Playlists",
+  "profilePlaylistsSubtitle": "M3U8 Offline",
+  "hardwareAndSignalChain": "Hardware & Signal Chain",
+  "usbOtgaAccess": "USB-C OTG Direct Hardware Access",
+  "bitPerfectBadge": "BIT-PERFECT",
+  "outputPipeline": "Output Pipeline:",
+  "directPcmVal": "Direct PCM • 32-bit / 384 kHz",
+  "mixerBypass": "Mixer Bypass:",
+  "mixerBypassVal": "Active (Bypassing OS Audio Flinger)",
+  "acousticPreferences": "Acoustic Preferences",
+  "dspEngine": "DSP ENGINE",
+  "bitExactPass": "Bit-Exact Pass",
+  "hardwareEqOff": "Hardware EQ Off (Zero Filter)",
+  "coreDecoder": "CORE DECODER",
+  "ffmpegCore": "FFmpeg Core 6.1",
+  "ffmpegFormats": "FLAC • DSD128 • ALAC • Opus",
+  "hwAccActive": "Hardware ACC • NEON SIMD Active",
+  "vaultOperations": "Vault Operations",
+  "mountedVaultDirs": "Mounted Vault Directories",
+  "mountedDirsValue": "/storage/emulated/0/Music, /Movies (2 paths)",
+  "backupExportPlaylists": "Backup & Export Playlists",
+  "backupExportValue": "Local .m3u8 files • 24 curated sets",
+  "rescanMediaDirectory": "Rescan Media Directory",
+  "rescanMediaValue": "Scanned 1,518 files in 1.4s • Today 14:22",
+  "scanNow": "Scan Now",
+  "vaultPrivacyGuarantee": "Vault Privacy Guarantee",
+  "oneHundredPercentLocal": "100% LOCAL",
+  "vaultPrivacyDesc": "Maxler Player runs strictly isolated on this device. Zero analytics, no telemetry, no cloud accounts, and no network connections. Your library and listening history remain strictly yours.",
+
+  "historyTitle": "Listening & Viewing History",
+  "recentActivity": "Recent Activity",
+  "clearHistory": "Clear History",
+  "noHistoryYet": "No history recorded yet",
+  "historySubtitle": "Your recently played tracks and watched videos"
 }

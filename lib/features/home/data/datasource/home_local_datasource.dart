@@ -1,10 +1,16 @@
 import 'package:injectable/injectable.dart';
+import 'package:maxler_player/core/constants/sort/audio_sort_order.dart';
+import 'package:maxler_player/core/constants/sort/audio_sort_type.dart';
 import 'package:maxler_player/core/service/media/api/local_media_service.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/service/media/model/local_video_file.dart';
+import 'package:maxler_player/core/utils/default_values.dart';
 
 abstract class HomeLocalDataSource {
-  Future<List<LocalAudioTrack>> getAudioTracks();
+  Future<List<LocalAudioTrack>> getAudioTracks({
+    AudioSortType sortType = DefaultValues.defaultAudioSortType,
+    AudioSortOrder sortOrder = DefaultValues.defaultAudioSortOrder,
+  });
   Future<List<LocalVideoFile>> getVideoFiles();
   Future<List<LocalAudioTrack>> getAudioTracksByArtist(String artist);
   Future<List<LocalAudioTrack>> getAudioTracksByAlbum(String album);
@@ -14,6 +20,12 @@ abstract class HomeLocalDataSource {
   Future<List<LocalVideoFile>> getRecentVideos({int limit = 10});
   Future<int> getAudioCount();
   Future<int> getVideoCount();
+  Future<LocalVideoFile> renameVideo({
+    required LocalVideoFile video,
+    required String newName,
+  });
+  Future<void> deleteVideo({required LocalVideoFile video});
+  void clearCache();
 }
 
 @LazySingleton(as: HomeLocalDataSource)
@@ -23,8 +35,14 @@ class HomeLocalDataSourceImpl implements HomeLocalDataSource {
   HomeLocalDataSourceImpl(this._localMediaService);
 
   @override
-  Future<List<LocalAudioTrack>> getAudioTracks() {
-    return _localMediaService.getAudioTracks();
+  Future<List<LocalAudioTrack>> getAudioTracks({
+    AudioSortType sortType = DefaultValues.defaultAudioSortType,
+    AudioSortOrder sortOrder = DefaultValues.defaultAudioSortOrder,
+  }) {
+    return _localMediaService.getAudioTracks(
+      sortType: sortType,
+      sortOrder: sortOrder,
+    );
   }
 
   @override
@@ -70,5 +88,23 @@ class HomeLocalDataSourceImpl implements HomeLocalDataSource {
   @override
   Future<int> getVideoCount() {
     return _localMediaService.getVideoCount();
+  }
+
+  @override
+  Future<LocalVideoFile> renameVideo({
+    required LocalVideoFile video,
+    required String newName,
+  }) {
+    return _localMediaService.renameVideo(video: video, newName: newName);
+  }
+
+  @override
+  Future<void> deleteVideo({required LocalVideoFile video}) {
+    return _localMediaService.deleteVideo(video: video);
+  }
+
+  @override
+  void clearCache() {
+    _localMediaService.clearCache();
   }
 }

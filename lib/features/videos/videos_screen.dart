@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,6 +8,7 @@ import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/videos/video_player_screen.dart';
+import 'package:maxler_player/features/videos/widgets/video_options_sheet.dart';
 
 class VideosScreen extends StatefulWidget {
   const VideosScreen({super.key});
@@ -27,7 +29,7 @@ class _VideosScreenState extends State<VideosScreen>
 
     return BlocBuilder<HomeBloc, HomeState>(
       buildWhen: (previous, current) =>
-          previous.videoFiles != current.videoFiles ||
+          !listEquals(previous.videoFiles, current.videoFiles) ||
           previous.videoCount != current.videoCount,
       builder: (context, state) {
         final videos = state.videoFiles;
@@ -286,10 +288,13 @@ class _VideosScreenState extends State<VideosScreen>
                       ],
                     ),
                   ),
-                  Icon(
-                    Icons.more_vert_rounded,
-                    color: appColors.textSecondary,
-                    size: 20.sp,
+                  GestureDetector(
+                    onTap: () => VideoOptionsSheet.show(context, video),
+                    child: Icon(
+                      Icons.more_vert_rounded,
+                      color: appColors.textSecondary,
+                      size: 20.sp,
+                    ),
                   ),
                 ],
               ),

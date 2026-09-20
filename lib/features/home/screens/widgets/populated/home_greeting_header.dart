@@ -8,6 +8,7 @@ import 'package:maxler_player/core/widgets/marquee_text.dart';
 class HomeGreetingHeader extends StatelessWidget {
   final int tracksCount;
   final int videosCount;
+  final bool isScanning;
   final VoidCallback? onShufflePressed;
   final VoidCallback? onRescanPressed;
 
@@ -15,6 +16,7 @@ class HomeGreetingHeader extends StatelessWidget {
     super.key,
     this.tracksCount = 2418,
     this.videosCount = 142,
+    this.isScanning = false,
     this.onShufflePressed,
     this.onRescanPressed,
   });
@@ -77,9 +79,11 @@ class HomeGreetingHeader extends StatelessWidget {
               SizedBox(width: 12.w),
               Expanded(
                 child: _buildSecondaryActionButton(
+                  context: context,
                   appColors: appColors,
                   icon: Icons.sync_rounded,
                   label: context.l10n.rescanStorage,
+                  isScanning: isScanning,
                   onTap: onRescanPressed,
                 ),
               ),
@@ -202,9 +206,11 @@ class HomeGreetingHeader extends StatelessWidget {
   }
 
   Widget _buildSecondaryActionButton({
+    required BuildContext context,
     required AppThemeColors appColors,
     required IconData icon,
     required String label,
+    required bool isScanning,
     VoidCallback? onTap,
   }) {
     return Container(
@@ -213,7 +219,9 @@ class HomeGreetingHeader extends StatelessWidget {
         color: appColors.surfaceContainerLow,
         borderRadius: BorderRadius.circular(14.r),
         border: Border.all(
-          color: appColors.outline.withValues(alpha: 0.2),
+          color: isScanning
+              ? appColors.primaryGold.withValues(alpha: 0.5)
+              : appColors.outline.withValues(alpha: 0.2),
           width: 1,
         ),
       ),
@@ -221,21 +229,22 @@ class HomeGreetingHeader extends StatelessWidget {
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(14.r),
         child: InkWell(
-          onTap: onTap,
+          onTap: isScanning ? null : onTap,
           borderRadius: BorderRadius.circular(14.r),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                icon,
-                color: appColors.textPrimary,
+              _RotatingIcon(
+                icon: icon,
+                color: isScanning ? appColors.primaryGold : appColors.textPrimary,
                 size: 20.sp,
+                isRotating: isScanning,
               ),
               SizedBox(width: 8.w),
               Text(
                 label,
                 style: TextStyle(
-                  color: appColors.textPrimary,
+                  color: isScanning ? appColors.primaryGold : appColors.textPrimary,
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w600,
                 ),
@@ -251,6 +260,71 @@ class HomeGreetingHeader extends StatelessWidget {
     return number.toString().replaceAllMapped(
       RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
       (Match m) => '${m[1]},',
+    );
+  }
+}
+
+class _RotatingIcon extends StatefulWidget {
+  final IconData icon;
+  final Color color;
+  final double size;
+  final bool isRotating;
+
+  const _RotatingIcon({
+    required this.icon,
+    required this.color,
+    required this.size,
+    required this.isRotating,
+  });
+
+  @override
+  State<_RotatingIcon> createState() => _RotatingIconState();
+}
+
+class _RotatingIconState extends State<_RotatingIcon>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      duration: const Duration(seconds: 1),
+      vsync: this,
+    );
+    if (widget.isRotating) {
+      _controller.repeat();
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant _RotatingIcon oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.isRotating != oldWidget.isRotating) {
+      if (widget.isRotating) {
+        _controller.repeat();
+      } else {
+        _controller.stop();
+        _controller.reset();
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return RotationTransition(
+      turns: _controller,
+      child: Icon(
+        widget.icon,
+        color: widget.color,
+        size: widget.size,
+      ),
     );
   }
 }

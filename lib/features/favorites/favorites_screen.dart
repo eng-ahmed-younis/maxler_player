@@ -1,0 +1,369 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:maxler_player/core/database/api/database_repository.dart';
+import 'package:maxler_player/core/service/di/service_locator.dart';
+import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
+import 'package:maxler_player/core/theme/app_theme_colors.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
+import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/features/favorites/bloc/favorites_bloc.dart';
+import 'package:maxler_player/features/favorites/bloc/favorites_event.dart';
+import 'package:maxler_player/features/favorites/bloc/favorites_state.dart';
+import 'package:maxler_player/features/home/domain/usecase/get_audio_tracks_use_case.dart';
+import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
+import 'package:maxler_player/features/music/widgets/music_track_card.dart';
+
+class FavoritesScreen extends StatelessWidget {
+  const FavoritesScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final appColors = context.appColors;
+
+    return BlocProvider(
+      create: (context) => serviceLocator.isRegistered<FavoritesBloc>()
+          ? (serviceLocator<FavoritesBloc>()..add(const LoadFavoritesEvent()))
+          : FavoritesBloc(
+              serviceLocator<DatabaseRepository>(),
+              serviceLocator<GetAudioTracksUseCase>(),
+            )..add(const LoadFavoritesEvent()),
+      child: BlocBuilder<FavoritesBloc, FavoritesState>(
+        builder: (context, state) {
+          final favoritesBloc = context.read<FavoritesBloc>();
+
+          return Scaffold(
+            backgroundColor: appColors.background,
+            appBar: AppBar(
+              backgroundColor: appColors.background,
+              elevation: 0,
+              scrolledUnderElevation: 0,
+              leading: IconButton(
+                icon: Icon(
+                  Icons.arrow_back_ios_new_rounded,
+                  color: appColors.textPrimary,
+                  size: 20.sp,
+                ),
+                onPressed: () => context.pop(),
+              ),
+              title: Text(
+                context.l10n.favorites,
+                style: TextStyle(
+                  color: appColors.textPrimary,
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              centerTitle: true,
+              actions: [
+                if (state.favoriteTracks.isNotEmpty)
+                  Padding(
+                    padding: EdgeInsets.only(right: 16.w),
+                    child: Center(
+                      child: Container(
+                        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+                        decoration: BoxDecoration(
+                          color: appColors.primaryGold.withValues(alpha: 0.15),
+                          borderRadius: BorderRadius.circular(12.r),
+                          border: Border.all(
+                            color: appColors.primaryGold.withValues(alpha: 0.3),
+                          ),
+                        ),
+                        child: Text(
+                          '${state.favoriteTracks.length} tracks',
+                          style: TextStyle(
+                            color: appColors.primaryGold,
+                            fontSize: 11.sp,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            body: state.isLoading
+                ? Center(
+                    child: CircularProgressIndicator(color: appColors.primaryGold),
+                  )
+                : Column(
+                    children: [
+                      // Header Card with Heart Badge & Actions
+                      _buildHeaderCard(context, appColors, state),
+
+                      // Search Input Field
+                      if (state.favoriteTracks.isNotEmpty)
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
+                          child: TextField(
+                            onChanged: (query) {
+                              favoritesBloc.add(SearchFavoritesEvent(query: query));
+                            },
+                            cursorColor: appColors.primaryGold,
+                            style: TextStyle(
+                              color: appColors.textPrimary,
+                              fontSize: 14.sp,
+                            ),
+                            decoration: InputDecoration(
+                              hintText: 'Search favorite songs or artists...',
+                              hintStyle: TextStyle(
+                                color: appColors.textSecondary,
+                                fontSize: 13.sp,
+                              ),
+                              prefixIcon: Icon(
+                                Icons.search_rounded,
+                                color: appColors.primaryGold,
+                                size: 20.sp,
+                              ),
+                              filled: true,
+                              fillColor: appColors.surfaceContainerLow,
+                              contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(14.r),
+                                borderSide: BorderSide(
+                                  color: appColors.outline.withValues(alpha: 0.15),
+                                ),
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(14.r),
+                                borderSide: BorderSide(
+                                  color: appColors.outline.withValues(alpha: 0.15),
+                                ),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(14.r),
+                                borderSide: BorderSide(
+                                  color: appColors.primaryGold,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+
+                      SizedBox(height: 8.h),
+
+                      // List of Favorite Songs
+                      Expanded(
+                        child: state.filteredTracks.isEmpty
+                            ? _buildEmptyState(context, appColors, state.searchQuery.isNotEmpty)
+                            : BlocBuilder<HomeBloc, HomeState>(
+                                builder: (context, homeState) {
+                                  final activeTrack = homeState.activePlayingTrack;
+
+                                  return ListView.separated(
+                                    padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
+                                    physics: const BouncingScrollPhysics(),
+                                    itemCount: state.filteredTracks.length,
+                                    separatorBuilder: (context, index) => SizedBox(height: 8.h),
+                                    itemBuilder: (context, index) {
+                                      final track = state.filteredTracks[index];
+                                      final isActive = activeTrack?.id == track.id;
+
+                                      return MusicTrackCard(
+                                        appColors: appColors,
+                                        track: track,
+                                        isActive: isActive,
+                                        isPlaying: isActive && homeState.isAudioPlaying,
+                                        onTap: () {
+                                          context.read<HomeBloc>().add(
+                                                HomeEvent.playTrack(track: track),
+                                              );
+                                        },
+                                      );
+                                    },
+                                  );
+                                },
+                              ),
+                      ),
+                    ],
+                  ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildHeaderCard(BuildContext context, AppThemeColors appColors, FavoritesState state) {
+    return Container(
+      margin: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
+      padding: EdgeInsets.all(18.r),
+      decoration: BoxDecoration(
+        color: appColors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(20.r),
+        border: Border.all(
+          color: appColors.outline.withValues(alpha: 0.12),
+        ),
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 48.r,
+                height: 48.r,
+                decoration: BoxDecoration(
+                  color: appColors.surfaceContainer,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: appColors.primaryGold.withValues(alpha: 0.4),
+                    width: 1.5,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: appColors.primaryGold.withValues(alpha: 0.2),
+                      blurRadius: 12,
+                    ),
+                  ],
+                ),
+                child: Icon(
+                  Icons.favorite_rounded,
+                  color: appColors.primaryGold,
+                  size: 24.sp,
+                ),
+              ),
+              SizedBox(width: 14.w),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Lossless Favorites Vault',
+                      style: TextStyle(
+                        color: appColors.textPrimary,
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    SizedBox(height: 2.h),
+                    Text(
+                      'Handpicked offline tracks saved to your sanctuary',
+                      style: TextStyle(
+                        color: appColors.textSecondary,
+                        fontSize: 11.sp,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          if (state.favoriteTracks.isNotEmpty) ...[
+            SizedBox(height: 16.h),
+            Row(
+              children: [
+                Expanded(
+                  child: ElevatedButton.icon(
+                    onPressed: () {
+                      final shuffled = List<LocalAudioTrack>.from(state.favoriteTracks)..shuffle();
+                      if (shuffled.isNotEmpty) {
+                        context.read<HomeBloc>().add(
+                              HomeEvent.playTrack(track: shuffled.first),
+                            );
+                      }
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: appColors.primaryGold,
+                      foregroundColor: Colors.black,
+                      padding: EdgeInsets.symmetric(vertical: 10.h),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12.r),
+                      ),
+                      elevation: 0,
+                    ),
+                    icon: Icon(Icons.shuffle_rounded, size: 18.sp),
+                    label: Text(
+                      'Shuffle All',
+                      style: TextStyle(
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(width: 12.w),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () {
+                      if (state.favoriteTracks.isNotEmpty) {
+                        context.read<HomeBloc>().add(
+                              HomeEvent.playTrack(track: state.favoriteTracks.first),
+                            );
+                      }
+                    },
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: appColors.primaryGold,
+                      side: BorderSide(
+                        color: appColors.primaryGold.withValues(alpha: 0.4),
+                      ),
+                      padding: EdgeInsets.symmetric(vertical: 10.h),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12.r),
+                      ),
+                    ),
+                    icon: Icon(Icons.play_arrow_rounded, size: 20.sp),
+                    label: Text(
+                      'Play All',
+                      style: TextStyle(
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildEmptyState(BuildContext context, AppThemeColors appColors, bool isSearch) {
+    return Padding(
+      padding: EdgeInsets.all(32.r),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            width: 72.r,
+            height: 72.r,
+            decoration: BoxDecoration(
+              color: appColors.surfaceContainerLow,
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: appColors.outline.withValues(alpha: 0.2),
+              ),
+            ),
+            child: Icon(
+              isSearch ? Icons.search_off_rounded : Icons.favorite_outline_rounded,
+              color: appColors.primaryGold.withValues(alpha: 0.7),
+              size: 32.sp,
+            ),
+          ),
+          SizedBox(height: 16.h),
+          Text(
+            isSearch ? 'No Songs Found' : 'No Favorite Songs Yet',
+            style: TextStyle(
+              color: appColors.textPrimary,
+              fontSize: 16.sp,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          SizedBox(height: 8.h),
+          Text(
+            isSearch
+                ? 'Try a different search query for your favorite songs.'
+                : 'Tap the heart icon on any song or in the Now Playing screen to add it to your Lossless Favorites Vault.',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: appColors.textSecondary,
+              fontSize: 12.sp,
+              height: 1.4,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

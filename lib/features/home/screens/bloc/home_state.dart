@@ -4,7 +4,12 @@ enum HomeStatus { initial, loading, success, error }
 
 final class HomeState {
   final HomeStatus status;
+  final bool isScanning;
   final bool isFirstRunEmpty;
+  final int selectedCategoryFilterIndex;
+  final AudioSortType currentSortType;
+  final AudioSortOrder currentSortOrder;
+  final bool isGridView;
   final List<LocalAudioTrack> audioTracks;
   final List<LocalVideoFile> videoFiles;
   final List<LocalAudioTrack> recentAudios;
@@ -21,7 +26,12 @@ final class HomeState {
 
   const HomeState({
     this.status = HomeStatus.initial,
+    this.isScanning = false,
     this.isFirstRunEmpty = true,
+    this.selectedCategoryFilterIndex = 0,
+    this.currentSortType = AudioSortType.dateAdded,
+    this.currentSortOrder = AudioSortOrder.descending,
+    this.isGridView = false,
     this.audioTracks = const [],
     this.videoFiles = const [],
     this.recentAudios = const [],
@@ -39,7 +49,12 @@ final class HomeState {
 
   HomeState copyWith({
     HomeStatus? status,
+    bool? isScanning,
     bool? isFirstRunEmpty,
+    int? selectedCategoryFilterIndex,
+    AudioSortType? currentSortType,
+    AudioSortOrder? currentSortOrder,
+    bool? isGridView,
     List<LocalAudioTrack>? audioTracks,
     List<LocalVideoFile>? videoFiles,
     List<LocalAudioTrack>? recentAudios,
@@ -56,7 +71,13 @@ final class HomeState {
   }) {
     return HomeState(
       status: status ?? this.status,
+      isScanning: isScanning ?? this.isScanning,
       isFirstRunEmpty: isFirstRunEmpty ?? this.isFirstRunEmpty,
+      selectedCategoryFilterIndex:
+          selectedCategoryFilterIndex ?? this.selectedCategoryFilterIndex,
+      currentSortType: currentSortType ?? this.currentSortType,
+      currentSortOrder: currentSortOrder ?? this.currentSortOrder,
+      isGridView: isGridView ?? this.isGridView,
       audioTracks: audioTracks ?? this.audioTracks,
       videoFiles: videoFiles ?? this.videoFiles,
       recentAudios: recentAudios ?? this.recentAudios,
@@ -79,27 +100,47 @@ final class HomeState {
       other is HomeState &&
           runtimeType == other.runtimeType &&
           status == other.status &&
+          isScanning == other.isScanning &&
           isFirstRunEmpty == other.isFirstRunEmpty &&
+          selectedCategoryFilterIndex == other.selectedCategoryFilterIndex &&
+          currentSortType == other.currentSortType &&
+          currentSortOrder == other.currentSortOrder &&
+          isGridView == other.isGridView &&
+          listEquals(audioTracks, other.audioTracks) &&
+          listEquals(videoFiles, other.videoFiles) &&
+          listEquals(recentAudios, other.recentAudios) &&
+          listEquals(recentVideos, other.recentVideos) &&
           audioCount == other.audioCount &&
           videoCount == other.videoCount &&
           activePlayingTrack == other.activePlayingTrack &&
           isAudioPlaying == other.isAudioPlaying &&
           volume == other.volume &&
           searchQuery == other.searchQuery &&
+          errorMessage == other.errorMessage &&
           effect == other.effect &&
           effectId == other.effectId;
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
         status,
+        isScanning,
         isFirstRunEmpty,
+        selectedCategoryFilterIndex,
+        currentSortType,
+        currentSortOrder,
+        isGridView,
+        Object.hashAll(audioTracks),
+        Object.hashAll(videoFiles),
+        Object.hashAll(recentAudios),
+        Object.hashAll(recentVideos),
         audioCount,
         videoCount,
         activePlayingTrack,
         isAudioPlaying,
         volume,
         searchQuery,
+        errorMessage,
         effect,
         effectId,
-      );
+      ]);
 }

@@ -43,4 +43,13 @@ abstract class AudioPlayerService {
 
   /// Sets audio volume (0.0 to 1.0)
   Future<void> setVolume(double volume);
+
+  /// Sets a sleep timer to pause playback after duration or end of track
+  void setSleepTimer(Duration? duration, {bool endOfTrack = false});
+
+  /// Remaining sleep timer duration if active
+  Duration? get remainingSleepTime;
+
+  /// Stream of remaining sleep timer duration
+  Stream<Duration?> get sleepTimerStream;
 }

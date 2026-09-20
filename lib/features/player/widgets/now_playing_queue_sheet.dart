@@ -67,6 +67,7 @@ class NowPlayingQueueSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
 
     return Container(
       height: 0.65.sh,
@@ -78,76 +79,81 @@ class NowPlayingQueueSheet extends StatelessWidget {
           width: 1,
         ),
       ),
-      child: Column(
-        children: [
-          // Drag Handle
-          SizedBox(height: 12.h),
-          Container(
-            width: 36.w,
-            height: 4.h,
-            decoration: BoxDecoration(
-              color: appColors.outline.withValues(alpha: 0.3),
-              borderRadius: BorderRadius.circular(2.r),
+      child: SafeArea(
+        top: false,
+        child: Column(
+          children: [
+            // Drag Handle
+            SizedBox(height: 12.h),
+            Container(
+              width: 36.w,
+              height: 4.h,
+              decoration: BoxDecoration(
+                color: appColors.outline.withValues(alpha: 0.3),
+                borderRadius: BorderRadius.circular(2.r),
+              ),
             ),
-          ),
-          SizedBox(height: 12.h),
+            SizedBox(height: 12.h),
 
-          // Sheet Title
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20.w),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    Icon(
-                      Icons.playlist_play_rounded,
-                      color: appColors.primaryGold,
-                      size: 24.sp,
-                    ),
-                    SizedBox(width: 8.w),
-                    Text(
-                      'Up Next Queue (${queueItems.length})',
+            // Sheet Title
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.playlist_play_rounded,
+                        color: appColors.primaryGold,
+                        size: 24.sp,
+                      ),
+                      SizedBox(width: 8.w),
+                      Text(
+                        isRtl
+                            ? 'طابور التشغيل القادم (${queueItems.length})'
+                            : 'Up Next Queue (${queueItems.length})',
+                        style: TextStyle(
+                          color: appColors.textPrimary,
+                          fontSize: 18.sp,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                  TextButton(
+                    onPressed: () {},
+                    child: Text(
+                      isRtl ? 'مسح الكل' : 'Clear All',
                       style: TextStyle(
-                        color: appColors.textPrimary,
-                        fontSize: 18.sp,
-                        fontWeight: FontWeight.w700,
+                        color: appColors.primaryGold,
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
-                  ],
-                ),
-                TextButton(
-                  onPressed: () {},
-                  child: Text(
-                    'Clear All',
-                    style: TextStyle(
-                      color: appColors.primaryGold,
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w600,
-                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          Divider(
-            color: appColors.outline.withValues(alpha: 0.1),
-            height: 16.h,
-          ),
+            Divider(
+              color: appColors.outline.withValues(alpha: 0.1),
+              height: 16.h,
+            ),
 
-          // Queue List
-          Expanded(
-            child: ListView.separated(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-              itemCount: queueItems.length,
-              separatorBuilder: (context, index) => SizedBox(height: 8.h),
-              itemBuilder: (context, index) {
-                final item = queueItems[index];
-                return _buildQueueItemTile(context, appColors, item);
-              },
+            // Queue List
+            Expanded(
+              child: ListView.separated(
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                itemCount: queueItems.length,
+                separatorBuilder: (context, index) => SizedBox(height: 8.h),
+                itemBuilder: (context, index) {
+                  final item = queueItems[index];
+                  return _buildQueueItemTile(context, appColors, item);
+                },
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -1,9 +1,9 @@
-import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/widgets/animated_equalizer_bars.dart';
 import 'package:maxler_player/core/widgets/marquee_text.dart';
 
 class MainMiniPlayer extends StatelessWidget {
@@ -411,97 +411,6 @@ class _RotatingVinylDiscState extends State<_RotatingVinylDisc>
             size: 28.sp,
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// Animated Equalizer Waveform Sound Bars Indicator
-class AnimatedEqualizerBars extends StatefulWidget {
-  final bool isPlaying;
-  final Color color;
-  final double height;
-
-  const AnimatedEqualizerBars({
-    super.key,
-    required this.isPlaying,
-    required this.color,
-    this.height = 12.0,
-  });
-
-  @override
-  State<AnimatedEqualizerBars> createState() => _AnimatedEqualizerBarsState();
-}
-
-class _AnimatedEqualizerBarsState extends State<AnimatedEqualizerBars>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 650),
-    );
-    if (widget.isPlaying) {
-      _controller.repeat(reverse: true);
-    }
-  }
-
-  @override
-  void didUpdateWidget(AnimatedEqualizerBars oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.isPlaying != oldWidget.isPlaying) {
-      if (widget.isPlaying) {
-        _controller.repeat(reverse: true);
-      } else {
-        _controller.stop();
-        _controller.animateTo(0.2);
-      }
-    }
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, child) {
-        final val = _controller.value;
-        return SizedBox(
-          height: widget.height,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              _buildBar(0.3 + 0.7 * sin(val * pi * 1.5).abs()),
-              SizedBox(width: 2.w),
-              _buildBar(0.2 + 0.8 * cos(val * pi * 2.0).abs()),
-              SizedBox(width: 2.w),
-              _buildBar(0.4 + 0.6 * sin(val * pi * 2.5).abs()),
-              SizedBox(width: 2.w),
-              _buildBar(0.25 + 0.75 * cos(val * pi * 1.8).abs()),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildBar(double factor) {
-    final clampedFactor = factor.clamp(0.2, 1.0);
-    return Container(
-      width: 2.5.w,
-      height: widget.height * clampedFactor,
-      decoration: BoxDecoration(
-        color: widget.isPlaying ? widget.color : widget.color.withValues(alpha: 0.4),
-        borderRadius: BorderRadius.circular(2.r),
       ),
     );
   }
