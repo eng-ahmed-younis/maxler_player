@@ -168,6 +168,52 @@ flowchart TD
 
 ---
 
+## 📦 Complete Dependencies & Libraries Manifest
+
+### **Production Dependencies (`pubspec.yaml`)**
+| Package | Version | Purpose / Description |
+| :--- | :--- | :--- |
+| **`flutter`** | SDK | Core Flutter multi-platform framework |
+| **`cupertino_icons`** | `^1.0.8` | Cupertino style iconography |
+| **`go_router`** | `^18.0.1` | Declarative URL-based routing & navigation |
+| **`flutter_screenutil`** | `^5.9.3` | Dynamic screen adaptation, sizing, & typography |
+| **`get_it`** | `^9.2.1` | Service locator for dependency injection |
+| **`injectable`** | `^3.0.0` | Annotation-based code generation for GetIt |
+| **`shared_preferences`** | `^2.5.5` | Async key-value local storage service |
+| **`flutter_bloc`** | `^9.1.1` | Reactive BLoC state management widgets |
+| **`bloc`** | `^9.2.1` | Core business logic component library |
+| **`equatable`** | `^3.0.0` | Value equality helper for states and events |
+| **`intl`** | `^0.20.3` | Internationalization and date/number formatting |
+| **`flutter_localizations`** | SDK | Native Flutter localization support |
+| **`permission_handler`** | `^12.0.1` | Cross-platform permission manager |
+| **`on_audio_query`** | `^2.9.0` | Local audio file indexing and metadata query |
+| **`photo_manager`** | `^3.12.0` | Local video and image gallery indexing |
+| **`just_audio`** | `^0.9.46` | High-performance audio playback engine |
+| **`audio_session`** | `^0.1.25` | Audio focus and hardware audio session routing |
+| **`path_provider`** | `^2.1.5` | File system storage directory access |
+| **`path`** | `^1.9.0` | String-based path manipulation utilities |
+| **`video_player`** | `^2.9.2` | Native hardware-accelerated video player |
+| **`get_thumbnail_video`** | `^0.7.3` | Video thumbnail preview generation |
+| **`share_plus`** | `^13.3.0` | Native sharing of text, links, and files |
+| **`disk_space_plus`** | `^0.2.6` | Device storage capacity inspection |
+| **`qr_flutter`** | `^4.1.0` | QR code generator widget for sharing links |
+| **`url_launcher`** | `^6.3.2` | Launching web URLs, emails, and external apps |
+| **`package_info_plus`** | `^10.2.1` | App version and build metadata retrieval |
+| **`drift`** | `^2.18.0` | Type-safe reactive SQLite database (Drift) |
+| **`sqlite3_flutter_libs`** | `^0.5.20` | Bundled native SQLite binaries for mobile |
+
+### **Development Dependencies (`dev_dependencies`)**
+| Package | Version | Purpose / Description |
+| :--- | :--- | :--- |
+| **`flutter_test`** | SDK | Flutter unit and widget testing framework |
+| **`flutter_lints`** | `^6.0.0` | Recommended static analysis and lint rules |
+| **`flutter_launcher_icons`** | `^0.14.4` | Automated app icon generation tool |
+| **`injectable_generator`** | `^3.1.3` | Code generator for dependency injection |
+| **`build_runner`** | `^2.16.1` | Unified code generation runner |
+| **`drift_dev`** | `^2.18.0` | Drift database compiler and schema generator |
+
+---
+
 ## 📄 License
 
 This project is released under the **MIT License**. See [LICENSE](LICENSE) for more details.
