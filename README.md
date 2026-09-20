@@ -104,6 +104,70 @@ Maxler Player enforces strict **Clean Architecture** boundaries paired with **BL
 
 ---
 
+### 2. **Complete Data Flow Sequence Diagram**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant UI as 📱 UI (MainScreen/HomeScreen)
+    participant Bloc as ⚙️ HomeBloc
+    participant UseCase as 🎯 GetAudioTracksUseCase
+    participant Repo as 📦 HomeRepositoryImpl
+    participant DS as 💾 HomeLocalDataSourceImpl
+    participant MediaService as 🎧 LocalMediaService
+    participant Native as 🤖 Android/iOS Native (OnAudioQuery)
+
+    UI->>Bloc: Add(LoadHomeMediaEvent)
+    Bloc->>UI: Emit(HomeStatus.loading)
+    Bloc->>UseCase: execute()
+    UseCase->>Repo: getAudioTracks()
+    Repo->>DS: getAudioTracks()
+    DS->>MediaService: getAudioTracks()
+    
+    alt In-Memory Cache Exists
+        MediaService-->>DS: Return Cached Tracks (0ms)
+    else First-time Scan
+        MediaService->>Native: querySongs(sortType, orderType)
+        Native-->>MediaService: Return SongModel List
+        MediaService->>MediaService: Offload Sorting to Isolate (compute)
+        MediaService-->>DS: Return LocalAudioTrack List
+    end
+
+    DS-->>Repo: List<LocalAudioTrack>
+    Repo-->>UseCase: List<LocalAudioTrack>
+    UseCase-->>Bloc: List<LocalAudioTrack>
+    Bloc->>UI: Emit(HomeStatus.success with Real Media Data)
+    UI->>UI: Render 60 FPS Reactive View
+```
+
+---
+
+### 3. **Navigation & Router Hierarchy**
+
+Maxler Player uses `GoRouter` with a single top-level `ShellRoute` providing shared state across all bottom navigation tabs and player routes:
+
+```mermaid
+flowchart TD
+    Splash[🚀 /splash - SplashScreen] --> Check{Onboarded & Granted?}
+    Check -->|No| Onboard[📱 /onboarding - OnboardingScreen]
+    Onboard --> Perm[🔒 /permissions - PermissionScreen]
+    Check -->|Yes| Shell[🛡️ ShellRoute - HomeBloc Provided]
+    Perm --> Shell
+    
+    Shell --> Main[🏠 /home - MainScreen Shell]
+    Shell --> Player[🎵 /player - NowPlayingScreen]
+
+    subgraph MainScreen Tabs
+        Main --> Tab0[Tab 0: HomeScreen Dashboard]
+        Main --> Tab1[Tab 1: MusicScreen Library]
+        Main --> Tab2[Tab 2: VideosScreen Deck]
+        Main --> Tab3[Tab 3: PlaylistsScreen Crate]
+        Main --> Tab4[Tab 4: SettingsScreen DSP]
+    end
+```
+
+---
+
 ## 📄 License
 
 This project is released under the **MIT License**. See [LICENSE](LICENSE) for more details.
