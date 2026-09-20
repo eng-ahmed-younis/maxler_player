@@ -5,6 +5,6 @@ abstract final class AppRoutes {
   static const permissions = '/permissions';
   static const settings = '/settings';
   static const about = '/about';
-
-
+  static const player = '/player';
+  static const videoPlayer = '/videoPlayer';
 }

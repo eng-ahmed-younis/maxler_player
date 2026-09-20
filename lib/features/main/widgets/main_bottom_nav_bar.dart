@@ -29,7 +29,7 @@ class MainBottomNavBar extends StatelessWidget {
     ];
 
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
+      padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 8.w),
       decoration: BoxDecoration(
         color: const Color(0xFF12110F),
         border: Border(
@@ -47,44 +47,51 @@ class MainBottomNavBar extends StatelessWidget {
             final isSelected = index == selectedIndex;
             final item = navItems[index];
 
-            return GestureDetector(
-              onTap: () => onDestinationSelected?.call(index),
-              behavior: HitTestBehavior.opaque,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 16.w,
-                      vertical: 6.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: isSelected
-                          ? appColors.primaryGold.withValues(alpha: 0.18)
-                          : Colors.transparent,
-                      borderRadius: BorderRadius.circular(20.r),
-                    ),
-                    child: Icon(
-                      item.icon,
-                      color: isSelected
-                          ? appColors.primaryGold
-                          : appColors.textSecondary,
-                      size: 22.sp,
-                    ),
+            return Material(
+              color: Colors.transparent,
+              borderRadius: BorderRadius.circular(16.r),
+              child: InkWell(
+                onTap: () => onDestinationSelected?.call(index),
+                borderRadius: BorderRadius.circular(16.r),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 14.w,
+                          vertical: 6.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? appColors.primaryGold.withValues(alpha: 0.18)
+                              : Colors.transparent,
+                          borderRadius: BorderRadius.circular(20.r),
+                        ),
+                        child: Icon(
+                          item.icon,
+                          color: isSelected
+                              ? appColors.primaryGold
+                              : appColors.textSecondary,
+                          size: 22.sp,
+                        ),
+                      ),
+                      SizedBox(height: 4.h),
+                      Text(
+                        item.label,
+                        style: TextStyle(
+                          color: isSelected
+                              ? appColors.primaryGold
+                              : appColors.textSecondary,
+                          fontSize: 12.sp,
+                          fontWeight:
+                              isSelected ? FontWeight.w700 : FontWeight.w500,
+                        ),
+                      ),
+                    ],
                   ),
-                  SizedBox(height: 4.h),
-                  Text(
-                    item.label,
-                    style: TextStyle(
-                      color: isSelected
-                          ? appColors.primaryGold
-                          : appColors.textSecondary,
-                      fontSize: 13.sp,
-                      fontWeight:
-                          isSelected ? FontWeight.w700 : FontWeight.w500,
-                    ),
-                  ),
-                ],
+                ),
               ),
             );
           }),

@@ -16,11 +16,16 @@ class MusicScreen extends StatefulWidget {
   State<MusicScreen> createState() => _MusicScreenState();
 }
 
-class _MusicScreenState extends State<MusicScreen> {
+class _MusicScreenState extends State<MusicScreen>
+    with AutomaticKeepAliveClientMixin {
   int _selectedFilterIndex = 0;
 
   @override
+  bool get wantKeepAlive => true;
+
+  @override
   Widget build(BuildContext context) {
+    super.build(context);
     final appColors = context.appColors;
 
     final filters = [
@@ -31,6 +36,9 @@ class _MusicScreenState extends State<MusicScreen> {
     ];
 
     return BlocBuilder<HomeBloc, HomeState>(
+      buildWhen: (previous, current) =>
+          previous.audioTracks != current.audioTracks ||
+          previous.audioCount != current.audioCount,
       builder: (context, state) {
         final tracks = state.audioTracks;
 

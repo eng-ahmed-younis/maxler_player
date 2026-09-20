@@ -16,6 +16,14 @@ sealed class HomeEvent {
   const factory HomeEvent.playbackStateChanged({required bool isPlaying}) = AudioPlaybackStateChangedEvent;
 
   const factory HomeEvent.toggleDisplayMode() = ToggleHomeDisplayModeEvent;
+
+  const factory HomeEvent.playNextTrack() = PlayNextTrackEvent;
+
+  const factory HomeEvent.playPreviousTrack() = PlayPreviousTrackEvent;
+
+  const factory HomeEvent.seekTo({required Duration position}) = SeekToTrackEvent;
+
+  const factory HomeEvent.setVolume({required double volume}) = SetVolumeEvent;
 }
 
 final class LoadHomeMediaEvent extends HomeEvent {
@@ -47,4 +55,22 @@ final class AudioPlaybackStateChangedEvent extends HomeEvent {
 
 final class ToggleHomeDisplayModeEvent extends HomeEvent {
   const ToggleHomeDisplayModeEvent();
+}
+
+final class PlayNextTrackEvent extends HomeEvent {
+  const PlayNextTrackEvent();
+}
+
+final class PlayPreviousTrackEvent extends HomeEvent {
+  const PlayPreviousTrackEvent();
+}
+
+final class SeekToTrackEvent extends HomeEvent {
+  final Duration position;
+  const SeekToTrackEvent({required this.position});
+}
+
+final class SetVolumeEvent extends HomeEvent {
+  final double volume;
+  const SetVolumeEvent({required this.volume});
 }

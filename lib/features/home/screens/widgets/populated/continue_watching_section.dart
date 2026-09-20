@@ -121,6 +121,33 @@ class ContinueWatchingSection extends StatelessWidget {
                         video.thumbnailBytes!,
                         fit: BoxFit.cover,
                       )
+                    else if (video.thumbnailUrl != null &&
+                        video.thumbnailUrl!.isNotEmpty)
+                      Image.network(
+                        video.thumbnailUrl!,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) => Container(
+                          decoration: const BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Color(0xFF2C271D),
+                                Color(0xFF1B1914),
+                                Color(0xFF100F0D),
+                              ],
+                            ),
+                          ),
+                          child: Center(
+                            child: Icon(
+                              Icons.movie_creation_outlined,
+                              color:
+                                  appColors.primaryGold.withValues(alpha: 0.2),
+                              size: 48.sp,
+                            ),
+                          ),
+                        ),
+                      )
                     else
                       Container(
                         decoration: const BoxDecoration(

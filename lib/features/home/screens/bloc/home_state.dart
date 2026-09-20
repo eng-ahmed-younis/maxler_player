@@ -13,6 +13,7 @@ final class HomeState {
   final int videoCount;
   final LocalAudioTrack? activePlayingTrack;
   final bool isAudioPlaying;
+  final double volume;
   final String searchQuery;
   final String? errorMessage;
   final AppSideEffect effect;
@@ -29,6 +30,7 @@ final class HomeState {
     this.videoCount = 0,
     this.activePlayingTrack,
     this.isAudioPlaying = false,
+    this.volume = 1.0,
     this.searchQuery = '',
     this.errorMessage,
     this.effect = AppSideEffect.none,
@@ -46,6 +48,7 @@ final class HomeState {
     int? videoCount,
     LocalAudioTrack? activePlayingTrack,
     bool? isAudioPlaying,
+    double? volume,
     String? searchQuery,
     String? errorMessage,
     AppSideEffect? effect,
@@ -62,6 +65,7 @@ final class HomeState {
       videoCount: videoCount ?? this.videoCount,
       activePlayingTrack: activePlayingTrack ?? this.activePlayingTrack,
       isAudioPlaying: isAudioPlaying ?? this.isAudioPlaying,
+      volume: volume ?? this.volume,
       searchQuery: searchQuery ?? this.searchQuery,
       errorMessage: errorMessage ?? this.errorMessage,
       effect: effect ?? this.effect,
@@ -80,6 +84,7 @@ final class HomeState {
           videoCount == other.videoCount &&
           activePlayingTrack == other.activePlayingTrack &&
           isAudioPlaying == other.isAudioPlaying &&
+          volume == other.volume &&
           searchQuery == other.searchQuery &&
           effect == other.effect &&
           effectId == other.effectId;
@@ -92,6 +97,7 @@ final class HomeState {
         videoCount,
         activePlayingTrack,
         isAudioPlaying,
+        volume,
         searchQuery,
         effect,
         effectId,

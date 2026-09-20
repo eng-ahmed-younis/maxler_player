@@ -357,4 +357,111 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectTrack => 'Select Track';
+
+  @override
+  String get searchTracksHint => 'Search songs, artists, albums, FLAC, DSD...';
+
+  @override
+  String get filterAllFiles => 'All Files';
+
+  @override
+  String get filterAudioFlac => 'Audio / FLAC';
+
+  @override
+  String get filterVideos => 'Videos';
+
+  @override
+  String get filterFolders => 'Folders';
+
+  @override
+  String get nowPlayingTitle => 'NOW PLAYING';
+
+  @override
+  String playingFrom(String source) {
+    return 'Playing from $source';
+  }
+
+  @override
+  String get losslessBadge => 'LOSSLESS';
+
+  @override
+  String get eqPreset => 'EQ Bass+';
+
+  @override
+  String sleepTimer(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get lyrics => 'Lyrics';
+
+  @override
+  String swipeUpForNext(String count) {
+    return 'Swipe up for Up Next ($count)';
+  }
+
+  @override
+  String get allCollections => 'All Collections';
+
+  @override
+  String get pureAudio => 'Pure Audio';
+
+  @override
+  String get cinemaAndVideo => 'Cinema & Video';
+
+  @override
+  String get dateModified => 'Date Modified';
+
+  @override
+  String get newPlaylist => 'New Playlist';
+
+  @override
+  String get smartCrates => 'SMART CRATES';
+
+  @override
+  String get onDeviceUpper => '100% ON-DEVICE';
+
+  @override
+  String favoritesCountSpec(String count) {
+    return '$count tracks • Lossless Vault';
+  }
+
+  @override
+  String get recentlyAdded => 'Recently Added';
+
+  @override
+  String recentlyAddedCountSpec(String count) {
+    return '$count tracks • Last 30 Days';
+  }
+
+  @override
+  String get mostPlayed => 'Most Played';
+
+  @override
+  String mostPlayedCountSpec(String count) {
+    return '$count tracks • Heavy Rotation';
+  }
+
+  @override
+  String get hiResLossless => 'Hi-Res Lossless';
+
+  @override
+  String hiResLosslessCountSpec(String count) {
+    return '$count tracks • 24-bit / 96kHz+';
+  }
+
+  @override
+  String customPlaylistsHeader(String count) {
+    return 'CUSTOM PLAYLISTS ($count)';
+  }
+
+  @override
+  String get batchEdit => 'Batch Edit';
+
+  @override
+  String get localMetadataBackup => 'Local Metadata Backup';
+
+  @override
+  String get localMetadataBackupDesc =>
+      'Export smart crate rules & playlist files to .M3U or JSON';
 }

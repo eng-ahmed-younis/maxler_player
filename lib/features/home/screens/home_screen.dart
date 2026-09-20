@@ -5,138 +5,135 @@ import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/home/screens/widgets/widgets.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
   @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
   Widget build(BuildContext context) {
+    super.build(context);
+
     return BlocBuilder<HomeBloc, HomeState>(
+      buildWhen: (previous, current) =>
+          previous.isFirstRunEmpty != current.isFirstRunEmpty ||
+          previous.audioCount != current.audioCount ||
+          previous.videoCount != current.videoCount ||
+          previous.recentAudios != current.recentAudios ||
+          previous.recentVideos != current.recentVideos,
       builder: (context, state) {
+        final recentAudios = state.recentAudios.isNotEmpty
+            ? state.recentAudios
+            : state.audioTracks;
+        final recentVideos = state.recentVideos.isNotEmpty
+            ? state.recentVideos
+            : state.videoFiles;
+
         return SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (state.isFirstRunEmpty) ...[
-                // --- Case 1: First Run / Unindexed Media View (Mockup Design) ---
-                HomeFirstRunWelcomeSection(
-                  onScanStoragePressed: () {
+              // 1. Greeting & Quick Action Header (Real counts & actions)
+              HomeGreetingHeader(
+                tracksCount: state.audioCount,
+                videosCount: state.videoCount,
+                onShufflePressed: () {
+                  if (state.audioTracks.isNotEmpty) {
+                    context.read<HomeBloc>().add(HomeEvent.playTrack(
+                          track: state.audioTracks.first,
+                        ));
+                  } else {
                     context
                         .read<HomeBloc>()
                         .add(const HomeEvent.scanDeviceStorage());
-                  },
-                  onSelectFoldersPressed: () {
-                    // Handle select specific folders
-                  },
-                ),
-                SizedBox(height: 12.h),
+                  }
+                },
+                onRescanPressed: () {
+                  context
+                      .read<HomeBloc>()
+                      .add(const HomeEvent.scanDeviceStorage());
+                },
+              ),
+              SizedBox(height: 12.h),
 
-                // Vault Locations Section
-                HomeVaultLocationsSection(
-                  onVaultTap: (vault) {
-                    // Handle vault navigation
-                  },
-                ),
-                SizedBox(height: 12.h),
-
-                // Media Categories Section
-                HomeMediaCategoriesSection(
-                  onCategoryActionTap: (category) {
-                    context
-                        .read<HomeBloc>()
-                        .add(const HomeEvent.scanDeviceStorage());
-                  },
-                ),
-                SizedBox(height: 12.h),
-
-                // Maxler Craftsmanship Principles Card
-                const HomeCraftsmanshipPrinciplesCard(),
-                SizedBox(height: 12.h),
-
-                // Acoustic Test / Synthetic Tone Generator Card
-                HomeAcousticTestCard(
-                  onRunTestPressed: () {
-                    const testToneTrack = LocalAudioTrack(
-                      id: 999,
-                      title: '1kHz Acoustic Frequency Test Tone',
-                      artist: 'Maxler Acoustic Engine',
-                      album: 'Acoustic DAC Test',
-                      durationMs: 4000,
-                      path: '',
-                      fileSize: 352844,
-                      fileFormat: 'wav',
-                      bitrate: 1411000,
-                      sampleRate: 44100,
-                    );
-                    context.read<HomeBloc>().add(
-                          const HomeEvent.playTrack(track: testToneTrack),
-                        );
-                  },
-                ),
-                SizedBox(height: 24.h),
-              ] else ...[
-                // --- Case 2: Populated Real Media View ---
-                HomeGreetingHeader(
-                  tracksCount: state.audioCount,
-                  videosCount: state.videoCount,
-                  onShufflePressed: () {
-                    if (state.audioTracks.isNotEmpty) {
-                      context.read<HomeBloc>().add(HomeEvent.playTrack(
-                            track: state.audioTracks.first,
-                          ));
-                    }
-                  },
-                  onRescanPressed: () {
-                    context
-                        .read<HomeBloc>()
-                        .add(const HomeEvent.scanDeviceStorage());
-                  },
-                ),
-                SizedBox(height: 12.h),
-
-                // Continue Watching Section (Real On-Device Videos)
+              // 2. Continue Watching (Recent Videos)
+              if (recentVideos.isNotEmpty) ...[
                 ContinueWatchingSection(
-                  videos: state.recentVideos.isNotEmpty
-                      ? state.recentVideos
-                      : state.videoFiles,
+                  videos: recentVideos,
                   onVideoTap: (video) {
                     // Handle video play
                   },
                 ),
                 SizedBox(height: 20.h),
+              ],
 
-                // Jump Back In Section (Real On-Device Audio Tracks)
+              // 3. Jump Back In (Recent Audio Tracks)
+              if (recentAudios.isNotEmpty) ...[
                 JumpBackInSection(
-                  tracks: state.recentAudios.isNotEmpty
-                      ? state.recentAudios
-                      : state.audioTracks,
+                  tracks: recentAudios,
                   onTrackTap: (track) {
                     context
                         .read<HomeBloc>()
                         .add(HomeEvent.playTrack(track: track));
                   },
                   onSeeAllTap: () {
-                    // Handle see all
+                    // See all tracks
                   },
                 ),
                 SizedBox(height: 20.h),
-
-                // Device Storage & Vaults Grid
-                DeviceVaultsSection(
-                  onVaultTap: (vault) {
-                    // Handle vault navigation
-                  },
-                ),
-                SizedBox(height: 20.h),
-
-                // Heavy Rotation Section
-                HeavyRotationSection(
-                  onArtistTap: (artist) {
-                    // Handle artist selection
-                  },
-                ),
-                SizedBox(height: 24.h),
               ],
+
+              // 4. Storage Vault Locations Grid
+              HomeVaultLocationsSection(
+                onVaultTap: (vault) {
+                  // Handle vault navigation
+                },
+              ),
+              SizedBox(height: 16.h),
+
+              // 5. Media Categories Section
+              HomeMediaCategoriesSection(
+                onCategoryActionTap: (category) {
+                  context
+                      .read<HomeBloc>()
+                      .add(const HomeEvent.scanDeviceStorage());
+                },
+              ),
+              SizedBox(height: 16.h),
+
+              // 6. Maxler Craftsmanship Principles Card
+              const HomeCraftsmanshipPrinciplesCard(),
+              SizedBox(height: 16.h),
+
+              // 7. Acoustic Tone Generator Test Card
+              HomeAcousticTestCard(
+                onRunTestPressed: () {
+                  const testToneTrack = LocalAudioTrack(
+                    id: 999,
+                    title: '1kHz Acoustic Frequency Test Tone',
+                    artist: 'Maxler Acoustic Engine',
+                    album: 'Acoustic DAC Test',
+                    durationMs: 4000,
+                    path: '',
+                    fileSize: 352844,
+                    fileFormat: 'wav',
+                    bitrate: 1411000,
+                    sampleRate: 44100,
+                  );
+                  context.read<HomeBloc>().add(
+                        const HomeEvent.playTrack(track: testToneTrack),
+                      );
+                },
+              ),
+              SizedBox(height: 24.h),
             ],
           ),
         );

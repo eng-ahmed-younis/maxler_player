@@ -11,6 +11,7 @@ class LocalVideoFile extends Equatable {
   final String mimeType;
   final List<String> tags;
   final Uint8List? thumbnailBytes;
+  final String? thumbnailUrl;
 
   const LocalVideoFile({
     required this.id,
@@ -22,6 +23,7 @@ class LocalVideoFile extends Equatable {
     required this.mimeType,
     this.tags = const [],
     this.thumbnailBytes,
+    this.thumbnailUrl,
   });
 
   String get durationFormatted {
@@ -56,5 +58,6 @@ class LocalVideoFile extends Equatable {
         mimeType,
         tags,
         thumbnailBytes,
+        thumbnailUrl,
       ];
 }

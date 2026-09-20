@@ -148,5 +148,77 @@
   "runNoiseTest": "تشغيل اختبار 1kHz والضوضاء الوردية",
   "playerReady": "المشغل جاهز",
   "selectTrackOrScan": "اختر مقطعاً أو قم بمسح التخزين",
-  "selectTrack": "تحديد مقطع"
+  "selectTrack": "تحديد مقطع",
+  "searchTracksHint": "البحث في الأغاني، الفنانين، الألبومات، FLAC...",
+  "filterAllFiles": "جميع الملفات",
+  "filterAudioFlac": "صوتيات / FLAC",
+  "filterVideos": "الفيديوهات",
+  "filterFolders": "المجلدات",
+
+  "nowPlayingTitle": "جاري التشغيل الآن",
+  "playingFrom": "يتم التشغيل من {source}",
+  "@playingFrom": {
+    "placeholders": {
+      "source": {"type": "String"}
+    }
+  },
+  "losslessBadge": "بدون فقدان",
+  "eqPreset": "معادل Bass+",
+  "sleepTimer": "{minutes} دقيقة",
+  "@sleepTimer": {
+    "placeholders": {
+      "minutes": {"type": "String"}
+    }
+  },
+  "lyrics": "الكلمات",
+  "swipeUpForNext": "اسحب للأعلى لقائمة التالي ({count})",
+  "@swipeUpForNext": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+
+  "allCollections": "جميع المجموعات",
+  "pureAudio": "صوتيات نقية",
+  "cinemaAndVideo": "سينما وفيديو",
+  "dateModified": "تاريخ التعديل",
+  "newPlaylist": "قائمة جديدة",
+  "smartCrates": "الصناديق الذكية",
+  "onDeviceUpper": "١٠٠٪ على الجهاز",
+  "favoritesCountSpec": "{count} مقطع • خزينة عالية الدقة",
+  "@favoritesCountSpec": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "recentlyAdded": "المضافة مؤخراً",
+  "recentlyAddedCountSpec": "{count} مقطع • آخر ٣٠ يوماً",
+  "@recentlyAddedCountSpec": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "mostPlayed": "الأكثر تشغيلاً",
+  "mostPlayedCountSpec": "{count} مقطع • استماع مكثف",
+  "@mostPlayedCountSpec": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "hiResLossless": "صوتيات فائقة الدقة",
+  "hiResLosslessCountSpec": "{count} مقطع • 24-bit / 96kHz+",
+  "@hiResLosslessCountSpec": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "customPlaylistsHeader": "قوائم مخصصة ({count})",
+  "@customPlaylistsHeader": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "batchEdit": "تعديل دفعة واحدة",
+  "localMetadataBackup": "نسخ احتياطي للبيانات",
+  "localMetadataBackupDesc": "تصدير قواعد القوائم الذكية إلى ملفات M3U أو JSON"
 }

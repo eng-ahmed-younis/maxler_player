@@ -1,9 +1,15 @@
+import 'package:maxler_player/core/constants/sort/audio_sort_order.dart';
+import 'package:maxler_player/core/constants/sort/audio_sort_type.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/service/media/model/local_video_file.dart';
+import 'package:maxler_player/core/utils/default_values.dart';
 
 abstract class LocalMediaService {
-  /// Scans and returns all local audio tracks from device storage.
-  Future<List<LocalAudioTrack>> getAudioTracks();
+  /// Scans and returns all local audio tracks from device storage with optional sorting type and order.
+  Future<List<LocalAudioTrack>> getAudioTracks({
+    AudioSortType sortType = DefaultValues.defaultAudioSortType,
+    AudioSortOrder sortOrder = DefaultValues.defaultAudioSortOrder,
+  });
 
   /// Scans and returns all local video files from device storage.
   Future<List<LocalVideoFile>> getVideoFiles();

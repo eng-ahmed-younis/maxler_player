@@ -45,7 +45,6 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
     try {
       await _ensureAudioSessionConfigured();
       _currentTrack = track;
-      await _player.setVolume(1.0);
 
       final file = File(track.path);
       if (await file.exists()) {
@@ -73,9 +72,13 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   @override
   Future<void> togglePlayPause() async {
     await _ensureAudioSessionConfigured();
-    if (_player.playing) {
+    if (_player.playing &&
+        _player.processingState != ProcessingState.completed) {
       await pause();
     } else {
+      if (_player.processingState == ProcessingState.completed) {
+        await _player.seek(Duration.zero);
+      }
       await resume();
     }
   }
@@ -89,6 +92,9 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   Future<void> resume() async {
     await _ensureAudioSessionConfigured();
     if (_currentTrack != null) {
+      if (_player.processingState == ProcessingState.completed) {
+        await _player.seek(Duration.zero);
+      }
       await _player.play();
     } else {
       // Play 1kHz test tone if no current track exists
@@ -114,6 +120,17 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   @override
   Future<void> seek(Duration position) async {
     await _player.seek(position);
+  }
+
+  @override
+  Stream<double> get volumeStream => _player.volumeStream;
+
+  @override
+  double get volume => _player.volume;
+
+  @override
+  Future<void> setVolume(double volume) async {
+    await _player.setVolume(volume.clamp(0.0, 1.0));
   }
 
   Future<File> _generate1kHzTestToneFile() async {

@@ -53,6 +53,7 @@ dependencies:
   audio_session: ^0.1.25
   path_provider: ^2.1.5
   video_player: ^2.9.2
+  get_thumbnail_video: ^0.7.3
 dev_dependencies:
   flutter_test:
     sdk: flutter

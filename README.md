@@ -31,14 +31,21 @@ With a dark luxury aesthetic highlighted by refined gold accents, Maxler Player 
 
 ## ✨ Key Features & Capabilities
 
-### 🎵 **High-Fidelity Audio Engine (`just_audio`)**
+### 🎵 **High-Fidelity Audio Engine (`just_audio` & `audio_session`)**
 - **Bit-Perfect Local Playback:** Native decoding support for lossless and compressed formats including **FLAC**, **WAV**, **MP3**, and **AAC**.
-- **Instant Indexing:** Fast local media scanning that reads tags and album art directly from device storage.
+- **Full Player Screen & Queue:** Dedicated full-screen player ([`NowPlayingScreen`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/player/now_playing_screen.dart)) featuring vinyl art display, real-time progress bar, volume slider, next/previous track controls, and swipeable queue.
+- **DSP & EQ Sheets:** Built-in modal bottom sheets for **10-Band Graphic EQ**, **Sleep Timer**, **Track Options**, and **Lyrics**.
+- **Marquee Ticker Text:** Auto-scrolling title in [`MainMiniPlayer`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/main/widgets/main_mini_player.dart) during active playback.
+- **Advanced Audio Sorting:** Custom sorting by **Date Added**, **Title (A-Z)**, **Artist**, **Album**, **Duration**, and **File Size** in **Ascending** or **Descending** order via [`AudioSortBottomSheet`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/home/screens/widgets/audio_sort_bottom_sheet.dart).
 - **Acoustic Frequency Test Generator:** Built-in 1kHz sine wave generator for testing DAC hardware and audio outputs.
 
 ### 🎬 **Ultra-Smooth Video Engine (`video_player`)**
 - **Zero-Lag Hardware Decoding:** Handles high-framerate local video files smoothly with optimized frame synchronization.
-- **Fullscreen Video Player:** Dedicated video player screen with touch controls, progress bar scrubber, and play/pause toggles.
+- **Fullscreen Video Player:** Dedicated video player screen ([`VideoPlayerScreen`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/videos/video_player_screen.dart)) with touch controls, progress bar scrubber, and play/pause toggles.
+
+### ⚡ **Instant Pre-Warming & Performance Optimizations**
+- **Background Media Pre-Loading:** Media scanning is pre-warmed during `SplashScreen` launch, caching track and video metadata in memory for **instant 0ms loading**.
+- **Background Isolate Offloading (`compute`):** Heavy array sorting and metadata parsing execute off the UI thread in background Isolates, preserving smooth 60/120 FPS animations.
 
 ### 🔒 **100% Offline & Privacy-Guaranteed**
 - **Zero Cloud Uploads:** No remote data sync, background daemons, or remote file transfers.
@@ -64,7 +71,7 @@ Maxler Player follows **Clean Architecture** principles separating Presentation,
 
 ```mermaid
 flowchart TD
-    A[🚀 Splash Screen] -->|Initialization & Checks| B{Has Completed Onboarding?}
+    A[🚀 Splash Screen] -->|Initialization & Media Pre-Load| B{Has Completed Onboarding?}
     B -->|No| C[📱 Onboarding Flow]
     B -->|Yes| D{Has Media Permission?}
     C -->|Page 1: Audio| C1[Music Always With You]
@@ -81,7 +88,7 @@ flowchart TD
 ```mermaid
 graph TD
     subgraph Presentation Layer
-        UI[MainScreen / HomeScreen / MusicScreen / VideosScreen]
+        UI[MainScreen / HomeScreen / MusicScreen / VideosScreen / NowPlayingScreen]
         BLOC[HomeBloc States & Events]
     end
 
@@ -125,7 +132,7 @@ maxler_player/
 │   │   ├── cubit/              # AppCubit (Theme, Language, App State)
 │   │   └── maxler_app.dart     # MaterialApp.router configuration
 │   ├── core/                   # Core infrastructure, theme, l10n, and services
-│   │   ├── constants/          # Asset paths & Storage key constants
+│   │   ├── constants/          # Asset paths, Storage keys, and Sort Enums
 │   │   ├── l10n/               # ARB files (app_en.arb, app_ar.arb) & generated code
 │   │   ├── service/            # DI, Router, Storage, Permissions, AudioPlayer Service
 │   │   ├── theme/              # Material 3 Theme, AppColors, and SystemBar styles
@@ -135,11 +142,12 @@ maxler_player/
 │   │   ├── main/               # App Shell Container (MainScreen, TopBar, NavBar, MiniPlayer)
 │   │   ├── music/              # Music Library Tab Screen
 │   │   ├── videos/             # Videos Deck & Fullscreen Video Player Screen
-│   │   ├── playlists/          # Playlists & M3U Import Screen
+│   │   ├── player/             # Now Playing Fullscreen Screen & Modal Bottom Sheets
+│   │   ├── playlists/          # Playlists, Smart Crates & M3U Import Screen
 │   │   ├── settings/           # Audio DSP, EQ, Language & Theme Settings
 │   │   ├── on_board/           # 3-Step Onboarding experience
 │   │   ├── permissions/        # Storage Permission request flow
-│   │   └── splash/             # Splash screen with animated progress & routing checks
+│   │   └── splash/             # Splash screen with pre-loading & routing checks
 │   └── main.dart               # Main entrypoint & SystemChrome configuration
 ├── pubspec.yaml                # Project manifest & dependency declarations
 └── l10n.yaml                   # Localization generator configuration
@@ -156,6 +164,7 @@ maxler_player/
 | **Routing** | [go_router](https://pub.dev/packages/go_router) `^18.0.1` | Declarative URL-based navigation |
 | **Dependency Injection**| [get_it](https://pub.dev/packages/get_it) + [injectable](https://pub.dev/packages/injectable) | Service locator and code generation |
 | **Audio Engine** | [just_audio](https://pub.dev/packages/just_audio) `^0.9.46` | High-performance audio player |
+| **Audio Session** | [audio_session](https://pub.dev/packages/audio_session) `^0.1.25` | Audio focus and hardware routing |
 | **Video Engine** | [video_player](https://pub.dev/packages/video_player) `^2.9.2` | Native video playback |
 | **Media Scanning** | [on_audio_query](https://pub.dev/packages/on_audio_query) + [photo_manager](https://pub.dev/packages/photo_manager) | Local media file indexing |
 | **Local Storage** | [shared_preferences](https://pub.dev/packages/shared_preferences) `^2.5.5` | Key-value async local storage |

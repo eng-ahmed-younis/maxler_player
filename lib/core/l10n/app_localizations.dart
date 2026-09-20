@@ -727,6 +727,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select Track'**
   String get selectTrack;
+
+  /// No description provided for @searchTracksHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search songs, artists, albums, FLAC, DSD...'**
+  String get searchTracksHint;
+
+  /// No description provided for @filterAllFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'All Files'**
+  String get filterAllFiles;
+
+  /// No description provided for @filterAudioFlac.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio / FLAC'**
+  String get filterAudioFlac;
+
+  /// No description provided for @filterVideos.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos'**
+  String get filterVideos;
+
+  /// No description provided for @filterFolders.
+  ///
+  /// In en, this message translates to:
+  /// **'Folders'**
+  String get filterFolders;
+
+  /// No description provided for @nowPlayingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'NOW PLAYING'**
+  String get nowPlayingTitle;
+
+  /// No description provided for @playingFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing from {source}'**
+  String playingFrom(String source);
+
+  /// No description provided for @losslessBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'LOSSLESS'**
+  String get losslessBadge;
+
+  /// No description provided for @eqPreset.
+  ///
+  /// In en, this message translates to:
+  /// **'EQ Bass+'**
+  String get eqPreset;
+
+  /// No description provided for @sleepTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String sleepTimer(String minutes);
+
+  /// No description provided for @lyrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Lyrics'**
+  String get lyrics;
+
+  /// No description provided for @swipeUpForNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe up for Up Next ({count})'**
+  String swipeUpForNext(String count);
+
+  /// No description provided for @allCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'All Collections'**
+  String get allCollections;
+
+  /// No description provided for @pureAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Pure Audio'**
+  String get pureAudio;
+
+  /// No description provided for @cinemaAndVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Cinema & Video'**
+  String get cinemaAndVideo;
+
+  /// No description provided for @dateModified.
+  ///
+  /// In en, this message translates to:
+  /// **'Date Modified'**
+  String get dateModified;
+
+  /// No description provided for @newPlaylist.
+  ///
+  /// In en, this message translates to:
+  /// **'New Playlist'**
+  String get newPlaylist;
+
+  /// No description provided for @smartCrates.
+  ///
+  /// In en, this message translates to:
+  /// **'SMART CRATES'**
+  String get smartCrates;
+
+  /// No description provided for @onDeviceUpper.
+  ///
+  /// In en, this message translates to:
+  /// **'100% ON-DEVICE'**
+  String get onDeviceUpper;
+
+  /// No description provided for @favoritesCountSpec.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} tracks • Lossless Vault'**
+  String favoritesCountSpec(String count);
+
+  /// No description provided for @recentlyAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently Added'**
+  String get recentlyAdded;
+
+  /// No description provided for @recentlyAddedCountSpec.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} tracks • Last 30 Days'**
+  String recentlyAddedCountSpec(String count);
+
+  /// No description provided for @mostPlayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Most Played'**
+  String get mostPlayed;
+
+  /// No description provided for @mostPlayedCountSpec.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} tracks • Heavy Rotation'**
+  String mostPlayedCountSpec(String count);
+
+  /// No description provided for @hiResLossless.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi-Res Lossless'**
+  String get hiResLossless;
+
+  /// No description provided for @hiResLosslessCountSpec.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} tracks • 24-bit / 96kHz+'**
+  String hiResLosslessCountSpec(String count);
+
+  /// No description provided for @customPlaylistsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'CUSTOM PLAYLISTS ({count})'**
+  String customPlaylistsHeader(String count);
+
+  /// No description provided for @batchEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch Edit'**
+  String get batchEdit;
+
+  /// No description provided for @localMetadataBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Local Metadata Backup'**
+  String get localMetadataBackup;
+
+  /// No description provided for @localMetadataBackupDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Export smart crate rules & playlist files to .M3U or JSON'**
+  String get localMetadataBackupDesc;
 }
 
 class _AppLocalizationsDelegate

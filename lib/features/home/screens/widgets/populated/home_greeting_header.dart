@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/widgets/marquee_text.dart';
 
 class HomeGreetingHeader extends StatelessWidget {
   final int tracksCount;
@@ -17,6 +18,17 @@ class HomeGreetingHeader extends StatelessWidget {
     this.onShufflePressed,
     this.onRescanPressed,
   });
+
+  String _getGreetingMessage(BuildContext context) {
+    final hour = DateTime.now().hour;
+    if (hour >= 5 && hour < 12) {
+      return context.l10n.goodMorning;
+    } else if (hour >= 12 && hour < 17) {
+      return context.l10n.goodAfternoon;
+    } else {
+      return context.l10n.goodEvening;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,13 +46,17 @@ class HomeGreetingHeader extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
-                child: Text(
-                  context.l10n.goodEvening,
-                  style: TextStyle(
-                    color: appColors.textPrimary,
-                    fontSize: 28.sp,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: -0.5,
+                child: SizedBox(
+                  height: 38.h,
+                  child: MarqueeText(
+                    text: _getGreetingMessage(context),
+                    isPlaying: true,
+                    style: TextStyle(
+                      color: appColors.textPrimary,
+                      fontSize: 28.sp,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -0.5,
+                    ),
                   ),
                 ),
               ),

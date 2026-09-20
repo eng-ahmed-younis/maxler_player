@@ -1,0 +1,131 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:injectable/injectable.dart';
+import 'package:maxler_player/features/playlists/bloc/playlists_event.dart';
+import 'package:maxler_player/features/playlists/bloc/playlists_state.dart';
+
+@injectable
+class PlaylistsBloc extends Bloc<PlaylistsEvent, PlaylistsState> {
+  PlaylistsBloc() : super(const PlaylistsState()) {
+    on<LoadPlaylistsEvent>(_onLoadPlaylists);
+    on<FilterPlaylistsEvent>(_onFilterPlaylists);
+    on<TogglePlaylistsViewModeEvent>(_onToggleViewMode);
+    on<SelectPlaylistsSortOrderEvent>(_onSelectSortOrder);
+    on<CreatePlaylistEvent>(_onCreatePlaylist);
+    on<PlayPlaylistEvent>(_onPlayPlaylist);
+    on<BatchEditPlaylistsEvent>(_onBatchEdit);
+    on<BackupPlaylistsMetadataEvent>(_onBackupMetadata);
+  }
+
+  static const List<CustomPlaylistItemData> _defaultPlaylists = [
+    CustomPlaylistItemData(
+      title: 'Late Night Chill',
+      tracksInfo: '48 tracks · 3h 12m · Ambient & Lo-Fi',
+      badgeText: 'Downloaded Master',
+      badgeIcon: Icons.check_circle_rounded,
+      formatTag: 'FLAC',
+      thumbnailIcon: Icons.nights_stay_rounded,
+      thumbnailGradient: [Color(0xFF2C2417), Color(0xFF14120D)],
+    ),
+    CustomPlaylistItemData(
+      title: 'Roadtrip Heavy Bass',
+      tracksInfo: '62 tracks · 4h 05m · Electronic & Wave',
+      badgeText: 'Acoustic EQ Tuned',
+      badgeIcon: Icons.bar_chart_rounded,
+      formatTag: '24-BIT',
+      thumbnailIcon: Icons.directions_car_rounded,
+      thumbnailGradient: [Color(0xFF211E18), Color(0xFF0F0E0B)],
+    ),
+    CustomPlaylistItemData(
+      title: 'Acoustic & Classical Sessions',
+      tracksInfo: '34 tracks · 2h 45m · Symphony & Solo',
+      badgeText: 'Updated 2 days ago',
+      badgeIcon: Icons.schedule_rounded,
+      formatTag: 'DSD',
+      thumbnailIcon: Icons.piano_rounded,
+      thumbnailGradient: [Color(0xFF2E2214), Color(0xFF13100B)],
+    ),
+    CustomPlaylistItemData(
+      title: 'Offline Video Mixtape',
+      tracksInfo: '18 videos · 52.4 GB · Dolby Vision',
+      badgeText: 'Maxler Cinema Stream',
+      badgeIcon: Icons.movie_filter_rounded,
+      formatTag: '4K HDR',
+      thumbnailIcon: Icons.movie_creation_rounded,
+      thumbnailGradient: [Color(0xFF1A1F2B), Color(0xFF0B0E14)],
+    ),
+  ];
+
+  Future<void> _onLoadPlaylists(
+    LoadPlaylistsEvent event,
+    Emitter<PlaylistsState> emit,
+  ) async {
+    emit(state.copyWith(status: PlaylistsStatus.loading));
+    await Future.delayed(const Duration(milliseconds: 30));
+    emit(state.copyWith(
+      status: PlaylistsStatus.success,
+      customPlaylists: _defaultPlaylists,
+    ));
+  }
+
+  void _onFilterPlaylists(
+    FilterPlaylistsEvent event,
+    Emitter<PlaylistsState> emit,
+  ) {
+    emit(state.copyWith(selectedFilterIndex: event.filterIndex));
+  }
+
+  void _onToggleViewMode(
+    TogglePlaylistsViewModeEvent event,
+    Emitter<PlaylistsState> emit,
+  ) {
+    emit(state.copyWith(isGridView: !state.isGridView));
+  }
+
+  void _onSelectSortOrder(
+    SelectPlaylistsSortOrderEvent event,
+    Emitter<PlaylistsState> emit,
+  ) {
+    emit(state.copyWith(currentSortType: event.sortType));
+  }
+
+  void _onCreatePlaylist(
+    CreatePlaylistEvent event,
+    Emitter<PlaylistsState> emit,
+  ) {
+    final newPlaylist = CustomPlaylistItemData(
+      title: event.name.isNotEmpty ? event.name : 'New Custom Playlist',
+      tracksInfo: '0 tracks · 0m · Custom Set',
+      badgeText: 'Created Recently',
+      badgeIcon: Icons.playlist_add_check_rounded,
+      formatTag: 'LOCAL',
+      thumbnailIcon: Icons.queue_music_rounded,
+      thumbnailGradient: const [Color(0xFF262015), Color(0xFF12100A)],
+    );
+    final updatedList = List<CustomPlaylistItemData>.from(state.customPlaylists)
+      ..insert(0, newPlaylist);
+
+    emit(state.copyWith(customPlaylists: updatedList));
+  }
+
+  void _onPlayPlaylist(
+    PlayPlaylistEvent event,
+    Emitter<PlaylistsState> emit,
+  ) {
+    // Play playlist action
+  }
+
+  void _onBatchEdit(
+    BatchEditPlaylistsEvent event,
+    Emitter<PlaylistsState> emit,
+  ) {
+    // Batch edit action
+  }
+
+  void _onBackupMetadata(
+    BackupPlaylistsMetadataEvent event,
+    Emitter<PlaylistsState> emit,
+  ) {
+    // Backup metadata action
+  }
+}

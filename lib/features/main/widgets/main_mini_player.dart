@@ -1,10 +1,10 @@
-import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/widgets/marquee_text.dart';
 
 class MainMiniPlayer extends StatelessWidget {
   final bool hasActiveTrack;
@@ -56,9 +56,22 @@ class MainMiniPlayer extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(16.r),
-          child: hasActiveTrack
-              ? _buildActiveTrackContent(context, appColors)
-              : _buildReadyStateContent(context, appColors),
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 200),
+            transitionBuilder: (child, animation) => FadeTransition(
+              opacity: animation,
+              child: child,
+            ),
+            child: hasActiveTrack
+                ? KeyedSubtree(
+                    key: const ValueKey('active_track_content'),
+                    child: _buildActiveTrackContent(context, appColors),
+                  )
+                : KeyedSubtree(
+                    key: const ValueKey('ready_state_content'),
+                    child: _buildReadyStateContent(context, appColors),
+                  ),
+          ),
         ),
       ),
     );
@@ -489,94 +502,6 @@ class _AnimatedEqualizerBarsState extends State<AnimatedEqualizerBars>
       decoration: BoxDecoration(
         color: widget.isPlaying ? widget.color : widget.color.withValues(alpha: 0.4),
         borderRadius: BorderRadius.circular(2.r),
-      ),
-    );
-  }
-}
-
-/// Smooth Marquee Scrolling Widget for Playing Audio Title
-class MarqueeText extends StatefulWidget {
-  final String text;
-  final TextStyle style;
-  final bool isPlaying;
-
-  const MarqueeText({
-    super.key,
-    required this.text,
-    required this.style,
-    this.isPlaying = false,
-  });
-
-  @override
-  State<MarqueeText> createState() => _MarqueeTextState();
-}
-
-class _MarqueeTextState extends State<MarqueeText>
-    with SingleTickerProviderStateMixin {
-  late ScrollController _scrollController;
-  Timer? _timer;
-
-  @override
-  void initState() {
-    super.initState();
-    _scrollController = ScrollController();
-    if (widget.isPlaying) {
-      _startScrolling();
-    }
-  }
-
-  @override
-  void didUpdateWidget(MarqueeText oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.isPlaying != oldWidget.isPlaying) {
-      if (widget.isPlaying) {
-        _startScrolling();
-      } else {
-        _stopScrolling();
-      }
-    }
-  }
-
-  void _startScrolling() {
-    _timer?.cancel();
-    _timer = Timer.periodic(const Duration(milliseconds: 40), (timer) {
-      if (_scrollController.hasClients) {
-        final maxScroll = _scrollController.position.maxScrollExtent;
-        final currentScroll = _scrollController.offset;
-        if (maxScroll <= 0) return;
-        if (currentScroll >= maxScroll) {
-          _scrollController.jumpTo(0.0);
-        } else {
-          _scrollController.jumpTo(currentScroll + 1.0);
-        }
-      }
-    });
-  }
-
-  void _stopScrolling() {
-    _timer?.cancel();
-    if (_scrollController.hasClients) {
-      _scrollController.jumpTo(0.0);
-    }
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    _scrollController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      controller: _scrollController,
-      scrollDirection: Axis.horizontal,
-      physics: const NeverScrollableScrollPhysics(),
-      child: Text(
-        widget.text,
-        style: widget.style,
-        maxLines: 1,
       ),
     );
   }

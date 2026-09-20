@@ -148,5 +148,77 @@
   "runNoiseTest": "Run 1kHz & Pink Noise Test",
   "playerReady": "Player Ready",
   "selectTrackOrScan": "Select a track or scan storage",
-  "selectTrack": "Select Track"
+  "selectTrack": "Select Track",
+  "searchTracksHint": "Search songs, artists, albums, FLAC, DSD...",
+  "filterAllFiles": "All Files",
+  "filterAudioFlac": "Audio / FLAC",
+  "filterVideos": "Videos",
+  "filterFolders": "Folders",
+
+  "nowPlayingTitle": "NOW PLAYING",
+  "playingFrom": "Playing from {source}",
+  "@playingFrom": {
+    "placeholders": {
+      "source": {"type": "String"}
+    }
+  },
+  "losslessBadge": "LOSSLESS",
+  "eqPreset": "EQ Bass+",
+  "sleepTimer": "{minutes} min",
+  "@sleepTimer": {
+    "placeholders": {
+      "minutes": {"type": "String"}
+    }
+  },
+  "lyrics": "Lyrics",
+  "swipeUpForNext": "Swipe up for Up Next ({count})",
+  "@swipeUpForNext": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+
+  "allCollections": "All Collections",
+  "pureAudio": "Pure Audio",
+  "cinemaAndVideo": "Cinema & Video",
+  "dateModified": "Date Modified",
+  "newPlaylist": "New Playlist",
+  "smartCrates": "SMART CRATES",
+  "onDeviceUpper": "100% ON-DEVICE",
+  "favoritesCountSpec": "{count} tracks • Lossless Vault",
+  "@favoritesCountSpec": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "recentlyAdded": "Recently Added",
+  "recentlyAddedCountSpec": "{count} tracks • Last 30 Days",
+  "@recentlyAddedCountSpec": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "mostPlayed": "Most Played",
+  "mostPlayedCountSpec": "{count} tracks • Heavy Rotation",
+  "@mostPlayedCountSpec": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "hiResLossless": "Hi-Res Lossless",
+  "hiResLosslessCountSpec": "{count} tracks • 24-bit / 96kHz+",
+  "@hiResLosslessCountSpec": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "customPlaylistsHeader": "CUSTOM PLAYLISTS ({count})",
+  "@customPlaylistsHeader": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "batchEdit": "Batch Edit",
+  "localMetadataBackup": "Local Metadata Backup",
+  "localMetadataBackupDesc": "Export smart crate rules & playlist files to .M3U or JSON"
 }

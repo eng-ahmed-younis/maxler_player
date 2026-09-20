@@ -8,14 +8,27 @@ import 'package:maxler_player/core/utils/extention/theme_context_extension.dart'
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/videos/video_player_screen.dart';
 
-class VideosScreen extends StatelessWidget {
+class VideosScreen extends StatefulWidget {
   const VideosScreen({super.key});
 
   @override
+  State<VideosScreen> createState() => _VideosScreenState();
+}
+
+class _VideosScreenState extends State<VideosScreen>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
   Widget build(BuildContext context) {
+    super.build(context);
     final appColors = context.appColors;
 
     return BlocBuilder<HomeBloc, HomeState>(
+      buildWhen: (previous, current) =>
+          previous.videoFiles != current.videoFiles ||
+          previous.videoCount != current.videoCount,
       builder: (context, state) {
         final videos = state.videoFiles;
 
@@ -129,6 +142,33 @@ class VideosScreen extends StatelessWidget {
                       Image.memory(
                         video.thumbnailBytes!,
                         fit: BoxFit.cover,
+                      )
+                    else if (video.thumbnailUrl != null &&
+                        video.thumbnailUrl!.isNotEmpty)
+                      Image.network(
+                        video.thumbnailUrl!,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) => Container(
+                          decoration: const BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Color(0xFF2B251A),
+                                Color(0xFF191712),
+                                Color(0xFF0F0E0C),
+                              ],
+                            ),
+                          ),
+                          child: Center(
+                            child: Icon(
+                              Icons.movie_creation_outlined,
+                              color: appColors.primaryGold
+                                  .withValues(alpha: 0.25),
+                              size: 48.sp,
+                            ),
+                          ),
+                        ),
                       )
                     else
                       Container(

@@ -34,4 +34,13 @@ abstract class AudioPlayerService {
 
   /// Seeks to specified position
   Future<void> seek(Duration position);
+
+  /// Stream of player volume (0.0 to 1.0)
+  Stream<double> get volumeStream;
+
+  /// Current volume level (0.0 to 1.0)
+  double get volume;
+
+  /// Sets audio volume (0.0 to 1.0)
+  Future<void> setVolume(double volume);
 }

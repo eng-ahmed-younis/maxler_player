@@ -22,9 +22,9 @@ final class AppColors {
   static const Color surfaceTint = Color(0xFFe9c349);
 
   // Primary
-  static const Color primary = Color(0xFFf2ca50);
-  static const Color onPrimary = Color(0xFF3c2f00);
-  static const Color primaryContainer = Color(0xFFd4af37);
+  static const Color primary = Color(0xFFC8A238);
+  static const Color onPrimary = Color(0xFF131313);
+  static const Color primaryContainer = Color(0xFFC8A238);
   static const Color onPrimaryContainer = Color(0xFF554300);
   static const Color inversePrimary = Color(0xFF735c00);
 
@@ -67,11 +67,11 @@ final class AppColors {
   static const Color onBackground = Color(0xFFe5e2e1);
   static const Color surfaceVariant = Color(0xFF353534);
 
-  // Brand / Design System Specific Additions
-  static const Color primaryGold = Color(0xFFD4AF37);
-  static const Color primaryGoldLight = Color(0xFFE6C766);
-  static const Color primaryGoldDark = Color(0xFFA8841F);
-  static const Color goldAccent = Color(0xFFF2CB63);
+  // Brand / Design System Specific Additions (Softer, Eye-Friendly Gold Palette)
+  static const Color primaryGold = Color(0xFFC8A238);
+  static const Color primaryGoldLight = Color(0xFFD8B248);
+  static const Color primaryGoldDark = Color(0xFF9E7B21);
+  static const Color goldAccent = Color(0xFFDCAE47);
   static const Color textPrimary = Color(0xFFF5F5F5);
   static const Color textSecondary = Color(0xFFA8A8A8);
   static const Color textDisabled = Color(0xFF666666);

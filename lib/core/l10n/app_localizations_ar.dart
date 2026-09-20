@@ -356,4 +356,112 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get selectTrack => 'تحديد مقطع';
+
+  @override
+  String get searchTracksHint =>
+      'البحث في الأغاني، الفنانين، الألبومات، FLAC...';
+
+  @override
+  String get filterAllFiles => 'جميع الملفات';
+
+  @override
+  String get filterAudioFlac => 'صوتيات / FLAC';
+
+  @override
+  String get filterVideos => 'الفيديوهات';
+
+  @override
+  String get filterFolders => 'المجلدات';
+
+  @override
+  String get nowPlayingTitle => 'جاري التشغيل الآن';
+
+  @override
+  String playingFrom(String source) {
+    return 'يتم التشغيل من $source';
+  }
+
+  @override
+  String get losslessBadge => 'بدون فقدان';
+
+  @override
+  String get eqPreset => 'معادل Bass+';
+
+  @override
+  String sleepTimer(String minutes) {
+    return '$minutes دقيقة';
+  }
+
+  @override
+  String get lyrics => 'الكلمات';
+
+  @override
+  String swipeUpForNext(String count) {
+    return 'اسحب للأعلى لقائمة التالي ($count)';
+  }
+
+  @override
+  String get allCollections => 'جميع المجموعات';
+
+  @override
+  String get pureAudio => 'صوتيات نقية';
+
+  @override
+  String get cinemaAndVideo => 'سينما وفيديو';
+
+  @override
+  String get dateModified => 'تاريخ التعديل';
+
+  @override
+  String get newPlaylist => 'قائمة جديدة';
+
+  @override
+  String get smartCrates => 'الصناديق الذكية';
+
+  @override
+  String get onDeviceUpper => '١٠٠٪ على الجهاز';
+
+  @override
+  String favoritesCountSpec(String count) {
+    return '$count مقطع • خزينة عالية الدقة';
+  }
+
+  @override
+  String get recentlyAdded => 'المضافة مؤخراً';
+
+  @override
+  String recentlyAddedCountSpec(String count) {
+    return '$count مقطع • آخر ٣٠ يوماً';
+  }
+
+  @override
+  String get mostPlayed => 'الأكثر تشغيلاً';
+
+  @override
+  String mostPlayedCountSpec(String count) {
+    return '$count مقطع • استماع مكثف';
+  }
+
+  @override
+  String get hiResLossless => 'صوتيات فائقة الدقة';
+
+  @override
+  String hiResLosslessCountSpec(String count) {
+    return '$count مقطع • 24-bit / 96kHz+';
+  }
+
+  @override
+  String customPlaylistsHeader(String count) {
+    return 'قوائم مخصصة ($count)';
+  }
+
+  @override
+  String get batchEdit => 'تعديل دفعة واحدة';
+
+  @override
+  String get localMetadataBackup => 'نسخ احتياطي للبيانات';
+
+  @override
+  String get localMetadataBackupDesc =>
+      'تصدير قواعد القوائم الذكية إلى ملفات M3U أو JSON';
 }
