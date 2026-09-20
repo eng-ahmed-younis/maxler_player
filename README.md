@@ -23,37 +23,48 @@
 
 ## 📖 Overview
 
-**Maxler Player** is a premium, high-performance offline media engine designed for users who demand uncompromised privacy, bit-perfect audio, and ultra-smooth video playback. Built with **Flutter**, **Clean Architecture**, and **BLoC State Management**, Maxler Player indexes local files instantly without sending a single byte to the cloud.
+**Maxler Player** is an elite, high-performance offline media engine engineered for purists and power users who demand uncompromised privacy, bit-perfect acoustic fidelity, and ultra-smooth video playback. Built with **Flutter**, **Clean Architecture**, and **BLoC State Management**, Maxler Player indexes device audio and video libraries instantly without uploading or syncing a single byte to the cloud.
 
-With a dark luxury aesthetic highlighted by refined gold accents, Maxler Player delivers a modern, distraction-free media experience optimized for portrait, edge-to-edge screens.
+Featuring a luxury dark surface aesthetic highlighted by refined gold accents (`#E5A93C`), Maxler Player delivers a modern, distraction-free media experience optimized for portrait, edge-to-edge displays.
 
 ---
 
-## ✨ Key Features & Capabilities
+## ✨ Comprehensive Features & Capabilities
 
 ### 🎵 **High-Fidelity Audio Engine (`just_audio` & `audio_session`)**
-- **Bit-Perfect Local Playback:** Native decoding support for lossless and compressed formats including **FLAC**, **WAV**, **MP3**, and **AAC**.
-- **Full Player Screen & Queue:** Dedicated full-screen player ([`NowPlayingScreen`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/player/now_playing_screen.dart)) featuring vinyl art display, real-time progress bar, volume slider, next/previous track controls, and swipeable queue.
-- **DSP & EQ Sheets:** Built-in modal bottom sheets for **10-Band Graphic EQ**, **Sleep Timer**, **Track Options**, and **Lyrics**.
-- **Marquee Ticker Text:** Auto-scrolling title in [`MainMiniPlayer`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/main/widgets/main_mini_player.dart) during active playback.
-- **Advanced Audio Sorting:** Custom sorting by **Date Added**, **Title (A-Z)**, **Artist**, **Album**, **Duration**, and **File Size** in **Ascending** or **Descending** order via [`AudioSortBottomSheet`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/home/screens/widgets/audio_sort_bottom_sheet.dart).
-- **Acoustic Frequency Test Generator:** Built-in 1kHz sine wave generator for testing DAC hardware and audio outputs.
+- **Bit-Perfect Local Playback:** Native decoding and playback for uncompressed and compressed formats including **FLAC**, **WAV**, **MP3**, **AAC**, **M4A**, **OGG**, **DSD**, and **APE**.
+- **Full Player Screen ([`NowPlayingScreen`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/player/now_playing_screen.dart)):** Immersive full-screen playback interface with vinyl art card display, audio spec badge (`24-bit / 96kHz`), interactive seek bar, volume slider, next/previous track controls, and swipeable queue.
+- **Interactive DSP & Control Bottom Sheets:**
+  - 🎛️ **10-Band Graphic EQ Sheet ([`now_playing_eq_sheet.dart`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/player/widgets/now_playing_eq_sheet.dart)):** Customizable frequency response & preset curves (Flat, Bass+, Vocal, Treble, Acoustic).
+  - 🌙 **Sleep Timer Sheet ([`now_playing_timer_sheet.dart`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/player/widgets/now_playing_timer_sheet.dart)):** Timed playback auto-stop (15m, 30m, 45m, 60m).
+  - 🎶 **Up Next Queue Sheet ([`now_playing_queue_sheet.dart`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/player/widgets/now_playing_queue_sheet.dart)):** Interactive track reordering and queue management.
+  - 📝 **Lyrics Sheet ([`now_playing_lyrics_sheet.dart`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/player/widgets/now_playing_lyrics_sheet.dart)):** Synchronized local lyrics view.
+  - ⚙️ **Track Options Sheet ([`now_playing_options_sheet.dart`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/player/widgets/now_playing_options_sheet.dart)):** File metadata inspection, path details, and quick sharing.
+- **Marquee Ticker Text:** Auto-scrolling track title in [`MainMiniPlayer`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/main/widgets/main_mini_player.dart) during active playback.
+- **Advanced Audio Sorting ([`AudioSortBottomSheet`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/home/screens/widgets/audio_sort_bottom_sheet.dart)):**
+  - **Sort Criteria:** Date Added, Title (A-Z), Artist, Album, Duration, File Size.
+  - **Sort Order:** Ascending vs Descending toggle.
+- **Acoustic Frequency Test Generator:** Integrated 1kHz sine wave and pink noise generator for inspecting DAC hardware and speaker frequency response.
 
 ### 🎬 **Ultra-Smooth Video Engine (`video_player`)**
-- **Zero-Lag Hardware Decoding:** Handles high-framerate local video files smoothly with optimized frame synchronization.
-- **Fullscreen Video Player:** Dedicated video player screen ([`VideoPlayerScreen`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/videos/video_player_screen.dart)) with touch controls, progress bar scrubber, and play/pause toggles.
+- **Zero-Lag Hardware Decoding:** Smooth playback for 4K HDR, 1080p, MKV, MP4, AVI, MOV, WEBM, and 3GP video files.
+- **Fullscreen Video Player ([`VideoPlayerScreen`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/videos/video_player_screen.dart)):** Fullscreen landscape/portrait video viewer with touch overlay controls, progress scrubber, and resolution badges.
 
-### ⚡ **Instant Pre-Warming & Performance Optimizations**
-- **Background Media Pre-Loading:** Media scanning is pre-warmed during `SplashScreen` launch, caching track and video metadata in memory for **instant 0ms loading**.
-- **Background Isolate Offloading (`compute`):** Heavy array sorting and metadata parsing execute off the UI thread in background Isolates, preserving smooth 60/120 FPS animations.
+### 📚 **Smart Crates & Playlists Hub ([`PlaylistsScreen`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/playlists/playlists_screen.dart))**
+- **Smart Crates:** Automated smart categories for **Favorites** (Lossless Vault), **Recently Added**, **Most Played** (Heavy Rotation), and **Hi-Res Lossless** (24-bit / 96kHz+).
+- **Custom Playlists:** Create custom playlists, import/export **M3U / M3U8** files, perform batch edits, and back up playlist metadata locally in JSON format.
 
-### 🔒 **100% Offline & Privacy-Guaranteed**
-- **Zero Cloud Uploads:** No remote data sync, background daemons, or remote file transfers.
-- **No Telemetry or Tracking:** 100% free of analytics SDKs, user tracking, or listening behavior surveillance.
-- **Granular Permissions Flow:** Users retain full control over media access with optional offline demo exploration mode.
+### ⚡ **Instant Pre-Warming & Isolate Optimizations**
+- **Background Media Pre-Loading:** Pre-fetches media during `SplashScreen` animation, caching metadata in memory for **instant 0ms loading**.
+- **Background Isolate Offloading (`compute`):** Offloads heavy array sorting (`_sortAudioTracksInIsolate`) to background Dart Isolates, preserving smooth 60/120 FPS UI animations.
+
+### 🔒 **100% Offline & Absolute Privacy Guarantee**
+- **Zero Cloud Uploads:** All indexing and playback run strictly on local device storage with no remote servers or syncing.
+- **No Telemetry or Tracking:** Completely free of analytics SDKs, advertising IDs, or listening behavior monitoring.
+- **Granular Permissions Flow:** Clear storage permission explanations with optional offline demo exploration mode.
 
 ### 🎨 **Luxury Dark UI & Adaptive System Design**
-- **Material 3 Foundation:** Custom theme extension system (`AppThemeColors`) featuring a dark surface theme with rich gold accents (`#E5A93C`).
+- **Material 3 Foundation:** Custom theme extension system (`AppThemeColors`) featuring a deep dark surface theme with rich gold accents (`#E5A93C`).
 - **Screen Adaptation:** Fully responsive layout scaled with `flutter_screenutil` (412x892 base design canvas).
 - **Edge-to-Edge Experience:** Native system bar styling (`SystemUiOverlayStyle`) matching system status and navigation bars.
 
@@ -67,11 +78,11 @@ With a dark luxury aesthetic highlighted by refined gold accents, Maxler Player 
 
 Maxler Player follows **Clean Architecture** principles separating Presentation, Domain Use Cases, Data Sources, and Infrastructure services.
 
-### 🔀 User Onboarding & Permission Workflow
+### 🔀 User Onboarding & Navigation Workflow
 
 ```mermaid
 flowchart TD
-    A[🚀 Splash Screen] -->|Initialization & Media Pre-Load| B{Has Completed Onboarding?}
+    A[🚀 Splash Screen] -->|Initialization & Pre-Load| B{Has Completed Onboarding?}
     B -->|No| C[📱 Onboarding Flow]
     B -->|Yes| D{Has Media Permission?}
     C -->|Page 1: Audio| C1[Music Always With You]
@@ -79,8 +90,13 @@ flowchart TD
     C -->|Page 3: Privacy| C3[100% Private & Offline]
     C3 -->|Complete / Skip| D
     D -->|No| E[🔒 Permission Screen]
-    D -->|Yes| F[🏠 Main Shell & Tabs]
+    D -->|Yes| F[🏠 Main Shell Router]
     E -->|Grant Access / Skip| F
+    F --> G1[Home Tab]
+    F --> G2[Music Tab]
+    F --> G3[Videos Tab]
+    F --> G4[Playlists Tab]
+    F --> G5[Settings Tab]
 ```
 
 ### 🏗️ Clean Layer Architecture (`features/home/`)
