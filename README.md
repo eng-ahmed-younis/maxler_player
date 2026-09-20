@@ -23,13 +23,13 @@
 
 ## 📖 Overview
 
-**Maxler Player** is an elite, high-performance offline media engine engineered for purists and power users who demand uncompromised privacy, bit-perfect acoustic fidelity, and ultra-smooth video playback. Built with **Flutter**, **Clean Architecture**, and **BLoC State Management**, Maxler Player indexes device audio and video libraries instantly without uploading or syncing a single byte to the cloud.
+**Maxler Player** is a premium, high-performance offline media engine engineered for audio purists and video enthusiasts who demand uncompromised privacy, bit-perfect acoustic fidelity, and ultra-smooth video playback. Built with **Flutter**, **Clean Architecture**, and **BLoC State Management**, Maxler Player indexes local files instantly without uploading or syncing a single byte to the cloud.
 
-Featuring a luxury dark surface aesthetic highlighted by refined gold accents (`#E5A93C`), Maxler Player delivers a modern, distraction-free media experience optimized for portrait, edge-to-edge displays.
+Featuring a dark luxury surface aesthetic highlighted by refined gold accents (`#E5A93C`), Maxler Player delivers a modern, distraction-free media experience optimized for portrait, edge-to-edge displays.
 
 ---
 
-## ✨ Comprehensive Features & Capabilities
+## ✨ Key Features & Capabilities
 
 ### 🎵 **High-Fidelity Audio Engine (`just_audio` & `audio_session`)**
 - **Bit-Perfect Local Playback:** Native decoding and playback for uncompressed and compressed formats including **FLAC**, **WAV**, **MP3**, **AAC**, **M4A**, **OGG**, **DSD**, and **APE**.
@@ -63,108 +63,159 @@ Featuring a luxury dark surface aesthetic highlighted by refined gold accents (`
 - **No Telemetry or Tracking:** Completely free of analytics SDKs, advertising IDs, or listening behavior monitoring.
 - **Granular Permissions Flow:** Clear storage permission explanations with optional offline demo exploration mode.
 
-### 🎨 **Luxury Dark UI & Adaptive System Design**
-- **Material 3 Foundation:** Custom theme extension system (`AppThemeColors`) featuring a deep dark surface theme with rich gold accents (`#E5A93C`).
-- **Screen Adaptation:** Fully responsive layout scaled with `flutter_screenutil` (412x892 base design canvas).
-- **Edge-to-Edge Experience:** Native system bar styling (`SystemUiOverlayStyle`) matching system status and navigation bars.
+---
 
-### 🌍 **Native Multi-Language (i18n) & RTL**
-- **English & Arabic Support:** Built-in localization (`app_en.arb`, `app_ar.arb`) with automatic RTL/LTR layout transitions.
-- **Dynamic Language Switching:** Instant language updates managed via `AppCubit` without requiring app restarts.
+## 🏛️ Comprehensive Architecture & Design Patterns
+
+Maxler Player enforces strict **Clean Architecture** boundaries paired with **BLoC (Business Logic Component)** and **GetIt / Injectable Dependency Injection**.
+
+### 1. **Architectural Layers Breakdown**
+
+```
+ ┌────────────────────────────────────────────────────────────────────────┐
+ │                        PRESENTATION LAYER                              │
+ │  • UI Widgets / Screens (MainScreen, HomeScreen, MusicScreen, etc.)   │
+ │  • BLoCs & Cubits (HomeBloc, AppCubit, SplashBloc, PermissionBloc)     │
+ └───────────────────────────────────┬────────────────────────────────────┘
+                                     │ (Dispatches Events / Listens to States)
+                                     ▼
+ ┌────────────────────────────────────────────────────────────────────────┐
+ │                          DOMAIN LAYER                                  │
+ │  • Use Cases (GetAudioTracksUseCase, SearchMediaUseCase, etc.)        │
+ │  • Domain Repositories (HomeRepository Interfaces)                      │
+ │  • Domain Entities (LocalAudioTrack, LocalVideoFile)                   │
+ └───────────────────────────────────┬────────────────────────────────────┘
+                                     │ (Executes Data Contracts)
+                                     ▼
+ ┌────────────────────────────────────────────────────────────────────────┐
+ │                           DATA LAYER                                   │
+ │  • Repository Implementations (HomeRepositoryImpl)                      │
+ │  • Data Sources (HomeLocalDataSource, HomeLocalDataSourceImpl)         │
+ └───────────────────────────────────┬────────────────────────────────────┘
+                                     │ (Queries Low-Level Hardware/Storage)
+                                     ▼
+ ┌────────────────────────────────────────────────────────────────────────┐
+ │                       INFRASTRUCTURE & SERVICES                        │
+ │  • LocalMediaService (OnAudioQuery, PhotoManager, Directory Scans)     │
+ │  • AudioPlayerService (just_audio, audio_session)                      │
+ │  • LocalStorageService (SharedPreferencesAsync)                        │
+ └────────────────────────────────────────────────────────────────────────┘
+```
 
 ---
 
-## 📐 Application Architecture & Flow
+### 2. **Complete Data Flow Sequence Diagram**
 
-Maxler Player follows **Clean Architecture** principles separating Presentation, Domain Use Cases, Data Sources, and Infrastructure services.
+```mermaid
+sequenceDiagram
+    autonumber
+    participant UI as 📱 UI (MainScreen/HomeScreen)
+    participant Bloc as ⚙️ HomeBloc
+    participant UseCase as 🎯 GetAudioTracksUseCase
+    participant Repo as 📦 HomeRepositoryImpl
+    participant DS as 💾 HomeLocalDataSourceImpl
+    participant MediaService as 🎧 LocalMediaService
+    participant Native as 🤖 Android/iOS Native (OnAudioQuery)
 
-### 🔀 User Onboarding & Navigation Workflow
+    UI->>Bloc: Add(LoadHomeMediaEvent)
+    Bloc->>UI: Emit(HomeStatus.loading)
+    Bloc->>UseCase: execute()
+    UseCase->>Repo: getAudioTracks()
+    Repo->>DS: getAudioTracks()
+    DS->>MediaService: getAudioTracks()
+    
+    alt In-Memory Cache Exists
+        MediaService-->>DS: Return Cached Tracks (0ms)
+    else First-time Scan
+        MediaService->>Native: querySongs(sortType, orderType)
+        Native-->>MediaService: Return SongModel List
+        MediaService->>MediaService: Offload Sorting to Isolate (compute)
+        MediaService-->>DS: Return LocalAudioTrack List
+    end
+
+    DS-->>Repo: List<LocalAudioTrack>
+    Repo-->>UseCase: List<LocalAudioTrack>
+    UseCase-->>Bloc: List<LocalAudioTrack>
+    Bloc->>UI: Emit(HomeStatus.success with Real Media Data)
+    UI->>UI: Render 60 FPS Reactive View
+```
+
+---
+
+### 3. **Navigation & Router Hierarchy**
+
+Maxler Player uses `GoRouter` with a single top-level `ShellRoute` providing shared state across all bottom navigation tabs and player routes:
 
 ```mermaid
 flowchart TD
-    A[🚀 Splash Screen] -->|Initialization & Pre-Load| B{Has Completed Onboarding?}
-    B -->|No| C[📱 Onboarding Flow]
-    B -->|Yes| D{Has Media Permission?}
-    C -->|Page 1: Audio| C1[Music Always With You]
-    C -->|Page 2: Video| C2[Instant Local Video]
-    C -->|Page 3: Privacy| C3[100% Private & Offline]
-    C3 -->|Complete / Skip| D
-    D -->|No| E[🔒 Permission Screen]
-    D -->|Yes| F[🏠 Main Shell Router]
-    E -->|Grant Access / Skip| F
-    F --> G1[Home Tab]
-    F --> G2[Music Tab]
-    F --> G3[Videos Tab]
-    F --> G4[Playlists Tab]
-    F --> G5[Settings Tab]
-```
+    Splash[🚀 /splash - SplashScreen] --> Check{Onboarded & Granted?}
+    Check -->|No| Onboard[📱 /onboarding - OnboardingScreen]
+    Onboard --> Perm[🔒 /permissions - PermissionScreen]
+    Check -->|Yes| Shell[🛡️ ShellRoute - HomeBloc Provided]
+    Perm --> Shell
+    
+    Shell --> Main[🏠 /home - MainScreen Shell]
+    Shell --> Player[🎵 /player - NowPlayingScreen]
 
-### 🏗️ Clean Layer Architecture (`features/home/`)
-
-```mermaid
-graph TD
-    subgraph Presentation Layer
-        UI[MainScreen / HomeScreen / MusicScreen / VideosScreen / NowPlayingScreen]
-        BLOC[HomeBloc States & Events]
+    subgraph MainScreen Tabs
+        Main --> Tab0[Tab 0: HomeScreen Dashboard]
+        Main --> Tab1[Tab 1: MusicScreen Library]
+        Main --> Tab2[Tab 2: VideosScreen Deck]
+        Main --> Tab3[Tab 3: PlaylistsScreen Crate]
+        Main --> Tab4[Tab 4: SettingsScreen DSP]
     end
-
-    subgraph Domain Use Cases
-        UC1[GetAudioTracksUseCase]
-        UC2[GetVideoFilesUseCase]
-        UC3[SearchMediaUseCase]
-        UC4[GetRecentMediaUseCase]
-        UC5[GetMediaCountsUseCase]
-    end
-
-    subgraph Data & Service Layer
-        REPO[HomeRepositoryImpl]
-        DS[HomeLocalDataSource]
-        MEDIA[LocalMediaService / OnAudioQuery / PhotoManager]
-        AUDIO[AudioPlayerService / just_audio]
-    end
-
-    UI -->|Dispatches Events| BLOC
-    BLOC -->|Executes| UC1
-    BLOC -->|Executes| UC2
-    BLOC -->|Executes| UC3
-    BLOC -->|Executes| UC4
-    BLOC -->|Executes| UC5
-    UC1 & UC2 & UC3 & UC4 & UC5 --> REPO
-    REPO --> DS
-    DS --> MEDIA
-    BLOC --> AUDIO
 ```
 
 ---
 
-## 📂 Project Structure
+## 📂 Detailed Folder & File Structure
 
 ```
 maxler_player/
-├── assets/                     # App icons, onboarding illustrations, permission banners
+├── android/                    # Native Android Gradle configuration (AGP 8.11+, compileSdk 36)
+├── ios/                        # Native iOS CocoaPods & SPM project setup
+├── assets/                     # App icons, onboarding artwork, permission banners
 │   └── images/
 ├── lib/
-│   ├── app/                    # Root Application Widget & Global Cubits
-│   │   ├── cubit/              # AppCubit (Theme, Language, App State)
+│   ├── app/                    # Root Application Setup
+│   │   ├── cubit/              # AppCubit & AppState (Theme, Language, App Config)
 │   │   └── maxler_app.dart     # MaterialApp.router configuration
-│   ├── core/                   # Core infrastructure, theme, l10n, and services
+│   ├── core/                   # Core Infrastructure & Cross-Cutting Concerns
 │   │   ├── constants/          # Asset paths, Storage keys, and Sort Enums
-│   │   ├── l10n/               # ARB files (app_en.arb, app_ar.arb) & generated code
-│   │   ├── service/            # DI, Router, Storage, Permissions, AudioPlayer Service
+│   │   │   └── sort/           # AudioSortType, AudioSortOrder, VideoSortType, VideoSortOrder
+│   │   ├── l10n/               # Localization ARB files (app_en.arb, app_ar.arb) & generated code
+│   │   ├── service/            # Core Services & Service Locator
+│   │   │   ├── audio/          # AudioPlayerService & AudioPlayerServiceImpl (just_audio)
+│   │   │   ├── di/             # GetIt / Injectable Locator & RegisterModule
+│   │   │   ├── media/          # LocalMediaService, LocalAudioTrack, LocalVideoFile models
+│   │   │   ├── navigation/     # AppRouter (GoRouter) & AppRoutes
+│   │   │   ├── permission/     # PermissionManager & PermissionManagerImpl
+│   │   │   └── storage/        # StorageService & LocalStorageService
 │   │   ├── theme/              # Material 3 Theme, AppColors, and SystemBar styles
-│   │   └── utils/              # Extensions, side-effect handles, default values
-│   ├── features/               # Feature-based modular structure
-│   │   ├── home/               # Clean Architecture (Data, Domain, Screens/Bloc/Widgets)
-│   │   ├── main/               # App Shell Container (MainScreen, TopBar, NavBar, MiniPlayer)
+│   │   └── utils/              # DefaultValues, Extensions, AppSideEffect handles
+│   ├── features/               # Clean Architecture Feature Modules
+│   │   ├── home/               # Home Feature Module
+│   │   │   ├── data/           # Data Layer (HomeLocalDataSource, HomeRepositoryImpl)
+│   │   │   ├── domain/         # Domain Layer (HomeRepository, UseCases)
+│   │   │   │   ├── repository/ # HomeRepository Interface
+│   │   │   │   └── usecase/    # GetAudioTracks, GetVideoFiles, SearchMedia, GetRecentMedia, GetMediaCounts
+│   │   │   └── screens/        # Presentation Layer
+│   │   │       ├── bloc/       # HomeBloc, HomeEvent, HomeState
+│   │   │       ├── widgets/    # First-Run Sections & Populated Dashboard Sections
+│   │   │       └── home_screen.dart
+│   │   ├── main/               # Root Container Shell
+│   │   │   ├── widgets/        # MainTopBar, MainBottomNavBar, MainMiniPlayer, MarqueeText
+│   │   │   └── main_screen.dart
 │   │   ├── music/              # Music Library Tab Screen
-│   │   ├── videos/             # Videos Deck & Fullscreen Video Player Screen
-│   │   ├── player/             # Now Playing Fullscreen Screen & Modal Bottom Sheets
+│   │   ├── videos/             # Video Deck Screen & VideoPlayerScreen
+│   │   ├── player/             # NowPlayingScreen Full Player & 5 Control Bottom Sheets
+│   │   │   └── widgets/        # EQ Sheet, Queue Sheet, Options Sheet, Timer Sheet, Lyrics Sheet
 │   │   ├── playlists/          # Playlists, Smart Crates & M3U Import Screen
 │   │   ├── settings/           # Audio DSP, EQ, Language & Theme Settings
-│   │   ├── on_board/           # 3-Step Onboarding experience
-│   │   ├── permissions/        # Storage Permission request flow
-│   │   └── splash/             # Splash screen with pre-loading & routing checks
-│   └── main.dart               # Main entrypoint & SystemChrome configuration
+│   │   ├── on_board/           # 3-Step Onboarding Experience
+│   │   ├── permissions/        # Storage Permission Flow
+│   │   └── splash/             # Splash Screen with Background Pre-Loading
+│   └── main.dart               # Main entrypoint & SystemChrome setup
 ├── pubspec.yaml                # Project manifest & dependency declarations
 └── l10n.yaml                   # Localization generator configuration
 ```
