@@ -1,0 +1,240 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/theme/app_theme_colors.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
+import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+
+class HomeGreetingHeader extends StatelessWidget {
+  final int tracksCount;
+  final int videosCount;
+  final VoidCallback? onShufflePressed;
+  final VoidCallback? onRescanPressed;
+
+  const HomeGreetingHeader({
+    super.key,
+    this.tracksCount = 2418,
+    this.videosCount = 142,
+    this.onShufflePressed,
+    this.onRescanPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final appColors = context.appColors;
+
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _buildOnDeviceBadge(appColors, context),
+          SizedBox(height: 8.h),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Text(
+                  context.l10n.goodEvening,
+                  style: TextStyle(
+                    color: appColors.textPrimary,
+                    fontSize: 28.sp,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -0.5,
+                  ),
+                ),
+              ),
+              _buildStatsPill(appColors, context),
+            ],
+          ),
+          SizedBox(height: 20.h),
+          Row(
+            children: [
+              Expanded(
+                child: _buildPrimaryActionButton(
+                  appColors: appColors,
+                  icon: Icons.shuffle_rounded,
+                  label: context.l10n.shuffleMusic,
+                  onTap: onShufflePressed,
+                ),
+              ),
+              SizedBox(width: 12.w),
+              Expanded(
+                child: _buildSecondaryActionButton(
+                  appColors: appColors,
+                  icon: Icons.sync_rounded,
+                  label: context.l10n.rescanStorage,
+                  onTap: onRescanPressed,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildOnDeviceBadge(AppThemeColors appColors, BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(
+          Icons.verified_rounded,
+          color: appColors.primaryGold,
+          size: 16.sp,
+        ),
+        SizedBox(width: 6.w),
+        Text(
+          context.l10n.onDeviceBadge,
+          style: TextStyle(
+            color: appColors.primaryGold,
+            fontSize: 12.sp,
+            fontWeight: FontWeight.w800,
+            letterSpacing: 1.1,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildStatsPill(AppThemeColors appColors, BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
+      decoration: BoxDecoration(
+        color: appColors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(50.r),
+        border: Border.all(
+          color: appColors.outline.withValues(alpha: 0.2),
+          width: 1,
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 8.r,
+            height: 8.r,
+            decoration: BoxDecoration(
+              color: appColors.primaryGold,
+              shape: BoxShape.circle,
+            ),
+          ),
+          SizedBox(width: 8.w),
+          Text(
+            context.l10n.tracksAndVideosCount(
+              _formatNumber(tracksCount),
+              _formatNumber(videosCount),
+            ),
+            style: TextStyle(
+              color: appColors.textPrimary,
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPrimaryActionButton({
+    required AppThemeColors appColors,
+    required IconData icon,
+    required String label,
+    VoidCallback? onTap,
+  }) {
+    return Container(
+      height: 48.h,
+      decoration: BoxDecoration(
+        color: appColors.primaryGold,
+        borderRadius: BorderRadius.circular(14.r),
+        boxShadow: [
+          BoxShadow(
+            color: appColors.primaryGold.withValues(alpha: 0.2),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(14.r),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(14.r),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                icon,
+                color: Colors.black,
+                size: 20.sp,
+              ),
+              SizedBox(width: 8.w),
+              Text(
+                label,
+                style: TextStyle(
+                  color: Colors.black,
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSecondaryActionButton({
+    required AppThemeColors appColors,
+    required IconData icon,
+    required String label,
+    VoidCallback? onTap,
+  }) {
+    return Container(
+      height: 48.h,
+      decoration: BoxDecoration(
+        color: appColors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(14.r),
+        border: Border.all(
+          color: appColors.outline.withValues(alpha: 0.2),
+          width: 1,
+        ),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(14.r),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(14.r),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                icon,
+                color: appColors.textPrimary,
+                size: 20.sp,
+              ),
+              SizedBox(width: 8.w),
+              Text(
+                label,
+                style: TextStyle(
+                  color: appColors.textPrimary,
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  String _formatNumber(int number) {
+    return number.toString().replaceAllMapped(
+      RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
+      (Match m) => '${m[1]},',
+    );
+  }
+}

@@ -1,0 +1,37 @@
+import 'package:just_audio/just_audio.dart';
+import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
+
+abstract class AudioPlayerService {
+  /// Stream of player state (playing, paused, completed, buffering)
+  Stream<PlayerState> get playerStateStream;
+
+  /// Stream of current playback position
+  Stream<Duration> get positionStream;
+
+  /// Stream of total track duration
+  Stream<Duration?> get durationStream;
+
+  /// Currently playing audio track
+  LocalAudioTrack? get currentTrack;
+
+  /// Whether audio is currently playing
+  bool get isPlaying;
+
+  /// Plays the specified local audio track
+  Future<void> playTrack(LocalAudioTrack track);
+
+  /// Toggles play / pause
+  Future<void> togglePlayPause();
+
+  /// Pauses current audio playback
+  Future<void> pause();
+
+  /// Resumes paused audio playback
+  Future<void> resume();
+
+  /// Stops audio playback
+  Future<void> stop();
+
+  /// Seeks to specified position
+  Future<void> seek(Duration position);
+}

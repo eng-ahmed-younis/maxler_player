@@ -121,4 +121,239 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get continueWithoutPermission => 'المتابعة بدون إذن';
+
+  @override
+  String get maxlerBrandSubtitle => 'ماكسلر للصوتيات والسينما';
+
+  @override
+  String get homeTitle => 'الرئيسية';
+
+  @override
+  String get onDeviceBadge => '١٠٠٪ على الجهاز';
+
+  @override
+  String get goodEvening => 'مساء الخير';
+
+  @override
+  String get goodMorning => 'صباح الخير';
+
+  @override
+  String get goodAfternoon => 'مساء الخير';
+
+  @override
+  String tracksAndVideosCount(String tracks, String videos) {
+    return '$tracks مقطع صوتی · $videos فيديو';
+  }
+
+  @override
+  String get shuffleMusic => 'تشغيل عشوائي';
+
+  @override
+  String get rescanStorage => 'إعادة مسح التخزين';
+
+  @override
+  String get continueWatching => 'متابعة المشاهدة';
+
+  @override
+  String inProgress(String count) {
+    return '$count قيد التقدم';
+  }
+
+  @override
+  String get jumpBackIn => 'العودة للاستماع';
+
+  @override
+  String get seeAll => 'عرض الكل';
+
+  @override
+  String get deviceStorageAndVaults => 'تخزين الجهاز والخزائن';
+
+  @override
+  String get directAccess => 'وصول مباشر';
+
+  @override
+  String get hiResFlacs => 'ملفات FLAC عالية الدقة';
+
+  @override
+  String get moviesAndShows => 'أفلام وعروض';
+
+  @override
+  String get recordings => 'تسجيلات';
+
+  @override
+  String get favorites => 'المفضلة';
+
+  @override
+  String tracksCount(String count) {
+    return '$count مقطع صوتی';
+  }
+
+  @override
+  String filesCount(String count) {
+    return '$count ملفات';
+  }
+
+  @override
+  String filesAndSize(String files, String size) {
+    return '$files ملفات · $size';
+  }
+
+  @override
+  String get heavyRotation => 'الأكثر استماعاً';
+
+  @override
+  String get thisMonth => 'هذا الشهر';
+
+  @override
+  String songsCount(String count) {
+    return '$count أغنية';
+  }
+
+  @override
+  String get navHome => 'الرئيسية';
+
+  @override
+  String get navMusic => 'الموسيقى';
+
+  @override
+  String get navVideos => 'الفيديوهات';
+
+  @override
+  String get navPlaylists => 'قوائم التشغيل';
+
+  @override
+  String get navSettings => 'الإعدادات';
+
+  @override
+  String get offlineSanctuary => 'ملاذ بدون إنترنت';
+
+  @override
+  String get welcomeToMaxler => 'مرحباً بك في ماكسلر';
+
+  @override
+  String get welcomeSubtitle =>
+      'مركز الوسائط المحلي • ١٠٠٪ بدون إنترنت، تشغيل عالي الدقة وخالي من التتبع مصمم لنقاء صوتي تام.';
+
+  @override
+  String get scanDeviceStorage => 'مسح تخزين الجهاز';
+
+  @override
+  String get selectSpecificFolders => 'تحديد مجلدات معينة';
+
+  @override
+  String get scanStorageNote =>
+      'يفحص فقط التخزين المؤقت المحلي، وملفات FLAC/DSD، ومستودعات الفيديو.';
+
+  @override
+  String get vaultLocations => 'مواقع الخزائن';
+
+  @override
+  String mountedCount(String count) {
+    return '$count مثبتة';
+  }
+
+  @override
+  String get internalStorage => 'التخزين الداخلي';
+
+  @override
+  String get internalStorageDesc => '١٢٨ ج.ب • الرئيسي';
+
+  @override
+  String get microSdCard => 'بطاقة MicroSD';
+
+  @override
+  String get microSdCardDesc => '٥١٢ ج.ب • قابلة للإزالة';
+
+  @override
+  String get downloadsFolder => 'مجلد التنزيلات';
+
+  @override
+  String get downloadsFolderDesc => 'المجلد الوارد القياسي';
+
+  @override
+  String get audiobooksPodcasts => 'كتب صوتية / بودكاست';
+
+  @override
+  String get audiobooksPodcastsDesc => 'خزينة الكلمة المنطوقة';
+
+  @override
+  String get mediaCategories => 'فئات الوسائط';
+
+  @override
+  String get readyForIndexing => 'جاهز للفهرسة';
+
+  @override
+  String get musicAudioTracks => 'الموسيقى والمقاطع الصوتية';
+
+  @override
+  String get musicAudioDesc =>
+      'مسح الأغاني والألبومات المحلية والتسجيلات عالية الدقة';
+
+  @override
+  String get indexAudio => '+ فهرسة الصوت';
+
+  @override
+  String get moviesVideoDeck => 'منصة الأفلام والفيديو';
+
+  @override
+  String get moviesVideoDesc =>
+      'تشغيل الأفلام ومقاطع السينما وتسجيلات 4K على الجهاز';
+
+  @override
+  String get browseVideos => '+ تصفح الفيديوهات';
+
+  @override
+  String get playlistsQueue => 'قوائم التشغيل والطابور';
+
+  @override
+  String get playlistsQueueDesc =>
+      'استيراد قوائم التشغيل الحالية أو بدء قائمة جديدة';
+
+  @override
+  String get importM3u => '+ استيراد M3U';
+
+  @override
+  String get voiceNotesSpokenWord => 'الملاحظات الصوتية والكلمة المنطوقة';
+
+  @override
+  String get voiceNotesDesc =>
+      'المحاضرات، البودكاست، الكتب الصوتية والمذكرات الصوتية';
+
+  @override
+  String get exploreAction => 'استكشاف';
+
+  @override
+  String get craftsmanshipPrinciplesTitle => 'مبادئ إتقان ماكسلر';
+
+  @override
+  String get craftsmanshipSubtitle => 'مصمم خصيصاً لعشاق الصوت النقي';
+
+  @override
+  String get principle1 => '١٠٠٪ خاص • بدون حسابات، بدون تتبع، أو مزامنة خوادم';
+
+  @override
+  String get principle2 => 'تنسيقات غير مضغوطة: DSD, DXD, FLAC, ALAC, WAV, APE';
+
+  @override
+  String get principle3 =>
+      'معالجة صوتية دقيقة مع معادل صوتي ١٠ نطاقات ومُنحنيات النغمة';
+
+  @override
+  String get noTracksStoredYet => 'لا توجد مقاطع مخزنة بعد؟';
+
+  @override
+  String get acousticTestDesc =>
+      'قم بإنشاء ملفات اختبار الترددات الصوتية لفحص عتاد الصوت أو مخرج DAC الآن.';
+
+  @override
+  String get runNoiseTest => 'تشغيل اختبار 1kHz والضوضاء الوردية';
+
+  @override
+  String get playerReady => 'المشغل جاهز';
+
+  @override
+  String get selectTrackOrScan => 'اختر مقطعاً أو قم بمسح التخزين';
+
+  @override
+  String get selectTrack => 'تحديد مقطع';
 }

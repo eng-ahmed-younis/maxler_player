@@ -1,0 +1,213 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
+import 'package:maxler_player/core/theme/app_theme_colors.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
+import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+
+class JumpBackInSection extends StatelessWidget {
+  final List<LocalAudioTrack> tracks;
+  final ValueChanged<LocalAudioTrack>? onTrackTap;
+  final VoidCallback? onSeeAllTap;
+
+  const JumpBackInSection({
+    super.key,
+    required this.tracks,
+    this.onTrackTap,
+    this.onSeeAllTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (tracks.isEmpty) return const SizedBox.shrink();
+
+    final appColors = context.appColors;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  Icon(
+                    Icons.history_rounded,
+                    color: appColors.primaryGold,
+                    size: 20.sp,
+                  ),
+                  SizedBox(width: 8.w),
+                  Text(
+                    context.l10n.jumpBackIn,
+                    style: TextStyle(
+                      color: appColors.textPrimary,
+                      fontSize: 18.sp,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+              GestureDetector(
+                onTap: onSeeAllTap,
+                child: Text(
+                  context.l10n.seeAll,
+                  style: TextStyle(
+                    color: appColors.primaryGold,
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        SizedBox(height: 12.h),
+        SizedBox(
+          height: 220.h,
+          child: ListView.separated(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            scrollDirection: Axis.horizontal,
+            itemCount: tracks.length,
+            separatorBuilder: (context, index) => SizedBox(width: 14.w),
+            itemBuilder: (context, index) {
+              final track = tracks[index];
+              return _buildRealAudioCard(context, appColors, track);
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildRealAudioCard(
+    BuildContext context,
+    AppThemeColors appColors,
+    LocalAudioTrack track,
+  ) {
+    return GestureDetector(
+      onTap: () => onTrackTap?.call(track),
+      child: SizedBox(
+        width: 150.w,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 150.w,
+              height: 150.w,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16.r),
+                color: appColors.surfaceContainerLow,
+                border: Border.all(
+                  color: appColors.outline.withValues(alpha: 0.1),
+                  width: 1,
+                ),
+              ),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(16.r),
+                    child: Container(
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            Color(0xFF231F19),
+                            Color(0xFF141311),
+                            Color(0xFF0C0B0A),
+                          ],
+                        ),
+                      ),
+                      child: Center(
+                        child: Icon(
+                          Icons.music_note_rounded,
+                          color: appColors.primaryGold.withValues(alpha: 0.25),
+                          size: 48.sp,
+                        ),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    top: 10.h,
+                    left: 10.w,
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 8.w,
+                        vertical: 4.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.75),
+                        borderRadius: BorderRadius.circular(6.r),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.1),
+                          width: 0.5,
+                        ),
+                      ),
+                      child: Text(
+                        track.fileFormat.toUpperCase(),
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 10.sp,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    bottom: 10.h,
+                    right: 10.w,
+                    child: Container(
+                      width: 40.r,
+                      height: 40.r,
+                      decoration: BoxDecoration(
+                        color: appColors.primaryGold,
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.4),
+                            blurRadius: 8,
+                            offset: const Offset(0, 3),
+                          ),
+                        ],
+                      ),
+                      child: Icon(
+                        Icons.play_arrow_rounded,
+                        color: Colors.black,
+                        size: 26.sp,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(height: 10.h),
+            Text(
+              track.title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: appColors.textPrimary,
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            SizedBox(height: 2.h),
+            Text(
+              track.artist,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: appColors.textSecondary,
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w400,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

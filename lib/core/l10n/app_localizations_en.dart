@@ -121,4 +121,240 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get continueWithoutPermission => 'Continue without permission';
+
+  @override
+  String get maxlerBrandSubtitle => 'MAXLER AUDIO & CINEMA';
+
+  @override
+  String get homeTitle => 'Home';
+
+  @override
+  String get onDeviceBadge => '100% ON-DEVICE';
+
+  @override
+  String get goodEvening => 'Good evening';
+
+  @override
+  String get goodMorning => 'Good morning';
+
+  @override
+  String get goodAfternoon => 'Good afternoon';
+
+  @override
+  String tracksAndVideosCount(String tracks, String videos) {
+    return '$tracks tracks · $videos videos';
+  }
+
+  @override
+  String get shuffleMusic => 'Shuffle Music';
+
+  @override
+  String get rescanStorage => 'Rescan Storage';
+
+  @override
+  String get continueWatching => 'Continue Watching';
+
+  @override
+  String inProgress(String count) {
+    return '$count in progress';
+  }
+
+  @override
+  String get jumpBackIn => 'Jump Back In';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get deviceStorageAndVaults => 'Device Storage & Vaults';
+
+  @override
+  String get directAccess => 'DIRECT ACCESS';
+
+  @override
+  String get hiResFlacs => 'Hi-Res FLACs';
+
+  @override
+  String get moviesAndShows => 'Movies & Shows';
+
+  @override
+  String get recordings => 'Recordings';
+
+  @override
+  String get favorites => 'Favorites';
+
+  @override
+  String tracksCount(String count) {
+    return '$count tracks';
+  }
+
+  @override
+  String filesCount(String count) {
+    return '$count files';
+  }
+
+  @override
+  String filesAndSize(String files, String size) {
+    return '$files files · $size';
+  }
+
+  @override
+  String get heavyRotation => 'Heavy Rotation';
+
+  @override
+  String get thisMonth => 'This Month';
+
+  @override
+  String songsCount(String count) {
+    return '$count songs';
+  }
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navMusic => 'Music';
+
+  @override
+  String get navVideos => 'Videos';
+
+  @override
+  String get navPlaylists => 'Playlists';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String get offlineSanctuary => 'OFFLINE SANCTUARY';
+
+  @override
+  String get welcomeToMaxler => 'Welcome to Maxler';
+
+  @override
+  String get welcomeSubtitle =>
+      'Local Media Hub • 100% Offline, bit-perfect, and zero-tracking playback engineered for pure acoustic warmth.';
+
+  @override
+  String get scanDeviceStorage => 'Scan Device Storage';
+
+  @override
+  String get selectSpecificFolders => 'Select Specific Folders';
+
+  @override
+  String get scanStorageNote =>
+      'Scans only on-device caches, FLAC/DSD files, and video repositories.';
+
+  @override
+  String get vaultLocations => 'Vault Locations';
+
+  @override
+  String mountedCount(String count) {
+    return '$count Mounted';
+  }
+
+  @override
+  String get internalStorage => 'Internal Storage';
+
+  @override
+  String get internalStorageDesc => '128 GB • Root';
+
+  @override
+  String get microSdCard => 'MicroSD Card';
+
+  @override
+  String get microSdCardDesc => '512 GB • Removable';
+
+  @override
+  String get downloadsFolder => 'Downloads Folder';
+
+  @override
+  String get downloadsFolderDesc => 'Standard Incoming';
+
+  @override
+  String get audiobooksPodcasts => 'Audiobooks / Podcasts';
+
+  @override
+  String get audiobooksPodcastsDesc => 'Spoken Word Vault';
+
+  @override
+  String get mediaCategories => 'Media Categories';
+
+  @override
+  String get readyForIndexing => 'Ready for Indexing';
+
+  @override
+  String get musicAudioTracks => 'Music & Audio Tracks';
+
+  @override
+  String get musicAudioDesc =>
+      'Scan local songs, albums & hi-res acoustic rips';
+
+  @override
+  String get indexAudio => '+ Index Audio';
+
+  @override
+  String get moviesVideoDeck => 'Movies & Video Deck';
+
+  @override
+  String get moviesVideoDesc =>
+      'Play on-device movies, cinema clips & 4K recordings';
+
+  @override
+  String get browseVideos => '+ Browse Videos';
+
+  @override
+  String get playlistsQueue => 'Playlists & Queue';
+
+  @override
+  String get playlistsQueueDesc =>
+      'Import existing playlists or start an empty set';
+
+  @override
+  String get importM3u => '+ Import M3U';
+
+  @override
+  String get voiceNotesSpokenWord => 'Voice Notes & Spoken Word';
+
+  @override
+  String get voiceNotesDesc => 'Lectures, podcasts, audiobooks & voice memos';
+
+  @override
+  String get exploreAction => 'Explore';
+
+  @override
+  String get craftsmanshipPrinciplesTitle => 'Maxler Craftsmanship Principles';
+
+  @override
+  String get craftsmanshipSubtitle => 'Designed exclusively for purists';
+
+  @override
+  String get principle1 =>
+      '100% Private • No accounts, telemetry, or server syncing';
+
+  @override
+  String get principle2 =>
+      'Uncompressed formats: DSD, DXD, FLAC, ALAC, WAV, APE';
+
+  @override
+  String get principle3 =>
+      'Precision DSP with 10-band graphic EQ & tone curves';
+
+  @override
+  String get noTracksStoredYet => 'No Tracks Stored Yet?';
+
+  @override
+  String get acousticTestDesc =>
+      'Generate synthetic acoustic frequency test files to inspect your audio hardware or DAC output right now.';
+
+  @override
+  String get runNoiseTest => 'Run 1kHz & Pink Noise Test';
+
+  @override
+  String get playerReady => 'Player Ready';
+
+  @override
+  String get selectTrackOrScan => 'Select a track or scan storage';
+
+  @override
+  String get selectTrack => 'Select Track';
 }

@@ -301,6 +301,432 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue without permission'**
   String get continueWithoutPermission;
+
+  /// No description provided for @maxlerBrandSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'MAXLER AUDIO & CINEMA'**
+  String get maxlerBrandSubtitle;
+
+  /// No description provided for @homeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get homeTitle;
+
+  /// No description provided for @onDeviceBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'100% ON-DEVICE'**
+  String get onDeviceBadge;
+
+  /// No description provided for @goodEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get goodEvening;
+
+  /// No description provided for @goodMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get goodMorning;
+
+  /// No description provided for @goodAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get goodAfternoon;
+
+  /// No description provided for @tracksAndVideosCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{tracks} tracks · {videos} videos'**
+  String tracksAndVideosCount(String tracks, String videos);
+
+  /// No description provided for @shuffleMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuffle Music'**
+  String get shuffleMusic;
+
+  /// No description provided for @rescanStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Rescan Storage'**
+  String get rescanStorage;
+
+  /// No description provided for @continueWatching.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue Watching'**
+  String get continueWatching;
+
+  /// No description provided for @inProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} in progress'**
+  String inProgress(String count);
+
+  /// No description provided for @jumpBackIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Jump Back In'**
+  String get jumpBackIn;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get seeAll;
+
+  /// No description provided for @deviceStorageAndVaults.
+  ///
+  /// In en, this message translates to:
+  /// **'Device Storage & Vaults'**
+  String get deviceStorageAndVaults;
+
+  /// No description provided for @directAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'DIRECT ACCESS'**
+  String get directAccess;
+
+  /// No description provided for @hiResFlacs.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi-Res FLACs'**
+  String get hiResFlacs;
+
+  /// No description provided for @moviesAndShows.
+  ///
+  /// In en, this message translates to:
+  /// **'Movies & Shows'**
+  String get moviesAndShows;
+
+  /// No description provided for @recordings.
+  ///
+  /// In en, this message translates to:
+  /// **'Recordings'**
+  String get recordings;
+
+  /// No description provided for @favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get favorites;
+
+  /// No description provided for @tracksCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} tracks'**
+  String tracksCount(String count);
+
+  /// No description provided for @filesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} files'**
+  String filesCount(String count);
+
+  /// No description provided for @filesAndSize.
+  ///
+  /// In en, this message translates to:
+  /// **'{files} files · {size}'**
+  String filesAndSize(String files, String size);
+
+  /// No description provided for @heavyRotation.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy Rotation'**
+  String get heavyRotation;
+
+  /// No description provided for @thisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This Month'**
+  String get thisMonth;
+
+  /// No description provided for @songsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} songs'**
+  String songsCount(String count);
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'Music'**
+  String get navMusic;
+
+  /// No description provided for @navVideos.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos'**
+  String get navVideos;
+
+  /// No description provided for @navPlaylists.
+  ///
+  /// In en, this message translates to:
+  /// **'Playlists'**
+  String get navPlaylists;
+
+  /// No description provided for @navSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get navSettings;
+
+  /// No description provided for @offlineSanctuary.
+  ///
+  /// In en, this message translates to:
+  /// **'OFFLINE SANCTUARY'**
+  String get offlineSanctuary;
+
+  /// No description provided for @welcomeToMaxler.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Maxler'**
+  String get welcomeToMaxler;
+
+  /// No description provided for @welcomeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Local Media Hub • 100% Offline, bit-perfect, and zero-tracking playback engineered for pure acoustic warmth.'**
+  String get welcomeSubtitle;
+
+  /// No description provided for @scanDeviceStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Device Storage'**
+  String get scanDeviceStorage;
+
+  /// No description provided for @selectSpecificFolders.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Specific Folders'**
+  String get selectSpecificFolders;
+
+  /// No description provided for @scanStorageNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Scans only on-device caches, FLAC/DSD files, and video repositories.'**
+  String get scanStorageNote;
+
+  /// No description provided for @vaultLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'Vault Locations'**
+  String get vaultLocations;
+
+  /// No description provided for @mountedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} Mounted'**
+  String mountedCount(String count);
+
+  /// No description provided for @internalStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Internal Storage'**
+  String get internalStorage;
+
+  /// No description provided for @internalStorageDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'128 GB • Root'**
+  String get internalStorageDesc;
+
+  /// No description provided for @microSdCard.
+  ///
+  /// In en, this message translates to:
+  /// **'MicroSD Card'**
+  String get microSdCard;
+
+  /// No description provided for @microSdCardDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'512 GB • Removable'**
+  String get microSdCardDesc;
+
+  /// No description provided for @downloadsFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads Folder'**
+  String get downloadsFolder;
+
+  /// No description provided for @downloadsFolderDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard Incoming'**
+  String get downloadsFolderDesc;
+
+  /// No description provided for @audiobooksPodcasts.
+  ///
+  /// In en, this message translates to:
+  /// **'Audiobooks / Podcasts'**
+  String get audiobooksPodcasts;
+
+  /// No description provided for @audiobooksPodcastsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Spoken Word Vault'**
+  String get audiobooksPodcastsDesc;
+
+  /// No description provided for @mediaCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Media Categories'**
+  String get mediaCategories;
+
+  /// No description provided for @readyForIndexing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for Indexing'**
+  String get readyForIndexing;
+
+  /// No description provided for @musicAudioTracks.
+  ///
+  /// In en, this message translates to:
+  /// **'Music & Audio Tracks'**
+  String get musicAudioTracks;
+
+  /// No description provided for @musicAudioDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan local songs, albums & hi-res acoustic rips'**
+  String get musicAudioDesc;
+
+  /// No description provided for @indexAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Index Audio'**
+  String get indexAudio;
+
+  /// No description provided for @moviesVideoDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'Movies & Video Deck'**
+  String get moviesVideoDeck;
+
+  /// No description provided for @moviesVideoDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Play on-device movies, cinema clips & 4K recordings'**
+  String get moviesVideoDesc;
+
+  /// No description provided for @browseVideos.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Browse Videos'**
+  String get browseVideos;
+
+  /// No description provided for @playlistsQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Playlists & Queue'**
+  String get playlistsQueue;
+
+  /// No description provided for @playlistsQueueDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Import existing playlists or start an empty set'**
+  String get playlistsQueueDesc;
+
+  /// No description provided for @importM3u.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Import M3U'**
+  String get importM3u;
+
+  /// No description provided for @voiceNotesSpokenWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice Notes & Spoken Word'**
+  String get voiceNotesSpokenWord;
+
+  /// No description provided for @voiceNotesDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Lectures, podcasts, audiobooks & voice memos'**
+  String get voiceNotesDesc;
+
+  /// No description provided for @exploreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get exploreAction;
+
+  /// No description provided for @craftsmanshipPrinciplesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Maxler Craftsmanship Principles'**
+  String get craftsmanshipPrinciplesTitle;
+
+  /// No description provided for @craftsmanshipSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Designed exclusively for purists'**
+  String get craftsmanshipSubtitle;
+
+  /// No description provided for @principle1.
+  ///
+  /// In en, this message translates to:
+  /// **'100% Private • No accounts, telemetry, or server syncing'**
+  String get principle1;
+
+  /// No description provided for @principle2.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncompressed formats: DSD, DXD, FLAC, ALAC, WAV, APE'**
+  String get principle2;
+
+  /// No description provided for @principle3.
+  ///
+  /// In en, this message translates to:
+  /// **'Precision DSP with 10-band graphic EQ & tone curves'**
+  String get principle3;
+
+  /// No description provided for @noTracksStoredYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No Tracks Stored Yet?'**
+  String get noTracksStoredYet;
+
+  /// No description provided for @acousticTestDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate synthetic acoustic frequency test files to inspect your audio hardware or DAC output right now.'**
+  String get acousticTestDesc;
+
+  /// No description provided for @runNoiseTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Run 1kHz & Pink Noise Test'**
+  String get runNoiseTest;
+
+  /// No description provided for @playerReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Player Ready'**
+  String get playerReady;
+
+  /// No description provided for @selectTrackOrScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a track or scan storage'**
+  String get selectTrackOrScan;
+
+  /// No description provided for @selectTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Track'**
+  String get selectTrack;
 }
 
 class _AppLocalizationsDelegate

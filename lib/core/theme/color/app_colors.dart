@@ -20,7 +20,7 @@ final class AppColors {
   static const Color outline = Color(0xFF99907c);
   static const Color outlineVariant = Color(0xFF4d4635);
   static const Color surfaceTint = Color(0xFFe9c349);
-  
+
   // Primary
   static const Color primary = Color(0xFFf2ca50);
   static const Color onPrimary = Color(0xFF3c2f00);
@@ -79,4 +79,28 @@ final class AppColors {
   static const Color success = Color(0xFF4CAF72);
   static const Color warning = Color(0xFFE0A93A);
   static const Color errorState = Color(0xFFE05A5A);
+
+  // App Layout, Container & Surface Colors
+  static const Color miniPlayerBackground = Color(0xFF1B1914);
+  static const Color bottomNavBackground = Color(0xFF12110F);
+  static const Color indicatorInactive = Color(0xFF4A4A4A);
+  static const Color textMutedLight = Color(0xFFE7E4E4);
+
+  // Background Gradient Colors
+  static const Color gradientStart = Color(0xFF221E13);
+  static const Color gradientMid = Color(0xFF151411);
+  static const Color gradientEnd = Color(0xFF0F0F0F);
+
+  // Card & Avatar Gradient Colors
+  static const Color cardGradientStart = Color(0xFF2C271D);
+  static const Color cardGradientMid = Color(0xFF1B1914);
+  static const Color cardGradientEnd = Color(0xFF100F0D);
+
+  static const Color audioCardGradientStart = Color(0xFF231F19);
+  static const Color audioCardGradientMid = Color(0xFF141311);
+  static const Color audioCardGradientEnd = Color(0xFF0C0B0A);
+
+  static const Color avatarGradientStart = Color(0xFF332B1C);
+  static const Color avatarGradientMid = Color(0xFF1E1A13);
+  static const Color avatarGradientEnd = Color(0xFF12110E);
 }

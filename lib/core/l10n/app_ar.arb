@@ -38,5 +38,115 @@
   "permissionInfoPrefix": "يمكنك تغيير أو إلغاء الوصول في أي وقت من خلال ",
   "permissionInfoHighlight": "إعدادات الجهاز",
   "allowMediaAccess": "السماح بالوصول للوسائط",
-  "continueWithoutPermission": "المتابعة بدون إذن"
+  "continueWithoutPermission": "المتابعة بدون إذن",
+
+  "maxlerBrandSubtitle": "ماكسلر للصوتيات والسينما",
+  "homeTitle": "الرئيسية",
+  "onDeviceBadge": "١٠٠٪ على الجهاز",
+  "goodEvening": "مساء الخير",
+  "goodMorning": "صباح الخير",
+  "goodAfternoon": "مساء الخير",
+  "tracksAndVideosCount": "{tracks} مقطع صوتی · {videos} فيديو",
+  "@tracksAndVideosCount": {
+    "placeholders": {
+      "tracks": {"type": "String"},
+      "videos": {"type": "String"}
+    }
+  },
+  "shuffleMusic": "تشغيل عشوائي",
+  "rescanStorage": "إعادة مسح التخزين",
+  "continueWatching": "متابعة المشاهدة",
+  "inProgress": "{count} قيد التقدم",
+  "@inProgress": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "jumpBackIn": "العودة للاستماع",
+  "seeAll": "عرض الكل",
+  "deviceStorageAndVaults": "تخزين الجهاز والخزائن",
+  "directAccess": "وصول مباشر",
+  "hiResFlacs": "ملفات FLAC عالية الدقة",
+  "moviesAndShows": "أفلام وعروض",
+  "recordings": "تسجيلات",
+  "favorites": "المفضلة",
+  "tracksCount": "{count} مقطع صوتی",
+  "@tracksCount": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "filesCount": "{count} ملفات",
+  "@filesCount": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "filesAndSize": "{files} ملفات · {size}",
+  "@filesAndSize": {
+    "placeholders": {
+      "files": {"type": "String"},
+      "size": {"type": "String"}
+    }
+  },
+  "heavyRotation": "الأكثر استماعاً",
+  "thisMonth": "هذا الشهر",
+  "songsCount": "{count} أغنية",
+  "@songsCount": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "navHome": "الرئيسية",
+  "navMusic": "الموسيقى",
+  "navVideos": "الفيديوهات",
+  "navPlaylists": "قوائم التشغيل",
+  "navSettings": "الإعدادات",
+
+  "offlineSanctuary": "ملاذ بدون إنترنت",
+  "welcomeToMaxler": "مرحباً بك في ماكسلر",
+  "welcomeSubtitle": "مركز الوسائط المحلي • ١٠٠٪ بدون إنترنت، تشغيل عالي الدقة وخالي من التتبع مصمم لنقاء صوتي تام.",
+  "scanDeviceStorage": "مسح تخزين الجهاز",
+  "selectSpecificFolders": "تحديد مجلدات معينة",
+  "scanStorageNote": "يفحص فقط التخزين المؤقت المحلي، وملفات FLAC/DSD، ومستودعات الفيديو.",
+  "vaultLocations": "مواقع الخزائن",
+  "mountedCount": "{count} مثبتة",
+  "@mountedCount": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "internalStorage": "التخزين الداخلي",
+  "internalStorageDesc": "١٢٨ ج.ب • الرئيسي",
+  "microSdCard": "بطاقة MicroSD",
+  "microSdCardDesc": "٥١٢ ج.ب • قابلة للإزالة",
+  "downloadsFolder": "مجلد التنزيلات",
+  "downloadsFolderDesc": "المجلد الوارد القياسي",
+  "audiobooksPodcasts": "كتب صوتية / بودكاست",
+  "audiobooksPodcastsDesc": "خزينة الكلمة المنطوقة",
+  "mediaCategories": "فئات الوسائط",
+  "readyForIndexing": "جاهز للفهرسة",
+  "musicAudioTracks": "الموسيقى والمقاطع الصوتية",
+  "musicAudioDesc": "مسح الأغاني والألبومات المحلية والتسجيلات عالية الدقة",
+  "indexAudio": "+ فهرسة الصوت",
+  "moviesVideoDeck": "منصة الأفلام والفيديو",
+  "moviesVideoDesc": "تشغيل الأفلام ومقاطع السينما وتسجيلات 4K على الجهاز",
+  "browseVideos": "+ تصفح الفيديوهات",
+  "playlistsQueue": "قوائم التشغيل والطابور",
+  "playlistsQueueDesc": "استيراد قوائم التشغيل الحالية أو بدء قائمة جديدة",
+  "importM3u": "+ استيراد M3U",
+  "voiceNotesSpokenWord": "الملاحظات الصوتية والكلمة المنطوقة",
+  "voiceNotesDesc": "المحاضرات، البودكاست، الكتب الصوتية والمذكرات الصوتية",
+  "exploreAction": "استكشاف",
+  "craftsmanshipPrinciplesTitle": "مبادئ إتقان ماكسلر",
+  "craftsmanshipSubtitle": "مصمم خصيصاً لعشاق الصوت النقي",
+  "principle1": "١٠٠٪ خاص • بدون حسابات، بدون تتبع، أو مزامنة خوادم",
+  "principle2": "تنسيقات غير مضغوطة: DSD, DXD, FLAC, ALAC, WAV, APE",
+  "principle3": "معالجة صوتية دقيقة مع معادل صوتي ١٠ نطاقات ومُنحنيات النغمة",
+  "noTracksStoredYet": "لا توجد مقاطع مخزنة بعد؟",
+  "acousticTestDesc": "قم بإنشاء ملفات اختبار الترددات الصوتية لفحص عتاد الصوت أو مخرج DAC الآن.",
+  "runNoiseTest": "تشغيل اختبار 1kHz والضوضاء الوردية",
+  "playerReady": "المشغل جاهز",
+  "selectTrackOrScan": "اختر مقطعاً أو قم بمسح التخزين",
+  "selectTrack": "تحديد مقطع"
 }

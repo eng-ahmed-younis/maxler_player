@@ -42,9 +42,8 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     super.dispose();
   }
 
-
   void _onStateChanged(BuildContext context, SplashState state) {
-    if(state.effect == AppSideEffect.navigate) {
+    if (state.effect == AppSideEffect.navigate) {
       switch (state.navigation) {
         case SplashNavigation.navigateToHome:
           context.go(AppRoutes.home);
@@ -60,7 +59,6 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
       }
     }
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -78,14 +76,14 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
             body: Container(
               width: double.infinity,
               height: double.infinity,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomLeft,
                   colors: [
-                    Color(0xFF221E13),
-                    Color(0xFF151411),
-                    Color(0xFF0F0F0F),
+                    appColors.gradientStart,
+                    appColors.gradientMid,
+                    appColors.gradientEnd,
                   ],
                 ),
               ),
@@ -94,7 +92,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      _buildLogo(),
+                      _buildLogo(appColors),
                       const SizedBox(height: 28),
                       _buildLoading(
                         controller: _controller,
@@ -112,7 +110,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   }
 }
 
-Widget _buildLogo() {
+Widget _buildLogo(AppThemeColors appColors) {
   return Column(
     mainAxisSize: MainAxisSize.min,
     children: [
@@ -128,9 +126,9 @@ Widget _buildLogo() {
       const SizedBox(height: 12),
       RichText(
         textDirection: TextDirection.ltr,
-        text: const TextSpan(
+        text: TextSpan(
           children: [
-            TextSpan(
+            const TextSpan(
               text: 'Maxler ',
               style: TextStyle(
                 color: Colors.white,
@@ -142,7 +140,7 @@ Widget _buildLogo() {
             TextSpan(
               text: 'Player',
               style: TextStyle(
-                color: Color(0xFFE7E4E4),
+                color: appColors.textMutedLight,
                 fontSize: 28,
                 fontWeight: FontWeight.w400,
                 decoration: TextDecoration.none,

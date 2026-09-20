@@ -38,5 +38,115 @@
   "permissionInfoPrefix": "You can change or revoke access anytime in your ",
   "permissionInfoHighlight": "Device Settings",
   "allowMediaAccess": "Allow Media Access",
-  "continueWithoutPermission": "Continue without permission"
+  "continueWithoutPermission": "Continue without permission",
+
+  "maxlerBrandSubtitle": "MAXLER AUDIO & CINEMA",
+  "homeTitle": "Home",
+  "onDeviceBadge": "100% ON-DEVICE",
+  "goodEvening": "Good evening",
+  "goodMorning": "Good morning",
+  "goodAfternoon": "Good afternoon",
+  "tracksAndVideosCount": "{tracks} tracks · {videos} videos",
+  "@tracksAndVideosCount": {
+    "placeholders": {
+      "tracks": {"type": "String"},
+      "videos": {"type": "String"}
+    }
+  },
+  "shuffleMusic": "Shuffle Music",
+  "rescanStorage": "Rescan Storage",
+  "continueWatching": "Continue Watching",
+  "inProgress": "{count} in progress",
+  "@inProgress": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "jumpBackIn": "Jump Back In",
+  "seeAll": "See all",
+  "deviceStorageAndVaults": "Device Storage & Vaults",
+  "directAccess": "DIRECT ACCESS",
+  "hiResFlacs": "Hi-Res FLACs",
+  "moviesAndShows": "Movies & Shows",
+  "recordings": "Recordings",
+  "favorites": "Favorites",
+  "tracksCount": "{count} tracks",
+  "@tracksCount": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "filesCount": "{count} files",
+  "@filesCount": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "filesAndSize": "{files} files · {size}",
+  "@filesAndSize": {
+    "placeholders": {
+      "files": {"type": "String"},
+      "size": {"type": "String"}
+    }
+  },
+  "heavyRotation": "Heavy Rotation",
+  "thisMonth": "This Month",
+  "songsCount": "{count} songs",
+  "@songsCount": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "navHome": "Home",
+  "navMusic": "Music",
+  "navVideos": "Videos",
+  "navPlaylists": "Playlists",
+  "navSettings": "Settings",
+
+  "offlineSanctuary": "OFFLINE SANCTUARY",
+  "welcomeToMaxler": "Welcome to Maxler",
+  "welcomeSubtitle": "Local Media Hub • 100% Offline, bit-perfect, and zero-tracking playback engineered for pure acoustic warmth.",
+  "scanDeviceStorage": "Scan Device Storage",
+  "selectSpecificFolders": "Select Specific Folders",
+  "scanStorageNote": "Scans only on-device caches, FLAC/DSD files, and video repositories.",
+  "vaultLocations": "Vault Locations",
+  "mountedCount": "{count} Mounted",
+  "@mountedCount": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "internalStorage": "Internal Storage",
+  "internalStorageDesc": "128 GB • Root",
+  "microSdCard": "MicroSD Card",
+  "microSdCardDesc": "512 GB • Removable",
+  "downloadsFolder": "Downloads Folder",
+  "downloadsFolderDesc": "Standard Incoming",
+  "audiobooksPodcasts": "Audiobooks / Podcasts",
+  "audiobooksPodcastsDesc": "Spoken Word Vault",
+  "mediaCategories": "Media Categories",
+  "readyForIndexing": "Ready for Indexing",
+  "musicAudioTracks": "Music & Audio Tracks",
+  "musicAudioDesc": "Scan local songs, albums & hi-res acoustic rips",
+  "indexAudio": "+ Index Audio",
+  "moviesVideoDeck": "Movies & Video Deck",
+  "moviesVideoDesc": "Play on-device movies, cinema clips & 4K recordings",
+  "browseVideos": "+ Browse Videos",
+  "playlistsQueue": "Playlists & Queue",
+  "playlistsQueueDesc": "Import existing playlists or start an empty set",
+  "importM3u": "+ Import M3U",
+  "voiceNotesSpokenWord": "Voice Notes & Spoken Word",
+  "voiceNotesDesc": "Lectures, podcasts, audiobooks & voice memos",
+  "exploreAction": "Explore",
+  "craftsmanshipPrinciplesTitle": "Maxler Craftsmanship Principles",
+  "craftsmanshipSubtitle": "Designed exclusively for purists",
+  "principle1": "100% Private • No accounts, telemetry, or server syncing",
+  "principle2": "Uncompressed formats: DSD, DXD, FLAC, ALAC, WAV, APE",
+  "principle3": "Precision DSP with 10-band graphic EQ & tone curves",
+  "noTracksStoredYet": "No Tracks Stored Yet?",
+  "acousticTestDesc": "Generate synthetic acoustic frequency test files to inspect your audio hardware or DAC output right now.",
+  "runNoiseTest": "Run 1kHz & Pink Noise Test",
+  "playerReady": "Player Ready",
+  "selectTrackOrScan": "Select a track or scan storage",
+  "selectTrack": "Select Track"
 }

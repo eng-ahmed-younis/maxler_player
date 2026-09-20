@@ -1,14 +1,15 @@
-import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
+import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
+import 'package:maxler_player/features/main/main_screen.dart';
 import 'package:maxler_player/features/on_board/bloc/on_board_bloc.dart';
+import 'package:maxler_player/features/on_board/on_board_screen.dart';
 import 'package:maxler_player/features/permissions/bloc/permission_bloc.dart';
 import 'package:maxler_player/features/permissions/permission_screen.dart';
 import 'package:maxler_player/features/splash/bloc/splash_bloc.dart';
+import 'package:maxler_player/features/splash/splash_screen.dart';
 
-import '../../../features/home/home_scree.dart';
-import '../../../features/on_board/on_board_screen.dart';
-import '../../../features/splash/splash_screen.dart';
 import 'app_routes.dart';
 
 GoRouter createAppRouter() {
@@ -38,7 +39,11 @@ GoRouter createAppRouter() {
       ),
       GoRoute(
         path: AppRoutes.home,
-        builder: (context, state) => const HomeScreen(),
+        builder: (context, state) => BlocProvider(
+          create: (context) =>
+              serviceLocator<HomeBloc>()..add(const LoadHomeMediaEvent()),
+          child: const MainScreen(),
+        ),
       ),
     ],
   );

@@ -1,7 +1,6 @@
 import 'color/app_colors.dart';
 import 'package:flutter/material.dart';
 
-
 @immutable
 class AppThemeColors extends ThemeExtension<AppThemeColors> {
   const AppThemeColors({
@@ -63,6 +62,22 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
     required this.success,
     required this.warning,
     required this.errorState,
+    required this.miniPlayerBackground,
+    required this.bottomNavBackground,
+    required this.indicatorInactive,
+    required this.textMutedLight,
+    required this.gradientStart,
+    required this.gradientMid,
+    required this.gradientEnd,
+    required this.cardGradientStart,
+    required this.cardGradientMid,
+    required this.cardGradientEnd,
+    required this.audioCardGradientStart,
+    required this.audioCardGradientMid,
+    required this.audioCardGradientEnd,
+    required this.avatarGradientStart,
+    required this.avatarGradientMid,
+    required this.avatarGradientEnd,
   });
 
   final Color surface;
@@ -123,6 +138,22 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
   final Color success;
   final Color warning;
   final Color errorState;
+  final Color miniPlayerBackground;
+  final Color bottomNavBackground;
+  final Color indicatorInactive;
+  final Color textMutedLight;
+  final Color gradientStart;
+  final Color gradientMid;
+  final Color gradientEnd;
+  final Color cardGradientStart;
+  final Color cardGradientMid;
+  final Color cardGradientEnd;
+  final Color audioCardGradientStart;
+  final Color audioCardGradientMid;
+  final Color audioCardGradientEnd;
+  final Color avatarGradientStart;
+  final Color avatarGradientMid;
+  final Color avatarGradientEnd;
 
   @override
   AppThemeColors copyWith({
@@ -184,6 +215,22 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
     Color? success,
     Color? warning,
     Color? errorState,
+    Color? miniPlayerBackground,
+    Color? bottomNavBackground,
+    Color? indicatorInactive,
+    Color? textMutedLight,
+    Color? gradientStart,
+    Color? gradientMid,
+    Color? gradientEnd,
+    Color? cardGradientStart,
+    Color? cardGradientMid,
+    Color? cardGradientEnd,
+    Color? audioCardGradientStart,
+    Color? audioCardGradientMid,
+    Color? audioCardGradientEnd,
+    Color? avatarGradientStart,
+    Color? avatarGradientMid,
+    Color? avatarGradientEnd,
   }) {
     return AppThemeColors(
       surface: surface ?? this.surface,
@@ -244,6 +291,22 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
       success: success ?? this.success,
       warning: warning ?? this.warning,
       errorState: errorState ?? this.errorState,
+      miniPlayerBackground: miniPlayerBackground ?? this.miniPlayerBackground,
+      bottomNavBackground: bottomNavBackground ?? this.bottomNavBackground,
+      indicatorInactive: indicatorInactive ?? this.indicatorInactive,
+      textMutedLight: textMutedLight ?? this.textMutedLight,
+      gradientStart: gradientStart ?? this.gradientStart,
+      gradientMid: gradientMid ?? this.gradientMid,
+      gradientEnd: gradientEnd ?? this.gradientEnd,
+      cardGradientStart: cardGradientStart ?? this.cardGradientStart,
+      cardGradientMid: cardGradientMid ?? this.cardGradientMid,
+      cardGradientEnd: cardGradientEnd ?? this.cardGradientEnd,
+      audioCardGradientStart: audioCardGradientStart ?? this.audioCardGradientStart,
+      audioCardGradientMid: audioCardGradientMid ?? this.audioCardGradientMid,
+      audioCardGradientEnd: audioCardGradientEnd ?? this.audioCardGradientEnd,
+      avatarGradientStart: avatarGradientStart ?? this.avatarGradientStart,
+      avatarGradientMid: avatarGradientMid ?? this.avatarGradientMid,
+      avatarGradientEnd: avatarGradientEnd ?? this.avatarGradientEnd,
     );
   }
 
@@ -315,10 +378,25 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
       success: Color.lerp(success, other.success, t)!,
       warning: Color.lerp(warning, other.warning, t)!,
       errorState: Color.lerp(errorState, other.errorState, t)!,
+      miniPlayerBackground: Color.lerp(miniPlayerBackground, other.miniPlayerBackground, t)!,
+      bottomNavBackground: Color.lerp(bottomNavBackground, other.bottomNavBackground, t)!,
+      indicatorInactive: Color.lerp(indicatorInactive, other.indicatorInactive, t)!,
+      textMutedLight: Color.lerp(textMutedLight, other.textMutedLight, t)!,
+      gradientStart: Color.lerp(gradientStart, other.gradientStart, t)!,
+      gradientMid: Color.lerp(gradientMid, other.gradientMid, t)!,
+      gradientEnd: Color.lerp(gradientEnd, other.gradientEnd, t)!,
+      cardGradientStart: Color.lerp(cardGradientStart, other.cardGradientStart, t)!,
+      cardGradientMid: Color.lerp(cardGradientMid, other.cardGradientMid, t)!,
+      cardGradientEnd: Color.lerp(cardGradientEnd, other.cardGradientEnd, t)!,
+      audioCardGradientStart: Color.lerp(audioCardGradientStart, other.audioCardGradientStart, t)!,
+      audioCardGradientMid: Color.lerp(audioCardGradientMid, other.audioCardGradientMid, t)!,
+      audioCardGradientEnd: Color.lerp(audioCardGradientEnd, other.audioCardGradientEnd, t)!,
+      avatarGradientStart: Color.lerp(avatarGradientStart, other.avatarGradientStart, t)!,
+      avatarGradientMid: Color.lerp(avatarGradientMid, other.avatarGradientMid, t)!,
+      avatarGradientEnd: Color.lerp(avatarGradientEnd, other.avatarGradientEnd, t)!,
     );
   }
 }
-
 
 final class AppThemeColorsData {
   const AppThemeColorsData._();
@@ -382,6 +460,22 @@ final class AppThemeColorsData {
     success: AppColors.success,
     warning: AppColors.warning,
     errorState: AppColors.errorState,
+    miniPlayerBackground: AppColors.miniPlayerBackground,
+    bottomNavBackground: AppColors.bottomNavBackground,
+    indicatorInactive: AppColors.indicatorInactive,
+    textMutedLight: AppColors.textMutedLight,
+    gradientStart: AppColors.gradientStart,
+    gradientMid: AppColors.gradientMid,
+    gradientEnd: AppColors.gradientEnd,
+    cardGradientStart: AppColors.cardGradientStart,
+    cardGradientMid: AppColors.cardGradientMid,
+    cardGradientEnd: AppColors.cardGradientEnd,
+    audioCardGradientStart: AppColors.audioCardGradientStart,
+    audioCardGradientMid: AppColors.audioCardGradientMid,
+    audioCardGradientEnd: AppColors.audioCardGradientEnd,
+    avatarGradientStart: AppColors.avatarGradientStart,
+    avatarGradientMid: AppColors.avatarGradientMid,
+    avatarGradientEnd: AppColors.avatarGradientEnd,
   );
 
   static const dark = AppThemeColors(
@@ -443,5 +537,21 @@ final class AppThemeColorsData {
     success: AppColors.success,
     warning: AppColors.warning,
     errorState: AppColors.errorState,
+    miniPlayerBackground: AppColors.miniPlayerBackground,
+    bottomNavBackground: AppColors.bottomNavBackground,
+    indicatorInactive: AppColors.indicatorInactive,
+    textMutedLight: AppColors.textMutedLight,
+    gradientStart: AppColors.gradientStart,
+    gradientMid: AppColors.gradientMid,
+    gradientEnd: AppColors.gradientEnd,
+    cardGradientStart: AppColors.cardGradientStart,
+    cardGradientMid: AppColors.cardGradientMid,
+    cardGradientEnd: AppColors.cardGradientEnd,
+    audioCardGradientStart: AppColors.audioCardGradientStart,
+    audioCardGradientMid: AppColors.audioCardGradientMid,
+    audioCardGradientEnd: AppColors.audioCardGradientEnd,
+    avatarGradientStart: AppColors.avatarGradientStart,
+    avatarGradientMid: AppColors.avatarGradientMid,
+    avatarGradientEnd: AppColors.avatarGradientEnd,
   );
 }

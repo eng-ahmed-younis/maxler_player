@@ -31,13 +31,14 @@ With a dark luxury aesthetic highlighted by refined gold accents, Maxler Player 
 
 ## ✨ Key Features & Capabilities
 
-### 🎵 **High-Fidelity Audio Engine**
+### 🎵 **High-Fidelity Audio Engine (`just_audio`)**
 - **Bit-Perfect Local Playback:** Native decoding support for lossless and compressed formats including **FLAC**, **WAV**, **MP3**, and **AAC**.
 - **Instant Indexing:** Fast local media scanning that reads tags and album art directly from device storage.
+- **Acoustic Frequency Test Generator:** Built-in 1kHz sine wave generator for testing DAC hardware and audio outputs.
 
-### 🎬 **Ultra-Smooth Video Engine**
+### 🎬 **Ultra-Smooth Video Engine (`video_player`)**
 - **Zero-Lag Hardware Decoding:** Handles high-framerate local video files smoothly with optimized frame synchronization.
-- **Gesture Controls:** One-handed touch gestures for seamless playback adjustment.
+- **Fullscreen Video Player:** Dedicated video player screen with touch controls, progress bar scrubber, and play/pause toggles.
 
 ### 🔒 **100% Offline & Privacy-Guaranteed**
 - **Zero Cloud Uploads:** No remote data sync, background daemons, or remote file transfers.
@@ -57,7 +58,7 @@ With a dark luxury aesthetic highlighted by refined gold accents, Maxler Player 
 
 ## 📐 Application Architecture & Flow
 
-Maxler Player follows **Clean Architecture** principles separating Presentation, Business Logic (BLoC/Cubit), and Infrastructure services.
+Maxler Player follows **Clean Architecture** principles separating Presentation, Domain Use Cases, Data Sources, and Infrastructure services.
 
 ### 🔀 User Onboarding & Permission Workflow
 
@@ -71,38 +72,44 @@ flowchart TD
     C -->|Page 3: Privacy| C3[100% Private & Offline]
     C3 -->|Complete / Skip| D
     D -->|No| E[🔒 Permission Screen]
-    D -->|Yes| F[🏠 Home Screen]
+    D -->|Yes| F[🏠 Main Shell & Tabs]
     E -->|Grant Access / Skip| F
 ```
 
-### 🏗️ Clean Layer Architecture
+### 🏗️ Clean Layer Architecture (`features/home/`)
 
 ```mermaid
 graph TD
     subgraph Presentation Layer
-        UI[Widgets / Screens]
-        BLOC[BLoC / Cubit States & Side Effects]
+        UI[MainScreen / HomeScreen / MusicScreen / VideosScreen]
+        BLOC[HomeBloc States & Events]
     end
 
-    subgraph Service Layer
-        NAV[GoRouter Navigation]
-        DI[GetIt / Injectable Locator]
-        PERM[Permission Manager]
+    subgraph Domain Use Cases
+        UC1[GetAudioTracksUseCase]
+        UC2[GetVideoFilesUseCase]
+        UC3[SearchMediaUseCase]
+        UC4[GetRecentMediaUseCase]
+        UC5[GetMediaCountsUseCase]
     end
 
-    subgraph Data & Core Layer
-        STORAGE[Async Local Storage]
-        THEME[AppThemeColors & Styles]
-        L10N[AppLocalizations EN/AR]
+    subgraph Data & Service Layer
+        REPO[HomeRepositoryImpl]
+        DS[HomeLocalDataSource]
+        MEDIA[LocalMediaService / OnAudioQuery / PhotoManager]
+        AUDIO[AudioPlayerService / just_audio]
     end
 
-    UI -->|Events| BLOC
-    BLOC -->|State & Side Effects| UI
-    BLOC --> STORAGE
-    BLOC --> PERM
-    UI --> NAV
-    DI -->|Injects| BLOC
-    DI -->|Injects| STORAGE
+    UI -->|Dispatches Events| BLOC
+    BLOC -->|Executes| UC1
+    BLOC -->|Executes| UC2
+    BLOC -->|Executes| UC3
+    BLOC -->|Executes| UC4
+    BLOC -->|Executes| UC5
+    UC1 & UC2 & UC3 & UC4 & UC5 --> REPO
+    REPO --> DS
+    DS --> MEDIA
+    BLOC --> AUDIO
 ```
 
 ---
@@ -120,13 +127,18 @@ maxler_player/
 │   ├── core/                   # Core infrastructure, theme, l10n, and services
 │   │   ├── constants/          # Asset paths & Storage key constants
 │   │   ├── l10n/               # ARB files (app_en.arb, app_ar.arb) & generated code
-│   │   ├── service/            # DI (GetIt/Injectable), Router (GoRouter), Storage, Permissions
+│   │   ├── service/            # DI, Router, Storage, Permissions, AudioPlayer Service
 │   │   ├── theme/              # Material 3 Theme, AppColors, and SystemBar styles
 │   │   └── utils/              # Extensions, side-effect handles, default values
 │   ├── features/               # Feature-based modular structure
-│   │   ├── home/               # Home screen & dashboard
-│   │   ├── on_board/           # 3-Step Onboarding experience (Pages, Bloc, Widgets)
-│   │   ├── permissions/        # Storage Permission request & Granular explanations
+│   │   ├── home/               # Clean Architecture (Data, Domain, Screens/Bloc/Widgets)
+│   │   ├── main/               # App Shell Container (MainScreen, TopBar, NavBar, MiniPlayer)
+│   │   ├── music/              # Music Library Tab Screen
+│   │   ├── videos/             # Videos Deck & Fullscreen Video Player Screen
+│   │   ├── playlists/          # Playlists & M3U Import Screen
+│   │   ├── settings/           # Audio DSP, EQ, Language & Theme Settings
+│   │   ├── on_board/           # 3-Step Onboarding experience
+│   │   ├── permissions/        # Storage Permission request flow
 │   │   └── splash/             # Splash screen with animated progress & routing checks
 │   └── main.dart               # Main entrypoint & SystemChrome configuration
 ├── pubspec.yaml                # Project manifest & dependency declarations
@@ -143,11 +155,13 @@ maxler_player/
 | **State Management** | [flutter_bloc](https://pub.dev/packages/flutter_bloc) `^9.1.1` | Predictable, reactive state management |
 | **Routing** | [go_router](https://pub.dev/packages/go_router) `^18.0.1` | Declarative URL-based navigation |
 | **Dependency Injection**| [get_it](https://pub.dev/packages/get_it) + [injectable](https://pub.dev/packages/injectable) | Service locator and code generation |
+| **Audio Engine** | [just_audio](https://pub.dev/packages/just_audio) `^0.9.46` | High-performance audio player |
+| **Video Engine** | [video_player](https://pub.dev/packages/video_player) `^2.9.2` | Native video playback |
+| **Media Scanning** | [on_audio_query](https://pub.dev/packages/on_audio_query) + [photo_manager](https://pub.dev/packages/photo_manager) | Local media file indexing |
 | **Local Storage** | [shared_preferences](https://pub.dev/packages/shared_preferences) `^2.5.5` | Key-value async local storage |
-| **Permissions** | [permission_handler](https://pub.dev/packages/permission_handler) `^13.0.2` | Cross-platform permission handling |
+| **Permissions** | [permission_handler](https://pub.dev/packages/permission_handler) `^12.0.1` | Cross-platform permission handling |
 | **UI Responsiveness** | [flutter_screenutil](https://pub.dev/packages/flutter_screenutil) `^5.9.3` | Dynamic screen sizing & typography |
 | **Localization** | `flutter_localizations` + `intl` | Native ARB-based i18n support |
-| **Code Generation** | `build_runner` + `injectable_generator` | Automated compile-time code generation |
 
 ---
 
@@ -170,69 +184,11 @@ cd maxler_player
 flutter pub get
 ```
 
-### 3. Generate Code Dependencies
-Maxler Player uses `injectable_generator` for dependency injection and native localization tools:
-
-```bash
-# Generate Dependency Injection bindings
-dart run build_runner build --delete-conflicting-outputs
-
-# Generate Localization files (if modified)
-flutter gen-l10n
-```
-
-### 4. Run Launcher Icons Generator (Optional)
-```bash
-dart run flutter_launcher_icons
-```
-
-### 5. Run the Application
+### 3. Run the Application
 ```bash
 # Run on connected device or emulator
 flutter run
 ```
-
----
-
-## 🌐 Internationalization (i18n)
-
-Maxler Player supports **English** and **Arabic** out of the box.
-
-To add new strings or update existing translations:
-1. Edit `/lib/core/l10n/app_en.arb` for English strings.
-2. Edit `/lib/core/l10n/app_ar.arb` for Arabic translations.
-3. Run `flutter gen-l10n` to update generated localizations.
-
-Languages can be switched programmatically via `AppCubit`:
-```dart
-// Example: Change language to Arabic
-context.read<AppCubit>().setLanguage(AppLanguage.arabic);
-```
-
----
-
-## 🎨 Theme & Customization
-
-Maxler Player features a luxury dark theme system:
-
-```dart
-// Accessing theme colors anywhere in widget tree:
-final appColors = context.appColors;
-
-// Using theme extensions
-Container(
-  color: appColors.surfaceContainerLow,
-  child: Text(
-    'Maxler Player',
-    style: TextStyle(color: appColors.primaryGold),
-  ),
-);
-```
-
-Key Brand Colors:
-- **Primary Gold Accent:** `#E5A93C`
-- **Dark Surface:** `#151411`
-- **Deep Background:** `#0F0F0F`
 
 ---
 
