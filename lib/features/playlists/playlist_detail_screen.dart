@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:maxler_player/core/database/api/database_repository.dart';
 import 'package:maxler_player/core/database/app_database.dart';
+import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
@@ -218,7 +220,9 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
     final appColors = context.appColors;
     final isRtl = Directionality.of(context) == TextDirection.rtl;
 
-    return Scaffold(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: AppSystemBarStyle.styleFor(context),
+      child: Scaffold(
       backgroundColor: appColors.surface,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -544,6 +548,7 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
           );
         },
       ),
-    );
+    ),
+  );
   }
 }

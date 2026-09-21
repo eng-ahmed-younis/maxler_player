@@ -963,4 +963,171 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get presetWave => 'Sound Wave';
+
+  @override
+  String get settingsSubtitle =>
+      'Configure acoustic engine, storage vaults, and preferences';
+
+  @override
+  String get gaplessPlayback => 'Gapless Playback';
+
+  @override
+  String get gaplessPlaybackDesc =>
+      'Eliminate silence between album tracks for live sessions';
+
+  @override
+  String get replayGain => 'Replay Gain Normalization';
+
+  @override
+  String get replayGainDesc =>
+      'Automatically equalize volume across different masters';
+
+  @override
+  String get storageAndMediaVault => 'Storage & Media Vault';
+
+  @override
+  String get clearTempAudioCache => 'Clear Temporary Audio Cache';
+
+  @override
+  String get clearTempAudioCacheDesc =>
+      'Free up temp buffer files and temporary waveform indexes';
+
+  @override
+  String get oledPureBlackTheme => 'OLED Pure Black Theme';
+
+  @override
+  String get oledPureBlackThemeDesc =>
+      'Ultra-dark background optimized for AMOLED screens';
+
+  @override
+  String get bitPerfectEnabledMsg => 'Bit-Perfect Output Enabled';
+
+  @override
+  String get bitPerfectDisabledMsg => 'Bit-Perfect Output Disabled';
+
+  @override
+  String get gaplessEnabledMsg => 'Gapless Playback Enabled';
+
+  @override
+  String get gaplessDisabledMsg => 'Gapless Playback Disabled';
+
+  @override
+  String get replayGainEnabledMsg => 'Replay Gain Enabled';
+
+  @override
+  String get replayGainDisabledMsg => 'Replay Gain Disabled';
+
+  @override
+  String get scanningDeviceStorageMsg => 'Scanning device storage for media...';
+
+  @override
+  String get tempCacheClearedMsg =>
+      'Temporary audio cache cleared successfully';
+
+  @override
+  String get oledActiveMsg => 'OLED Pure Black Active';
+
+  @override
+  String get standardDarkActiveMsg => 'Standard Dark Active';
+
+  @override
+  String get losslessFavoritesVault => 'Lossless Favorites Vault';
+
+  @override
+  String get favoritesVaultSub =>
+      'Handpicked offline tracks saved to your sanctuary';
+
+  @override
+  String get searchFavoritesHint => 'Search favorite songs or artists...';
+
+  @override
+  String get noSongsFound => 'No Songs Found';
+
+  @override
+  String get noFavoriteSongsYet => 'No Favorite Songs Yet';
+
+  @override
+  String get searchFavoritesEmptySub =>
+      'Try a different search query for your favorite songs.';
+
+  @override
+  String get favoriteEmptyDesc =>
+      'Tap the heart icon on any song or in the Now Playing screen to add it to your Lossless Favorites Vault.';
+
+  @override
+  String get heavyRotationCrate => 'Heavy Rotation Crate';
+
+  @override
+  String get heavyRotationSub =>
+      'Top tracks ranked by play count on your device';
+
+  @override
+  String get playNumberOne => 'Play #1 Track';
+
+  @override
+  String get searchMostPlayedHint => 'Search most played songs...';
+
+  @override
+  String get noPlayHistoryYet => 'No Play History Yet';
+
+  @override
+  String get heavyRotationEmptyDesc =>
+      'Play your favorite offline songs to see them rank in Heavy Rotation!';
+
+  @override
+  String get recentlyAddedVault => 'Recently Added Vault';
+
+  @override
+  String get recentlyAddedSub =>
+      'Latest audio additions indexed on your device';
+
+  @override
+  String get playNewest => 'Play Newest';
+
+  @override
+  String get searchRecentlyAddedHint => 'Search recently added tracks...';
+
+  @override
+  String get noMediaIndexed => 'No Media Indexed';
+
+  @override
+  String get scanStorageToLoad =>
+      'Scan your device storage to load local audio tracks.';
+
+  @override
+  String get hiResLosslessVault => 'Hi-Res Lossless Vault';
+
+  @override
+  String get hiResLosslessSub =>
+      '24-Bit / 96kHz+ Bit-Perfect Direct PCM Stream';
+
+  @override
+  String get searchHiResHint => 'Search Hi-Res FLAC, DSD or WAV tracks...';
+
+  @override
+  String get noHiResTracks => 'No Hi-Res Lossless Tracks';
+
+  @override
+  String get hiResEmptyDesc =>
+      'Store 24-bit FLAC, DSD, ALAC or WAV files in your device storage to index them here.';
+
+  @override
+  String get codecAllLossless => 'All Lossless';
+
+  @override
+  String get themeModeLabel => 'Theme Mode';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String themeModeChangedMsg(Object mode) {
+    return 'Theme mode changed to $mode';
+  }
 }

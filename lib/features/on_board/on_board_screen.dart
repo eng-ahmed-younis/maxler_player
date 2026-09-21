@@ -80,7 +80,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: AppSystemBarStyle.dark,
+      value: AppSystemBarStyle.styleFor(context),
       child: BlocConsumer<OnBoardBloc, OnBoardState>(
         listenWhen: (previous, current) => previous.effectId != current.effectId,
         listener: (context, state) {

@@ -45,6 +45,7 @@ Featuring a dark luxury surface aesthetic highlighted by refined gold accents (`
   - **Sort Criteria:** Date Added, Title (A-Z), Artist, Album, Duration, File Size.
   - **Sort Order:** Ascending vs Descending toggle.
 - **Acoustic Frequency Test Generator:** Integrated 1kHz sine wave and pink noise generator for inspecting DAC hardware and speaker frequency response.
+- **System Media Notifications & Background Playback (`audio_service`):** Persistent notification shade and lock-screen media controls (play, pause, skip, seek, and track metadata) for both audio tracks and video playback.
 
 ### 🎬 **Ultra-Smooth Video Engine (`video_player`)**
 - **Zero-Lag Hardware Decoding:** Smooth playback for 4K HDR, 1080p, MKV, MP4, AVI, MOV, WEBM, and 3GP video files.

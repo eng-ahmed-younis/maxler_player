@@ -49,13 +49,13 @@ class HomeGreetingHeader extends StatelessWidget {
             children: [
               Expanded(
                 child: SizedBox(
-                  height: 38.h,
+                  height: 42.h,
                   child: MarqueeText(
                     text: _getGreetingMessage(context),
                     isPlaying: true,
                     style: TextStyle(
                       color: appColors.textPrimary,
-                      fontSize: 28.sp,
+                      fontSize: 32.sp,
                       fontWeight: FontWeight.w700,
                       letterSpacing: -0.5,
                     ),
@@ -101,14 +101,14 @@ class HomeGreetingHeader extends StatelessWidget {
         Icon(
           Icons.verified_rounded,
           color: appColors.primaryGold,
-          size: 16.sp,
+          size: 18.sp,
         ),
         SizedBox(width: 6.w),
         Text(
           context.l10n.onDeviceBadge,
           style: TextStyle(
             color: appColors.primaryGold,
-            fontSize: 12.sp,
+            fontSize: 13.sp,
             fontWeight: FontWeight.w800,
             letterSpacing: 1.1,
           ),
@@ -147,7 +147,7 @@ class HomeGreetingHeader extends StatelessWidget {
             ),
             style: TextStyle(
               color: appColors.textPrimary,
-              fontSize: 12.sp,
+              fontSize: 13.sp,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -163,7 +163,7 @@ class HomeGreetingHeader extends StatelessWidget {
     VoidCallback? onTap,
   }) {
     return Container(
-      height: 48.h,
+      height: 50.h,
       decoration: BoxDecoration(
         color: appColors.primaryGold,
         borderRadius: BorderRadius.circular(14.r),
@@ -186,15 +186,15 @@ class HomeGreetingHeader extends StatelessWidget {
             children: [
               Icon(
                 icon,
-                color: Colors.black,
-                size: 20.sp,
+                color: appColors.onPrimary,
+                size: 22.sp,
               ),
               SizedBox(width: 8.w),
               Text(
                 label,
                 style: TextStyle(
-                  color: Colors.black,
-                  fontSize: 14.sp,
+                  color: appColors.onPrimary,
+                  fontSize: 15.sp,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -214,7 +214,7 @@ class HomeGreetingHeader extends StatelessWidget {
     VoidCallback? onTap,
   }) {
     return Container(
-      height: 48.h,
+      height: 50.h,
       decoration: BoxDecoration(
         color: appColors.surfaceContainerLow,
         borderRadius: BorderRadius.circular(14.r),
@@ -237,7 +237,7 @@ class HomeGreetingHeader extends StatelessWidget {
               _RotatingIcon(
                 icon: icon,
                 color: isScanning ? appColors.primaryGold : appColors.textPrimary,
-                size: 20.sp,
+                size: 22.sp,
                 isRotating: isScanning,
               ),
               SizedBox(width: 8.w),
@@ -245,7 +245,7 @@ class HomeGreetingHeader extends StatelessWidget {
                 label,
                 style: TextStyle(
                   color: isScanning ? appColors.primaryGold : appColors.textPrimary,
-                  fontSize: 14.sp,
+                  fontSize: 15.sp,
                   fontWeight: FontWeight.w600,
                 ),
               ),

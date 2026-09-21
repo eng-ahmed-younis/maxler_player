@@ -11,6 +11,7 @@ abstract final class AppRoutes {
   static const recentlyAdded = '/recentlyAdded';
   static const hiRes = '/hiRes';
   static const playlistDetail = '/playlistDetail';
+  static const more = '/more';
   static const about = '/about';
   static const player = '/player';
   static const videoPlayer = '/videoPlayer';

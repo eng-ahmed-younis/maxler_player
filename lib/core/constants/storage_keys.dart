@@ -7,4 +7,5 @@ abstract final class LocalStorageKeys {
   static const String permissionsKey = 'permissions_key';
   static const String userAliasKey = 'user_alias_key';
   static const String userPhotoPathKey = 'user_photo_path_key';
+  static const String oledBlackModeKey = 'oled_black_mode_key';
 }

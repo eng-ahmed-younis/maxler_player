@@ -9,6 +9,7 @@ import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/navigation/app_routes.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
+import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/player/widgets/now_playing_eq_sheet.dart';
@@ -24,7 +25,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _bitPerfectEnabled = true;
   bool _gaplessPlayback = true;
   bool _replayGain = false;
-  bool _oledBlackMode = true;
 
   void _showSnackBar(String message) {
     ScaffoldMessenger.of(context).clearSnackBars();
@@ -39,6 +39,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
+    final l10n = context.l10n;
+    final isRtl = context.isRtl;
 
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
@@ -48,7 +50,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         children: [
           SizedBox(height: 8.h),
           Text(
-            context.l10n.navSettings,
+            l10n.navSettings,
             style: TextStyle(
               color: appColors.textPrimary,
               fontSize: 24.sp,
@@ -57,7 +59,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           SizedBox(height: 6.h),
           Text(
-            'Configure acoustic engine, storage vaults, and preferences',
+            l10n.settingsSubtitle,
             style: TextStyle(
               color: appColors.textSecondary,
               fontSize: 12.sp,
@@ -69,7 +71,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _buildSectionHeader(
             context,
             appColors,
-            title: context.l10n.audioEngineAndDsp,
+            title: l10n.audioEngineAndDsp,
             icon: Icons.graphic_eq_rounded,
           ),
           SizedBox(height: 10.h),
@@ -80,15 +82,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 _buildTile(
                   appColors: appColors,
                   icon: Icons.tune_rounded,
-                  title: context.l10n.precisionGraphicEq,
-                  subtitle: context.l10n.precisionGraphicEqDesc,
-                  trailing: Transform.scale(
-                    scaleX: Directionality.of(context) == TextDirection.rtl ? -1 : 1,
-                    child: Icon(
-                      Icons.chevron_right_rounded,
-                      color: appColors.textSecondary,
-                      size: 20.sp,
-                    ),
+                  title: l10n.precisionGraphicEq,
+                  subtitle: l10n.precisionGraphicEqDesc,
+                  trailing: Icon(
+                    isRtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
+                    color: appColors.textSecondary,
+                    size: 20.sp,
                   ),
                   onTap: () {
                     NowPlayingEqSheet.show(context);
@@ -98,15 +97,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 _buildTile(
                   appColors: appColors,
                   icon: Icons.electric_bolt_rounded,
-                  title: context.l10n.bitPerfectOutput,
-                  subtitle: context.l10n.bitPerfectOutputDesc,
+                  title: l10n.bitPerfectOutput,
+                  subtitle: l10n.bitPerfectOutputDesc,
                   trailing: Switch(
                     value: _bitPerfectEnabled,
                     onChanged: (val) {
                       setState(() {
                         _bitPerfectEnabled = val;
                       });
-                      _showSnackBar(val ? 'Bit-Perfect Output Enabled' : 'Bit-Perfect Output Disabled');
+                      _showSnackBar(val ? l10n.bitPerfectEnabledMsg : l10n.bitPerfectDisabledMsg);
                     },
                     activeThumbColor: appColors.primaryGold,
                   ),
@@ -115,15 +114,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 _buildTile(
                   appColors: appColors,
                   icon: Icons.all_inclusive_rounded,
-                  title: 'Gapless Playback',
-                  subtitle: 'Eliminate silence between album tracks for live sessions',
+                  title: l10n.gaplessPlayback,
+                  subtitle: l10n.gaplessPlaybackDesc,
                   trailing: Switch(
                     value: _gaplessPlayback,
                     onChanged: (val) {
                       setState(() {
                         _gaplessPlayback = val;
                       });
-                      _showSnackBar(val ? 'Gapless Playback Enabled' : 'Gapless Playback Disabled');
+                      _showSnackBar(val ? l10n.gaplessEnabledMsg : l10n.gaplessDisabledMsg);
                     },
                     activeThumbColor: appColors.primaryGold,
                   ),
@@ -132,15 +131,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 _buildTile(
                   appColors: appColors,
                   icon: Icons.volume_up_rounded,
-                  title: 'Replay Gain Normalization',
-                  subtitle: 'Automatically equalize volume across different masters',
+                  title: l10n.replayGain,
+                  subtitle: l10n.replayGainDesc,
                   trailing: Switch(
                     value: _replayGain,
                     onChanged: (val) {
                       setState(() {
                         _replayGain = val;
                       });
-                      _showSnackBar(val ? 'Replay Gain Enabled' : 'Replay Gain Disabled');
+                      _showSnackBar(val ? l10n.replayGainEnabledMsg : l10n.replayGainDisabledMsg);
                     },
                     activeThumbColor: appColors.primaryGold,
                   ),
@@ -154,7 +153,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _buildSectionHeader(
             context,
             appColors,
-            title: 'Storage & Media Vault',
+            title: l10n.storageAndMediaVault,
             icon: Icons.storage_rounded,
           ),
           SizedBox(height: 10.h),
@@ -165,10 +164,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 _buildTile(
                   appColors: appColors,
                   icon: Icons.refresh_rounded,
-                  title: 'Rescan Device Storage',
-                  subtitle: 'Re-index local audio tracks and video files from device',
+                  title: l10n.rescanStorage,
+                  subtitle: l10n.permissionFeature2Subtitle,
                   trailing: Icon(
-                    Icons.arrow_forward_ios_rounded,
+                    isRtl ? Icons.arrow_back_ios_rounded : Icons.arrow_forward_ios_rounded,
                     color: appColors.textSecondary,
                     size: 16.sp,
                   ),
@@ -176,22 +175,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     if (serviceLocator.isRegistered<HomeBloc>()) {
                       serviceLocator<HomeBloc>().add(const ScanDeviceStorageEvent());
                     }
-                    _showSnackBar('Scanning device storage for media...');
+                    _showSnackBar(l10n.scanningDeviceStorageMsg);
                   },
                 ),
                 _buildDivider(appColors),
                 _buildTile(
                   appColors: appColors,
                   icon: Icons.cleaning_services_rounded,
-                  title: 'Clear Temporary Audio Cache',
-                  subtitle: 'Free up temp buffer files and temporary waveform indexes',
+                  title: l10n.clearTempAudioCache,
+                  subtitle: l10n.clearTempAudioCacheDesc,
                   trailing: Icon(
                     Icons.delete_sweep_rounded,
                     color: appColors.primaryGold,
                     size: 20.sp,
                   ),
                   onTap: () {
-                    _showSnackBar('Temporary audio cache cleared successfully');
+                    _showSnackBar(l10n.tempCacheClearedMsg);
                   },
                 ),
               ],
@@ -203,7 +202,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _buildSectionHeader(
             context,
             appColors,
-            title: context.l10n.appearanceAndLanguage,
+            title: l10n.appearanceAndLanguage,
             icon: Icons.language_rounded,
           ),
           SizedBox(height: 10.h),
@@ -216,7 +215,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     _buildTile(
                       appColors: appColors,
                       icon: Icons.translate_rounded,
-                      title: context.l10n.appLanguage,
+                      title: l10n.appLanguage,
                       subtitle: state.language == AppLanguage.english
                           ? 'English'
                           : 'العربية',
@@ -228,19 +227,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           Icons.arrow_drop_down_rounded,
                           color: appColors.primaryGold,
                         ),
-                        items: const [
+                        items: [
                           DropdownMenuItem(
                             value: AppLanguage.english,
                             child: Text(
                               'English',
-                              style: TextStyle(color: Colors.white),
+                              style: TextStyle(color: appColors.textPrimary),
                             ),
                           ),
                           DropdownMenuItem(
                             value: AppLanguage.arabic,
                             child: Text(
                               'العربية',
-                              style: TextStyle(color: Colors.white),
+                              style: TextStyle(color: appColors.textPrimary),
                             ),
                           ),
                         ],
@@ -254,16 +253,63 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     _buildDivider(appColors),
                     _buildTile(
                       appColors: appColors,
+                      icon: Icons.brightness_6_rounded,
+                      title: l10n.themeModeLabel,
+                      subtitle: state.themeMode == ThemeMode.system
+                          ? l10n.themeSystem
+                          : state.themeMode == ThemeMode.light
+                              ? l10n.themeLight
+                              : l10n.themeDark,
+                      trailing: DropdownButton<ThemeMode>(
+                        value: state.themeMode,
+                        underline: const SizedBox.shrink(),
+                        dropdownColor: appColors.surfaceContainerLow,
+                        icon: Icon(
+                          Icons.arrow_drop_down_rounded,
+                          color: appColors.primaryGold,
+                        ),
+                        items: [
+                          DropdownMenuItem(
+                            value: ThemeMode.system,
+                            child: Text(
+                              l10n.themeSystem,
+                              style: TextStyle(color: appColors.textPrimary),
+                            ),
+                          ),
+                          DropdownMenuItem(
+                            value: ThemeMode.light,
+                            child: Text(
+                              l10n.themeLight,
+                              style: TextStyle(color: appColors.textPrimary),
+                            ),
+                          ),
+                          DropdownMenuItem(
+                            value: ThemeMode.dark,
+                            child: Text(
+                              l10n.themeDark,
+                              style: TextStyle(color: appColors.textPrimary),
+                            ),
+                          ),
+                        ],
+                        onChanged: (newMode) {
+                          if (newMode != null) {
+                            context.read<AppCubit>().setThemeMode(newMode);
+                            _showSnackBar(l10n.themeModeChangedMsg(newMode.name));
+                          }
+                        },
+                      ),
+                    ),
+                    _buildDivider(appColors),
+                    _buildTile(
+                      appColors: appColors,
                       icon: Icons.dark_mode_rounded,
-                      title: 'OLED Pure Black Theme',
-                      subtitle: 'Ultra-dark background optimized for AMOLED screens',
+                      title: l10n.oledPureBlackTheme,
+                      subtitle: l10n.oledPureBlackThemeDesc,
                       trailing: Switch(
-                        value: _oledBlackMode,
+                        value: state.oledBlackMode,
                         onChanged: (val) {
-                          setState(() {
-                            _oledBlackMode = val;
-                          });
-                          _showSnackBar(val ? 'OLED Pure Black Active' : 'Standard Dark Active');
+                          context.read<AppCubit>().setOledBlack(val);
+                          _showSnackBar(val ? l10n.oledActiveMsg : l10n.standardDarkActiveMsg);
                         },
                         activeThumbColor: appColors.primaryGold,
                       ),
@@ -279,7 +325,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _buildSectionHeader(
             context,
             appColors,
-            title: context.l10n.privacyAndSystemGuarantees,
+            title: l10n.privacyAndSystemGuarantees,
             icon: Icons.security_rounded,
           ),
           SizedBox(height: 10.h),
@@ -290,8 +336,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 _buildTile(
                   appColors: appColors,
                   icon: Icons.verified_user_outlined,
-                  title: context.l10n.offlineSanctuaryGuarantee,
-                  subtitle: context.l10n.offlineSanctuaryGuaranteeDesc,
+                  title: l10n.offlineSanctuaryGuarantee,
+                  subtitle: l10n.offlineSanctuaryGuaranteeDesc,
                   trailing: Icon(
                     Icons.check_circle_rounded,
                     color: appColors.primaryGold,
@@ -302,15 +348,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 _buildTile(
                   appColors: appColors,
                   icon: Icons.info_outline_rounded,
-                  title: context.l10n.aboutMaxlerPlayer,
-                  subtitle: context.l10n.aboutMaxlerPlayerDesc,
-                  trailing: Transform.scale(
-                    scaleX: Directionality.of(context) == TextDirection.rtl ? -1 : 1,
-                    child: Icon(
-                      Icons.chevron_right_rounded,
-                      color: appColors.textSecondary,
-                      size: 20.sp,
-                    ),
+                  title: l10n.aboutMaxlerPlayer,
+                  subtitle: l10n.aboutMaxlerPlayerDesc,
+                  trailing: Icon(
+                    isRtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
+                    color: appColors.textSecondary,
+                    size: 20.sp,
                   ),
                   onTap: () {
                     context.push(AppRoutes.about);

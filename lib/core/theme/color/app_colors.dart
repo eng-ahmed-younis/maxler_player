@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 final class AppColors {
   AppColors._();
 
-  // Core & Surface Colors from YAML
+  // Core & Surface Colors from YAML (Dark)
   static const Color surface = Color(0xFF131313);
   static const Color surfaceDim = Color(0xFF131313);
   static const Color surfaceBright = Color(0xFF3a3939);
@@ -103,4 +103,72 @@ final class AppColors {
   static const Color avatarGradientStart = Color(0xFF332B1C);
   static const Color avatarGradientMid = Color(0xFF1E1A13);
   static const Color avatarGradientEnd = Color(0xFF12110E);
+
+  // ==================== PROPER LIGHT THEME COLORS ====================
+  static const Color lightSurface = Color(0xFFFFFFFF);
+  static const Color lightSurfaceDim = Color(0xFFF1F3F5);
+  static const Color lightSurfaceBright = Color(0xFFFFFFFF);
+  static const Color lightSurfaceContainerLowest = Color(0xFFFFFFFF);
+  static const Color lightSurfaceContainerLow = Color(0xFFF8F9FA);
+  static const Color lightSurfaceContainer = Color(0xFFF1F3F5);
+  static const Color lightSurfaceContainerHigh = Color(0xFFE9ECEF);
+  static const Color lightSurfaceContainerHighest = Color(0xFFDEE2E6);
+  static const Color lightOnSurface = Color(0xFF111315);
+  static const Color lightOnSurfaceVariant = Color(0xFF44474F);
+  static const Color lightInverseSurface = Color(0xFF2F3033);
+  static const Color lightInverseOnSurface = Color(0xFFF2F0F4);
+  static const Color lightOutline = Color(0xFF74777F);
+  static const Color lightOutlineVariant = Color(0xFFC4C7C5);
+  static const Color lightSurfaceTint = Color(0xFF9E7E24);
+
+  static const Color lightPrimary = Color(0xFF9E7E24);
+  static const Color lightOnPrimary = Color(0xFFFFFFFF);
+  static const Color lightPrimaryContainer = Color(0xFFF3EAE0);
+  static const Color lightOnPrimaryContainer = Color(0xFF332700);
+  static const Color lightInversePrimary = Color(0xFFE1C36B);
+
+  static const Color lightSecondary = Color(0xFF5E5E62);
+  static const Color lightOnSecondary = Color(0xFFFFFFFF);
+  static const Color lightSecondaryContainer = Color(0xFFE2E2E6);
+  static const Color lightOnSecondaryContainer = Color(0xFF1A1A1E);
+
+  static const Color lightTertiary = Color(0xFF795900);
+  static const Color lightOnTertiary = Color(0xFFFFFFFF);
+  static const Color lightTertiaryContainer = Color(0xFFFFDEAC);
+  static const Color lightOnTertiaryContainer = Color(0xFF261A00);
+
+  static const Color lightError = Color(0xFFBA1A1A);
+  static const Color lightOnError = Color(0xFFFFFFFF);
+  static const Color lightErrorContainer = Color(0xFFFFDAD6);
+  static const Color lightOnErrorContainer = Color(0xFF410002);
+
+  static const Color lightBackground = Color(0xFFF8F9FA);
+  static const Color lightOnBackground = Color(0xFF111315);
+  static const Color lightSurfaceVariant = Color(0xFFE1E2EC);
+
+  static const Color lightTextPrimary = Color(0xFF111315);
+  static const Color lightTextSecondary = Color(0xFF5E6266);
+  static const Color lightTextDisabled = Color(0xFF9E9E9E);
+  static const Color lightDivider = Color(0xFFE2E8F0);
+
+  static const Color lightMiniPlayerBackground = Color(0xFFF1F3F5);
+  static const Color lightBottomNavBackground = Color(0xFFFFFFFF);
+  static const Color lightIndicatorInactive = Color(0xFFD4D4D8);
+  static const Color lightTextMutedLight = Color(0xFF4A4E53);
+
+  static const Color lightGradientStart = Color(0xFFFFFDF8);
+  static const Color lightGradientMid = Color(0xFFF7F4EC);
+  static const Color lightGradientEnd = Color(0xFFEFECE4);
+
+  static const Color lightCardGradientStart = Color(0xFFFFFBF2);
+  static const Color lightCardGradientMid = Color(0xFFF4EFE6);
+  static const Color lightCardGradientEnd = Color(0xFFEAE5DC);
+
+  static const Color lightAudioCardGradientStart = Color(0xFFFAF7EE);
+  static const Color lightAudioCardGradientMid = Color(0xFFEFECE4);
+  static const Color lightAudioCardGradientEnd = Color(0xFFE4E0D8);
+
+  static const Color lightAvatarGradientStart = Color(0xFFFDF7EC);
+  static const Color lightAvatarGradientMid = Color(0xFFF4EEDF);
+  static const Color lightAvatarGradientEnd = Color(0xFFEBE5D7);
 }

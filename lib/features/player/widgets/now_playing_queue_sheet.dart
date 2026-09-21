@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 
 import '../../../core/theme/app_theme_colors.dart';
@@ -67,7 +68,7 @@ class NowPlayingQueueSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
-    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final isRtl = context.isRtl;
 
     return Container(
       height: 0.65.sh,

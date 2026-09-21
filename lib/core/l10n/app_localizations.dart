@@ -1843,6 +1843,306 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sound Wave'**
   String get presetWave;
+
+  /// No description provided for @settingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Configure acoustic engine, storage vaults, and preferences'**
+  String get settingsSubtitle;
+
+  /// No description provided for @gaplessPlayback.
+  ///
+  /// In en, this message translates to:
+  /// **'Gapless Playback'**
+  String get gaplessPlayback;
+
+  /// No description provided for @gaplessPlaybackDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Eliminate silence between album tracks for live sessions'**
+  String get gaplessPlaybackDesc;
+
+  /// No description provided for @replayGain.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay Gain Normalization'**
+  String get replayGain;
+
+  /// No description provided for @replayGainDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatically equalize volume across different masters'**
+  String get replayGainDesc;
+
+  /// No description provided for @storageAndMediaVault.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage & Media Vault'**
+  String get storageAndMediaVault;
+
+  /// No description provided for @clearTempAudioCache.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Temporary Audio Cache'**
+  String get clearTempAudioCache;
+
+  /// No description provided for @clearTempAudioCacheDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Free up temp buffer files and temporary waveform indexes'**
+  String get clearTempAudioCacheDesc;
+
+  /// No description provided for @oledPureBlackTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'OLED Pure Black Theme'**
+  String get oledPureBlackTheme;
+
+  /// No description provided for @oledPureBlackThemeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Ultra-dark background optimized for AMOLED screens'**
+  String get oledPureBlackThemeDesc;
+
+  /// No description provided for @bitPerfectEnabledMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Bit-Perfect Output Enabled'**
+  String get bitPerfectEnabledMsg;
+
+  /// No description provided for @bitPerfectDisabledMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Bit-Perfect Output Disabled'**
+  String get bitPerfectDisabledMsg;
+
+  /// No description provided for @gaplessEnabledMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Gapless Playback Enabled'**
+  String get gaplessEnabledMsg;
+
+  /// No description provided for @gaplessDisabledMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Gapless Playback Disabled'**
+  String get gaplessDisabledMsg;
+
+  /// No description provided for @replayGainEnabledMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay Gain Enabled'**
+  String get replayGainEnabledMsg;
+
+  /// No description provided for @replayGainDisabledMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay Gain Disabled'**
+  String get replayGainDisabledMsg;
+
+  /// No description provided for @scanningDeviceStorageMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning device storage for media...'**
+  String get scanningDeviceStorageMsg;
+
+  /// No description provided for @tempCacheClearedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary audio cache cleared successfully'**
+  String get tempCacheClearedMsg;
+
+  /// No description provided for @oledActiveMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'OLED Pure Black Active'**
+  String get oledActiveMsg;
+
+  /// No description provided for @standardDarkActiveMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard Dark Active'**
+  String get standardDarkActiveMsg;
+
+  /// No description provided for @losslessFavoritesVault.
+  ///
+  /// In en, this message translates to:
+  /// **'Lossless Favorites Vault'**
+  String get losslessFavoritesVault;
+
+  /// No description provided for @favoritesVaultSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Handpicked offline tracks saved to your sanctuary'**
+  String get favoritesVaultSub;
+
+  /// No description provided for @searchFavoritesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search favorite songs or artists...'**
+  String get searchFavoritesHint;
+
+  /// No description provided for @noSongsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Songs Found'**
+  String get noSongsFound;
+
+  /// No description provided for @noFavoriteSongsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No Favorite Songs Yet'**
+  String get noFavoriteSongsYet;
+
+  /// No description provided for @searchFavoritesEmptySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different search query for your favorite songs.'**
+  String get searchFavoritesEmptySub;
+
+  /// No description provided for @favoriteEmptyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the heart icon on any song or in the Now Playing screen to add it to your Lossless Favorites Vault.'**
+  String get favoriteEmptyDesc;
+
+  /// No description provided for @heavyRotationCrate.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy Rotation Crate'**
+  String get heavyRotationCrate;
+
+  /// No description provided for @heavyRotationSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Top tracks ranked by play count on your device'**
+  String get heavyRotationSub;
+
+  /// No description provided for @playNumberOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Play #1 Track'**
+  String get playNumberOne;
+
+  /// No description provided for @searchMostPlayedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search most played songs...'**
+  String get searchMostPlayedHint;
+
+  /// No description provided for @noPlayHistoryYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No Play History Yet'**
+  String get noPlayHistoryYet;
+
+  /// No description provided for @heavyRotationEmptyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Play your favorite offline songs to see them rank in Heavy Rotation!'**
+  String get heavyRotationEmptyDesc;
+
+  /// No description provided for @recentlyAddedVault.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently Added Vault'**
+  String get recentlyAddedVault;
+
+  /// No description provided for @recentlyAddedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest audio additions indexed on your device'**
+  String get recentlyAddedSub;
+
+  /// No description provided for @playNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Play Newest'**
+  String get playNewest;
+
+  /// No description provided for @searchRecentlyAddedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search recently added tracks...'**
+  String get searchRecentlyAddedHint;
+
+  /// No description provided for @noMediaIndexed.
+  ///
+  /// In en, this message translates to:
+  /// **'No Media Indexed'**
+  String get noMediaIndexed;
+
+  /// No description provided for @scanStorageToLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan your device storage to load local audio tracks.'**
+  String get scanStorageToLoad;
+
+  /// No description provided for @hiResLosslessVault.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi-Res Lossless Vault'**
+  String get hiResLosslessVault;
+
+  /// No description provided for @hiResLosslessSub.
+  ///
+  /// In en, this message translates to:
+  /// **'24-Bit / 96kHz+ Bit-Perfect Direct PCM Stream'**
+  String get hiResLosslessSub;
+
+  /// No description provided for @searchHiResHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Hi-Res FLAC, DSD or WAV tracks...'**
+  String get searchHiResHint;
+
+  /// No description provided for @noHiResTracks.
+  ///
+  /// In en, this message translates to:
+  /// **'No Hi-Res Lossless Tracks'**
+  String get noHiResTracks;
+
+  /// No description provided for @hiResEmptyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Store 24-bit FLAC, DSD, ALAC or WAV files in your device storage to index them here.'**
+  String get hiResEmptyDesc;
+
+  /// No description provided for @codecAllLossless.
+  ///
+  /// In en, this message translates to:
+  /// **'All Lossless'**
+  String get codecAllLossless;
+
+  /// No description provided for @themeModeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme Mode'**
+  String get themeModeLabel;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @themeModeChangedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme mode changed to {mode}'**
+  String themeModeChangedMsg(Object mode);
 }
 
 class _AppLocalizationsDelegate

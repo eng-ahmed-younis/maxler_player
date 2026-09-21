@@ -40,7 +40,7 @@ class PermissionScreen extends StatelessWidget {
     final appColors = context.appColors;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: AppSystemBarStyle.dark,
+      value: AppSystemBarStyle.styleFor(context),
       child: BlocListener<PermissionBloc, PermissionState>(
         listenWhen: (previous, current) => previous.effectId != current.effectId,
         listener: (context, state) {

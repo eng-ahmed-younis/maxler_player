@@ -32,59 +32,108 @@ class MusicSortLayoutBar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          GestureDetector(
-            onTap: onSortTap,
-            child: Row(
-              children: [
-                Icon(
-                  Icons.sort_rounded,
-                  color: appColors.primaryGold,
-                  size: 18.sp,
+          // Sort Type Button Pill ("Date Added", "Title", etc.)
+          Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: onSortTap,
+              borderRadius: BorderRadius.circular(20.r),
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
+                decoration: BoxDecoration(
+                  color: appColors.surfaceContainerLow,
+                  borderRadius: BorderRadius.circular(20.r),
+                  border: Border.all(
+                    color: appColors.primaryGold.withValues(alpha: 0.35),
+                    width: 1.2,
+                  ),
                 ),
-                SizedBox(width: 8.w),
-                Text(
-                  sortType.getLocalizedName(context.l10n),
-                  style: TextStyle(
-                    color: appColors.textPrimary,
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w600,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.sort_rounded,
+                      color: appColors.primaryGold,
+                      size: 22.sp,
+                    ),
+                    SizedBox(width: 8.w),
+                    Text(
+                      sortType.getLocalizedName(context.l10n),
+                      style: TextStyle(
+                        color: appColors.textPrimary,
+                        fontSize: 15.sp,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    SizedBox(width: 6.w),
+                    Icon(
+                      sortOrder == AudioSortOrder.ascending
+                          ? Icons.arrow_upward_rounded
+                          : Icons.arrow_downward_rounded,
+                      color: appColors.primaryGold,
+                      size: 18.sp,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+
+          // Layout Mode Controls (Grid / List)
+          Container(
+            padding: EdgeInsets.all(4.r),
+            decoration: BoxDecoration(
+              color: appColors.surfaceContainerLow,
+              borderRadius: BorderRadius.circular(20.r),
+              border: Border.all(
+                color: appColors.outline.withValues(alpha: 0.15),
+                width: 1,
+              ),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                GestureDetector(
+                  onTap: onToggleGrid,
+                  child: Container(
+                    padding: EdgeInsets.all(6.r),
+                    decoration: BoxDecoration(
+                      color: isGridView
+                          ? appColors.primaryGold.withValues(alpha: 0.2)
+                          : Colors.transparent,
+                      borderRadius: BorderRadius.circular(16.r),
+                    ),
+                    child: Icon(
+                      Icons.grid_view_rounded,
+                      color: isGridView
+                          ? appColors.primaryGold
+                          : appColors.textSecondary,
+                      size: 22.sp,
+                    ),
                   ),
                 ),
                 SizedBox(width: 4.w),
-                Icon(
-                  sortOrder == AudioSortOrder.ascending
-                      ? Icons.arrow_upward_rounded
-                      : Icons.arrow_downward_rounded,
-                  color: appColors.textSecondary,
-                  size: 14.sp,
+                GestureDetector(
+                  onTap: onToggleList,
+                  child: Container(
+                    padding: EdgeInsets.all(6.r),
+                    decoration: BoxDecoration(
+                      color: !isGridView
+                          ? appColors.primaryGold.withValues(alpha: 0.2)
+                          : Colors.transparent,
+                      borderRadius: BorderRadius.circular(16.r),
+                    ),
+                    child: Icon(
+                      Icons.checklist_rtl_rounded,
+                      color: !isGridView
+                          ? appColors.primaryGold
+                          : appColors.textSecondary,
+                      size: 24.sp,
+                    ),
+                  ),
                 ),
               ],
             ),
-          ),
-          Row(
-            children: [
-              GestureDetector(
-                onTap: onToggleGrid,
-                child: Icon(
-                  Icons.grid_view_rounded,
-                  color: isGridView
-                      ? appColors.textPrimary
-                      : appColors.textSecondary,
-                  size: 20.sp,
-                ),
-              ),
-              SizedBox(width: 16.w),
-              GestureDetector(
-                onTap: onToggleList,
-                child: Icon(
-                  Icons.checklist_rtl_rounded,
-                  color: !isGridView
-                      ? appColors.textPrimary
-                      : appColors.textSecondary,
-                  size: 22.sp,
-                ),
-              ),
-            ],
           ),
         ],
       ),

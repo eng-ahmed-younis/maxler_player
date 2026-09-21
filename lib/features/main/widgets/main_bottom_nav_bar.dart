@@ -31,7 +31,7 @@ class MainBottomNavBar extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 8.w),
       decoration: BoxDecoration(
-        color: const Color(0xFF12110F),
+        color: appColors.bottomNavBackground,
         border: Border(
           top: BorderSide(
             color: appColors.outline.withValues(alpha: 0.12),

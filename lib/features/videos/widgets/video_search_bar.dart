@@ -31,7 +31,7 @@ class _VideoSearchBarState extends State<VideoSearchBar> {
         height: 50.h,
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         decoration: BoxDecoration(
-          color: const Color(0xFF1E1C1A),
+          color: appColors.surfaceContainerLow,
           shape: BoxShape.rectangle,
           borderRadius: BorderRadius.circular(20.r),
           border: Border.all(

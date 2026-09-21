@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:maxler_player/app/cubit/app_state.dart';
+import 'package:maxler_player/core/constants/storage_keys.dart';
 import 'package:maxler_player/core/l10n/enum/app_language.dart';
 import 'package:maxler_player/core/service/storage/storage_service.dart';
 
@@ -16,7 +17,29 @@ class AppCubit extends Cubit<AppState> {
   Future<void> _loadSettings() async {
     final languageCode = await _storageService.getLanguageCode();
     final language = AppLanguage.fromCode(languageCode);
-    emit(state.copyWith(language: language));
+
+    final themeModeStr = await _storageService.getThemeMode();
+    final themeMode = _parseThemeMode(themeModeStr);
+
+    final oledBlack = await _storageService.getBool(LocalStorageKeys.oledBlackModeKey) ?? true;
+
+    emit(state.copyWith(
+      language: language,
+      themeMode: themeMode,
+      oledBlackMode: oledBlack,
+    ));
+  }
+
+  ThemeMode _parseThemeMode(String mode) {
+    switch (mode) {
+      case 'light':
+        return ThemeMode.light;
+      case 'dark':
+        return ThemeMode.dark;
+      case 'system':
+      default:
+        return ThemeMode.system;
+    }
   }
 
   Future<void> setLanguage(AppLanguage language) async {
@@ -36,6 +59,7 @@ class AppCubit extends Cubit<AppState> {
   }
 
   Future<void> setOledBlack(bool enabled) async {
+    await _storageService.setBool(LocalStorageKeys.oledBlackModeKey, enabled);
     emit(state.copyWith(oledBlackMode: enabled));
   }
 }

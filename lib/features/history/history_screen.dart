@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
-import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
-import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/history/bloc/history_bloc.dart';
+import 'package:maxler_player/core/service/navigation/app_routes.dart';
 import 'package:maxler_player/features/history/bloc/history_event.dart';
 import 'package:maxler_player/features/history/bloc/history_state.dart';
-import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
-import 'package:maxler_player/core/service/navigation/app_routes.dart';
-import 'package:maxler_player/features/main/widgets/main_mini_player.dart';
 import 'package:maxler_player/features/videos/video_player_screen.dart';
-import 'package:go_router/go_router.dart';
+import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
+import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
+import 'package:maxler_player/features/main/widgets/main_mini_player.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
+import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 
 class HistoryScreen extends StatelessWidget {
   const HistoryScreen({super.key});
@@ -27,13 +29,20 @@ class HistoryScreen extends StatelessWidget {
 
           return DefaultTabController(
             length: 2,
-            child: Scaffold(
+            child: AnnotatedRegion<SystemUiOverlayStyle>(
+              value: AppSystemBarStyle.styleFor(context),
+              child: Scaffold(
               backgroundColor: appColors.surface,
               appBar: AppBar(
                 backgroundColor: Colors.transparent,
                 elevation: 0,
                 leading: IconButton(
-                  icon: Icon(Icons.arrow_back_rounded, color: appColors.textPrimary),
+                  icon: Icon(
+                    Directionality.of(context) == TextDirection.rtl
+                        ? Icons.arrow_forward_rounded
+                        : Icons.arrow_back_rounded,
+                    color: appColors.textPrimary,
+                  ),
                   onPressed: () {
                     context.read<HomeBloc>().add(const HomeEvent.loadHomeMedia());
                     context.pop();
@@ -277,8 +286,9 @@ class HistoryScreen extends StatelessWidget {
                 },
               ),
             ),
-          );
-        },
+          ),
+        );
+      },
       ),
     );
   }

@@ -52,7 +52,7 @@ class _NowPlayingVolumeBarState extends State<NowPlayingVolumeBar> {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
         decoration: BoxDecoration(
-          color: const Color(0xFF1B1914),
+          color: appColors.surfaceContainerLow,
           borderRadius: BorderRadius.circular(18.r),
           border: Border.all(
             color: isUnmuted
@@ -62,7 +62,7 @@ class _NowPlayingVolumeBarState extends State<NowPlayingVolumeBar> {
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.4),
+              color: Colors.black.withValues(alpha: 0.1),
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),

@@ -48,14 +48,14 @@ class HeavyRotationSection extends StatelessWidget {
                   Icon(
                     Icons.graphic_eq_rounded,
                     color: appColors.primaryGold,
-                    size: 20.sp,
+                    size: 22.sp,
                   ),
                   SizedBox(width: 8.w),
                   Text(
                     context.l10n.heavyRotation,
                     style: TextStyle(
                       color: appColors.textPrimary,
-                      fontSize: 18.sp,
+                      fontSize: 20.sp,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -65,8 +65,8 @@ class HeavyRotationSection extends StatelessWidget {
                 context.l10n.thisMonth,
                 style: TextStyle(
                   color: appColors.primaryGold,
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w600,
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
@@ -74,7 +74,7 @@ class HeavyRotationSection extends StatelessWidget {
         ),
         SizedBox(height: 12.h),
         SizedBox(
-          height: 130.h,
+          height: 135.h,
           child: ListView.separated(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             scrollDirection: Axis.horizontal,
@@ -98,12 +98,12 @@ class HeavyRotationSection extends StatelessWidget {
     return GestureDetector(
       onTap: () => onArtistTap?.call(artist),
       child: SizedBox(
-        width: 80.w,
+        width: 85.w,
         child: Column(
           children: [
             Container(
-              width: 72.r,
-              height: 72.r,
+              width: 76.r,
+              height: 76.r,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: appColors.surfaceContainerLow,
@@ -136,7 +136,7 @@ class HeavyRotationSection extends StatelessWidget {
                     child: Icon(
                       Icons.person_rounded,
                       color: appColors.primaryGold,
-                      size: 34.sp,
+                      size: 36.sp,
                     ),
                   ),
                 ),
@@ -150,7 +150,7 @@ class HeavyRotationSection extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: appColors.textPrimary,
-                fontSize: 13.sp,
+                fontSize: 14.sp,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -162,8 +162,8 @@ class HeavyRotationSection extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: appColors.textSecondary,
-                fontSize: 11.sp,
-                fontWeight: FontWeight.w400,
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w500,
               ),
             ),
           ],

@@ -39,7 +39,7 @@ class MainMiniPlayer extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
         decoration: BoxDecoration(
-          color: const Color(0xFF1B1914),
+          color: appColors.miniPlayerBackground,
           borderRadius: BorderRadius.circular(16.r),
           border: Border.all(
             color: appColors.primaryGold.withValues(alpha: 0.25),
@@ -47,7 +47,7 @@ class MainMiniPlayer extends StatelessWidget {
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.5),
+              color: Colors.black.withValues(alpha: 0.15),
               blurRadius: 16,
               offset: const Offset(0, 6),
             ),
@@ -319,7 +319,7 @@ class MainMiniPlayer extends StatelessWidget {
             child: Center(
               child: Icon(
                 isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                color: Colors.black,
+                color: appColors.onPrimary,
                 size: 24.sp,
               ),
             ),

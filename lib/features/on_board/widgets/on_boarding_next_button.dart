@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
+import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 
 class OnboardingNextButton extends StatelessWidget {
@@ -18,6 +19,7 @@ class OnboardingNextButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = appColors ?? context.appColors;
+    final isRtl = context.isRtl;
 
     return Container(
       width: double.infinity,
@@ -52,7 +54,7 @@ class OnboardingNextButton extends StatelessWidget {
                 ),
                 SizedBox(width: 10.w),
                 Icon(
-                  Icons.arrow_forward_rounded,
+                  isRtl ? Icons.arrow_back_rounded : Icons.arrow_forward_rounded,
                   color: Colors.black,
                   size: 24.sp,
                 ),

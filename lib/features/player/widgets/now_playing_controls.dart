@@ -74,7 +74,7 @@ class NowPlayingControls extends StatelessWidget {
               child: Center(
                 child: Icon(
                   isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                  color: Colors.black,
+                  color: appColors.onPrimary,
                   size: 34.sp,
                 ),
               ),

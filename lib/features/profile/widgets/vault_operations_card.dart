@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
+import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 
 class VaultOperationsCard extends StatelessWidget {
@@ -20,6 +21,8 @@ class VaultOperationsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final appColors = context.appColors;
     final l10n = context.l10n;
+    final isRtl = context.isRtl;
+
     final dirsText = mountedDirectories.isNotEmpty
         ? '${mountedDirectories.join(", ")} (${mountedDirectories.length} paths)'
         : l10n.mountedDirsValue;
@@ -53,6 +56,7 @@ class VaultOperationsCard extends StatelessWidget {
           _buildOperationTile(
             context: context,
             appColors: appColors,
+            isRtl: isRtl,
             icon: Icons.folder_open_rounded,
             title: l10n.mountedVaultDirs,
             subtitle: dirsText,
@@ -63,6 +67,7 @@ class VaultOperationsCard extends StatelessWidget {
           _buildOperationTile(
             context: context,
             appColors: appColors,
+            isRtl: isRtl,
             icon: Icons.library_music_rounded,
             title: l10n.backupExportPlaylists,
             subtitle: l10n.backupExportValue,
@@ -73,6 +78,7 @@ class VaultOperationsCard extends StatelessWidget {
           _buildOperationTile(
             context: context,
             appColors: appColors,
+            isRtl: isRtl,
             icon: Icons.refresh_rounded,
             title: l10n.rescanMediaDirectory,
             subtitle: l10n.rescanMediaValue,
@@ -94,6 +100,7 @@ class VaultOperationsCard extends StatelessWidget {
   Widget _buildOperationTile({
     required BuildContext context,
     required AppThemeColors appColors,
+    required bool isRtl,
     required IconData icon,
     required String title,
     required String subtitle,
@@ -144,13 +151,10 @@ class VaultOperationsCard extends StatelessWidget {
               ),
             ),
             if (showChevron)
-              Transform.scale(
-                scaleX: Directionality.of(context) == TextDirection.rtl ? -1 : 1,
-                child: Icon(
-                  Icons.chevron_right_rounded,
-                  color: appColors.textSecondary,
-                  size: 20.sp,
-                ),
+              Icon(
+                isRtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
+                color: appColors.textSecondary,
+                size: 20.sp,
               ),
             if (trailingIcon != null)
               Icon(trailingIcon, color: appColors.primaryGold, size: 20.sp),

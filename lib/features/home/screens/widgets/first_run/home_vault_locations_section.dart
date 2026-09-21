@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
+import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 
 class VaultLocationData {
@@ -29,6 +30,7 @@ class HomeVaultLocationsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
+    final isRtl = context.isRtl;
 
     final defaultVaults = [
       VaultLocationData(
@@ -96,7 +98,7 @@ class HomeVaultLocationsSection extends StatelessWidget {
             ),
             itemBuilder: (context, index) {
               final vault = items[index];
-              return _buildVaultCard(context, appColors, vault);
+              return _buildVaultCard(context, appColors, vault, isRtl);
             },
           ),
         ],
@@ -108,6 +110,7 @@ class HomeVaultLocationsSection extends StatelessWidget {
     BuildContext context,
     AppThemeColors appColors,
     VaultLocationData item,
+    bool isRtl,
   ) {
     return Container(
       decoration: BoxDecoration(
@@ -150,13 +153,10 @@ class HomeVaultLocationsSection extends StatelessWidget {
                         size: 18.sp,
                       ),
                     ),
-                    Transform.scale(
-                      scaleX: Directionality.of(context) == TextDirection.rtl ? -1 : 1,
-                      child: Icon(
-                        Icons.arrow_forward_rounded,
-                        color: appColors.textSecondary.withValues(alpha: 0.7),
-                        size: 18.sp,
-                      ),
+                    Icon(
+                      isRtl ? Icons.arrow_back_rounded : Icons.arrow_forward_rounded,
+                      color: appColors.textSecondary.withValues(alpha: 0.7),
+                      size: 18.sp,
                     ),
                   ],
                 ),

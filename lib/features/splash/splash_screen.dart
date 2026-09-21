@@ -72,7 +72,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     return Directionality(
       textDirection: TextDirection.ltr,
       child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: AppSystemBarStyle.dark,
+        value: AppSystemBarStyle.styleFor(context),
         child: BlocListener<SplashBloc, SplashState>(
           listenWhen: (previous, current) => previous.effectId != current.effectId,
           listener: _onStateChanged,
@@ -133,10 +133,10 @@ Widget _buildLogo(AppThemeColors appColors) {
         textDirection: TextDirection.ltr,
         text: TextSpan(
           children: [
-            const TextSpan(
+            TextSpan(
               text: 'Maxler ',
               style: TextStyle(
-                color: Colors.white,
+                color: appColors.textPrimary,
                 fontSize: 32,
                 fontWeight: FontWeight.w700,
                 decoration: TextDecoration.none,
@@ -145,9 +145,9 @@ Widget _buildLogo(AppThemeColors appColors) {
             TextSpan(
               text: 'Player',
               style: TextStyle(
-                color: appColors.textMutedLight,
+                color: appColors.primaryGold,
                 fontSize: 28,
-                fontWeight: FontWeight.w400,
+                fontWeight: FontWeight.w600,
                 decoration: TextDecoration.none,
               ),
             ),

@@ -28,7 +28,7 @@ final class MaxlerApplication extends StatelessWidget {
                 debugShowCheckedModeBanner: false,
                 locale: state.locale,
                 // theme
-                darkTheme: AppThemes.dark,
+                darkTheme: AppThemes.dark(state.oledBlackMode),
                 theme: AppThemes.light,
                 themeMode: state.themeMode,
                 // navigator

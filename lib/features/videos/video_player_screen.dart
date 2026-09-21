@@ -1,9 +1,12 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui';
+import 'package:audio_service/audio_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/service/audio/impl/audio_player_handler.dart';
+import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/media/model/local_video_file.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
@@ -87,6 +90,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         });
         _controller!.play();
         _startHideControlsTimer();
+        _updateAudioService();
       }
     } catch (e) {
       // Attempt fallback sample video stream
@@ -106,6 +110,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
           });
           _controller!.play();
           _startHideControlsTimer();
+          _updateAudioService();
         }
       } catch (fallbackError) {
         if (mounted) {
@@ -119,9 +124,29 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     }
   }
 
+  void _updateAudioService() {
+    try {
+      if (_controller != null && _isInitialized) {
+        final audioHandler = serviceLocator<AudioPlayerHandler>();
+        audioHandler.mediaItem.add(MediaItem(
+          id: widget.videoFile.id.toString(),
+          title: widget.videoFile.title,
+          artist: 'Maxler Video Vault',
+          album: 'Video Playback',
+          duration: _controller!.value.duration,
+        ));
+        audioHandler.playbackState.add(audioHandler.playbackState.value.copyWith(
+          playing: _controller!.value.isPlaying,
+          updatePosition: _controller!.value.position,
+        ));
+      }
+    } catch (_) {}
+  }
+
   void _onPlayerStateChanged() {
     if (mounted) {
       setState(() {});
+      _updateAudioService();
     }
   }
 
@@ -229,6 +254,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     }
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+    try {
+      serviceLocator<AudioPlayerHandler>().stop();
+    } catch (_) {}
     super.dispose();
   }
 
@@ -523,7 +551,11 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                       borderRadius: BorderRadius.circular(16.r),
                     ),
                   ),
-                  icon: const Icon(Icons.arrow_back_rounded),
+                  icon: Icon(
+                    Directionality.of(context) == TextDirection.rtl
+                        ? Icons.arrow_forward_rounded
+                        : Icons.arrow_back_rounded,
+                  ),
                   label: Text(context.l10n.goBack),
                 ),
                 SizedBox(width: 14.w),
@@ -565,7 +597,12 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
           ),
           child: IconButton(
             padding: EdgeInsets.zero,
-            icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+            icon: Icon(
+              Directionality.of(context) == TextDirection.rtl
+                  ? Icons.arrow_forward_rounded
+                  : Icons.arrow_back_rounded,
+              color: Colors.white,
+            ),
             onPressed: () => Navigator.of(context).pop(),
           ),
         ),

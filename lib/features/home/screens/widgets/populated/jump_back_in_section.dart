@@ -36,14 +36,14 @@ class JumpBackInSection extends StatelessWidget {
                   Icon(
                     Icons.history_rounded,
                     color: appColors.primaryGold,
-                    size: 20.sp,
+                    size: 22.sp,
                   ),
                   SizedBox(width: 8.w),
                   Text(
                     context.l10n.jumpBackIn,
                     style: TextStyle(
                       color: appColors.textPrimary,
-                      fontSize: 18.sp,
+                      fontSize: 20.sp,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -55,8 +55,8 @@ class JumpBackInSection extends StatelessWidget {
                   context.l10n.seeAll,
                   style: TextStyle(
                     color: appColors.primaryGold,
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w600,
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
@@ -65,7 +65,7 @@ class JumpBackInSection extends StatelessWidget {
         ),
         SizedBox(height: 12.h),
         SizedBox(
-          height: 220.h,
+          height: 230.h,
           child: ListView.separated(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             scrollDirection: Axis.horizontal,
@@ -89,13 +89,13 @@ class JumpBackInSection extends StatelessWidget {
     return GestureDetector(
       onTap: () => onTrackTap?.call(track),
       child: SizedBox(
-        width: 150.w,
+        width: 155.w,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              width: 150.w,
-              height: 150.w,
+              width: 155.w,
+              height: 155.w,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16.r),
                 color: appColors.surfaceContainerLow,
@@ -125,7 +125,7 @@ class JumpBackInSection extends StatelessWidget {
                         child: Icon(
                           Icons.music_note_rounded,
                           color: appColors.primaryGold.withValues(alpha: 0.25),
-                          size: 48.sp,
+                          size: 52.sp,
                         ),
                       ),
                     ),
@@ -150,7 +150,7 @@ class JumpBackInSection extends StatelessWidget {
                         track.fileFormat.toUpperCase(),
                         style: TextStyle(
                           color: Colors.white,
-                          fontSize: 10.sp,
+                          fontSize: 11.sp,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -160,8 +160,8 @@ class JumpBackInSection extends StatelessWidget {
                     bottom: 10.h,
                     right: 10.w,
                     child: Container(
-                      width: 40.r,
-                      height: 40.r,
+                      width: 42.r,
+                      height: 42.r,
                       decoration: BoxDecoration(
                         color: appColors.primaryGold,
                         shape: BoxShape.circle,
@@ -175,8 +175,8 @@ class JumpBackInSection extends StatelessWidget {
                       ),
                       child: Icon(
                         Icons.play_arrow_rounded,
-                        color: Colors.black,
-                        size: 26.sp,
+                        color: appColors.onPrimary,
+                        size: 28.sp,
                       ),
                     ),
                   ),
@@ -190,7 +190,7 @@ class JumpBackInSection extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: appColors.textPrimary,
-                fontSize: 14.sp,
+                fontSize: 15.sp,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -201,8 +201,8 @@ class JumpBackInSection extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: appColors.textSecondary,
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w400,
+                fontSize: 13.sp,
+                fontWeight: FontWeight.w500,
               ),
             ),
           ],

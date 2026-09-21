@@ -13,11 +13,13 @@ import 'package:maxler_player/features/profile/bloc/profile_state.dart';
 class MainTopBar extends StatelessWidget {
   final String? title;
   final VoidCallback? onProfilePressed;
+  final VoidCallback? onQuickActionsPressed;
 
   const MainTopBar({
     super.key,
     this.title,
     this.onProfilePressed,
+    this.onQuickActionsPressed,
   });
 
   @override
@@ -59,6 +61,42 @@ class MainTopBar extends StatelessWidget {
               ],
             ),
           ),
+          if (onQuickActionsPressed != null) ...[
+            Container(
+              width: 42.r,
+              height: 42.r,
+              decoration: BoxDecoration(
+                color: appColors.surfaceContainerLow,
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: appColors.primaryGold.withValues(alpha: 0.35),
+                  width: 1.5,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: appColors.primaryGold.withValues(alpha: 0.1),
+                    blurRadius: 8,
+                  ),
+                ],
+              ),
+              child: Material(
+                color: Colors.transparent,
+                shape: const CircleBorder(),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: onQuickActionsPressed,
+                  child: Center(
+                    child: Icon(
+                      Icons.widgets_rounded,
+                      color: appColors.primaryGold,
+                      size: 21.sp,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(width: 16.w),
+          ],
           BlocProvider.value(
             value: serviceLocator<ProfileBloc>()..add(const ProfileEvent.loadProfile()),
             child: BlocBuilder<ProfileBloc, ProfileState>(

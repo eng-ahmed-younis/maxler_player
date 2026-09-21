@@ -1,12 +1,15 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/navigation/app_routes.dart';
+import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
+import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/profile/bloc/profile_bloc.dart';
 import 'package:maxler_player/features/profile/bloc/profile_event.dart';
@@ -15,6 +18,8 @@ import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/profile/widgets/profile_header_card.dart';
 import 'package:maxler_player/features/profile/widgets/select_photo_bottom_sheet.dart';
 import 'package:go_router/go_router.dart';
+
+import 'package:maxler_player/core/theme/app_theme_colors.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -118,16 +123,22 @@ class ProfileScreen extends StatelessWidget {
         builder: (context, state) {
           final appColors = context.appColors;
           final l10n = context.l10n;
+          final isRtl = context.isRtl;
           final percent = state.totalSpaceGb > 0 ? (state.usedSpaceGb / state.totalSpaceGb) * 100 : 0.0;
           final freeGb = state.totalSpaceGb - state.usedSpaceGb > 0 ? state.totalSpaceGb - state.usedSpaceGb : 0.0;
 
-          return Scaffold(
+          return AnnotatedRegion<SystemUiOverlayStyle>(
+            value: AppSystemBarStyle.styleFor(context),
+            child: Scaffold(
             backgroundColor: appColors.surface,
             appBar: AppBar(
               backgroundColor: Colors.transparent,
               elevation: 0,
               leading: IconButton(
-                icon: Icon(Icons.arrow_back_rounded, color: appColors.textPrimary),
+                icon: Icon(
+                  isRtl ? Icons.arrow_forward_rounded : Icons.arrow_back_rounded,
+                  color: appColors.textPrimary,
+                ),
                 onPressed: () => context.pop(),
               ),
               title: Text(
@@ -232,11 +243,36 @@ class ProfileScreen extends StatelessWidget {
                               ),
                               SizedBox(height: 12.h),
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(l10n.musicStorageInfo(state.musicGb.toStringAsFixed(1), state.tracksCount.toString()), style: TextStyle(color: appColors.textSecondary, fontSize: 11.sp)),
-                                  Text(l10n.videoStorageInfo(state.videoGb.toStringAsFixed(1), state.videosCount.toString()), style: TextStyle(color: appColors.textSecondary, fontSize: 11.sp)),
-                                  Text(l10n.freeStorageInfo(freeGb.toStringAsFixed(1)), style: TextStyle(color: appColors.textSecondary, fontSize: 11.sp)),
+                                  Expanded(
+                                    child: _buildStorageStatPill(
+                                      appColors: appColors,
+                                      dotColor: appColors.primaryGold,
+                                      label: isRtl ? 'الموسيقى' : 'Music',
+                                      gbText: '${state.musicGb.toStringAsFixed(1)} GB',
+                                      countText: l10n.tracksCount(state.tracksCount.toString()),
+                                    ),
+                                  ),
+                                  SizedBox(width: 8.w),
+                                  Expanded(
+                                    child: _buildStorageStatPill(
+                                      appColors: appColors,
+                                      dotColor: Colors.amber.shade700,
+                                      label: isRtl ? 'الفيديو' : 'Video',
+                                      gbText: '${state.videoGb.toStringAsFixed(1)} GB',
+                                      countText: l10n.filesCount(state.videosCount.toString()),
+                                    ),
+                                  ),
+                                  SizedBox(width: 8.w),
+                                  Expanded(
+                                    child: _buildStorageStatPill(
+                                      appColors: appColors,
+                                      dotColor: appColors.textSecondary.withValues(alpha: 0.4),
+                                      label: isRtl ? 'المساحة الحرة' : 'Free Space',
+                                      gbText: '${freeGb.toStringAsFixed(1)} GB',
+                                      countText: isRtl ? 'متاحة' : 'Available',
+                                    ),
+                                  ),
                                 ],
                               ),
                             ],
@@ -465,8 +501,79 @@ class ProfileScreen extends StatelessWidget {
                       ],
                     ),
                   ),
+            ),
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildStorageStatPill({
+    required AppThemeColors appColors,
+    required Color dotColor,
+    required String label,
+    required String gbText,
+    required String countText,
+  }) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+      decoration: BoxDecoration(
+        color: appColors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(12.r),
+        border: Border.all(
+          color: appColors.outline.withValues(alpha: 0.12),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 7.r,
+                height: 7.r,
+                decoration: BoxDecoration(
+                  color: dotColor,
+                  shape: BoxShape.circle,
+                ),
+              ),
+              SizedBox(width: 6.w),
+              Expanded(
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    color: appColors.textSecondary,
+                    fontSize: 11.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 4.h),
+          Text(
+            gbText,
+            style: TextStyle(
+              color: appColors.textPrimary,
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w800,
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          SizedBox(height: 2.h),
+          Text(
+            countText,
+            style: TextStyle(
+              color: appColors.textSecondary,
+              fontSize: 10.sp,
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
       ),
     );
   }

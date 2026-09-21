@@ -48,7 +48,7 @@ class _MainScreenState extends State<MainScreen> {
     final appColors = context.appColors;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: AppSystemBarStyle.dark,
+      value: AppSystemBarStyle.styleFor(context),
       child: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         behavior: HitTestBehavior.translucent,
@@ -58,14 +58,16 @@ class _MainScreenState extends State<MainScreen> {
             bottom: false,
             child: Column(
               children: [
-                // Top Bar container managing dynamic header title
-                if (_selectedNavIndex != 4)
-                  MainTopBar(
-                    title: _getTopBarTitle(context),
-                    onProfilePressed: () {
-                      context.push(AppRoutes.profile);
-                    },
-                  ),
+                // Top Bar container managing dynamic header title across all tabs
+                MainTopBar(
+                  title: _getTopBarTitle(context),
+                  onProfilePressed: () {
+                    context.push(AppRoutes.profile);
+                  },
+                  onQuickActionsPressed: () {
+                    context.push(AppRoutes.more);
+                  },
+                ),
 
                 // IndexedStack keeping active tabs alive without unnecessary rebuilds
                 Expanded(

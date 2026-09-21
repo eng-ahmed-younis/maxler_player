@@ -8,25 +8,37 @@ final class AppThemes {
 
   static ThemeData get light => _buildTheme(
     brightness: Brightness.light,
-    background: AppColors.background,
-    text: AppColors.textPrimary,
-    mutedText: AppColors.textSecondary,
-    surface: AppColors.surface,
-    border: AppColors.outline,
-    buttonBorder: AppColors.outlineVariant,
-    colors: AppThemeColorsData.dark,
+    background: AppColors.lightBackground,
+    text: AppColors.lightTextPrimary,
+    mutedText: AppColors.lightTextSecondary,
+    surface: AppColors.lightSurface,
+    border: AppColors.lightOutline,
+    buttonBorder: AppColors.lightOutlineVariant,
+    colors: AppThemeColorsData.light,
   );
 
-  static ThemeData get dark => _buildTheme(
-    brightness: Brightness.dark,
-    background: AppColors.background,
-    text: AppColors.textPrimary,
-    mutedText: AppColors.textSecondary,
-    surface: AppColors.surface,
-    border: AppColors.outline,
-    buttonBorder: AppColors.outlineVariant,
-    colors: AppThemeColorsData.dark,
-  );
+  static ThemeData dark([bool oledBlack = true]) {
+    final bg = oledBlack ? const Color(0xFF000000) : AppColors.background;
+    final surf = oledBlack ? const Color(0xFF0D0D0D) : AppColors.surface;
+    final surfContainerLow = oledBlack ? const Color(0xFF141414) : AppColors.surfaceContainerLow;
+
+    return _buildTheme(
+      brightness: Brightness.dark,
+      background: bg,
+      text: AppColors.textPrimary,
+      mutedText: AppColors.textSecondary,
+      surface: surf,
+      border: AppColors.outline,
+      buttonBorder: AppColors.outlineVariant,
+      colors: AppThemeColorsData.dark.copyWith(
+        background: bg,
+        surface: surf,
+        surfaceContainerLow: surfContainerLow,
+        miniPlayerBackground: oledBlack ? const Color(0xFF121212) : AppColors.miniPlayerBackground,
+        bottomNavBackground: oledBlack ? const Color(0xFF050505) : AppColors.bottomNavBackground,
+      ),
+    );
+  }
 
   static ThemeData _buildTheme({
     required Brightness brightness,
@@ -43,10 +55,10 @@ final class AppThemes {
       brightness: brightness,
     ).copyWith(
       primary: AppColors.primaryGold,
-      onPrimary: AppColors.background,
-      surface: background,
+      onPrimary: brightness == Brightness.light ? Colors.white : AppColors.background,
+      surface: surface,
       onSurface: text,
-      surfaceContainerHighest: AppColors.surfaceContainerHighest,
+      surfaceContainerHighest: colors.surfaceContainerHighest,
       error: AppColors.errorState,
     );
 
@@ -56,6 +68,8 @@ final class AppThemes {
           bodySmall: TextStyle(color: mutedText),
           labelSmall: TextStyle(color: mutedText),
         );
+
+    final primaryButtonForeground = brightness == Brightness.light ? Colors.white : AppColors.background;
 
     return ThemeData(
       useMaterial3: true,
@@ -97,7 +111,7 @@ final class AppThemes {
         style: ElevatedButton.styleFrom(
           minimumSize: const Size.fromHeight(56),
           backgroundColor: AppColors.primaryGold,
-          foregroundColor: AppColors.background,
+          foregroundColor: primaryButtonForeground,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
@@ -126,13 +140,13 @@ final class AppThemes {
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: AppColors.primaryGold,
-        foregroundColor: AppColors.background,
+        foregroundColor: primaryButtonForeground,
         elevation: 3,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: surface,
-        contentTextStyle: const TextStyle(color: AppColors.textPrimary),
+        contentTextStyle: TextStyle(color: text),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         behavior: SnackBarBehavior.floating,
       ),

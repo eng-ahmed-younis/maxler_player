@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
+import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 
 class AboutQuickActions extends StatelessWidget {
   final AppThemeColors appColors;
@@ -14,6 +15,8 @@ class AboutQuickActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isRtl = context.isRtl;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -42,6 +45,8 @@ class AboutQuickActions extends StatelessWidget {
           child: Column(
             children: [
               _buildTile(
+                context: context,
+                isRtl: isRtl,
                 icon: Icons.star_outline_rounded,
                 title: 'Rate & Review Maxler Player',
                 subtitle: 'Support acoustic development on App Store',
@@ -49,6 +54,8 @@ class AboutQuickActions extends StatelessWidget {
               ),
               _buildDivider(),
               _buildTile(
+                context: context,
+                isRtl: isRtl,
                 icon: Icons.bug_report_outlined,
                 title: 'Report an Issue / Feedback',
                 subtitle: 'Direct line to Maxler engineering team',
@@ -56,6 +63,8 @@ class AboutQuickActions extends StatelessWidget {
               ),
               _buildDivider(),
               _buildTile(
+                context: context,
+                isRtl: isRtl,
                 icon: Icons.shield_outlined,
                 title: 'Privacy & Offline Policy',
                 subtitle: 'Learn more about local vault isolation',
@@ -63,6 +72,8 @@ class AboutQuickActions extends StatelessWidget {
               ),
               _buildDivider(),
               _buildTile(
+                context: context,
+                isRtl: isRtl,
                 icon: Icons.language_rounded,
                 title: 'Official Website & Docs',
                 subtitle: 'https://maxler.app',
@@ -76,6 +87,8 @@ class AboutQuickActions extends StatelessWidget {
   }
 
   Widget _buildTile({
+    required BuildContext context,
+    required bool isRtl,
     required IconData icon,
     required String title,
     required String subtitle,
@@ -131,7 +144,7 @@ class AboutQuickActions extends StatelessWidget {
               ),
             ),
             Icon(
-              Icons.arrow_forward_ios_rounded,
+              isRtl ? Icons.arrow_back_ios_rounded : Icons.arrow_forward_ios_rounded,
               color: appColors.textSecondary.withValues(alpha: 0.6),
               size: 15.sp,
             ),

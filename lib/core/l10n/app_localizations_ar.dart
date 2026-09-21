@@ -961,4 +961,167 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get presetWave => 'موجة صوتية';
+
+  @override
+  String get settingsSubtitle => 'تكوين محرك الصوت، خزائن التخزين، والتفضيلات';
+
+  @override
+  String get gaplessPlayback => 'تشغيل بدون فواصل';
+
+  @override
+  String get gaplessPlaybackDesc =>
+      'القضاء على الصمت بين مسارات الألبومات للحفلات الحية';
+
+  @override
+  String get replayGain => 'تطبيع مستوى الصوت (Replay Gain)';
+
+  @override
+  String get replayGainDesc =>
+      'موازنة مستوى الصوت تلقائياً عبر التسجيلات المختلفة';
+
+  @override
+  String get storageAndMediaVault => 'التخزين ومستودع الوسائط';
+
+  @override
+  String get clearTempAudioCache => 'مسح التخزين المؤقت للصوت';
+
+  @override
+  String get clearTempAudioCacheDesc =>
+      'تفريغ ملفات التخزين المؤقت وفهارس الموجات الصوتية';
+
+  @override
+  String get oledPureBlackTheme => 'مظهر أسود نقي (OLED)';
+
+  @override
+  String get oledPureBlackThemeDesc => 'خلفية داكنة للغاية محسنة لشاشات AMOLED';
+
+  @override
+  String get bitPerfectEnabledMsg =>
+      'تم تفعيل الإخراج فائق النقاء (Bit-Perfect)';
+
+  @override
+  String get bitPerfectDisabledMsg =>
+      'تم تعطيل الإخراج فائق النقاء (Bit-Perfect)';
+
+  @override
+  String get gaplessEnabledMsg => 'تم تفعيل التشغيل بدون فواصل';
+
+  @override
+  String get gaplessDisabledMsg => 'تم تعطيل التشغيل بدون فواصل';
+
+  @override
+  String get replayGainEnabledMsg => 'تم تفعيل تطبيع الصوت';
+
+  @override
+  String get replayGainDisabledMsg => 'تم تعطيل تطبيع الصوت';
+
+  @override
+  String get scanningDeviceStorageMsg => 'جاري مسح تخزين الجهاز للوسائط...';
+
+  @override
+  String get tempCacheClearedMsg => 'تم مسح التخزين المؤقت بنجاح';
+
+  @override
+  String get oledActiveMsg => 'مظهر الأسود النقي مفعل';
+
+  @override
+  String get standardDarkActiveMsg => 'المظهر الداكن العادي مفعل';
+
+  @override
+  String get losslessFavoritesVault => 'خزينة المفضلة بدون فقدان';
+
+  @override
+  String get favoritesVaultSub => 'المقاطع المختارة المحفوظة في ملاذك';
+
+  @override
+  String get searchFavoritesHint => 'البحث في الأغاني أو الفنانين المفضلة...';
+
+  @override
+  String get noSongsFound => 'لم يتم العثور على أغاني';
+
+  @override
+  String get noFavoriteSongsYet => 'لا توجد أغاني مفضلة بعد';
+
+  @override
+  String get searchFavoritesEmptySub => 'جرب مصطلح بحث مختلف للأغاني المفضلة.';
+
+  @override
+  String get favoriteEmptyDesc =>
+      'انقر على رمز القلب على أي أغنية أو في شاشة التشغيل لإضافتها إلى خزينة المفضلة.';
+
+  @override
+  String get heavyRotationCrate => 'صندوق الاستماع المكثف';
+
+  @override
+  String get heavyRotationSub =>
+      'أبرز المقاطع مرتبة حسب عدد مرات التشغيل على جهازك';
+
+  @override
+  String get playNumberOne => 'تشغيل المقطع الأول';
+
+  @override
+  String get searchMostPlayedHint => 'البحث في الأغاني الأكثر تشغيلاً...';
+
+  @override
+  String get noPlayHistoryYet => 'لا يوجد سجل تشغيل بعد';
+
+  @override
+  String get heavyRotationEmptyDesc =>
+      'قم بتشغيل أغانيك المفضلة لترى تصنيفها في قائمة الاستماع المكثف!';
+
+  @override
+  String get recentlyAddedVault => 'خزينة المضاف مؤخراً';
+
+  @override
+  String get recentlyAddedSub => 'أحدث الإضافات الصوتية المفهرسة على جهازك';
+
+  @override
+  String get playNewest => 'تشغيل الأحدث';
+
+  @override
+  String get searchRecentlyAddedHint => 'البحث في المقاطع المضافة مؤخراً...';
+
+  @override
+  String get noMediaIndexed => 'لا توجد وسائط مفهرسة';
+
+  @override
+  String get scanStorageToLoad =>
+      'قم بمَسح تخزين جهازك لتحميل المقاطع الصوتية المحلية.';
+
+  @override
+  String get hiResLosslessVault => 'خزينة الصوتيات فائقة الدقة';
+
+  @override
+  String get hiResLosslessSub => 'دفق مباشر PCM نقي بدقة 24-بت / 96 كيلوهرتز+';
+
+  @override
+  String get searchHiResHint =>
+      'البحث في مقاطع FLAC، الدار أو WAV عالية الدقة...';
+
+  @override
+  String get noHiResTracks => 'لا توجد مقاطع صوتية فائقة الدقة';
+
+  @override
+  String get hiResEmptyDesc =>
+      'قم بتخزين ملفات FLAC، DSD، ALAC أو WAV بدقة 24-bit في ذاكرة جهازك لفهرستها هنا.';
+
+  @override
+  String get codecAllLossless => 'جميع الملفات النقية';
+
+  @override
+  String get themeModeLabel => 'وضع المظهر';
+
+  @override
+  String get themeSystem => 'النظام';
+
+  @override
+  String get themeLight => 'فاتح';
+
+  @override
+  String get themeDark => 'داكن';
+
+  @override
+  String themeModeChangedMsg(Object mode) {
+    return 'تم تغيير وضع المظهر إلى $mode';
+  }
 }

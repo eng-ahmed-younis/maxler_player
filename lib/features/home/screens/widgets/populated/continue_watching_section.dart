@@ -36,14 +36,14 @@ class ContinueWatchingSection extends StatelessWidget {
                   Icon(
                     Icons.slideshow_rounded,
                     color: appColors.primaryGold,
-                    size: 20.sp,
+                    size: 22.sp,
                   ),
                   SizedBox(width: 8.w),
                   Text(
                     context.l10n.continueWatching,
                     style: TextStyle(
                       color: appColors.textPrimary,
-                      fontSize: 18.sp,
+                      fontSize: 20.sp,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -53,8 +53,8 @@ class ContinueWatchingSection extends StatelessWidget {
                 context.l10n.inProgress(videos.length.toString()),
                 style: TextStyle(
                   color: appColors.primaryGold,
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w600,
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
@@ -62,7 +62,7 @@ class ContinueWatchingSection extends StatelessWidget {
         ),
         SizedBox(height: 12.h),
         SizedBox(
-          height: 245.h,
+          height: 255.h,
           child: ListView.separated(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             scrollDirection: Axis.horizontal,
@@ -96,7 +96,7 @@ class ContinueWatchingSection extends StatelessWidget {
         }
       },
       child: Container(
-        width: 270.w,
+        width: 280.w,
         decoration: BoxDecoration(
           color: appColors.surfaceContainerLow,
           borderRadius: BorderRadius.circular(16.r),
@@ -109,7 +109,7 @@ class ContinueWatchingSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(
-              height: 160.h,
+              height: 165.h,
               width: double.infinity,
               child: ClipRRect(
                 borderRadius:
@@ -206,7 +206,7 @@ class ContinueWatchingSection extends StatelessWidget {
                               tag,
                               style: TextStyle(
                                 color: Colors.white,
-                                fontSize: 10.sp,
+                                fontSize: 11.sp,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -230,7 +230,7 @@ class ContinueWatchingSection extends StatelessWidget {
                           video.durationFormatted,
                           style: TextStyle(
                             color: appColors.primaryGold,
-                            fontSize: 10.sp,
+                            fontSize: 11.sp,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -238,8 +238,8 @@ class ContinueWatchingSection extends StatelessWidget {
                     ),
                     Center(
                       child: Container(
-                        width: 48.r,
-                        height: 48.r,
+                        width: 50.r,
+                        height: 50.r,
                         decoration: BoxDecoration(
                           color: appColors.primaryGold,
                           shape: BoxShape.circle,
@@ -253,7 +253,7 @@ class ContinueWatchingSection extends StatelessWidget {
                         ),
                         child: Icon(
                           Icons.play_arrow_rounded,
-                          color: Colors.black,
+                          color: appColors.onPrimary,
                           size: 30.sp,
                         ),
                       ),
@@ -276,7 +276,7 @@ class ContinueWatchingSection extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             color: appColors.textPrimary,
-                            fontSize: 14.sp,
+                            fontSize: 15.sp,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -287,8 +287,8 @@ class ContinueWatchingSection extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             color: appColors.textSecondary,
-                            fontSize: 11.sp,
-                            fontWeight: FontWeight.w400,
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
                       ],
@@ -299,7 +299,7 @@ class ContinueWatchingSection extends StatelessWidget {
                     child: Icon(
                       Icons.more_vert_rounded,
                       color: appColors.textSecondary,
-                      size: 20.sp,
+                      size: 22.sp,
                     ),
                   ),
                 ],

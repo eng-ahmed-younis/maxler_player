@@ -69,9 +69,10 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
   Widget build(BuildContext context) {
     final appColors = context.appColors;
     final audioPlayerService = serviceLocator<AudioPlayerService>();
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: AppSystemBarStyle.dark,
+      value: AppSystemBarStyle.styleFor(context),
       child: BlocBuilder<HomeBloc, HomeState>(
         builder: (context, state) {
           final activeTrack = state.activePlayingTrack;
@@ -107,18 +108,24 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                     ),
                   ),
 
-                // Dark Gradient Overlay for Legibility
+                // Theme-Adaptive Overlay for Legibility
                 Positioned.fill(
                   child: Container(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.black.withValues(alpha: 0.65),
-                          Colors.black.withValues(alpha: 0.84),
-                          Colors.black.withValues(alpha: 0.96),
-                        ],
+                        colors: isDark
+                            ? [
+                                Colors.black.withValues(alpha: 0.65),
+                                Colors.black.withValues(alpha: 0.84),
+                                Colors.black.withValues(alpha: 0.96),
+                              ]
+                            : [
+                                appColors.surface.withValues(alpha: 0.85),
+                                appColors.surface.withValues(alpha: 0.92),
+                                appColors.surface,
+                              ],
                       ),
                     ),
                   ),

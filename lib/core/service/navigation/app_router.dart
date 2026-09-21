@@ -25,6 +25,7 @@ import 'package:maxler_player/features/splash/bloc/splash_bloc.dart';
 import 'package:maxler_player/features/splash/splash_screen.dart';
 import 'package:maxler_player/features/videos/video_player_screen.dart';
 import 'package:maxler_player/features/about/about_screen.dart';
+import 'package:maxler_player/features/more/more_screen.dart';
 
 import 'app_routes.dart';
 
@@ -115,6 +116,10 @@ GoRouter createAppRouter() {
           GoRoute(
             path: AppRoutes.hiRes,
             builder: (context, state) => const HiResScreen(),
+          ),
+          GoRoute(
+            path: AppRoutes.more,
+            builder: (context, state) => const MoreScreen(),
           ),
           GoRoute(
             path: AppRoutes.playlistDetail,

@@ -24,7 +24,7 @@ class MusicFilterChips extends StatelessWidget {
     ];
 
     return SizedBox(
-      height: 40.h,
+      height: 44.h,
       child: ListView.separated(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         scrollDirection: Axis.horizontal,
@@ -36,19 +36,19 @@ class MusicFilterChips extends StatelessWidget {
             onTap: () => onSelected(index),
             child: Container(
               padding: EdgeInsets.symmetric(
-                horizontal: 16.w,
-                vertical: 8.h,
+                horizontal: 18.w,
+                vertical: 10.h,
               ),
               decoration: BoxDecoration(
                 color: isSelected
                     ? appColors.primaryGold
                     : appColors.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(20.r),
+                borderRadius: BorderRadius.circular(22.r),
                 border: Border.all(
                   color: isSelected
                       ? appColors.primaryGold
-                      : appColors.outline.withValues(alpha: 0.15),
-                  width: 1,
+                      : appColors.outline.withValues(alpha: 0.18),
+                  width: 1.2,
                 ),
               ),
               child: Row(
@@ -57,8 +57,8 @@ class MusicFilterChips extends StatelessWidget {
                   if (index == 0) ...[
                     Icon(
                       Icons.music_note_rounded,
-                      color: isSelected ? Colors.black : appColors.textPrimary,
-                      size: 16.sp,
+                      color: isSelected ? Colors.black : appColors.primaryGold,
+                      size: 18.sp,
                     ),
                     SizedBox(width: 6.w),
                   ],
@@ -66,8 +66,8 @@ class MusicFilterChips extends StatelessWidget {
                     filters[index],
                     style: TextStyle(
                       color: isSelected ? Colors.black : appColors.textPrimary,
-                      fontSize: 13.sp,
-                      fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
+                      fontSize: 14.5.sp,
+                      fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
                     ),
                   ),
                 ],

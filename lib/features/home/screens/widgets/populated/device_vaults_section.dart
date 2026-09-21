@@ -68,14 +68,14 @@ class DeviceVaultsSection extends StatelessWidget {
                   Icon(
                     Icons.folder_open_rounded,
                     color: appColors.primaryGold,
-                    size: 20.sp,
+                    size: 22.sp,
                   ),
                   SizedBox(width: 8.w),
                   Text(
                     context.l10n.deviceStorageAndVaults,
                     style: TextStyle(
                       color: appColors.textPrimary,
-                      fontSize: 18.sp,
+                      fontSize: 20.sp,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -85,7 +85,7 @@ class DeviceVaultsSection extends StatelessWidget {
                 context.l10n.directAccess,
                 style: TextStyle(
                   color: appColors.primaryGold,
-                  fontSize: 11.sp,
+                  fontSize: 12.sp,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 1.1,
                 ),
@@ -99,7 +99,7 @@ class DeviceVaultsSection extends StatelessWidget {
             itemCount: items.length,
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
-              mainAxisExtent: 76.h,
+              mainAxisExtent: 80.h,
               crossAxisSpacing: 12.w,
               mainAxisSpacing: 12.h,
             ),
@@ -168,7 +168,7 @@ class DeviceVaultsSection extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: appColors.textPrimary,
-                          fontSize: 13.sp,
+                          fontSize: 14.sp,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -179,8 +179,8 @@ class DeviceVaultsSection extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: appColors.textSecondary,
-                          fontSize: 11.sp,
-                          fontWeight: FontWeight.w400,
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
                     ],

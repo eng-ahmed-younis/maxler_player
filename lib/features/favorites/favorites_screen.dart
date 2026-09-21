@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -6,6 +7,7 @@ import 'package:maxler_player/core/database/api/database_repository.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
+import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/core/service/navigation/app_routes.dart';
@@ -23,6 +25,7 @@ class FavoritesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
+    final l10n = context.l10n;
 
     return BlocProvider(
       create: (context) => serviceLocator.isRegistered<FavoritesBloc>()
@@ -35,7 +38,9 @@ class FavoritesScreen extends StatelessWidget {
         builder: (context, state) {
           final favoritesBloc = context.read<FavoritesBloc>();
 
-          return Scaffold(
+          return AnnotatedRegion<SystemUiOverlayStyle>(
+            value: AppSystemBarStyle.styleFor(context),
+            child: Scaffold(
             backgroundColor: appColors.background,
             appBar: AppBar(
               backgroundColor: appColors.background,
@@ -43,14 +48,16 @@ class FavoritesScreen extends StatelessWidget {
               scrolledUnderElevation: 0,
               leading: IconButton(
                 icon: Icon(
-                  Icons.arrow_back_ios_new_rounded,
+                  Directionality.of(context) == TextDirection.rtl
+                      ? Icons.arrow_forward_ios_rounded
+                      : Icons.arrow_back_ios_new_rounded,
                   color: appColors.textPrimary,
                   size: 20.sp,
                 ),
                 onPressed: () => context.pop(),
               ),
               title: Text(
-                context.l10n.favorites,
+                l10n.favorites,
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 18.sp,
@@ -73,7 +80,7 @@ class FavoritesScreen extends StatelessWidget {
                           ),
                         ),
                         child: Text(
-                          '${state.favoriteTracks.length} tracks',
+                          l10n.tracksCount(state.favoriteTracks.length.toString()),
                           style: TextStyle(
                             color: appColors.primaryGold,
                             fontSize: 11.sp,
@@ -92,7 +99,7 @@ class FavoritesScreen extends StatelessWidget {
                 : Column(
                     children: [
                       // Header Card with Heart Badge & Actions
-                      _buildHeaderCard(context, appColors, state),
+                      _buildHeaderCard(context, appColors, state, l10n),
 
                       // Search Input Field
                       if (state.favoriteTracks.isNotEmpty)
@@ -108,7 +115,7 @@ class FavoritesScreen extends StatelessWidget {
                               fontSize: 14.sp,
                             ),
                             decoration: InputDecoration(
-                              hintText: 'Search favorite songs or artists...',
+                              hintText: l10n.searchFavoritesHint,
                               hintStyle: TextStyle(
                                 color: appColors.textSecondary,
                                 fontSize: 13.sp,
@@ -148,7 +155,7 @@ class FavoritesScreen extends StatelessWidget {
                       // List of Favorite Songs
                       Expanded(
                         child: state.filteredTracks.isEmpty
-                            ? _buildEmptyState(context, appColors, state.searchQuery.isNotEmpty)
+                            ? _buildEmptyState(context, appColors, state.searchQuery.isNotEmpty, l10n)
                             : BlocBuilder<HomeBloc, HomeState>(
                                 builder: (context, homeState) {
                                   final activeTrack = homeState.activePlayingTrack;
@@ -204,13 +211,14 @@ class FavoritesScreen extends StatelessWidget {
                 );
               },
             ),
-          );
-        },
+          ),
+        );
+      },
       ),
     );
   }
 
-  Widget _buildHeaderCard(BuildContext context, AppThemeColors appColors, FavoritesState state) {
+  Widget _buildHeaderCard(BuildContext context, AppThemeColors appColors, FavoritesState state, dynamic l10n) {
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
       padding: EdgeInsets.all(18.r),
@@ -254,7 +262,7 @@ class FavoritesScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Lossless Favorites Vault',
+                      l10n.losslessFavoritesVault,
                       style: TextStyle(
                         color: appColors.textPrimary,
                         fontSize: 16.sp,
@@ -263,7 +271,7 @@ class FavoritesScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 2.h),
                     Text(
-                      'Handpicked offline tracks saved to your sanctuary',
+                      l10n.favoritesVaultSub,
                       style: TextStyle(
                         color: appColors.textSecondary,
                         fontSize: 11.sp,
@@ -299,7 +307,7 @@ class FavoritesScreen extends StatelessWidget {
                     ),
                     icon: Icon(Icons.shuffle_rounded, size: 18.sp),
                     label: Text(
-                      'Shuffle All',
+                      l10n.shuffleMusic,
                       style: TextStyle(
                         fontSize: 13.sp,
                         fontWeight: FontWeight.w700,
@@ -329,7 +337,7 @@ class FavoritesScreen extends StatelessWidget {
                     ),
                     icon: Icon(Icons.play_arrow_rounded, size: 20.sp),
                     label: Text(
-                      'Play All',
+                      l10n.playTrack,
                       style: TextStyle(
                         fontSize: 13.sp,
                         fontWeight: FontWeight.w700,
@@ -345,7 +353,7 @@ class FavoritesScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildEmptyState(BuildContext context, AppThemeColors appColors, bool isSearch) {
+  Widget _buildEmptyState(BuildContext context, AppThemeColors appColors, bool isSearch, dynamic l10n) {
     return Padding(
       padding: EdgeInsets.all(32.r),
       child: Column(
@@ -369,7 +377,7 @@ class FavoritesScreen extends StatelessWidget {
           ),
           SizedBox(height: 16.h),
           Text(
-            isSearch ? 'No Songs Found' : 'No Favorite Songs Yet',
+            isSearch ? l10n.noSongsFound : l10n.noFavoriteSongsYet,
             style: TextStyle(
               color: appColors.textPrimary,
               fontSize: 16.sp,
@@ -378,9 +386,7 @@ class FavoritesScreen extends StatelessWidget {
           ),
           SizedBox(height: 8.h),
           Text(
-            isSearch
-                ? 'Try a different search query for your favorite songs.'
-                : 'Tap the heart icon on any song or in the Now Playing screen to add it to your Lossless Favorites Vault.',
+            isSearch ? l10n.searchFavoritesEmptySub : l10n.favoriteEmptyDesc,
             textAlign: TextAlign.center,
             style: TextStyle(
               color: appColors.textSecondary,

@@ -50,8 +50,8 @@ class MusicTrackCard extends StatelessWidget {
           child: Row(
             children: [
               SizedBox(
-                width: 46.r,
-                height: 46.r,
+                width: 50.r,
+                height: 50.r,
                 child: Stack(
                   children: [
                     QueryArtworkWidget(
@@ -76,7 +76,7 @@ class MusicTrackCard extends StatelessWidget {
                           child: Icon(
                             Icons.music_note_rounded,
                             color: appColors.primaryGold.withValues(alpha: 0.5),
-                            size: 22.sp,
+                            size: 24.sp,
                           ),
                         ),
                       ),
@@ -96,13 +96,13 @@ class MusicTrackCard extends StatelessWidget {
                               ? AnimatedEqualizerBars(
                                   isPlaying: true,
                                   color: appColors.primaryGold,
-                                  height: 20.h,
+                                  height: 22.h,
                                   barCount: 4,
                                 )
                               : Icon(
                                   Icons.pause_circle_filled_rounded,
                                   color: appColors.primaryGold,
-                                  size: 22.sp,
+                                  size: 24.sp,
                                 ),
                         ),
                       ),
@@ -118,7 +118,7 @@ class MusicTrackCard extends StatelessWidget {
                       children: [
                         Flexible(
                           child: SizedBox(
-                            height: 20.h,
+                            height: 22.h,
                             child: MarqueeText(
                               text: track.title,
                               isPlaying: true,
@@ -126,7 +126,7 @@ class MusicTrackCard extends StatelessWidget {
                                 color: isActive
                                     ? appColors.primaryGold
                                     : appColors.textPrimary,
-                                fontSize: 14.sp,
+                                fontSize: 15.sp,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -161,7 +161,7 @@ class MusicTrackCard extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               color: appColors.textSecondary,
-                              fontSize: 11.sp,
+                              fontSize: 12.sp,
                               fontWeight: FontWeight.w400,
                             ),
                           ),
@@ -201,12 +201,12 @@ class MusicTrackCard extends StatelessWidget {
                 _formatDurationMs(track.durationMs),
                 style: TextStyle(
                   color: appColors.textSecondary,
-                  fontSize: 11.sp,
+                  fontSize: 12.sp,
                   fontWeight: FontWeight.w500,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),
-              SizedBox(width: 10.w),
+              SizedBox(width: 8.w),
               GestureDetector(
                 onTap: () => MusicTrackOptionsSheet.show(context, track),
                 child: Padding(
@@ -214,7 +214,7 @@ class MusicTrackCard extends StatelessWidget {
                   child: Icon(
                     Icons.more_vert_rounded,
                     color: appColors.textSecondary,
-                    size: 20.sp,
+                    size: 22.sp,
                   ),
                 ),
               ),

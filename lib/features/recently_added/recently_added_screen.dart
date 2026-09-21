@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
+import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/home/domain/usecase/get_audio_tracks_use_case.dart';
@@ -22,6 +24,7 @@ class RecentlyAddedScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
+    final l10n = context.l10n;
 
     return BlocProvider(
       create: (context) => serviceLocator.isRegistered<RecentlyAddedBloc>()
@@ -33,7 +36,9 @@ class RecentlyAddedScreen extends StatelessWidget {
         builder: (context, state) {
           final bloc = context.read<RecentlyAddedBloc>();
 
-          return Scaffold(
+          return AnnotatedRegion<SystemUiOverlayStyle>(
+            value: AppSystemBarStyle.styleFor(context),
+            child: Scaffold(
             backgroundColor: appColors.background,
             appBar: AppBar(
               backgroundColor: appColors.background,
@@ -41,14 +46,16 @@ class RecentlyAddedScreen extends StatelessWidget {
               scrolledUnderElevation: 0,
               leading: IconButton(
                 icon: Icon(
-                  Icons.arrow_back_ios_new_rounded,
+                  Directionality.of(context) == TextDirection.rtl
+                      ? Icons.arrow_forward_ios_rounded
+                      : Icons.arrow_back_ios_new_rounded,
                   color: appColors.textPrimary,
                   size: 20.sp,
                 ),
                 onPressed: () => context.pop(),
               ),
               title: Text(
-                context.l10n.recentlyAdded,
+                l10n.recentlyAdded,
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 18.sp,
@@ -71,7 +78,7 @@ class RecentlyAddedScreen extends StatelessWidget {
                           ),
                         ),
                         child: Text(
-                          '${state.recentTracks.length} tracks',
+                          l10n.tracksCount(state.recentTracks.length.toString()),
                           style: TextStyle(
                             color: appColors.primaryGold,
                             fontSize: 11.sp,
@@ -90,7 +97,7 @@ class RecentlyAddedScreen extends StatelessWidget {
                 : Column(
                     children: [
                       // Header Card
-                      _buildHeaderCard(context, appColors, state),
+                      _buildHeaderCard(context, appColors, state, l10n),
 
                       // Search Input Field
                       if (state.recentTracks.isNotEmpty)
@@ -106,7 +113,7 @@ class RecentlyAddedScreen extends StatelessWidget {
                               fontSize: 14.sp,
                             ),
                             decoration: InputDecoration(
-                              hintText: 'Search recently added tracks...',
+                              hintText: l10n.searchRecentlyAddedHint,
                               hintStyle: TextStyle(
                                 color: appColors.textSecondary,
                                 fontSize: 13.sp,
@@ -146,7 +153,7 @@ class RecentlyAddedScreen extends StatelessWidget {
                       // List of Tracks
                       Expanded(
                         child: state.filteredTracks.isEmpty
-                            ? _buildEmptyState(context, appColors, state.searchQuery.isNotEmpty)
+                            ? _buildEmptyState(context, appColors, state.searchQuery.isNotEmpty, l10n)
                             : BlocBuilder<HomeBloc, HomeState>(
                                 builder: (context, homeState) {
                                   final activeTrack = homeState.activePlayingTrack;
@@ -202,13 +209,14 @@ class RecentlyAddedScreen extends StatelessWidget {
                 );
               },
             ),
-          );
-        },
+          ),
+        );
+      },
       ),
     );
   }
 
-  Widget _buildHeaderCard(BuildContext context, AppThemeColors appColors, RecentlyAddedState state) {
+  Widget _buildHeaderCard(BuildContext context, AppThemeColors appColors, RecentlyAddedState state, dynamic l10n) {
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
       padding: EdgeInsets.all(18.r),
@@ -252,7 +260,7 @@ class RecentlyAddedScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Recently Added Vault',
+                      l10n.recentlyAddedVault,
                       style: TextStyle(
                         color: appColors.textPrimary,
                         fontSize: 16.sp,
@@ -261,7 +269,7 @@ class RecentlyAddedScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 2.h),
                     Text(
-                      'Latest audio additions indexed on your device',
+                      l10n.recentlyAddedSub,
                       style: TextStyle(
                         color: appColors.textSecondary,
                         fontSize: 11.sp,
@@ -297,7 +305,7 @@ class RecentlyAddedScreen extends StatelessWidget {
                     ),
                     icon: Icon(Icons.shuffle_rounded, size: 18.sp),
                     label: Text(
-                      'Shuffle All',
+                      l10n.shuffleMusic,
                       style: TextStyle(
                         fontSize: 13.sp,
                         fontWeight: FontWeight.w700,
@@ -327,7 +335,7 @@ class RecentlyAddedScreen extends StatelessWidget {
                     ),
                     icon: Icon(Icons.play_arrow_rounded, size: 20.sp),
                     label: Text(
-                      'Play Newest',
+                      l10n.playNewest,
                       style: TextStyle(
                         fontSize: 13.sp,
                         fontWeight: FontWeight.w700,
@@ -343,7 +351,7 @@ class RecentlyAddedScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildEmptyState(BuildContext context, AppThemeColors appColors, bool isSearch) {
+  Widget _buildEmptyState(BuildContext context, AppThemeColors appColors, bool isSearch, dynamic l10n) {
     return Padding(
       padding: EdgeInsets.all(32.r),
       child: Column(
@@ -367,7 +375,7 @@ class RecentlyAddedScreen extends StatelessWidget {
           ),
           SizedBox(height: 16.h),
           Text(
-            isSearch ? 'No Tracks Found' : 'No Media Indexed',
+            isSearch ? l10n.noSongsFound : l10n.noMediaIndexed,
             style: TextStyle(
               color: appColors.textPrimary,
               fontSize: 16.sp,
@@ -376,9 +384,7 @@ class RecentlyAddedScreen extends StatelessWidget {
           ),
           SizedBox(height: 8.h),
           Text(
-            isSearch
-                ? 'Try a different search query.'
-                : 'Scan your device storage to load local audio tracks.',
+            isSearch ? l10n.searchFavoritesEmptySub : l10n.scanStorageToLoad,
             textAlign: TextAlign.center,
             style: TextStyle(
               color: appColors.textSecondary,

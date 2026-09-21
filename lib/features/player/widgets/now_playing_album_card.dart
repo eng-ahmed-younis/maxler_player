@@ -65,7 +65,7 @@ class _NowPlayingAlbumCardState extends State<NowPlayingAlbumCard>
         width: 310.w,
         height: 310.w,
         decoration: BoxDecoration(
-          color: const Color(0xFF1B1914),
+          color: appColors.surfaceContainerLow,
           borderRadius: BorderRadius.circular(32.r),
           border: Border.all(
             color: appColors.primaryGold.withValues(alpha: 0.4),
@@ -78,7 +78,7 @@ class _NowPlayingAlbumCardState extends State<NowPlayingAlbumCard>
               spreadRadius: 3,
             ),
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.65),
+              color: Colors.black.withValues(alpha: 0.15),
               blurRadius: 24,
               offset: const Offset(0, 12),
             ),
@@ -95,14 +95,14 @@ class _NowPlayingAlbumCardState extends State<NowPlayingAlbumCard>
                 height: 250.w,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: const Color(0xFF0F0E0C),
+                  color: appColors.surfaceContainer,
                   border: Border.all(
                     color: appColors.primaryGold.withValues(alpha: 0.35),
                     width: 2,
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.85),
+                      color: Colors.black.withValues(alpha: 0.2),
                       blurRadius: 12,
                       spreadRadius: 2,
                     ),
@@ -146,7 +146,7 @@ class _NowPlayingAlbumCardState extends State<NowPlayingAlbumCard>
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.6),
+                            color: Colors.black.withValues(alpha: 0.3),
                             blurRadius: 8,
                           ),
                         ],
@@ -172,7 +172,7 @@ class _NowPlayingAlbumCardState extends State<NowPlayingAlbumCard>
                       height: 16.w,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: const Color(0xFF141310),
+                        color: appColors.surfaceContainerHigh,
                         border: Border.all(
                           color: appColors.primaryGold,
                           width: 2,
@@ -201,7 +201,7 @@ class _NowPlayingAlbumCardState extends State<NowPlayingAlbumCard>
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF13120E).withValues(alpha: 0.9),
+                  color: appColors.surfaceContainer.withValues(alpha: 0.9),
                   borderRadius: BorderRadius.circular(50.r),
                   border: Border.all(
                     color: appColors.primaryGold.withValues(alpha: 0.6),
@@ -245,8 +245,8 @@ class _NowPlayingAlbumCardState extends State<NowPlayingAlbumCard>
           end: Alignment.bottomRight,
           colors: [
             appColors.primaryGold,
-            const Color(0xFFD4AF37),
-            const Color(0xFF996515),
+            appColors.primaryGoldLight,
+            appColors.primaryGoldDark,
           ],
         ),
       ),
@@ -256,14 +256,14 @@ class _NowPlayingAlbumCardState extends State<NowPlayingAlbumCard>
           children: [
             Icon(
               Icons.graphic_eq_rounded,
-              color: Colors.black,
+              color: appColors.onPrimary,
               size: 18.sp,
             ),
             SizedBox(height: 1.h),
             Text(
               'MAXLER',
               style: TextStyle(
-                color: Colors.black,
+                color: appColors.onPrimary,
                 fontSize: 8.sp,
                 fontWeight: FontWeight.w900,
                 letterSpacing: 1.2,
