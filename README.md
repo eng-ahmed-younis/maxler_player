@@ -102,97 +102,98 @@ Maxler Player provides professional-grade audio and video codec support, ensurin
 ## 📋 Detailed Main Sections & Items in Each Screen
 
 ### 1. **Splash Screen (`SplashScreen`)**
-- Animated App Logo & Gold Glow
-- Brand Title & Subtitle ("Next-Generation Offline Media Engine")
-- Background Media Pre-Warming & Cache Pre-Loader
+- **Animated App Logo & Glow:** Features the glowing Maxler Player brand icon with pulse animation.
+- **Brand Title & Subtitle:** Displays the application title and *"Next-Generation Offline Media Engine"* tagline.
+- **Background Media Pre-Warming & Cache Pre-Loader:** Indexes local media metadata during startup to guarantee 0ms loading upon reaching the dashboard.
 
 ### 2. **Onboarding Screen (`OnboardingScreen`)**
-- 3-Step Interactive Page View (`OnboardingOne`, `OnboardingTwo`, `OnboardingThird`)
-- Carousel Indicator Dots
-- "Get Started" / "Next" Action Button
+- **3-Step Interactive Page View (`OnboardingOne`, `OnboardingTwo`, `OnboardingThird`):** Walks new users through lossless audio playback, 4K HDR cinema video, and absolute offline privacy.
+- **Carousel Indicator Dots:** Visual pagination indicator showing current onboarding step.
+- **Action Buttons:** *"Get Started"* or *"Next"* buttons to proceed through the introduction.
 
 ### 3. **Permission Screen (`PermissionScreen`)**
-- Storage Access Permission Banner & Illustration
-- Granular Permission Rationale ("Why we need local access")
-- "Grant Storage Access" & "Explore Offline Demo" Buttons
+- **Storage Access Permission Banner & Illustration:** Visual guidance explaining why storage access is required.
+- **Granular Permission Rationale:** Explains 100% offline local indexing with zero cloud telemetry.
+- **Action Buttons:** *"Grant Storage Access"* and *"Explore Offline Demo Mode"* for immediate testing.
 
 ### 4. **Home Screen (`HomeScreen`)**
-- Active Media Scanning Banner (`HomeScanningBanner`)
-- Greeting & Quick Action Header (`HomeGreetingHeader` with Shuffle & Rescan)
-- Continue Watching Video Carousel (`ContinueWatchingSection`)
-- Jump Back In Audio Carousel (`JumpBackInSection`)
-- Storage Vault Locations (`HomeVaultLocationsSection`)
-- Media Categories shortcuts
-- Craftsmanship Principles Card
-- Acoustic Tone Generator Test Card (`HomeAcousticTestCard`)
+- **Active Media Scanning Banner (`HomeScanningBanner`):** Displays a live progress banner at the top when device storage is actively being scanned and indexed.
+- **Greeting & Quick Action Header (`HomeGreetingHeader`):** Shows real-time media counts (`X audio tracks • Y video files`), a **Shuffle Music** button to randomize and play the library, and a **Rescan Storage** button.
+- **Continue Watching Video Carousel (`ContinueWatchingSection`):** A horizontal scrolling carousel of recently watched video files showing thumbnail previews, resolution badges (`4K HDR`, `1080p`), duration, file size, and tap-to-play.
+- **Jump Back In Audio Carousel (`JumpBackInSection`):** A horizontal scrolling carousel of recently played audio tracks featuring format badges (`FLAC`, `WAV`, `MP3`), instant playback on tap, and a **"See All"** link opening full playback history.
+- **Storage Vault Locations (`HomeVaultLocationsSection`):** On-device secure storage cards representing filtered media collections such as Favorites, Lossless Master Vault, and Cinema Vault.
+- **Media Categories:** Quick category shortcut cards for browsing albums, artists, folders, and video directories in a single tap.
+- **Craftsmanship Principles Card:** A luxury design card highlighting Maxler's core engineering commitments: Bit-perfect DSP rendering, 100% offline privacy, and zero telemetry.
+- **Acoustic Tone Generator Test Card (`HomeAcousticTestCard`):** An interactive audiophile test card featuring a **"Run Frequency Test"** button that outputs a clean reference 1kHz sine wave to test device DAC hardware and speaker frequency response.
 
 ### 5. **Music Library Screen (`MusicScreen`)**
-- Header Section & Search Bar
-- Filter Chips (All, Albums, Artists, Folders)
-- Sort & Layout Bar (Grid vs List view toggle, sort options)
-- Track Cards with Marquee Ticker & Equalizer Indicator
+- **Header Section & Search Bar:** Instant query search filtering tracks by title, artist, or album.
+- **Filter Chips:** Category filter tabs for All, Albums, Artists, and Folders.
+- **Sort & Layout Bar:** Grid vs List view toggle and advanced audio sort criteria (Date, Title, Artist, Size).
+- **Track Cards:** Individual audio cards with thumbnail artwork, auto-scrolling marquee track titles, and active equalizer animation bars.
 
 ### 6. **Video Deck Screen (`VideosScreen`)**
-- Video Search Bar & Resolution Filter Chips
-- Video Grid / List view with thumbnails, 4K HDR badges, and duration
-- Video Options Sheet (Rename, Delete, Share)
-- Fullscreen Video Player (`VideoPlayerScreen`)
+- **Video Search Bar & Resolution Filter Chips:** Quick search and filtering for local video files.
+- **Video Grid / List View:** Displays video cards with thumbnails, 4K HDR badges, and duration formatting.
+- **Video Options Sheet:** Modal sheet to rename, delete, or share video files.
+- **Fullscreen Video Player (`VideoPlayerScreen`):** Hardware-accelerated landscape/portrait video viewer with touch overlay controls.
 
 ### 7. **Playlists & Smart Crates Hub (`PlaylistsScreen`)**
-- Header Actions (Sort, Grid toggle, New Playlist button)
-- Smart Crates Grid (Favorites, Recently Added, Most Played, Hi-Res Lossless)
-- Collection Filter Category Chips
-- Custom Playlists Section & Metadata Backup Card
+- **Header Actions:** Sort criteria, grid/list view toggle, and **"+ New Playlist"** button.
+- **Smart Crates Grid:** 2x2 grid of automated smart categories (**Favorites**, **Recently Added**, **Most Played**, **Hi-Res Lossless**).
+- **Collection Filter Category Chips:** Filter playlists by format tags (`FLAC`, `4K HDR`, etc.).
+- **Custom Playlists Section & Metadata Backup Card:** Lists user-created custom playlists with play and options buttons, plus local JSON metadata backup.
 
 ### 8. **Playlist Detail Screen (`PlaylistDetailScreen`)**
-- Playlist Header Banner & Gradient Artwork
-- Songs Count & Total Duration
-- Playlist Tracks List with Play & Remove Options
-- "Add Songs" action sheet
+- **Playlist Header Banner & Gradient Artwork:** Displays custom playlist title, badge info, and gradient styling.
+- **Songs Count & Total Duration:** Summary statistics of the playlist contents.
+- **Playlist Tracks List:** Lists all tracks inside the playlist with quick play and remove options.
+- **Add Songs Action Sheet:** Modal dialog to select and add local audio tracks to the playlist.
 
 ### 9. **Now Playing Screen (`NowPlayingScreen`)**
-- Top Header Bar with Down Arrow & Queue Button
-- Spinning Vinyl Record Turntable Card (`NowPlayingAlbumCard`) with Album Art Center Label
-- Track Metadata & Favorite Heart Button (`NowPlayingTrackInfo`)
-- Real-time Progress Bar & Duration Labels
-- Audio Volume Control Bar
-- Playback Controls Row (Shuffle, Previous, Play/Pause, Next, Repeat)
-- Quick Action Pills (EQ Preset, Sleep Timer, Lyrics)
-- Up Next Queue Hint Bar & 5 Bottom Sheets (EQ, Timer, Lyrics, Queue, Options)
+- **Top Header Bar:** Down arrow collapse button, "Playing from" subtitle, queue button, and options sheet trigger.
+- **Spinning Vinyl Record Turntable Card (`NowPlayingAlbumCard`):** Realistic animated vinyl record with groove rings, specular reflection sheen, and center label featuring the track's album art image.
+- **Track Metadata & Favorite Heart Button (`NowPlayingTrackInfo`):** Displays title, artist, album, lossless badge, and favorite toggle heart button.
+- **Real-time Progress Bar & Duration Labels:** Interactive seek bar with elapsed and remaining time counters.
+- **Audio Volume Control Bar:** Slider for fine-grained volume adjustment (`100% MAX`).
+- **Playback Controls Row:** Shuffle, Previous Track, Play/Pause with glowing aura, Next Track, and Repeat toggles.
+- **Quick Action Pills:** Shortcut pills for **EQ Preset**, **Sleep Timer**, and **Synced Lyrics**.
+- **Up Next Queue Hint Bar:** Bottom bar showing queue count and opening the queue management sheet.
 
 ### 10. **History Screen (`HistoryScreen`)**
-- Top AppBar with Clear History action button
-- Tab Bar (Music History vs Video History)
-- Ranked / Categorized Audio and Video History Lists
+- **Top AppBar:** Title and **Clear History** sweep action button.
+- **Tab Bar:** Switch between Music History and Video History tabs.
+- **Ranked History Lists:** Displays recently played audio and video tracks with format badges and timestamps.
 
 ### 11. **Favorites Screen (`FavoritesScreen`)**
-- Heavy Rotation Header Card with Shuffle All & Play #1 Track
-- Search Bar for favorite tracks
-- Lossless Vault Ranked Favorites Track List
+- **Heavy Rotation Header Card:** Displays total favorite tracks count with **Shuffle All** and **Play #1 Track** action buttons.
+- **Search Bar:** Real-time search filtering across favorite tracks.
+- **Lossless Vault Track List:** Ranked favorite audio tracks backed by Drift SQLite persistence.
 
 ### 12. **Most Played Screen (`MostPlayedScreen`)**
-- Ranked Play Count Heavy Rotation Header Card
-- Search Bar for most played songs
-- Ranked Track Tiles (#1, #2, #3...) with Play Count Badges
+- **Heavy Rotation Header Card:** Top tracks ranked by play count with **Shuffle All** and **Play #1 Track** action buttons.
+- **Search Bar:** Real-time search filtering.
+- **Ranked Track Tiles:** Displays rank numbers (`#1`, `#2`, `#3`...) with play count badges (`X plays`).
 
 ### 13. **Recently Added Screen (`RecentlyAddedScreen`)**
-- Recently Added Vault Header Card
-- Search Bar for new additions
-- Chronologically Sorted Track List
+- **Recently Added Vault Header Card:** Summary card with **Shuffle All** and **Play Newest** action buttons.
+- **Search Bar:** Real-time search filtering.
+- **Chronologically Sorted Track List:** Displays newest media additions indexed on the device sorted by file ID.
 
 ### 14. **Settings Screen (`SettingsScreen`)**
-- Audio Engine & DSP Section (Precision Graphic EQ, Bit-Perfect Output, Gapless Playback, Replay Gain Normalization)
-- Storage & Media Vault Section (Rescan Device Storage, Clear Temporary Audio Cache)
-- Appearance & Localization Section (App Language Dropdown, OLED Pure Black Theme Mode)
-- Privacy & System Guarantees Section (Offline Sanctuary Guarantee, About screen link)
+- **Audio Engine & DSP Section:** Toggles for Precision Graphic EQ, Bit-Perfect Output, Gapless Playback, and Replay Gain Normalization.
+- **Storage & Media Vault Section:** Actions for Rescan Device Storage and Clearing Temporary Audio Cache.
+- **Appearance & Localization Section:** App Language Dropdown (English / العربية RTL) and OLED Pure Black Theme Mode switch.
+- **Privacy & System Guarantees Section:** Offline Sanctuary Guarantee badge and link to the About screen.
 
 ### 15. **About Screen (`AboutScreen`)**
-- Glowing Animated Logo Header & Engine Badge (`32-BIT / 384kHz`)
-- Version & Build Badges + Check for Updates Button
-- Acoustic Craftsmanship & Architecture Card
-- Engine & Architecture Specs Grid
-- QR Code Download Card with Share & Copy Link buttons
-- Community & Support Quick Actions & Social Links
+- **Glowing Animated Logo Header:** Animated pulsing logo container and application title.
+- **Engine Badge & Version Info:** Displays *"PURE ACOUSTIC ENGINE • 32-BIT / 384kHz"* badge, version, build number, and interactive **Check for Updates** button with loading state and success status banner.
+- **Acoustic Craftsmanship Card:** Explains lossless audio engine, cinema vault, and offline privacy principles.
+- **Engine Specs Grid:** 4-card architectural grid covering Bit-Perfect DSP, Offline Sanctuary, Lossless Codec Suite, and 10-Band EQ.
+- **QR Code Download Card:** High-contrast QR code for sharing the app install link, with **Share App** and **Copy Link** buttons.
+- **Community & Support Quick Actions:** Links for App Store rating, issue reporting, privacy policy, and official website.
+- **Social Links:** Circular icon buttons for Web, Facebook, Instagram, and X/Twitter.
 
 ---
 
