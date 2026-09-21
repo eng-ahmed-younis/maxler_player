@@ -266,33 +266,6 @@ class MusicTrackOptionsSheet extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    // Add to Playlist
-                    _buildOptionTile(
-                      context: context,
-                      appColors: appColors,
-                      icon: Icons.playlist_add_rounded,
-                      iconColor: appColors.primaryGold,
-                      iconBgColor: appColors.primaryGold.withValues(alpha: 0.12),
-                      title: context.l10n.addToPlaylist,
-                      subtitle: isRtl
-                          ? 'إضافة الأغنية لمجموعتك المخصصة'
-                          : 'Add song to your custom collection',
-                      onTap: () {
-                        Navigator.pop(context);
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(context.l10n.addedToPlaylist),
-                            behavior: SnackBarBehavior.floating,
-                          ),
-                        );
-                      },
-                    ),
-                    Divider(
-                      color: appColors.outline.withValues(alpha: 0.08),
-                      height: 1,
-                      indent: 60.w,
-                    ),
-
                     // Share Track
                     _buildOptionTile(
                       context: context,
@@ -506,140 +479,280 @@ class MusicTrackOptionsSheet extends StatelessWidget {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          backgroundColor: appColors.surfaceContainerLow,
+          backgroundColor: const Color(0xFF161512),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(24.r),
             side: BorderSide(
-              color: appColors.primaryGold.withValues(alpha: 0.3),
-              width: 1,
+              color: appColors.primaryGold.withValues(alpha: 0.35),
+              width: 1.5,
             ),
           ),
-          title: Row(
+          contentPadding: EdgeInsets.all(20.r),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // 1. Header Card with Album Artwork & Title
+              Row(
+                children: [
+                  Container(
+                    width: 52.r,
+                    height: 52.r,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12.r),
+                      border: Border.all(
+                        color: appColors.primaryGold.withValues(alpha: 0.4),
+                        width: 1,
+                      ),
+                    ),
+                    child: QueryArtworkWidget(
+                      id: track.id,
+                      type: ArtworkType.AUDIO,
+                      artworkQuality: FilterQuality.high,
+                      artworkBorder: BorderRadius.circular(12.r),
+                      nullArtworkWidget: Container(
+                        decoration: BoxDecoration(
+                          color: appColors.surfaceContainer,
+                          borderRadius: BorderRadius.circular(12.r),
+                        ),
+                        child: Icon(
+                          Icons.music_note_rounded,
+                          color: appColors.primaryGold,
+                          size: 26.sp,
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 14.w),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          track.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: appColors.textPrimary,
+                            fontSize: 16.sp,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        SizedBox(height: 2.h),
+                        Text(
+                          track.artist,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: appColors.textSecondary,
+                            fontSize: 12.sp,
+                          ),
+                        ),
+                        SizedBox(height: 6.h),
+                        Container(
+                          padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
+                          decoration: BoxDecoration(
+                            color: appColors.primaryGold.withValues(alpha: 0.18),
+                            borderRadius: BorderRadius.circular(6.r),
+                            border: Border.all(
+                              color: appColors.primaryGold.withValues(alpha: 0.4),
+                              width: 0.8,
+                            ),
+                          ),
+                          child: Text(
+                            '${track.fileFormat.toUpperCase()} • ${track.formattedAudioSpec}',
+                            style: TextStyle(
+                              color: appColors.primaryGold,
+                              fontSize: 10.sp,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+
+              SizedBox(height: 18.h),
+
+              // 2. Audio Specs & File Details Card
               Container(
-                padding: EdgeInsets.all(8.r),
+                padding: EdgeInsets.all(14.r),
                 decoration: BoxDecoration(
-                  color: appColors.primaryGold.withValues(alpha: 0.15),
-                  shape: BoxShape.circle,
+                  color: appColors.surfaceContainerLow,
+                  borderRadius: BorderRadius.circular(16.r),
+                  border: Border.all(
+                    color: appColors.outline.withValues(alpha: 0.12),
+                  ),
                 ),
-                child: Icon(
-                  Icons.info_rounded,
-                  color: appColors.primaryGold,
-                  size: 20.sp,
+                child: Column(
+                  children: [
+                    _infoDetailRow(appColors, isRtl ? 'الألبوم' : 'Album', track.album, Icons.album_rounded),
+                    _infoDivider(appColors),
+                    _infoDetailRow(appColors, isRtl ? 'المدة' : 'Duration', track.durationFormatted, Icons.timer_outlined),
+                    _infoDivider(appColors),
+                    _infoDetailRow(appColors, isRtl ? 'الحجم' : 'File Size', track.fileSizeFormatted, Icons.sd_storage_rounded),
+                    _infoDivider(appColors),
+                    _infoDetailRow(appColors, isRtl ? 'التنسيق' : 'Codec', track.fileFormat.toUpperCase(), Icons.graphic_eq_rounded),
+                  ],
                 ),
               ),
-              SizedBox(width: 10.w),
-              Text(
-                context.l10n.trackInformation,
-                style: TextStyle(
-                  color: appColors.textPrimary,
-                  fontSize: 17.sp,
-                  fontWeight: FontWeight.w700,
+
+              SizedBox(height: 14.h),
+
+              // 3. Storage Path Container with Copy Action Button
+              Container(
+                padding: EdgeInsets.all(12.r),
+                decoration: BoxDecoration(
+                  color: appColors.surfaceContainerLow,
+                  borderRadius: BorderRadius.circular(16.r),
+                  border: Border.all(
+                    color: appColors.outline.withValues(alpha: 0.12),
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Row(
+                          children: [
+                            Icon(Icons.folder_open_rounded, color: appColors.primaryGold, size: 16.sp),
+                            SizedBox(width: 6.w),
+                            Text(
+                              isRtl ? 'مسار الملف' : 'Storage Path',
+                              style: TextStyle(
+                                color: appColors.textSecondary,
+                                fontSize: 11.sp,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
+                        InkWell(
+                          onTap: () {
+                            Clipboard.setData(ClipboardData(text: track.path));
+                            ScaffoldMessenger.of(dialogContext).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  isRtl
+                                      ? 'تم نسخ مسار الملف للحافظة'
+                                      : 'File path copied to clipboard',
+                                ),
+                                behavior: SnackBarBehavior.floating,
+                                backgroundColor: appColors.surfaceContainerLow,
+                              ),
+                            );
+                          },
+                          borderRadius: BorderRadius.circular(6.r),
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
+                            child: Row(
+                              children: [
+                                Icon(Icons.content_copy_rounded, color: appColors.primaryGold, size: 12.sp),
+                                SizedBox(width: 4.w),
+                                Text(
+                                  isRtl ? 'نسخ' : 'Copy',
+                                  style: TextStyle(
+                                    color: appColors.primaryGold,
+                                    fontSize: 11.sp,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 6.h),
+                    Text(
+                      track.path,
+                      style: TextStyle(
+                        color: appColors.textPrimary,
+                        fontSize: 11.sp,
+                        height: 1.3,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+
+              SizedBox(height: 18.h),
+
+              // Close Button
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () => Navigator.pop(dialogContext),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: appColors.primaryGold,
+                    foregroundColor: Colors.black,
+                    padding: EdgeInsets.symmetric(vertical: 11.h),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14.r),
+                    ),
+                    elevation: 0,
+                  ),
+                  child: Text(
+                    context.l10n.close,
+                    style: TextStyle(
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
                 ),
               ),
             ],
           ),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _infoRow(appColors, isRtl ? 'العنوان' : 'Title', track.title),
-                _infoRow(appColors, isRtl ? 'الفنان' : 'Artist', track.artist),
-                _infoRow(appColors, isRtl ? 'الألبوم' : 'Album', track.album),
-                _infoRow(appColors, isRtl ? 'المدة' : 'Duration', track.durationFormatted),
-                _infoRow(appColors, isRtl ? 'التنسيق' : 'Format', track.fileFormat.toUpperCase()),
-                _infoRow(appColors, isRtl ? 'المواصفات' : 'Specs', track.formattedAudioSpec),
-                _infoRow(appColors, isRtl ? 'الحجم' : 'Size', track.fileSizeFormatted),
-                _infoRow(appColors, isRtl ? 'المسار' : 'Path', track.path, canCopy: true, context: dialogContext, isRtl: isRtl),
-              ],
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext),
-              child: Text(
-                context.l10n.close,
-                style: TextStyle(
-                  color: appColors.primaryGold,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-          ],
         );
       },
     );
   }
 
-  Widget _infoRow(
-    AppThemeColors appColors,
-    String label,
-    String value, {
-    bool canCopy = false,
-    BuildContext? context,
-    bool isRtl = false,
-  }) {
+  Widget _infoDetailRow(AppThemeColors appColors, String label, String value, IconData icon) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 5.h),
+      padding: EdgeInsets.symmetric(vertical: 6.h),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            width: 75.w,
-            child: Text(
-              '$label:',
-              style: TextStyle(
-                color: appColors.textSecondary,
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w600,
-              ),
+          Icon(icon, color: appColors.primaryGold, size: 16.sp),
+          SizedBox(width: 10.w),
+          Text(
+            label,
+            style: TextStyle(
+              color: appColors.textSecondary,
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w500,
             ),
           ),
-          Expanded(
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    value,
-                    style: TextStyle(
-                      color: appColors.textPrimary,
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ),
-                if (canCopy && context != null) ...[
-                  SizedBox(width: 4.w),
-                  GestureDetector(
-                    onTap: () {
-                      Clipboard.setData(ClipboardData(text: value));
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            isRtl
-                                ? 'تم نسخ مسار الملف للحافظة'
-                                : 'File path copied to clipboard',
-                          ),
-                          behavior: SnackBarBehavior.floating,
-                        ),
-                      );
-                    },
-                    child: Padding(
-                      padding: EdgeInsets.all(2.r),
-                      child: Icon(
-                        Icons.copy_rounded,
-                        color: appColors.primaryGold,
-                        size: 14.sp,
-                      ),
-                    ),
-                  ),
-                ],
-              ],
+          const Spacer(),
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: appColors.textPrimary,
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _infoDivider(AppThemeColors appColors) {
+    return Divider(
+      height: 1,
+      thickness: 1,
+      color: appColors.outline.withValues(alpha: 0.08),
     );
   }
 

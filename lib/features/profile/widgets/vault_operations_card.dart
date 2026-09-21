@@ -51,6 +51,7 @@ class VaultOperationsCard extends StatelessWidget {
           ),
           SizedBox(height: 8.h),
           _buildOperationTile(
+            context: context,
             appColors: appColors,
             icon: Icons.folder_open_rounded,
             title: l10n.mountedVaultDirs,
@@ -60,6 +61,7 @@ class VaultOperationsCard extends StatelessWidget {
           ),
           _buildDivider(appColors),
           _buildOperationTile(
+            context: context,
             appColors: appColors,
             icon: Icons.library_music_rounded,
             title: l10n.backupExportPlaylists,
@@ -69,11 +71,12 @@ class VaultOperationsCard extends StatelessWidget {
           ),
           _buildDivider(appColors),
           _buildOperationTile(
+            context: context,
             appColors: appColors,
             icon: Icons.refresh_rounded,
             title: l10n.rescanMediaDirectory,
             subtitle: l10n.rescanMediaValue,
-            actionText: isRescanning ? 'Scanning...' : l10n.scanNow,
+            actionText: isRescanning ? l10n.scanning : l10n.scanNow,
             onTap: onRescanPressed,
           ),
         ],
@@ -89,6 +92,7 @@ class VaultOperationsCard extends StatelessWidget {
   }
 
   Widget _buildOperationTile({
+    required BuildContext context,
     required AppThemeColors appColors,
     required IconData icon,
     required String title,
@@ -140,7 +144,14 @@ class VaultOperationsCard extends StatelessWidget {
               ),
             ),
             if (showChevron)
-              Icon(Icons.chevron_right_rounded, color: appColors.textSecondary, size: 20.sp),
+              Transform.scale(
+                scaleX: Directionality.of(context) == TextDirection.rtl ? -1 : 1,
+                child: Icon(
+                  Icons.chevron_right_rounded,
+                  color: appColors.textSecondary,
+                  size: 20.sp,
+                ),
+              ),
             if (trailingIcon != null)
               Icon(trailingIcon, color: appColors.primaryGold, size: 20.sp),
             if (actionText != null)

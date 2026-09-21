@@ -193,6 +193,7 @@ class ProfileHeaderCard extends StatelessWidget {
       if (file.existsSync()) {
         return Image.file(
           file,
+          key: ValueKey(userPhotoPath),
           fit: BoxFit.cover,
           width: double.infinity,
           height: double.infinity,

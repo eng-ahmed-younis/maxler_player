@@ -71,6 +71,16 @@ class DatabaseRepositoryImpl implements DatabaseRepository {
         .get();
   }
 
+  @override
+  Future<int> removeSongFromPlaylist({
+    required int playlistId,
+    required String songId,
+  }) {
+    return (_db.delete(_db.playlistSongs)
+          ..where((s) => s.playlistId.equals(playlistId) & s.songId.equals(songId)))
+        .go();
+  }
+
   // --- Favorites ---
 
   @override
@@ -153,5 +163,10 @@ class DatabaseRepositoryImpl implements DatabaseRepository {
           ..orderBy([(s) => OrderingTerm.desc(s.lastPlayedAt)])
           ..limit(limit))
         .get();
+  }
+
+  @override
+  Future<void> clearHistory() async {
+    await _db.delete(_db.playbackStats).go();
   }
 }

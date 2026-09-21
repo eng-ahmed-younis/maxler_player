@@ -758,6 +758,18 @@ abstract class AppLocalizations {
   /// **'Search songs, artists, albums, FLAC, DSD...'**
   String get searchTracksHint;
 
+  /// No description provided for @searchVideosHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search movies, videos, clips, 4K...'**
+  String get searchVideosHint;
+
+  /// No description provided for @noVideosFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No videos found matching your search'**
+  String get noVideosFound;
+
   /// No description provided for @filterAllFiles.
   ///
   /// In en, this message translates to:
@@ -1561,6 +1573,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your recently played tracks and watched videos'**
   String get historySubtitle;
+
+  /// No description provided for @pureAcousticEngineBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'PURE ACOUSTIC ENGINE • 32-BIT / 384kHz'**
+  String get pureAcousticEngineBadge;
+
+  /// No description provided for @checkingUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking...'**
+  String get checkingUpdate;
+
+  /// No description provided for @checkUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Check Update'**
+  String get checkUpdate;
+
+  /// No description provided for @linkCopiedToClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied to clipboard!'**
+  String get linkCopiedToClipboard;
+
+  /// No description provided for @communityAndSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'COMMUNITY & SUPPORT'**
+  String get communityAndSupport;
+
+  /// No description provided for @rateAndReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate & Review Maxler Player'**
+  String get rateAndReview;
+
+  /// No description provided for @rateAndReviewSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Support acoustic development on App Store'**
+  String get rateAndReviewSub;
+
+  /// No description provided for @reportIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Report an Issue / Feedback'**
+  String get reportIssue;
+
+  /// No description provided for @reportIssueSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct line to Maxler engineering team'**
+  String get reportIssueSub;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & Offline Policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @privacyPolicySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn more about local vault isolation'**
+  String get privacyPolicySub;
+
+  /// No description provided for @officialWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Official Website & Docs'**
+  String get officialWebsite;
+
+  /// No description provided for @acousticCraftsmanshipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Acoustic Craftsmanship & Architecture'**
+  String get acousticCraftsmanshipTitle;
+
+  /// No description provided for @losslessAudioEngineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lossless Audio Engine'**
+  String get losslessAudioEngineTitle;
+
+  /// No description provided for @losslessAudioEngineSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct hardware rendering for FLAC, ALAC, DSD, and 32-bit / 384kHz masters.'**
+  String get losslessAudioEngineSub;
+
+  /// No description provided for @cinemaVaultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cinema Vault & HDR'**
+  String get cinemaVaultTitle;
+
+  /// No description provided for @cinemaVaultSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Dolby Vision & 4K offline playback with zero-latency buffer management.'**
+  String get cinemaVaultSub;
+
+  /// No description provided for @offlinePrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'100% Offline Privacy'**
+  String get offlinePrivacyTitle;
+
+  /// No description provided for @offlinePrivacySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Zero cloud telemetry. Your media library stays securely on your device storage.'**
+  String get offlinePrivacySub;
+
+  /// No description provided for @engineAndArchitectureHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'ENGINE & ARCHITECTURE'**
+  String get engineAndArchitectureHeading;
+
+  /// No description provided for @bitPerfectDspTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bit-Perfect DSP Engine'**
+  String get bitPerfectDspTitle;
+
+  /// No description provided for @bitPerfectDspSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Bypasses Android OS resamplers for native DAC sampling rates'**
+  String get bitPerfectDspSub;
+
+  /// No description provided for @losslessCodecTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lossless Codec Suite'**
+  String get losslessCodecTitle;
+
+  /// No description provided for @losslessCodecSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Native playback for 24-bit/192kHz FLAC, DSD, WAV & 4K HDR'**
+  String get losslessCodecSub;
+
+  /// No description provided for @precision10BandEqTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Precision 10-Band EQ'**
+  String get precision10BandEqTitle;
+
+  /// No description provided for @precision10BandEqSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Floating-point audio filters with phase-calibrated tone control'**
+  String get precision10BandEqSub;
+
+  /// No description provided for @scanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning...'**
+  String get scanning;
+
+  /// No description provided for @musicStorageInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Music: {gb} GB ({count} tracks)'**
+  String musicStorageInfo(Object count, Object gb);
+
+  /// No description provided for @videoStorageInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video: {gb} GB ({count} videos)'**
+  String videoStorageInfo(Object count, Object gb);
+
+  /// No description provided for @freeStorageInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Free: {gb} GB'**
+  String freeStorageInfo(Object gb);
+
+  /// No description provided for @editLocalAliasHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter local alias...'**
+  String get editLocalAliasHint;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @selectProfilePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Profile Photo'**
+  String get selectProfilePhoto;
+
+  /// No description provided for @remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get remove;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take Photo'**
+  String get takePhoto;
+
+  /// No description provided for @useCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Use camera'**
+  String get useCamera;
+
+  /// No description provided for @chooseGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Gallery'**
+  String get chooseGallery;
+
+  /// No description provided for @selectFromDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Select from device'**
+  String get selectFromDevice;
+
+  /// No description provided for @acousticPresets.
+  ///
+  /// In en, this message translates to:
+  /// **'ACOUSTIC PRESETS'**
+  String get acousticPresets;
+
+  /// No description provided for @presetHeadphones.
+  ///
+  /// In en, this message translates to:
+  /// **'Headphones'**
+  String get presetHeadphones;
+
+  /// No description provided for @presetVinyl.
+  ///
+  /// In en, this message translates to:
+  /// **'Vinyl'**
+  String get presetVinyl;
+
+  /// No description provided for @presetTube.
+  ///
+  /// In en, this message translates to:
+  /// **'Tube Amp'**
+  String get presetTube;
+
+  /// No description provided for @presetMic.
+  ///
+  /// In en, this message translates to:
+  /// **'Studio Mic'**
+  String get presetMic;
+
+  /// No description provided for @presetCassette.
+  ///
+  /// In en, this message translates to:
+  /// **'Cassette'**
+  String get presetCassette;
+
+  /// No description provided for @presetWave.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound Wave'**
+  String get presetWave;
 }
 
 class _AppLocalizationsDelegate

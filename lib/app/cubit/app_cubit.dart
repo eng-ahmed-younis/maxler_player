@@ -13,9 +13,6 @@ class AppCubit extends Cubit<AppState> {
     _loadSettings();
   }
 
-
-
-
   Future<void> _loadSettings() async {
     final languageCode = await _storageService.getLanguageCode();
     final language = AppLanguage.fromCode(languageCode);
@@ -36,5 +33,9 @@ class AppCubit extends Cubit<AppState> {
   Future<void> setThemeMode(ThemeMode themeMode) async {
     await _storageService.setThemeMode(themeMode.name);
     emit(state.copyWith(themeMode: themeMode));
+  }
+
+  Future<void> setOledBlack(bool enabled) async {
+    emit(state.copyWith(oledBlackMode: enabled));
   }
 }

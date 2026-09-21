@@ -376,6 +376,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchTracksHint => 'Search songs, artists, albums, FLAC, DSD...';
 
   @override
+  String get searchVideosHint => 'Search movies, videos, clips, 4K...';
+
+  @override
+  String get noVideosFound => 'No videos found matching your search';
+
+  @override
   String get filterAllFiles => 'All Files';
 
   @override
@@ -808,4 +814,153 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get historySubtitle =>
       'Your recently played tracks and watched videos';
+
+  @override
+  String get pureAcousticEngineBadge =>
+      'PURE ACOUSTIC ENGINE • 32-BIT / 384kHz';
+
+  @override
+  String get checkingUpdate => 'Checking...';
+
+  @override
+  String get checkUpdate => 'Check Update';
+
+  @override
+  String get linkCopiedToClipboard => 'Link copied to clipboard!';
+
+  @override
+  String get communityAndSupport => 'COMMUNITY & SUPPORT';
+
+  @override
+  String get rateAndReview => 'Rate & Review Maxler Player';
+
+  @override
+  String get rateAndReviewSub => 'Support acoustic development on App Store';
+
+  @override
+  String get reportIssue => 'Report an Issue / Feedback';
+
+  @override
+  String get reportIssueSub => 'Direct line to Maxler engineering team';
+
+  @override
+  String get privacyPolicy => 'Privacy & Offline Policy';
+
+  @override
+  String get privacyPolicySub => 'Learn more about local vault isolation';
+
+  @override
+  String get officialWebsite => 'Official Website & Docs';
+
+  @override
+  String get acousticCraftsmanshipTitle =>
+      'Acoustic Craftsmanship & Architecture';
+
+  @override
+  String get losslessAudioEngineTitle => 'Lossless Audio Engine';
+
+  @override
+  String get losslessAudioEngineSub =>
+      'Direct hardware rendering for FLAC, ALAC, DSD, and 32-bit / 384kHz masters.';
+
+  @override
+  String get cinemaVaultTitle => 'Cinema Vault & HDR';
+
+  @override
+  String get cinemaVaultSub =>
+      'Dolby Vision & 4K offline playback with zero-latency buffer management.';
+
+  @override
+  String get offlinePrivacyTitle => '100% Offline Privacy';
+
+  @override
+  String get offlinePrivacySub =>
+      'Zero cloud telemetry. Your media library stays securely on your device storage.';
+
+  @override
+  String get engineAndArchitectureHeading => 'ENGINE & ARCHITECTURE';
+
+  @override
+  String get bitPerfectDspTitle => 'Bit-Perfect DSP Engine';
+
+  @override
+  String get bitPerfectDspSub =>
+      'Bypasses Android OS resamplers for native DAC sampling rates';
+
+  @override
+  String get losslessCodecTitle => 'Lossless Codec Suite';
+
+  @override
+  String get losslessCodecSub =>
+      'Native playback for 24-bit/192kHz FLAC, DSD, WAV & 4K HDR';
+
+  @override
+  String get precision10BandEqTitle => 'Precision 10-Band EQ';
+
+  @override
+  String get precision10BandEqSub =>
+      'Floating-point audio filters with phase-calibrated tone control';
+
+  @override
+  String get scanning => 'Scanning...';
+
+  @override
+  String musicStorageInfo(Object count, Object gb) {
+    return 'Music: $gb GB ($count tracks)';
+  }
+
+  @override
+  String videoStorageInfo(Object count, Object gb) {
+    return 'Video: $gb GB ($count videos)';
+  }
+
+  @override
+  String freeStorageInfo(Object gb) {
+    return 'Free: $gb GB';
+  }
+
+  @override
+  String get editLocalAliasHint => 'Enter local alias...';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get selectProfilePhoto => 'Select Profile Photo';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get takePhoto => 'Take Photo';
+
+  @override
+  String get useCamera => 'Use camera';
+
+  @override
+  String get chooseGallery => 'Choose Gallery';
+
+  @override
+  String get selectFromDevice => 'Select from device';
+
+  @override
+  String get acousticPresets => 'ACOUSTIC PRESETS';
+
+  @override
+  String get presetHeadphones => 'Headphones';
+
+  @override
+  String get presetVinyl => 'Vinyl';
+
+  @override
+  String get presetTube => 'Tube Amp';
+
+  @override
+  String get presetMic => 'Studio Mic';
+
+  @override
+  String get presetCassette => 'Cassette';
+
+  @override
+  String get presetWave => 'Sound Wave';
 }

@@ -6,6 +6,7 @@ import 'package:maxler_player/core/utils/default_values.dart';
 enum PlaylistsStatus { initial, loading, success, error }
 
 class CustomPlaylistItemData {
+  final int? id;
   final String title;
   final String tracksInfo;
   final String badgeText;
@@ -15,6 +16,7 @@ class CustomPlaylistItemData {
   final List<Color> thumbnailGradient;
 
   const CustomPlaylistItemData({
+    this.id,
     required this.title,
     required this.tracksInfo,
     required this.badgeText,

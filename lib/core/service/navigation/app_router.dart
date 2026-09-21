@@ -10,12 +10,17 @@ import 'package:maxler_player/features/permissions/bloc/permission_bloc.dart';
 import 'package:maxler_player/features/permissions/permission_screen.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_bloc.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_event.dart';
+import 'package:maxler_player/features/playlists/bloc/playlists_state.dart';
+import 'package:maxler_player/features/playlists/playlist_detail_screen.dart';
 import 'package:maxler_player/features/music/bloc/music_bloc.dart';
 import 'package:maxler_player/features/music/bloc/music_event.dart';
 import 'package:maxler_player/features/player/now_playing_screen.dart';
 import 'package:maxler_player/features/profile/profile_screen.dart';
 import 'package:maxler_player/features/history/history_screen.dart';
 import 'package:maxler_player/features/favorites/favorites_screen.dart';
+import 'package:maxler_player/features/most_played/most_played_screen.dart';
+import 'package:maxler_player/features/recently_added/recently_added_screen.dart';
+import 'package:maxler_player/features/hi_res/hi_res_screen.dart';
 import 'package:maxler_player/features/splash/bloc/splash_bloc.dart';
 import 'package:maxler_player/features/splash/splash_screen.dart';
 import 'package:maxler_player/features/videos/video_player_screen.dart';
@@ -98,6 +103,25 @@ GoRouter createAppRouter() {
           GoRoute(
             path: AppRoutes.favorites,
             builder: (context, state) => const FavoritesScreen(),
+          ),
+          GoRoute(
+            path: AppRoutes.mostPlayed,
+            builder: (context, state) => const MostPlayedScreen(),
+          ),
+          GoRoute(
+            path: AppRoutes.recentlyAdded,
+            builder: (context, state) => const RecentlyAddedScreen(),
+          ),
+          GoRoute(
+            path: AppRoutes.hiRes,
+            builder: (context, state) => const HiResScreen(),
+          ),
+          GoRoute(
+            path: AppRoutes.playlistDetail,
+            builder: (context, state) {
+              final playlist = state.extra as CustomPlaylistItemData;
+              return PlaylistDetailScreen(playlist: playlist);
+            },
           ),
         ],
       ),

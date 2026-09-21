@@ -12,6 +12,7 @@ class MusicTrackCard extends StatelessWidget {
   final LocalAudioTrack track;
   final bool isActive;
   final bool isPlaying;
+  final int? playCount;
   final VoidCallback onTap;
 
   const MusicTrackCard({
@@ -20,6 +21,7 @@ class MusicTrackCard extends StatelessWidget {
     required this.track,
     required this.isActive,
     this.isPlaying = false,
+    this.playCount,
     required this.onTap,
   });
 
@@ -115,31 +117,20 @@ class MusicTrackCard extends StatelessWidget {
                     Row(
                       children: [
                         Flexible(
-                          child: isActive
-                              ? SizedBox(
-                                  height: 20.h,
-                                  child: MarqueeText(
-                                    text: track.title,
-                                    isPlaying: isPlaying,
-                                    style: TextStyle(
-                                      color: appColors.primaryGold,
-                                      fontSize: 14.sp,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                )
-                              : Text(
-                                  track.title,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    color: isActive
-                                        ? appColors.primaryGold
-                                        : appColors.textPrimary,
-                                    fontSize: 14.sp,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
+                          child: SizedBox(
+                            height: 20.h,
+                            child: MarqueeText(
+                              text: track.title,
+                              isPlaying: true,
+                              style: TextStyle(
+                                color: isActive
+                                    ? appColors.primaryGold
+                                    : appColors.textPrimary,
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
                         ),
                         if (isActive) ...[
                           SizedBox(width: 6.w),
@@ -161,15 +152,46 @@ class MusicTrackCard extends StatelessWidget {
                       ],
                     ),
                     SizedBox(height: 2.h),
-                    Text(
-                      '${track.artist} • ${track.album}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: appColors.textSecondary,
-                        fontSize: 11.sp,
-                        fontWeight: FontWeight.w400,
-                      ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            '${track.artist} • ${track.album}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: appColors.textSecondary,
+                              fontSize: 11.sp,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                        ),
+                        if (playCount != null) ...[
+                          SizedBox(width: 6.w),
+                          Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 6.w,
+                              vertical: 1.h,
+                            ),
+                            decoration: BoxDecoration(
+                              color: appColors.primaryGold.withValues(alpha: 0.15),
+                              borderRadius: BorderRadius.circular(4.r),
+                              border: Border.all(
+                                color: appColors.primaryGold.withValues(alpha: 0.3),
+                                width: 0.5,
+                              ),
+                            ),
+                            child: Text(
+                              '$playCount ${playCount == 1 ? 'play' : 'plays'}',
+                              style: TextStyle(
+                                color: appColors.primaryGold,
+                                fontSize: 9.sp,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                   ],
                 ),

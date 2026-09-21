@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:maxler_player/core/database/api/database_repository.dart';
 import 'package:maxler_player/features/home/domain/usecase/get_recent_media_use_case.dart';
 import 'history_event.dart';
 import 'history_state.dart';
@@ -7,8 +8,12 @@ import 'history_state.dart';
 @injectable
 class HistoryBloc extends Bloc<HistoryEvent, HistoryState> {
   final GetRecentMediaUseCase _getRecentMediaUseCase;
+  final DatabaseRepository _databaseRepository;
 
-  HistoryBloc(this._getRecentMediaUseCase) : super(const HistoryState()) {
+  HistoryBloc(
+    this._getRecentMediaUseCase,
+    this._databaseRepository,
+  ) : super(const HistoryState()) {
     on<LoadHistoryEvent>(_onLoadHistory);
     on<ClearHistoryEvent>(_onClearHistory);
   }
@@ -36,6 +41,9 @@ class HistoryBloc extends Bloc<HistoryEvent, HistoryState> {
     ClearHistoryEvent event,
     Emitter<HistoryState> emit,
   ) async {
+    try {
+      await _databaseRepository.clearHistory();
+    } catch (_) {}
     emit(
       state.copyWith(
         recentAudios: [],

@@ -108,9 +108,17 @@ class _HomeScreenState extends State<HomeScreen>
                 isScanning: state.isScanning,
                 onShufflePressed: () {
                   if (state.audioTracks.isNotEmpty) {
+                    final shuffled = List<LocalAudioTrack>.from(state.audioTracks)..shuffle();
                     context.read<HomeBloc>().add(HomeEvent.playTrack(
-                          track: state.audioTracks.first,
+                          track: shuffled.first,
                         ));
+                    ScaffoldMessenger.of(context).clearSnackBars();
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Shuffling music library...'),
+                        duration: Duration(seconds: 2),
+                      ),
+                    );
                   } else {
                     context
                         .read<HomeBloc>()
@@ -149,8 +157,11 @@ class _HomeScreenState extends State<HomeScreen>
                         .read<HomeBloc>()
                         .add(HomeEvent.playTrack(track: track));
                   },
-                  onSeeAllTap: () {
-                    // See all tracks
+                  onSeeAllTap: () async {
+                    await context.push(AppRoutes.history);
+                    if (context.mounted) {
+                      context.read<HomeBloc>().add(const HomeEvent.loadHomeMedia());
+                    }
                   },
                 ),
                 SizedBox(height: 20.h),

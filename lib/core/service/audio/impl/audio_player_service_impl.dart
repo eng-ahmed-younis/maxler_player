@@ -20,6 +20,10 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   final _sleepTimerController = StreamController<Duration?>.broadcast();
   StreamSubscription<PlayerState>? _sleepPlayerStateSub;
 
+  bool _isBitPerfectEnabled = true;
+  bool _isGaplessPlaybackEnabled = true;
+  bool _isReplayGainEnabled = false;
+
   AudioPlayerServiceImpl(this._player);
 
   Future<void> _ensureAudioSessionConfigured() async {
@@ -186,6 +190,30 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
         }
       });
     }
+  }
+
+  @override
+  bool get isBitPerfectEnabled => _isBitPerfectEnabled;
+
+  @override
+  void setBitPerfectEnabled(bool enabled) {
+    _isBitPerfectEnabled = enabled;
+  }
+
+  @override
+  bool get isGaplessPlaybackEnabled => _isGaplessPlaybackEnabled;
+
+  @override
+  void setGaplessPlaybackEnabled(bool enabled) {
+    _isGaplessPlaybackEnabled = enabled;
+  }
+
+  @override
+  bool get isReplayGainEnabled => _isReplayGainEnabled;
+
+  @override
+  void setReplayGainEnabled(bool enabled) {
+    _isReplayGainEnabled = enabled;
   }
 
   Future<File> _generate1kHzTestToneFile() async {

@@ -7,6 +7,10 @@ abstract final class AppRoutes {
   static const profile = '/profile';
   static const history = '/history';
   static const favorites = '/favorites';
+  static const mostPlayed = '/mostPlayed';
+  static const recentlyAdded = '/recentlyAdded';
+  static const hiRes = '/hiRes';
+  static const playlistDetail = '/playlistDetail';
   static const about = '/about';
   static const player = '/player';
   static const videoPlayer = '/videoPlayer';

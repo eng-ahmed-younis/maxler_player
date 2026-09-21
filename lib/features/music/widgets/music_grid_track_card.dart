@@ -127,31 +127,20 @@ class MusicGridTrackCard extends StatelessWidget {
                     Row(
                       children: [
                         Expanded(
-                          child: isActive
-                              ? SizedBox(
-                                  height: 18.h,
-                                  child: MarqueeText(
-                                    text: track.title,
-                                    isPlaying: isPlaying,
-                                    style: TextStyle(
-                                      color: appColors.primaryGold,
-                                      fontSize: 12.sp,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                )
-                              : Text(
-                                  track.title,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    color: isActive
-                                        ? appColors.primaryGold
-                                        : appColors.textPrimary,
-                                    fontSize: 12.sp,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
+                          child: SizedBox(
+                            height: 18.h,
+                            child: MarqueeText(
+                              text: track.title,
+                              isPlaying: true,
+                              style: TextStyle(
+                                color: isActive
+                                    ? appColors.primaryGold
+                                    : appColors.textPrimary,
+                                fontSize: 12.sp,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
                         ),
                         if (isActive && isPlaying) ...[
                           SizedBox(width: 4.w),

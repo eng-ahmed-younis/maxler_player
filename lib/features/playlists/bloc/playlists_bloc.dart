@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:maxler_player/core/database/api/database_repository.dart';
 import 'package:maxler_player/core/database/usecase/get_all_playlists_use_case.dart';
 import 'package:maxler_player/core/database/usecase/create_playlist_use_case.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_event.dart';
@@ -10,10 +11,12 @@ import 'package:maxler_player/features/playlists/bloc/playlists_state.dart';
 class PlaylistsBloc extends Bloc<PlaylistsEvent, PlaylistsState> {
   final GetAllPlaylistsUseCase _getAllPlaylistsUseCase;
   final CreatePlaylistUseCase _createPlaylistUseCase;
+  final DatabaseRepository _databaseRepository;
 
   PlaylistsBloc(
     this._getAllPlaylistsUseCase,
     this._createPlaylistUseCase,
+    this._databaseRepository,
   ) : super(const PlaylistsState()) {
     on<LoadPlaylistsEvent>(_onLoadPlaylists);
     on<FilterPlaylistsEvent>(_onFilterPlaylists);
@@ -21,6 +24,7 @@ class PlaylistsBloc extends Bloc<PlaylistsEvent, PlaylistsState> {
     on<SelectPlaylistsSortOrderEvent>(_onSelectSortOrder);
     on<CreatePlaylistEvent>(_onCreatePlaylist);
     on<PlayPlaylistEvent>(_onPlayPlaylist);
+    on<DeletePlaylistEvent>(_onDeletePlaylist);
     on<BatchEditPlaylistsEvent>(_onBatchEdit);
     on<BackupPlaylistsMetadataEvent>(_onBackupMetadata);
   }
@@ -70,25 +74,46 @@ class PlaylistsBloc extends Bloc<PlaylistsEvent, PlaylistsState> {
   ) async {
     emit(state.copyWith(status: PlaylistsStatus.loading));
     try {
-      final dbPlaylists = await _getAllPlaylistsUseCase.execute();
-      final customPlaylists = dbPlaylists
-          .map((p) => CustomPlaylistItemData(
-                title: p.name,
-                tracksInfo: '0 tracks · 0m · Custom Set',
-                badgeText: 'Saved in Database',
-                badgeIcon: Icons.storage_rounded,
-                formatTag: p.formatTag,
-                thumbnailIcon: Icons.queue_music_rounded,
-                thumbnailGradient: const [Color(0xFF262015), Color(0xFF12100A)],
-              ))
-          .toList();
+      var dbPlaylists = await _getAllPlaylistsUseCase.execute();
+      if (dbPlaylists.isEmpty) {
+        for (final item in _defaultPlaylists) {
+          await _createPlaylistUseCase.execute(
+            name: item.title,
+            formatTag: item.formatTag,
+          );
+        }
+        dbPlaylists = await _getAllPlaylistsUseCase.execute();
+      }
 
-      final playlistsToUse =
-          customPlaylists.isEmpty ? _defaultPlaylists : customPlaylists;
+      final customPlaylists = dbPlaylists.map((p) {
+        final match = _defaultPlaylists.firstWhere(
+          (def) => def.title.toLowerCase() == p.name.toLowerCase(),
+          orElse: () => CustomPlaylistItemData(
+            id: p.id,
+            title: p.name,
+            tracksInfo: '0 tracks · 0m · Custom Set',
+            badgeText: 'Saved in Database',
+            badgeIcon: Icons.storage_rounded,
+            formatTag: p.formatTag,
+            thumbnailIcon: Icons.queue_music_rounded,
+            thumbnailGradient: const [Color(0xFF262015), Color(0xFF12100A)],
+          ),
+        );
+        return CustomPlaylistItemData(
+          id: p.id,
+          title: p.name,
+          tracksInfo: match.tracksInfo,
+          badgeText: match.badgeText,
+          badgeIcon: match.badgeIcon,
+          formatTag: p.formatTag,
+          thumbnailIcon: match.thumbnailIcon,
+          thumbnailGradient: match.thumbnailGradient,
+        );
+      }).toList();
 
       emit(state.copyWith(
         status: PlaylistsStatus.success,
-        customPlaylists: playlistsToUse,
+        customPlaylists: customPlaylists,
       ));
     } catch (e) {
       emit(state.copyWith(
@@ -124,13 +149,14 @@ class PlaylistsBloc extends Bloc<PlaylistsEvent, PlaylistsState> {
     Emitter<PlaylistsState> emit,
   ) async {
     final playlistName =
-        event.name.isNotEmpty ? event.name : 'New Custom Playlist';
-    await _createPlaylistUseCase.execute(
+        event.name.isNotEmpty ? event.name.trim() : 'New Custom Playlist';
+    final newId = await _createPlaylistUseCase.execute(
       name: playlistName,
       formatTag: event.formatTag,
     );
 
     final newPlaylist = CustomPlaylistItemData(
+      id: newId,
       title: playlistName,
       tracksInfo: '0 tracks · 0m · Custom Set',
       badgeText: 'Created Recently',
@@ -143,6 +169,19 @@ class PlaylistsBloc extends Bloc<PlaylistsEvent, PlaylistsState> {
       ..insert(0, newPlaylist);
 
     emit(state.copyWith(customPlaylists: updatedList));
+  }
+
+  Future<void> _onDeletePlaylist(
+    DeletePlaylistEvent event,
+    Emitter<PlaylistsState> emit,
+  ) async {
+    try {
+      await _databaseRepository.deletePlaylist(event.playlistId);
+      final updatedList = state.customPlaylists
+          .where((p) => p.id != event.playlistId)
+          .toList();
+      emit(state.copyWith(customPlaylists: updatedList));
+    } catch (_) {}
   }
 
   void _onPlayPlaylist(

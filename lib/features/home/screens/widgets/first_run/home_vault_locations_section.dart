@@ -90,7 +90,7 @@ class HomeVaultLocationsSection extends StatelessWidget {
             itemCount: items.length,
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
-              mainAxisExtent: 96.h,
+              mainAxisExtent: 106.h,
               crossAxisSpacing: 12.w,
               mainAxisSpacing: 12.h,
             ),
@@ -150,10 +150,13 @@ class HomeVaultLocationsSection extends StatelessWidget {
                         size: 18.sp,
                       ),
                     ),
-                    Icon(
-                      Icons.arrow_forward_rounded,
-                      color: appColors.textSecondary.withValues(alpha: 0.7),
-                      size: 18.sp,
+                    Transform.scale(
+                      scaleX: Directionality.of(context) == TextDirection.rtl ? -1 : 1,
+                      child: Icon(
+                        Icons.arrow_forward_rounded,
+                        color: appColors.textSecondary.withValues(alpha: 0.7),
+                        size: 18.sp,
+                      ),
                     ),
                   ],
                 ),

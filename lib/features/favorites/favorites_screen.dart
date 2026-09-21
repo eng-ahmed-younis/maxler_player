@@ -8,6 +8,8 @@ import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/service/navigation/app_routes.dart';
+import 'package:maxler_player/features/main/widgets/main_mini_player.dart';
 import 'package:maxler_player/features/favorites/bloc/favorites_bloc.dart';
 import 'package:maxler_player/features/favorites/bloc/favorites_event.dart';
 import 'package:maxler_player/features/favorites/bloc/favorites_state.dart';
@@ -178,6 +180,30 @@ class FavoritesScreen extends StatelessWidget {
                       ),
                     ],
                   ),
+            bottomNavigationBar: BlocBuilder<HomeBloc, HomeState>(
+              buildWhen: (previous, current) =>
+                  previous.activePlayingTrack != current.activePlayingTrack ||
+                  previous.isAudioPlaying != current.isAudioPlaying,
+              builder: (context, homeState) {
+                final activeTrack = homeState.activePlayingTrack;
+                if (activeTrack == null) return const SizedBox.shrink();
+
+                return MainMiniPlayer(
+                  hasActiveTrack: true,
+                  isPlaying: homeState.isAudioPlaying,
+                  title: activeTrack.title,
+                  artist: activeTrack.artist,
+                  format: activeTrack.fileFormat.toUpperCase(),
+                  audioSpec: activeTrack.formattedAudioSpec,
+                  onTap: () {
+                    context.push(AppRoutes.player);
+                  },
+                  onPlayPausePressed: () {
+                    context.read<HomeBloc>().add(const HomeEvent.togglePlayPause());
+                  },
+                );
+              },
+            ),
           );
         },
       ),

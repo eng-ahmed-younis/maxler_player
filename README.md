@@ -50,9 +50,12 @@ Featuring a dark luxury surface aesthetic highlighted by refined gold accents (`
 - **Zero-Lag Hardware Decoding:** Smooth playback for 4K HDR, 1080p, MKV, MP4, AVI, MOV, WEBM, and 3GP video files.
 - **Fullscreen Video Player ([`VideoPlayerScreen`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/videos/video_player_screen.dart)):** Fullscreen landscape/portrait video viewer with touch overlay controls, progress scrubber, and resolution badges.
 
-### 📚 **Smart Crates & Playlists Hub (`PlaylistsScreen`)**
+### 📚 **Smart Crates & Custom Playlists Hub (`PlaylistsScreen` & `PlaylistDetailScreen`)**
 - **Smart Crates:** Automated smart categories for **Favorites** (Lossless Vault), **Recently Added**, **Most Played** (Heavy Rotation), and **Hi-Res Lossless** (24-bit / 96kHz+).
-- **Custom Playlists & Database Persistence (Drift SQLite):** Create custom playlists, manage favorites, record playback stats, and back up metadata locally.
+- **Custom Playlists & Track Management (Drift SQLite):** Create custom playlists, view/play/add/remove tracks inside custom playlists, manage favorites, record playback stats, and back up metadata locally.
+
+### 🌐 **Fully Localized Interface (English & Arabic RTL)**
+- **Native i18n Support:** 100% localized UI across all screens (Profile, Settings, Home, Playlists, Now Playing, About, etc.) with seamless Arabic RTL layout adaptation.
 
 ### ⚡ **Instant Pre-Warming & Isolate Optimizations**
 - **Background Media Pre-Loading:** Pre-fetches media during `SplashScreen` animation, caching metadata in memory for **instant 0ms loading**.
@@ -95,7 +98,8 @@ Maxler Player provides professional-grade audio and video codec support, ensurin
 | **12. Most Played Screen** (`MostPlayedScreen`) | **As a heavy listener**, I want to see my most-played tracks ranked by play count in a Heavy Rotation crate. |
 | **13. Recently Added Screen** (`RecentlyAddedScreen`) | **As an explorer**, I want to view the newest audio additions indexed on my device sorted by ID. |
 | **14. Settings Screen** (`SettingsScreen`) | **As a power user**, I want to configure DSP audio engine settings (Bit-perfect, gapless playback, replay gain), language (English / Arabic RTL), and OLED pure black theme mode. |
-| **15. About Screen** (`AboutScreen`) | **As a supporter**, I want to view version metadata, check for updates, scan the QR code to share the app, and visit official developer links. |
+| **15. Profile Screen** (`ProfileScreen`) | **As a local user**, I want to manage my avatar, edit my local user alias, inspect local vault storage usage, and toggle hardware signal chain options. |
+| **16. About Screen** (`AboutScreen`) | **As a supporter**, I want to view version metadata, check for updates, scan the QR code to share the app, and visit official developer links. |
 
 ---
 
@@ -186,7 +190,14 @@ Maxler Player provides professional-grade audio and video codec support, ensurin
 - **Appearance & Localization Section:** App Language Dropdown (English / العربية RTL) and OLED Pure Black Theme Mode switch.
 - **Privacy & System Guarantees Section:** Offline Sanctuary Guarantee badge and link to the About screen.
 
-### 15. **About Screen (`AboutScreen`)**
+### 15. **Profile Screen (`ProfileScreen`)**
+- **Profile Header Card:** Custom avatar with preset/gallery photo picker, editable local user alias, and QR code access.
+- **Local Vault Storage Card:** Disk space breakdown showing music, video, and free space meters.
+- **History & About Navigation Cards:** Quick links to listening history and app information.
+- **Hardware & Signal Chain Card:** Bit-perfect output toggle and direct PCM sample rate indicator.
+- **Vault Privacy Guarantee Card:** 100% local offline guarantee summary.
+
+### 16. **About Screen (`AboutScreen`)**
 - **Glowing Animated Logo Header:** Animated pulsing logo container and application title.
 - **Engine Badge & Version Info:** Displays *"PURE ACOUSTIC ENGINE • 32-BIT / 384kHz"* badge, version, build number, and interactive **Check for Updates** button with loading state and success status banner.
 - **Acoustic Craftsmanship Card:** Explains lossless audio engine, cinema vault, and offline privacy principles.

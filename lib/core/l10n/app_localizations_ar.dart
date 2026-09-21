@@ -376,6 +376,12 @@ class AppLocalizationsAr extends AppLocalizations {
       'البحث في الأغاني، الفنانين، الألبومات، FLAC...';
 
   @override
+  String get searchVideosHint => 'البحث في الفيديوهات، الأفلام، المقاطع...';
+
+  @override
+  String get noVideosFound => 'لم يتم العثور على فيديوهات تطابق بحثك';
+
+  @override
   String get filterAllFiles => 'جميع الملفات';
 
   @override
@@ -808,4 +814,151 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get historySubtitle => 'مقاطعك الصوتية ومقاطع الفيديو المشاهدة مؤخراً';
+
+  @override
+  String get pureAcousticEngineBadge => 'محرك صوتي نقي • 32-بت / 384 كيلوهرتز';
+
+  @override
+  String get checkingUpdate => 'جاري التحقق...';
+
+  @override
+  String get checkUpdate => 'التحقق من التحديث';
+
+  @override
+  String get linkCopiedToClipboard => 'تم نسخ الرابط للحافظة!';
+
+  @override
+  String get communityAndSupport => 'المجتمع والدعم';
+
+  @override
+  String get rateAndReview => 'قيم ومراجعة ماكسلر بلاير';
+
+  @override
+  String get rateAndReviewSub => 'ادعم تطوير محرك الصوت على المتجر';
+
+  @override
+  String get reportIssue => 'الإبلاغ عن مشكلة / ملاحظات';
+
+  @override
+  String get reportIssueSub => 'خط مباشر لفريق هندسة ماكسلر';
+
+  @override
+  String get privacyPolicy => 'سياسة الخصوصية وبدون إنترنت';
+
+  @override
+  String get privacyPolicySub => 'تعرف على المزيد حول عزل المستودع المحلي';
+
+  @override
+  String get officialWebsite => 'الموقع الرسمي والوثائق';
+
+  @override
+  String get acousticCraftsmanshipTitle => 'الحرفية الصوتية والهندسة';
+
+  @override
+  String get losslessAudioEngineTitle => 'محرك الصوت بدون فقدان';
+
+  @override
+  String get losslessAudioEngineSub =>
+      'معالجة مباشرة للعتاد لملفات FLAC و ALAC و DSD و 32-بت / 384 كيلوهرتز.';
+
+  @override
+  String get cinemaVaultTitle => 'مستودع السينما و HDR';
+
+  @override
+  String get cinemaVaultSub =>
+      'تشغيل Dolby Vision و 4K بدون إنترنت مع إدارة تخزين مؤقت خالية من التأخير.';
+
+  @override
+  String get offlinePrivacyTitle => 'خصوصية ١٠٠٪ بدون إنترنت';
+
+  @override
+  String get offlinePrivacySub =>
+      'بدون قياس سحابي. تبقى مكتبة الوسائط الخاصة بك بأمان على ذاكرة جهازك.';
+
+  @override
+  String get engineAndArchitectureHeading => 'المحرك والهندسة المعمارية';
+
+  @override
+  String get bitPerfectDspTitle => 'محرك المعالجة الرقمية المطابق للبت';
+
+  @override
+  String get bitPerfectDspSub =>
+      'يتجاوز معالجات إعادة العينة بنظام أندرويد لمعدلات عينة DAC الأصلية';
+
+  @override
+  String get losslessCodecTitle => 'حزمة الترميز بدون فقدان';
+
+  @override
+  String get losslessCodecSub =>
+      'تشغيل أصلي لملفات FLAC عهدة 24-bit/192kHz، DSD، WAV و 4K HDR';
+
+  @override
+  String get precision10BandEqTitle => 'معادل صوتي دقيق ١٠ نطاقات';
+
+  @override
+  String get precision10BandEqSub =>
+      'مرشحات صوتية ذات فاصل عائم مع تحكم معاير بالنغمة';
+
+  @override
+  String get scanning => 'جاري المسح...';
+
+  @override
+  String musicStorageInfo(Object count, Object gb) {
+    return 'الموسيقى: $gb جيجابايت ($count مقطع)';
+  }
+
+  @override
+  String videoStorageInfo(Object count, Object gb) {
+    return 'الفيديو: $gb جيجابايت ($count فيديو)';
+  }
+
+  @override
+  String freeStorageInfo(Object gb) {
+    return 'المساحة الحرة: $gb جيجابايت';
+  }
+
+  @override
+  String get editLocalAliasHint => 'أدخل الاسم المستعار المحلي...';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get selectProfilePhoto => 'اختر صورة الملف الشخصي';
+
+  @override
+  String get remove => 'إزالة';
+
+  @override
+  String get takePhoto => 'التقاط صورة';
+
+  @override
+  String get useCamera => 'استخدام الكاميرا';
+
+  @override
+  String get chooseGallery => 'اختيار من المعرض';
+
+  @override
+  String get selectFromDevice => 'اختر من الجهاز';
+
+  @override
+  String get acousticPresets => 'التصاميم الصوتية';
+
+  @override
+  String get presetHeadphones => 'سماعات الرأس';
+
+  @override
+  String get presetVinyl => 'أسطوانة';
+
+  @override
+  String get presetTube => 'مضخم صممي';
+
+  @override
+  String get presetMic => 'ميكروفون';
+
+  @override
+  String get presetCassette => 'كاسيت';
+
+  @override
+  String get presetWave => 'موجة صوتية';
 }

@@ -18,6 +18,7 @@ class LocalMediaServiceImpl implements LocalMediaService {
 
   List<LocalAudioTrack>? _cachedAudioTracks;
   List<LocalVideoFile>? _cachedVideoFiles;
+  Future<List<SongModel>>? _ongoingQuerySongsFuture;
 
   static const List<String> _coverWallpapers = [
     'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?q=80&w=800&auto=format&fit=crop',
@@ -76,6 +77,41 @@ class LocalMediaServiceImpl implements LocalMediaService {
     }
   }
 
+  Future<List<SongModel>> _querySongsSafely({
+    required AudioSortType sortType,
+    required AudioSortOrder sortOrder,
+  }) async {
+    if (_ongoingQuerySongsFuture != null) {
+      return _ongoingQuerySongsFuture!;
+    }
+
+    _ongoingQuerySongsFuture = () async {
+      try {
+        final hasPermission = await _audioQuery.permissionsStatus();
+        if (!hasPermission) {
+          final granted = await _audioQuery.permissionsRequest();
+          if (!granted) return <SongModel>[];
+        }
+
+        return await _audioQuery.querySongs(
+          sortType: _mapSortType(sortType),
+          orderType: _mapSortOrder(sortOrder),
+          uriType: UriType.EXTERNAL,
+          ignoreCase: true,
+        );
+      } catch (e) {
+        debugPrint('Error querying songs via OnAudioQuery: $e');
+        return <SongModel>[];
+      }
+    }();
+
+    try {
+      return await _ongoingQuerySongsFuture!;
+    } finally {
+      _ongoingQuerySongsFuture = null;
+    }
+  }
+
   @override
   Future<List<LocalAudioTrack>> getAudioTracks({
     AudioSortType sortType = DefaultValues.defaultAudioSortType,
@@ -93,11 +129,9 @@ class LocalMediaServiceImpl implements LocalMediaService {
 
     // 1. Query via OnAudioQuery
     try {
-      final songs = await _audioQuery.querySongs(
-        sortType: _mapSortType(sortType),
-        orderType: _mapSortOrder(sortOrder),
-        uriType: UriType.EXTERNAL,
-        ignoreCase: true,
+      final songs = await _querySongsSafely(
+        sortType: sortType,
+        sortOrder: sortOrder,
       );
 
       for (final song in songs) {

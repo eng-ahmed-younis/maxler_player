@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 
 class AboutFeaturesCard extends StatelessWidget {
   final AppThemeColors appColors;
@@ -9,6 +10,7 @@ class AboutFeaturesCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Container(
       padding: EdgeInsets.all(28.w),
       decoration: BoxDecoration(
@@ -35,7 +37,7 @@ class AboutFeaturesCard extends StatelessWidget {
               SizedBox(width: 14.w),
               Expanded(
                 child: Text(
-                  'Acoustic Craftsmanship & Architecture',
+                  l10n.acousticCraftsmanshipTitle,
                   style: TextStyle(
                     color: appColors.textPrimary,
                     fontSize: 17.sp,
@@ -49,20 +51,20 @@ class AboutFeaturesCard extends StatelessWidget {
           SizedBox(height: 20.h),
           _buildFeatureItem(
             icon: Icons.headphones_rounded,
-            title: 'Lossless Audio Engine',
-            subtitle: 'Direct hardware rendering for FLAC, ALAC, DSD, and 32-bit / 384kHz masters.',
+            title: l10n.losslessAudioEngineTitle,
+            subtitle: l10n.losslessAudioEngineSub,
           ),
           SizedBox(height: 16.h),
           _buildFeatureItem(
             icon: Icons.movie_filter_rounded,
-            title: 'Cinema Vault & HDR',
-            subtitle: 'Dolby Vision & 4K offline playback with zero-latency buffer management.',
+            title: l10n.cinemaVaultTitle,
+            subtitle: l10n.cinemaVaultSub,
           ),
           SizedBox(height: 16.h),
           _buildFeatureItem(
             icon: Icons.shield_rounded,
-            title: '100% Offline Privacy',
-            subtitle: 'Zero cloud telemetry. Your media library stays securely on your device storage.',
+            title: l10n.offlinePrivacyTitle,
+            subtitle: l10n.offlinePrivacySub,
           ),
         ],
       ),

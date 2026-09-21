@@ -13,6 +13,7 @@ import 'package:maxler_player/core/utils/app_side_effect.dart';
 import 'package:maxler_player/core/utils/default_values.dart';
 import 'package:maxler_player/core/database/usecase/record_play_use_case.dart';
 import 'package:maxler_player/features/home/domain/usecase/get_audio_tracks_use_case.dart';
+import 'package:maxler_player/features/home/domain/usecase/get_recent_media_use_case.dart';
 import 'package:maxler_player/features/home/domain/usecase/get_video_files_use_case.dart';
 import 'package:maxler_player/features/home/domain/usecase/search_media_use_case.dart';
 
@@ -26,6 +27,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   final SearchMediaUseCase _searchMediaUseCase;
   final AudioPlayerService _audioPlayerService;
   final RecordPlayUseCase _recordPlayUseCase;
+  final GetRecentMediaUseCase _getRecentMediaUseCase;
 
   StreamSubscription<PlayerState>? _playerStateSubscription;
   StreamSubscription<double>? _volumeSubscription;
@@ -36,6 +38,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     this._searchMediaUseCase,
     this._audioPlayerService,
     this._recordPlayUseCase,
+    this._getRecentMediaUseCase,
   ) : super(HomeState(volume: _audioPlayerService.volume)) {
     on<LoadHomeMediaEvent>(_onLoadHomeMedia);
     on<ScanDeviceStorageEvent>(_onScanDeviceStorage);
@@ -87,10 +90,12 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       final results = await Future.wait([
         _getAudioTracksUseCase.execute(),
         _getVideoFilesUseCase.execute(),
+        _getRecentMediaUseCase.execute(limit: 10),
       ]);
 
       final audioTracks = results[0] as List<LocalAudioTrack>;
       final videoFiles = results[1] as List<LocalVideoFile>;
+      final recentMedia = results[2] as HomeRecentMediaResult;
 
       final audioCount = audioTracks.length;
       final videoCount = videoFiles.length;
@@ -102,8 +107,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         isFirstRunEmpty: isFirstRunEmpty,
         audioCount: audioCount,
         videoCount: videoCount,
-        recentAudios: audioTracks.take(10).toList(),
-        recentVideos: videoFiles.take(10).toList(),
+        recentAudios: recentMedia.recentAudios,
+        recentVideos: recentMedia.recentVideos,
         audioTracks: audioTracks,
         videoFiles: videoFiles,
         activePlayingTrack: state.activePlayingTrack ??
@@ -132,6 +137,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       final results = await Future.wait([
         _getAudioTracksUseCase.execute(),
         _getVideoFilesUseCase.execute(),
+        _getRecentMediaUseCase.execute(limit: 10),
       ]);
 
       final elapsed = stopwatch.elapsedMilliseconds;
@@ -141,6 +147,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
       final audioTracks = results[0] as List<LocalAudioTrack>;
       final videoFiles = results[1] as List<LocalVideoFile>;
+      final recentMedia = results[2] as HomeRecentMediaResult;
 
       final hasMedia = audioTracks.isNotEmpty || videoFiles.isNotEmpty;
 
@@ -152,8 +159,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         videoCount: videoFiles.length,
         audioTracks: audioTracks,
         videoFiles: videoFiles,
-        recentAudios: audioTracks.take(10).toList(),
-        recentVideos: videoFiles.take(10).toList(),
+        recentAudios: recentMedia.recentAudios,
+        recentVideos: recentMedia.recentVideos,
         activePlayingTrack: state.activePlayingTrack ??
             (audioTracks.isNotEmpty ? audioTracks.first : null),
         effect: AppSideEffect.showMessage,
@@ -217,6 +224,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     await _audioPlayerService.playTrack(event.track);
     try {
       await _recordPlayUseCase.execute(songId: event.track.id.toString());
+      // Refresh recent media after recording a new play
+      add(const LoadHomeMediaEvent());
     } catch (_) {}
   }
 

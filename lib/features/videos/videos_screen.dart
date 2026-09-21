@@ -8,7 +8,7 @@ import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/videos/video_player_screen.dart';
-import 'package:maxler_player/features/videos/widgets/video_options_sheet.dart';
+import 'package:maxler_player/features/videos/widgets/widgets.dart';
 
 class VideosScreen extends StatefulWidget {
   const VideosScreen({super.key});
@@ -19,6 +19,15 @@ class VideosScreen extends StatefulWidget {
 
 class _VideosScreenState extends State<VideosScreen>
     with AutomaticKeepAliveClientMixin {
+  final TextEditingController _searchController = TextEditingController();
+  String _searchQuery = '';
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
   @override
   bool get wantKeepAlive => true;
 
@@ -30,15 +39,26 @@ class _VideosScreenState extends State<VideosScreen>
     return BlocBuilder<HomeBloc, HomeState>(
       buildWhen: (previous, current) =>
           !listEquals(previous.videoFiles, current.videoFiles) ||
-          previous.videoCount != current.videoCount,
+          previous.videoCount != current.videoCount ||
+          previous.searchQuery != current.searchQuery,
       builder: (context, state) {
-        final videos = state.videoFiles;
+        final allVideos = state.videoFiles;
+        final filteredVideos = _searchQuery.isEmpty
+            ? allVideos
+            : allVideos.where((v) {
+                final query = _searchQuery.toLowerCase();
+                return v.title.toLowerCase().contains(query) ||
+                    v.path.toLowerCase().contains(query) ||
+                    v.tags.any((tag) => tag.toLowerCase().contains(query));
+              }).toList();
 
         return SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              SizedBox(height: 12.h),
+
               // Section Header
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -55,9 +75,11 @@ class _VideosScreenState extends State<VideosScreen>
                     ),
                     Text(
                       context.l10n.filesCount(
-                        videos.isNotEmpty
-                            ? videos.length.toString()
-                            : state.videoCount.toString(),
+                        filteredVideos.isNotEmpty
+                            ? filteredVideos.length.toString()
+                            : (_searchQuery.isEmpty
+                                ? state.videoCount.toString()
+                                : '0'),
                       ),
                       style: TextStyle(
                         color: appColors.primaryGold,
@@ -70,8 +92,30 @@ class _VideosScreenState extends State<VideosScreen>
               ),
               SizedBox(height: 12.h),
 
-              // Video List
-              if (videos.isEmpty)
+              // Search Bar
+              VideoSearchBar(
+                controller: _searchController,
+                onChanged: (query) {
+                  setState(() {
+                    _searchQuery = query;
+                  });
+                  context
+                      .read<HomeBloc>()
+                      .add(HomeEvent.searchMedia(query: query));
+                },
+                onClear: () {
+                  setState(() {
+                    _searchQuery = '';
+                  });
+                  context
+                      .read<HomeBloc>()
+                      .add(const HomeEvent.searchMedia(query: ''));
+                },
+              ),
+              SizedBox(height: 16.h),
+
+              // Video List or Empty State
+              if (allVideos.isEmpty)
                 Padding(
                   padding:
                       EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
@@ -85,15 +129,42 @@ class _VideosScreenState extends State<VideosScreen>
                     ),
                   ),
                 )
+              else if (filteredVideos.isEmpty)
+                Padding(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 36.h),
+                  child: Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.search_off_rounded,
+                          color: appColors.primaryGold.withValues(alpha: 0.5),
+                          size: 48.sp,
+                        ),
+                        SizedBox(height: 12.h),
+                        Text(
+                          context.l10n.noVideosFound,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: appColors.textSecondary,
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
               else
                 ListView.separated(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  itemCount: videos.length,
+                  itemCount: filteredVideos.length,
                   separatorBuilder: (context, index) => SizedBox(height: 14.h),
                   itemBuilder: (context, index) {
-                    final video = videos[index];
+                    final video = filteredVideos[index];
                     return _buildRealVideoCard(context, appColors, video);
                   },
                 ),

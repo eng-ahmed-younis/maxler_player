@@ -18,6 +18,10 @@ abstract class DatabaseRepository {
     String? path,
   });
   Future<List<PlaylistSong>> getSongsForPlaylist(int playlistId);
+  Future<int> removeSongFromPlaylist({
+    required int playlistId,
+    required String songId,
+  });
 
   // --- Favorites ---
   Stream<List<Favorite>> watchFavorites();
@@ -32,4 +36,5 @@ abstract class DatabaseRepository {
   Future<void> recordPlay({required String songId});
   Future<List<PlaybackStat>> getMostPlayed({int limit = 10});
   Future<List<PlaybackStat>> getRecentPlayed({int limit = 10});
+  Future<void> clearHistory();
 }

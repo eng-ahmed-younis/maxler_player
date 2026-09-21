@@ -7,6 +7,10 @@ import 'package:maxler_player/core/utils/extention/theme_context_extension.dart'
 import 'package:maxler_player/features/history/bloc/history_bloc.dart';
 import 'package:maxler_player/features/history/bloc/history_event.dart';
 import 'package:maxler_player/features/history/bloc/history_state.dart';
+import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
+import 'package:maxler_player/core/service/navigation/app_routes.dart';
+import 'package:maxler_player/features/main/widgets/main_mini_player.dart';
+import 'package:maxler_player/features/videos/video_player_screen.dart';
 import 'package:go_router/go_router.dart';
 
 class HistoryScreen extends StatelessWidget {
@@ -30,7 +34,10 @@ class HistoryScreen extends StatelessWidget {
                 elevation: 0,
                 leading: IconButton(
                   icon: Icon(Icons.arrow_back_rounded, color: appColors.textPrimary),
-                  onPressed: () => context.pop(),
+                  onPressed: () {
+                    context.read<HomeBloc>().add(const HomeEvent.loadHomeMedia());
+                    context.pop();
+                  },
                 ),
                 title: Text(
                   l10n.historyTitle,
@@ -45,6 +52,7 @@ class HistoryScreen extends StatelessWidget {
                     TextButton.icon(
                       onPressed: () {
                         context.read<HistoryBloc>().add(const HistoryEvent.clearHistory());
+                        context.read<HomeBloc>().add(const HomeEvent.loadHomeMedia());
                       },
                       icon: Icon(Icons.delete_sweep_rounded, color: appColors.primaryGold, size: 18.sp),
                       label: Text(
@@ -77,66 +85,85 @@ class HistoryScreen extends StatelessWidget {
                                 itemBuilder: (context, index) {
                                   final track = state.recentAudios[index];
                                   return Container(
-                                    padding: EdgeInsets.all(12.r),
                                     decoration: BoxDecoration(
                                       color: appColors.surfaceContainerLow.withValues(alpha: 0.4),
                                       borderRadius: BorderRadius.circular(12.r),
                                       border: Border.all(color: appColors.outline.withValues(alpha: 0.1)),
                                     ),
-                                    child: Row(
-                                      children: [
-                                        Container(
-                                          padding: EdgeInsets.all(10.r),
-                                          decoration: BoxDecoration(
-                                            color: appColors.primaryGold.withValues(alpha: 0.15),
-                                            borderRadius: BorderRadius.circular(10.r),
-                                          ),
-                                          child: Icon(Icons.music_note_rounded, color: appColors.primaryGold, size: 20.sp),
-                                        ),
-                                        SizedBox(width: 12.w),
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                    child: Material(
+                                      color: Colors.transparent,
+                                      borderRadius: BorderRadius.circular(12.r),
+                                      child: InkWell(
+                                        onTap: () {
+                                          context.read<HomeBloc>().add(HomeEvent.playTrack(track: track));
+                                          ScaffoldMessenger.of(context).showSnackBar(
+                                            SnackBar(
+                                              content: Text('Playing "${track.title}"'),
+                                              behavior: SnackBarBehavior.floating,
+                                            ),
+                                          );
+                                        },
+                                        borderRadius: BorderRadius.circular(12.r),
+                                        child: Padding(
+                                          padding: EdgeInsets.all(12.r),
+                                          child: Row(
                                             children: [
-                                              Text(
-                                                track.title,
-                                                style: TextStyle(
-                                                  color: appColors.textPrimary,
-                                                  fontSize: 14.sp,
-                                                  fontWeight: FontWeight.w600,
+                                              Container(
+                                                padding: EdgeInsets.all(10.r),
+                                                decoration: BoxDecoration(
+                                                  color: appColors.primaryGold.withValues(alpha: 0.15),
+                                                  borderRadius: BorderRadius.circular(10.r),
                                                 ),
-                                                maxLines: 1,
-                                                overflow: TextOverflow.ellipsis,
+                                                child: Icon(Icons.music_note_rounded, color: appColors.primaryGold, size: 20.sp),
                                               ),
-                                              SizedBox(height: 2.h),
-                                              Text(
-                                                '${track.artist} • ${track.durationFormatted}',
-                                                style: TextStyle(
-                                                  color: appColors.textSecondary,
-                                                  fontSize: 12.sp,
+                                              SizedBox(width: 12.w),
+                                              Expanded(
+                                                child: Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  children: [
+                                                    Text(
+                                                      track.title,
+                                                      style: TextStyle(
+                                                        color: appColors.textPrimary,
+                                                        fontSize: 14.sp,
+                                                        fontWeight: FontWeight.w600,
+                                                      ),
+                                                      maxLines: 1,
+                                                      overflow: TextOverflow.ellipsis,
+                                                    ),
+                                                    SizedBox(height: 2.h),
+                                                    Text(
+                                                      '${track.artist} • ${track.durationFormatted}',
+                                                      style: TextStyle(
+                                                        color: appColors.textSecondary,
+                                                        fontSize: 12.sp,
+                                                      ),
+                                                      maxLines: 1,
+                                                      overflow: TextOverflow.ellipsis,
+                                                    ),
+                                                  ],
                                                 ),
-                                                maxLines: 1,
-                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                              SizedBox(width: 8.w),
+                                              Container(
+                                                padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
+                                                decoration: BoxDecoration(
+                                                  color: appColors.primaryGold.withValues(alpha: 0.2),
+                                                  borderRadius: BorderRadius.circular(4.r),
+                                                ),
+                                                child: Text(
+                                                  track.fileFormat.toUpperCase(),
+                                                  style: TextStyle(
+                                                    color: appColors.primaryGold,
+                                                    fontSize: 9.sp,
+                                                    fontWeight: FontWeight.w800,
+                                                  ),
+                                                ),
                                               ),
                                             ],
                                           ),
                                         ),
-                                        Container(
-                                          padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
-                                          decoration: BoxDecoration(
-                                            color: appColors.primaryGold.withValues(alpha: 0.2),
-                                            borderRadius: BorderRadius.circular(4.r),
-                                          ),
-                                          child: Text(
-                                            track.fileFormat.toUpperCase(),
-                                            style: TextStyle(
-                                              color: appColors.primaryGold,
-                                              fontSize: 9.sp,
-                                              fontWeight: FontWeight.w800,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
+                                      ),
                                     ),
                                   );
                                 },
@@ -152,57 +179,103 @@ class HistoryScreen extends StatelessWidget {
                                 itemBuilder: (context, index) {
                                   final video = state.recentVideos[index];
                                   return Container(
-                                    padding: EdgeInsets.all(12.r),
                                     decoration: BoxDecoration(
                                       color: appColors.surfaceContainerLow.withValues(alpha: 0.4),
                                       borderRadius: BorderRadius.circular(12.r),
                                       border: Border.all(color: appColors.outline.withValues(alpha: 0.1)),
                                     ),
-                                    child: Row(
-                                      children: [
-                                        Container(
-                                          padding: EdgeInsets.all(10.r),
-                                          decoration: BoxDecoration(
-                                            color: appColors.primaryGold.withValues(alpha: 0.15),
-                                            borderRadius: BorderRadius.circular(10.r),
-                                          ),
-                                          child: Icon(Icons.movie_rounded, color: appColors.primaryGold, size: 20.sp),
-                                        ),
-                                        SizedBox(width: 12.w),
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                    child: Material(
+                                      color: Colors.transparent,
+                                      borderRadius: BorderRadius.circular(12.r),
+                                      child: InkWell(
+                                        onTap: () {
+                                          Navigator.of(context).push(
+                                            MaterialPageRoute(
+                                              builder: (context) => VideoPlayerScreen(videoFile: video),
+                                            ),
+                                          );
+                                        },
+                                        borderRadius: BorderRadius.circular(12.r),
+                                        child: Padding(
+                                          padding: EdgeInsets.all(12.r),
+                                          child: Row(
                                             children: [
-                                              Text(
-                                                video.title,
-                                                style: TextStyle(
-                                                  color: appColors.textPrimary,
-                                                  fontSize: 14.sp,
-                                                  fontWeight: FontWeight.w600,
+                                              Container(
+                                                padding: EdgeInsets.all(10.r),
+                                                decoration: BoxDecoration(
+                                                  color: appColors.primaryGold.withValues(alpha: 0.15),
+                                                  borderRadius: BorderRadius.circular(10.r),
                                                 ),
-                                                maxLines: 1,
-                                                overflow: TextOverflow.ellipsis,
+                                                child: Icon(Icons.movie_rounded, color: appColors.primaryGold, size: 20.sp),
                                               ),
-                                              SizedBox(height: 2.h),
-                                              Text(
-                                                '${video.resolution} • ${video.durationFormatted}',
-                                                style: TextStyle(
-                                                  color: appColors.textSecondary,
-                                                  fontSize: 12.sp,
+                                              SizedBox(width: 12.w),
+                                              Expanded(
+                                                child: Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  children: [
+                                                    Text(
+                                                      video.title,
+                                                      style: TextStyle(
+                                                        color: appColors.textPrimary,
+                                                        fontSize: 14.sp,
+                                                        fontWeight: FontWeight.w600,
+                                                      ),
+                                                      maxLines: 1,
+                                                      overflow: TextOverflow.ellipsis,
+                                                    ),
+                                                    SizedBox(height: 2.h),
+                                                    Text(
+                                                      '${video.resolution} • ${video.durationFormatted}',
+                                                      style: TextStyle(
+                                                        color: appColors.textSecondary,
+                                                        fontSize: 12.sp,
+                                                      ),
+                                                      maxLines: 1,
+                                                      overflow: TextOverflow.ellipsis,
+                                                    ),
+                                                  ],
                                                 ),
-                                                maxLines: 1,
-                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                              SizedBox(width: 8.w),
+                                              Icon(
+                                                Icons.play_circle_fill_rounded,
+                                                color: appColors.primaryGold,
+                                                size: 24.sp,
                                               ),
                                             ],
                                           ),
                                         ),
-                                      ],
+                                      ),
                                     ),
                                   );
                                 },
                               ),
                       ],
                     ),
+              bottomNavigationBar: BlocBuilder<HomeBloc, HomeState>(
+                buildWhen: (previous, current) =>
+                    previous.activePlayingTrack != current.activePlayingTrack ||
+                    previous.isAudioPlaying != current.isAudioPlaying,
+                builder: (context, homeState) {
+                  final activeTrack = homeState.activePlayingTrack;
+                  if (activeTrack == null) return const SizedBox.shrink();
+
+                  return MainMiniPlayer(
+                    hasActiveTrack: true,
+                    isPlaying: homeState.isAudioPlaying,
+                    title: activeTrack.title,
+                    artist: activeTrack.artist,
+                    format: activeTrack.fileFormat.toUpperCase(),
+                    audioSpec: activeTrack.formattedAudioSpec,
+                    onTap: () {
+                      context.push(AppRoutes.player);
+                    },
+                    onPlayPausePressed: () {
+                      context.read<HomeBloc>().add(const HomeEvent.togglePlayPause());
+                    },
+                  );
+                },
+              ),
             ),
           );
         },

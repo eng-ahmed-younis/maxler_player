@@ -19,6 +19,9 @@ sealed class PlaylistsEvent {
   const factory PlaylistsEvent.playPlaylist({required String playlistTitle}) =
       PlayPlaylistEvent;
 
+  const factory PlaylistsEvent.deletePlaylist({required int playlistId}) =
+      DeletePlaylistEvent;
+
   const factory PlaylistsEvent.batchEdit() = BatchEditPlaylistsEvent;
 
   const factory PlaylistsEvent.backupMetadata() = BackupPlaylistsMetadataEvent;
@@ -54,6 +57,11 @@ final class CreatePlaylistEvent extends PlaylistsEvent {
 final class PlayPlaylistEvent extends PlaylistsEvent {
   final String playlistTitle;
   const PlayPlaylistEvent({required this.playlistTitle});
+}
+
+final class DeletePlaylistEvent extends PlaylistsEvent {
+  final int playlistId;
+  const DeletePlaylistEvent({required this.playlistId});
 }
 
 final class BatchEditPlaylistsEvent extends PlaylistsEvent {

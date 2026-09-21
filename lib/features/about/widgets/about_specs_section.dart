@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 
 class AboutSpecsSection extends StatelessWidget {
   final AppThemeColors appColors;
@@ -12,26 +13,27 @@ class AboutSpecsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final specs = [
       _SpecItem(
         icon: Icons.graphic_eq_rounded,
-        title: 'Bit-Perfect DSP Engine',
-        subtitle: 'Bypasses Android OS resamplers for native DAC sampling rates',
+        title: l10n.bitPerfectDspTitle,
+        subtitle: l10n.bitPerfectDspSub,
       ),
       _SpecItem(
         icon: Icons.security_rounded,
-        title: 'Offline Sanctuary',
-        subtitle: '100% private local vault. Zero cloud sync or telemetry tracking',
+        title: l10n.offlineSanctuary,
+        subtitle: l10n.offlineSanctuaryGuaranteeDesc,
       ),
       _SpecItem(
         icon: Icons.audio_file_rounded,
-        title: 'Lossless Codec Suite',
-        subtitle: 'Native playback for 24-bit/192kHz FLAC, DSD, WAV & 4K HDR',
+        title: l10n.losslessCodecTitle,
+        subtitle: l10n.losslessCodecSub,
       ),
       _SpecItem(
         icon: Icons.tune_rounded,
-        title: 'Precision 10-Band EQ',
-        subtitle: 'Floating-point audio filters with phase-calibrated tone control',
+        title: l10n.precision10BandEqTitle,
+        subtitle: l10n.precision10BandEqSub,
       ),
     ];
 
@@ -41,7 +43,7 @@ class AboutSpecsSection extends StatelessWidget {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 4.w),
           child: Text(
-            'ENGINE & ARCHITECTURE',
+            l10n.engineAndArchitectureHeading,
             style: TextStyle(
               color: appColors.primaryGold,
               fontSize: 14.sp,

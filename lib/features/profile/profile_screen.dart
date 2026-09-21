@@ -1,6 +1,9 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/navigation/app_routes.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
@@ -8,6 +11,7 @@ import 'package:maxler_player/core/utils/extention/theme_context_extension.dart'
 import 'package:maxler_player/features/profile/bloc/profile_bloc.dart';
 import 'package:maxler_player/features/profile/bloc/profile_event.dart';
 import 'package:maxler_player/features/profile/bloc/profile_state.dart';
+import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/profile/widgets/profile_header_card.dart';
 import 'package:maxler_player/features/profile/widgets/select_photo_bottom_sheet.dart';
 import 'package:go_router/go_router.dart';
@@ -37,15 +41,61 @@ class ProfileScreen extends StatelessWidget {
   Future<void> _showSelectPhotoBottomSheet(BuildContext context, String? currentPhotoPath) async {
     final profileBloc = context.read<ProfileBloc>();
 
-    final selectedPhoto = await SelectPhotoBottomSheet.show(
+    final result = await SelectPhotoBottomSheet.show(
       context: context,
       currentPhotoPath: currentPhotoPath,
     );
 
-    if (selectedPhoto != null && context.mounted) {
+    if (result == null || !context.mounted) return;
+
+    if (result == SelectPhotoBottomSheet.actionCamera) {
+      await _pickAndSaveImage(context, profileBloc, ImageSource.camera);
+    } else if (result == SelectPhotoBottomSheet.actionGallery) {
+      await _pickAndSaveImage(context, profileBloc, ImageSource.gallery);
+    } else {
       profileBloc.add(ProfileEvent.updateUserPhoto(
-        photoPath: selectedPhoto.isNotEmpty ? selectedPhoto : null,
+        photoPath: result.isNotEmpty ? result : null,
       ));
+    }
+  }
+
+  Future<void> _pickAndSaveImage(
+    BuildContext context,
+    ProfileBloc profileBloc,
+    ImageSource source,
+  ) async {
+    try {
+      final picker = ImagePicker();
+      final xFile = await picker.pickImage(source: source);
+
+      if (xFile != null && context.mounted) {
+        final bytes = await xFile.readAsBytes();
+        final appDir = await getApplicationDocumentsDirectory();
+        final fileName = 'profile_${DateTime.now().millisecondsSinceEpoch}.jpg';
+        final savedFile = File('${appDir.path}/$fileName');
+        await savedFile.writeAsBytes(bytes);
+
+        if (context.mounted) {
+          profileBloc.add(ProfileEvent.updateUserPhoto(photoPath: savedFile.path));
+        }
+      }
+    } catch (e) {
+      debugPrint('Error picking image: $e');
+      if (context.mounted) {
+        final isChannelError = e.toString().contains('channel-error') ||
+            e.toString().contains('Unable to establish connection');
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(isChannelError
+                ? 'Please stop and rebuild the app (Full Restart) to register new native camera & gallery plugins.'
+                : (source == ImageSource.camera
+                    ? 'Camera access failed: $e'
+                    : 'Gallery access failed: $e')),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      }
     }
   }
 
@@ -184,9 +234,9 @@ class ProfileScreen extends StatelessWidget {
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text('Music: ${state.musicGb.toStringAsFixed(1)} GB (${state.tracksCount} tracks)', style: TextStyle(color: appColors.textSecondary, fontSize: 11.sp)),
-                                  Text('Video: ${state.videoGb.toStringAsFixed(1)} GB (${state.videosCount} videos)', style: TextStyle(color: appColors.textSecondary, fontSize: 11.sp)),
-                                  Text('Free: ${freeGb.toStringAsFixed(1)} GB', style: TextStyle(color: appColors.textSecondary, fontSize: 11.sp)),
+                                  Text(l10n.musicStorageInfo(state.musicGb.toStringAsFixed(1), state.tracksCount.toString()), style: TextStyle(color: appColors.textSecondary, fontSize: 11.sp)),
+                                  Text(l10n.videoStorageInfo(state.videoGb.toStringAsFixed(1), state.videosCount.toString()), style: TextStyle(color: appColors.textSecondary, fontSize: 11.sp)),
+                                  Text(l10n.freeStorageInfo(freeGb.toStringAsFixed(1)), style: TextStyle(color: appColors.textSecondary, fontSize: 11.sp)),
                                 ],
                               ),
                             ],
@@ -196,7 +246,12 @@ class ProfileScreen extends StatelessWidget {
 
                         // Listening & Viewing History Card
                         InkWell(
-                          onTap: () => context.push(AppRoutes.history),
+                          onTap: () async {
+                            await context.push(AppRoutes.history);
+                            if (context.mounted) {
+                              context.read<HomeBloc>().add(const HomeEvent.loadHomeMedia());
+                            }
+                          },
                           borderRadius: BorderRadius.circular(16.r),
                           child: Container(
                             width: double.infinity,
@@ -444,6 +499,7 @@ class _EditAliasDialogState extends State<_EditAliasDialog> {
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
+    final l10n = context.l10n;
 
     return AlertDialog(
       backgroundColor: appColors.surfaceContainerLow,
@@ -454,7 +510,7 @@ class _EditAliasDialogState extends State<_EditAliasDialog> {
         ),
       ),
       title: Text(
-        'Edit Local Alias',
+        l10n.editLocalAlias,
         style: TextStyle(
           color: appColors.textPrimary,
           fontSize: 18.sp,
@@ -476,7 +532,7 @@ class _EditAliasDialogState extends State<_EditAliasDialog> {
         cursorColor: appColors.primaryGold,
         style: TextStyle(color: appColors.textPrimary, fontSize: 15.sp),
         decoration: InputDecoration(
-          hintText: 'Enter local alias...',
+          hintText: l10n.editLocalAliasHint,
           hintStyle: TextStyle(color: appColors.textSecondary),
           enabledBorder: UnderlineInputBorder(
             borderSide: BorderSide(color: appColors.outline.withValues(alpha: 0.3)),
@@ -490,7 +546,7 @@ class _EditAliasDialogState extends State<_EditAliasDialog> {
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
           child: Text(
-            'Cancel',
+            l10n.cancel,
             style: TextStyle(color: appColors.textSecondary),
           ),
         ),
@@ -510,7 +566,7 @@ class _EditAliasDialogState extends State<_EditAliasDialog> {
               borderRadius: BorderRadius.circular(10.r),
             ),
           ),
-          child: const Text('Save'),
+          child: Text(l10n.save),
         ),
       ],
     );
