@@ -99,16 +99,100 @@ Maxler Player provides professional-grade audio and video codec support, ensurin
 
 ---
 
-## 🏠 Home Screen Section & Item Breakdown
+## 📋 Detailed Main Sections & Items in Each Screen
 
-- **Active Media Scanning Banner (`HomeScanningBanner`):** Live indexing progress indicator.
-- **Greeting & Quick Action Header (`HomeGreetingHeader`):** Library overview with **Shuffle Music** and **Rescan Storage** actions.
-- **Continue Watching (`ContinueWatchingSection`):** Recent video carousel with thumbnails, 4K HDR badges, and tap-to-play.
-- **Jump Back In (`JumpBackInSection`):** Recent audio carousel with format tags (`FLAC`/`WAV`), instant play, and **"See All"** history link.
-- **Storage Vault Locations (`HomeVaultLocationsSection`):** Secure storage cards for Favorites, Lossless Master, and Cinema Vaults.
-- **Media Categories (`HomeMediaCategoriesSection`):** Quick category shortcuts for albums, artists, folders, and playlists.
-- **Craftsmanship Principles (`HomeCraftsmanshipPrinciplesCard`):** Core engineering commitments (Bit-perfect DSP, Offline Sanctuary, Zero Telemetry).
-- **Acoustic Tone Generator (`HomeAcousticTestCard`):** Interactive 1kHz reference tone generator to verify DAC hardware.
+### 1. **Splash Screen (`SplashScreen`)**
+- Animated App Logo & Gold Glow
+- Brand Title & Subtitle ("Next-Generation Offline Media Engine")
+- Background Media Pre-Warming & Cache Pre-Loader
+
+### 2. **Onboarding Screen (`OnboardingScreen`)**
+- 3-Step Interactive Page View (`OnboardingOne`, `OnboardingTwo`, `OnboardingThird`)
+- Carousel Indicator Dots
+- "Get Started" / "Next" Action Button
+
+### 3. **Permission Screen (`PermissionScreen`)**
+- Storage Access Permission Banner & Illustration
+- Granular Permission Rationale ("Why we need local access")
+- "Grant Storage Access" & "Explore Offline Demo" Buttons
+
+### 4. **Home Screen (`HomeScreen`)**
+- Active Media Scanning Banner (`HomeScanningBanner`)
+- Greeting & Quick Action Header (`HomeGreetingHeader` with Shuffle & Rescan)
+- Continue Watching Video Carousel (`ContinueWatchingSection`)
+- Jump Back In Audio Carousel (`JumpBackInSection`)
+- Storage Vault Locations (`HomeVaultLocationsSection`)
+- Media Categories shortcuts
+- Craftsmanship Principles Card
+- Acoustic Tone Generator Test Card (`HomeAcousticTestCard`)
+
+### 5. **Music Library Screen (`MusicScreen`)**
+- Header Section & Search Bar
+- Filter Chips (All, Albums, Artists, Folders)
+- Sort & Layout Bar (Grid vs List view toggle, sort options)
+- Track Cards with Marquee Ticker & Equalizer Indicator
+
+### 6. **Video Deck Screen (`VideosScreen`)**
+- Video Search Bar & Resolution Filter Chips
+- Video Grid / List view with thumbnails, 4K HDR badges, and duration
+- Video Options Sheet (Rename, Delete, Share)
+- Fullscreen Video Player (`VideoPlayerScreen`)
+
+### 7. **Playlists & Smart Crates Hub (`PlaylistsScreen`)**
+- Header Actions (Sort, Grid toggle, New Playlist button)
+- Smart Crates Grid (Favorites, Recently Added, Most Played, Hi-Res Lossless)
+- Collection Filter Category Chips
+- Custom Playlists Section & Metadata Backup Card
+
+### 8. **Playlist Detail Screen (`PlaylistDetailScreen`)**
+- Playlist Header Banner & Gradient Artwork
+- Songs Count & Total Duration
+- Playlist Tracks List with Play & Remove Options
+- "Add Songs" action sheet
+
+### 9. **Now Playing Screen (`NowPlayingScreen`)**
+- Top Header Bar with Down Arrow & Queue Button
+- Spinning Vinyl Record Turntable Card (`NowPlayingAlbumCard`) with Album Art Center Label
+- Track Metadata & Favorite Heart Button (`NowPlayingTrackInfo`)
+- Real-time Progress Bar & Duration Labels
+- Audio Volume Control Bar
+- Playback Controls Row (Shuffle, Previous, Play/Pause, Next, Repeat)
+- Quick Action Pills (EQ Preset, Sleep Timer, Lyrics)
+- Up Next Queue Hint Bar & 5 Bottom Sheets (EQ, Timer, Lyrics, Queue, Options)
+
+### 10. **History Screen (`HistoryScreen`)**
+- Top AppBar with Clear History action button
+- Tab Bar (Music History vs Video History)
+- Ranked / Categorized Audio and Video History Lists
+
+### 11. **Favorites Screen (`FavoritesScreen`)**
+- Heavy Rotation Header Card with Shuffle All & Play #1 Track
+- Search Bar for favorite tracks
+- Lossless Vault Ranked Favorites Track List
+
+### 12. **Most Played Screen (`MostPlayedScreen`)**
+- Ranked Play Count Heavy Rotation Header Card
+- Search Bar for most played songs
+- Ranked Track Tiles (#1, #2, #3...) with Play Count Badges
+
+### 13. **Recently Added Screen (`RecentlyAddedScreen`)**
+- Recently Added Vault Header Card
+- Search Bar for new additions
+- Chronologically Sorted Track List
+
+### 14. **Settings Screen (`SettingsScreen`)**
+- Audio Engine & DSP Section (Precision Graphic EQ, Bit-Perfect Output, Gapless Playback, Replay Gain Normalization)
+- Storage & Media Vault Section (Rescan Device Storage, Clear Temporary Audio Cache)
+- Appearance & Localization Section (App Language Dropdown, OLED Pure Black Theme Mode)
+- Privacy & System Guarantees Section (Offline Sanctuary Guarantee, About screen link)
+
+### 15. **About Screen (`AboutScreen`)**
+- Glowing Animated Logo Header & Engine Badge (`32-BIT / 384kHz`)
+- Version & Build Badges + Check for Updates Button
+- Acoustic Craftsmanship & Architecture Card
+- Engine & Architecture Specs Grid
+- QR Code Download Card with Share & Copy Link buttons
+- Community & Support Quick Actions & Social Links
 
 ---
 
