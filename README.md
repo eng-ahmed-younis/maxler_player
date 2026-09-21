@@ -65,6 +65,27 @@ Featuring a dark luxury surface aesthetic highlighted by refined gold accents (`
 
 ---
 
+## 🏠 Home Screen User Stories & Section Breakdown
+
+### 👤 User Stories
+1. **Instant Library Overview & Quick Shuffle:** As an audiophile, I want to see my total indexed audio and video counts at a glance and tap **"Shuffle Music"** so I can instantly start playing a randomized mix of my local music library without browsing folders.
+2. **Resuming Videos ("Continue Watching"):** As a video enthusiast, I want a **Continue Watching** carousel on the home screen showing my recently watched video files with resolution badges and duration so I can resume playback instantly.
+3. **Resuming Audio ("Jump Back In"):** As a music lover, I want a **Jump Back In** recent audio section displaying my recently played tracks so I can resume listening to my favorite albums and songs immediately.
+4. **Storage Vault Navigation:** As a privacy-conscious user, I want clear storage vault location cards (Favorites, Lossless Vault, Cinema Vault) so I can access my filtered media categories in a single tap.
+5. **Acoustic Hardware Testing:** As an audio purist, I want an **Acoustic Tone Generator** test card on the home screen with a **"Run Frequency Test"** button to output a clean 1kHz reference sine wave to inspect my device's DAC and speaker frequency response.
+
+### 📋 Section & Item Breakdown
+- **Active Media Scanning Banner (`HomeScanningBanner`):** Live indexing progress indicator.
+- **Greeting & Quick Action Header (`HomeGreetingHeader`):** Library overview with **Shuffle Music** and **Rescan Storage** actions.
+- **Continue Watching (`ContinueWatchingSection`):** Recent video carousel with thumbnails, 4K HDR badges, and tap-to-play.
+- **Jump Back In (`JumpBackInSection`):** Recent audio carousel with format tags (`FLAC`/`WAV`), instant play, and **"See All"** history link.
+- **Storage Vault Locations (`HomeVaultLocationsSection`):** Secure storage cards for Favorites, Lossless Master, and Cinema Vaults.
+- **Media Categories (`HomeMediaCategoriesSection`):** Quick category shortcuts for albums, artists, folders, and playlists.
+- **Craftsmanship Principles (`HomeCraftsmanshipPrinciplesCard`):** Core engineering commitments (Bit-perfect DSP, Offline Sanctuary, Zero Telemetry).
+- **Acoustic Tone Generator (`HomeAcousticTestCard`):** Interactive 1kHz reference tone generator to verify DAC hardware.
+
+---
+
 ## 🏛️ Comprehensive Architecture & Design Patterns
 
 Maxler Player enforces strict **Clean Architecture** boundaries paired with **BLoC (Business Logic Component)** and **GetIt / Injectable Dependency Injection**.
@@ -179,7 +200,7 @@ flowchart TD
 | **`flutter_screenutil`** | `^5.9.3` | Dynamic screen adaptation, sizing, & typography |
 | **`get_it`** | `^9.2.1` | Service locator for dependency injection |
 | **`injectable`** | `^3.0.0` | Annotation-based code generation for GetIt |
-| **`shared_preferences`** | `^2.5.5` | Async key-value local storage service |
+| **`shared_preferences`** | `^2.5.5` | Shared preferences local key-value storage |
 | **`flutter_bloc`** | `^9.1.1` | Reactive BLoC state management widgets |
 | **`bloc`** | `^9.2.1` | Core business logic component library |
 | **`equatable`** | `^3.0.0` | Value equality helper for states and events |
