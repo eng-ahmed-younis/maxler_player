@@ -65,16 +65,42 @@ Featuring a dark luxury surface aesthetic highlighted by refined gold accents (`
 
 ---
 
-## 🏠 Home Screen User Stories & Section Breakdown
+## 🎛️ Audiophile DSP & Format Compatibility Matrix
 
-### 👤 User Stories
-1. **Instant Library Overview & Quick Shuffle:** As an audiophile, I want to see my total indexed audio and video counts at a glance and tap **"Shuffle Music"** so I can instantly start playing a randomized mix of my local music library without browsing folders.
-2. **Resuming Videos ("Continue Watching"):** As a video enthusiast, I want a **Continue Watching** carousel on the home screen showing my recently watched video files with resolution badges and duration so I can resume playback instantly.
-3. **Resuming Audio ("Jump Back In"):** As a music lover, I want a **Jump Back In** recent audio section displaying my recently played tracks so I can resume listening to my favorite albums and songs immediately.
-4. **Storage Vault Navigation:** As a privacy-conscious user, I want clear storage vault location cards (Favorites, Lossless Vault, Cinema Vault) so I can access my filtered media categories in a single tap.
-5. **Acoustic Hardware Testing:** As an audio purist, I want an **Acoustic Tone Generator** test card on the home screen with a **"Run Frequency Test"** button to output a clean 1kHz reference sine wave to inspect my device's DAC and speaker frequency response.
+Maxler Player provides professional-grade audio and video codec support, ensuring zero downsampling and bit-perfect fidelity:
 
-### 📋 Section & Item Breakdown
+| Format Category | Supported Codecs / Containers | Bit Depth / Sample Rate | DSP & Rendering Pipeline |
+| :--- | :--- | :--- | :--- |
+| **Lossless Audio** | FLAC, ALAC, WAV, DSD, APE | Up to 32-bit / 384kHz | Bit-perfect bypass of Android/iOS OS resamplers |
+| **Lossy Audio** | MP3, AAC, M4A, OGG, WMA | Up to 320 kbps | Floating-point 10-band graphic equalizer & Replay Gain |
+| **Video Vault** | 4K HDR, Dolby Vision, MKV, MP4, AVI, MOV, WEBM | 1080p / 4K at 60fps | Hardware-accelerated decoder with zero-latency buffer |
+
+---
+
+## 👤 Comprehensive User Stories Across All Project Screens
+
+| Screen / Feature Module | Target User Story & Workflow |
+| :--- | :--- |
+| **1. Splash Screen** (`SplashScreen`) | **As a user**, I want the app to pre-load local media metadata seamlessly in the background during launch so that browsing is instant (0ms lag). |
+| **2. Onboarding Screen** (`OnboardingScreen`) | **As a new user**, I want to view a 3-step feature introduction showcasing bit-perfect audio, cinema video, and offline privacy before entering the app. |
+| **3. Permission Screen** (`PermissionScreen`) | **As a privacy-focused user**, I want clear storage permission explanations and an offline demo exploration mode to inspect local files securely. |
+| **4. Home Screen** (`HomeScreen`) | **As an audiophile**, I want a comprehensive dashboard with library counts, a quick **Shuffle Music** button, recent video/audio carousels, and an acoustic frequency test generator. |
+| **5. Music Library Screen** (`MusicScreen`) | **As a music collector**, I want to browse audio tracks with instant search, filter chips (Albums, Artists, Folders), grid/list toggles, and auto-scrolling marquee track titles. |
+| **6. Video Deck Screen** (`VideosScreen`) | **As a video enthusiast**, I want to browse local video files, check 4K/1080p resolutions, and launch the fullscreen hardware-accelerated video player. |
+| **7. Playlists & Smart Crates** (`PlaylistsScreen`) | **As a curator**, I want automated Smart Crates (Favorites, Recently Added, Most Played, Hi-Res) alongside custom user playlists and M3U metadata backup. |
+| **8. Playlist Detail Screen** (`PlaylistDetailScreen`) | **As a playlist owner**, I want to view, play, add, and remove songs inside a custom playlist backed by Drift SQLite storage. |
+| **9. Now Playing Screen** (`NowPlayingScreen`) | **As an active listener**, I want an immersive player featuring a spinning vinyl turntable card, real-time synchronized lyrics, 10-band graphic EQ, and sleep timer. |
+| **10. History Screen** (`HistoryScreen`) | **As a listener**, I want to review my recently played audio and video history in dedicated tabs with clear history capabilities. |
+| **11. Favorites Screen** (`FavoritesScreen`) | **As a fan**, I want to instantly access all my starred favorite songs in a dedicated lossless vault with shuffle and search. |
+| **12. Most Played Screen** (`MostPlayedScreen`) | **As a heavy listener**, I want to see my most-played tracks ranked by play count in a Heavy Rotation crate. |
+| **13. Recently Added Screen** (`RecentlyAddedScreen`) | **As an explorer**, I want to view the newest audio additions indexed on my device sorted by ID. |
+| **14. Settings Screen** (`SettingsScreen`) | **As a power user**, I want to configure DSP audio engine settings (Bit-perfect, gapless playback, replay gain), language (English / Arabic RTL), and OLED pure black theme mode. |
+| **15. About Screen** (`AboutScreen`) | **As a supporter**, I want to view version metadata, check for updates, scan the QR code to share the app, and visit official developer links. |
+
+---
+
+## 🏠 Home Screen Section & Item Breakdown
+
 - **Active Media Scanning Banner (`HomeScanningBanner`):** Live indexing progress indicator.
 - **Greeting & Quick Action Header (`HomeGreetingHeader`):** Library overview with **Shuffle Music** and **Rescan Storage** actions.
 - **Continue Watching (`ContinueWatchingSection`):** Recent video carousel with thumbnails, 4K HDR badges, and tap-to-play.
