@@ -115,11 +115,12 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
   ) {
     var result = allTracks;
     if (query.isNotEmpty) {
-      final q = query.toLowerCase();
-      result = result.where((t) =>
-          t.title.toLowerCase().contains(q) ||
-          t.artist.toLowerCase().contains(q) ||
-          t.album.toLowerCase().contains(q)).toList();
+      final q = query.toLowerCase().trim();
+      final terms = q.split(RegExp(r'\s+'));
+      result = result.where((t) {
+        final combined = '${t.title} ${t.artist} ${t.album} ${t.path}'.toLowerCase();
+        return combined.contains(q) || terms.any((term) => combined.contains(term));
+      }).toList();
     }
 
     if (filterIndex == 1) {

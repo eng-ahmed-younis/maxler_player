@@ -1,0 +1,11 @@
+flutter_native_splash:
+  color: "#0E0D10"
+  image: "assets/images/maxler_app_icon.png"
+  android_12:
+    color: "#0E0D10"
+    image: "assets/images/maxler_app_icon.png"
+  ios: true
+  android: true
+
+
+# dart run flutter_native_splash:create

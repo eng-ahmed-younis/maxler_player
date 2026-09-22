@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
+import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/home/screens/widgets/audio_sort_bottom_sheet.dart';
 import 'package:maxler_player/features/music/bloc/music_bloc.dart';
@@ -33,6 +35,28 @@ class _MusicScreenState extends State<MusicScreen>
   @override
   bool get wantKeepAlive => true;
 
+  Map<String, List<LocalAudioTrack>> _groupTracks(
+      List<LocalAudioTrack> tracks, int filterIndex) {
+    final map = <String, List<LocalAudioTrack>>{};
+    for (var track in tracks) {
+      String key;
+      if (filterIndex == 1) {
+        key = track.album.isNotEmpty ? track.album : 'Unknown Album';
+      } else if (filterIndex == 2) {
+        key = track.artist.isNotEmpty ? track.artist : 'Unknown Artist';
+      } else if (filterIndex == 3) {
+        final lastSlash = track.path.lastIndexOf('/');
+        final dirPath = lastSlash != -1 ? track.path.substring(0, lastSlash) : 'Storage';
+        final folderName = dirPath.split('/').last;
+        key = folderName.isNotEmpty ? folderName : 'Internal Storage';
+      } else {
+        key = 'All Songs';
+      }
+      map.putIfAbsent(key, () => []).add(track);
+    }
+    return map;
+  }
+
   @override
   Widget build(BuildContext context) {
     super.build(context);
@@ -44,16 +68,10 @@ class _MusicScreenState extends State<MusicScreen>
     return BlocBuilder<MusicBloc, MusicState>(
       builder: (context, state) {
         final musicBloc = context.read<MusicBloc>();
-        var tracks = state.filteredTracks;
-
-        // Apply local category filter (All Songs, Albums, Artists, Folders)
-        if (_selectedFilterIndex == 1) {
-          tracks = List.from(tracks)..sort((a, b) => a.album.compareTo(b.album));
-        } else if (_selectedFilterIndex == 2) {
-          tracks = List.from(tracks)..sort((a, b) => a.artist.compareTo(b.artist));
-        } else if (_selectedFilterIndex == 3) {
-          tracks = List.from(tracks)..sort((a, b) => a.path.compareTo(b.path));
-        }
+        final tracks = state.filteredTracks;
+        final groupedTracks = _selectedFilterIndex > 0
+            ? _groupTracks(tracks, _selectedFilterIndex)
+            : null;
 
         return SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
@@ -68,13 +86,16 @@ class _MusicScreenState extends State<MusicScreen>
                 onChanged: (query) {
                   musicBloc.add(MusicEvent.searchMusic(query: query));
                 },
+                onClear: () {
+                  musicBloc.add(const MusicEvent.searchMusic(query: ''));
+                },
               ),
               SizedBox(height: 16.h),
               MusicFilterChips(
                 selectedIndex: _selectedFilterIndex,
                 onSelected: (index) {
                   setState(() {
-                    _selectedFilterIndex = index;
+                    _selectedFilterIndex = index; // Resets or switches to selected folder/artist/album view
                   });
                 },
               ),
@@ -110,7 +131,30 @@ class _MusicScreenState extends State<MusicScreen>
               SizedBox(height: 12.h),
               if (tracks.isEmpty)
                 MusicEmptyState(appColors: appColors)
+              else if (groupedTracks != null)
+                // Grouped Folder / Artist / Album view
+                ListView.separated(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  itemCount: groupedTracks.keys.length,
+                  separatorBuilder: (context, index) => SizedBox(height: 12.h),
+                  itemBuilder: (context, index) {
+                    final groupKey = groupedTracks.keys.elementAt(index);
+                    final groupList = groupedTracks[groupKey]!;
+                    return _buildFolderGroupCard(
+                      context,
+                      appColors,
+                      groupKey,
+                      groupList,
+                      activeTrack,
+                      isAudioPlaying,
+                      musicBloc,
+                    );
+                  },
+                )
               else
+                // Default All Songs View
                 state.isGridView
                     ? GridView.builder(
                         shrinkWrap: true,
@@ -166,6 +210,87 @@ class _MusicScreenState extends State<MusicScreen>
           ),
         );
       },
+    );
+  }
+
+  Widget _buildFolderGroupCard(
+    BuildContext context,
+    AppThemeColors appColors,
+    String groupName,
+    List<LocalAudioTrack> groupTracks,
+    LocalAudioTrack? activeTrack,
+    bool isAudioPlaying,
+    MusicBloc musicBloc,
+  ) {
+    return Container(
+      decoration: BoxDecoration(
+        color: appColors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(
+          color: appColors.outline.withValues(alpha: 0.15),
+          width: 1,
+        ),
+      ),
+      child: ExpansionTile(
+        tilePadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
+        childrenPadding: EdgeInsets.only(bottom: 12.h),
+        collapsedIconColor: appColors.primaryGold,
+        iconColor: appColors.primaryGold,
+        leading: Container(
+          width: 42.r,
+          height: 42.r,
+          decoration: BoxDecoration(
+            color: appColors.surfaceContainer,
+            borderRadius: BorderRadius.circular(12.r),
+            border: Border.all(
+              color: appColors.primaryGold.withValues(alpha: 0.3),
+              width: 1,
+            ),
+          ),
+          child: Icon(
+            _selectedFilterIndex == 3
+                ? Icons.folder_rounded
+                : (_selectedFilterIndex == 2
+                    ? Icons.person_rounded
+                    : Icons.album_rounded),
+            color: appColors.primaryGold,
+            size: 22.sp,
+          ),
+        ),
+        title: Text(
+          groupName,
+          style: TextStyle(
+            color: appColors.textPrimary,
+            fontSize: 15.sp,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        subtitle: Text(
+          '${groupTracks.length} tracks',
+          style: TextStyle(
+            color: appColors.textSecondary,
+            fontSize: 12.sp,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        children: groupTracks.map((track) {
+          final isActive = activeTrack?.id == track.id;
+          return Padding(
+            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
+            child: MusicTrackCard(
+              appColors: appColors,
+              track: track,
+              isActive: isActive,
+              isPlaying: isActive && isAudioPlaying,
+              onTap: () {
+                musicBloc.add(MusicEvent.playTrack(track: track));
+                context.read<HomeBloc>().add(HomeEvent.playTrack(track: track));
+                widget.onPlayTrack?.call();
+              },
+            ),
+          );
+        }).toList(),
+      ),
     );
   }
 }

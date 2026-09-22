@@ -1,17 +1,57 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 
-class MusicSearchBar extends StatelessWidget {
+class MusicSearchBar extends StatefulWidget {
   final TextEditingController controller;
   final ValueChanged<String> onChanged;
+  final VoidCallback? onClear;
 
   const MusicSearchBar({
     super.key,
     required this.controller,
     required this.onChanged,
+    this.onClear,
   });
+
+  @override
+  State<MusicSearchBar> createState() => _MusicSearchBarState();
+}
+
+class _MusicSearchBarState extends State<MusicSearchBar> {
+  late final ValueNotifier<bool> _hasTextNotifier;
+  Timer? _debounce;
+
+  @override
+  void initState() {
+    super.initState();
+    _hasTextNotifier = ValueNotifier<bool>(widget.controller.text.isNotEmpty);
+    widget.controller.addListener(_onTextChanged);
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    widget.controller.removeListener(_onTextChanged);
+    _hasTextNotifier.dispose();
+    super.dispose();
+  }
+
+  void _onTextChanged() {
+    final hasText = widget.controller.text.isNotEmpty;
+    if (_hasTextNotifier.value != hasText) {
+      _hasTextNotifier.value = hasText;
+    }
+  }
+
+  void _handleChanged(String text) {
+    if (_debounce?.isActive ?? false) _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 250), () {
+      widget.onChanged(text);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,54 +75,64 @@ class MusicSearchBar extends StatelessWidget {
           children: [
             Icon(
               Icons.search_rounded,
-              color: appColors.textSecondary.withValues(alpha: 0.7),
+              color: appColors.primaryGold.withValues(alpha: 0.8),
               size: 24.sp,
             ),
             SizedBox(width: 10.w),
             Expanded(
               child: TextField(
-                controller: controller,
-                onChanged: onChanged,
+                controller: widget.controller,
+                onChanged: _handleChanged,
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w500,
                 ),
                 decoration: InputDecoration(
-                  // Remove default border across all states
                   border: InputBorder.none,
-                  // Remove enabled border
                   enabledBorder: InputBorder.none,
-                  // Remove focused border
                   focusedBorder: InputBorder.none,
-                  // Remove disabled border
                   disabledBorder: InputBorder.none,
-                  // Remove error border
                   errorBorder: InputBorder.none,
-                  // Remove focused error border
                   focusedErrorBorder: InputBorder.none,
-
-                  // Disable internal background filling
                   filled: false,
-
-                  // Smooth search hint text
                   hintText: context.l10n.searchTracksHint,
                   hintStyle: TextStyle(
                     color: appColors.textSecondary.withValues(alpha: 0.6),
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w400,
                   ),
-
-                  // Use dense layout and zero content padding
                   isDense: true,
                   contentPadding: EdgeInsets.zero,
                 ),
               ),
             ),
-            Icon(
-              Icons.mic_none_rounded,
-              color: appColors.primaryGold,
-              size: 24.sp,
+            ValueListenableBuilder<bool>(
+              valueListenable: _hasTextNotifier,
+              builder: (context, hasText, child) {
+                if (hasText) {
+                  return GestureDetector(
+                    onTap: () {
+                      widget.controller.clear();
+                      widget.onChanged('');
+                      widget.onClear?.call();
+                    },
+                    child: Padding(
+                      padding: EdgeInsets.only(left: 8.w),
+                      child: Icon(
+                        Icons.close_rounded,
+                        color: appColors.textSecondary,
+                        size: 20.sp,
+                      ),
+                    ),
+                  );
+                }
+                return Icon(
+                  Icons.mic_none_rounded,
+                  color: appColors.primaryGold.withValues(alpha: 0.6),
+                  size: 22.sp,
+                );
+              },
             ),
           ],
         ),

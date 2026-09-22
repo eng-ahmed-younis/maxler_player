@@ -1,11 +1,14 @@
+import 'dart:async';
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/core/widgets/marquee_text.dart';
 
-class HomeGreetingHeader extends StatelessWidget {
+class HomeGreetingHeader extends StatefulWidget {
   final int tracksCount;
   final int videosCount;
   final bool isScanning;
@@ -21,6 +24,37 @@ class HomeGreetingHeader extends StatelessWidget {
     this.onRescanPressed,
   });
 
+  @override
+  State<HomeGreetingHeader> createState() => _HomeGreetingHeaderState();
+}
+
+class _HomeGreetingHeaderState extends State<HomeGreetingHeader> {
+  Timer? _timer;
+  late String _currentTime;
+
+  @override
+  void initState() {
+    super.initState();
+    _currentTime = _formatCurrentTime();
+    _timer = Timer.periodic(const Duration(seconds: 30), (_) {
+      if (mounted) {
+        setState(() {
+          _currentTime = _formatCurrentTime();
+        });
+      }
+    });
+  }
+
+  String _formatCurrentTime() {
+    return DateFormat('hh:mm a').format(DateTime.now());
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
   String _getGreetingMessage(BuildContext context) {
     final hour = DateTime.now().hour;
     if (hour >= 5 && hour < 12) {
@@ -35,29 +69,38 @@ class HomeGreetingHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
+    final greeting = _getGreetingMessage(context);
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildOnDeviceBadge(appColors, context),
-          SizedBox(height: 8.h),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              _buildOnDeviceBadge(appColors, context),
+              _buildLiveTimeBadge(appColors, _currentTime),
+            ],
+          ),
+          SizedBox(height: 12.h),
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
-                child: SizedBox(
-                  height: 42.h,
-                  child: MarqueeText(
-                    text: _getGreetingMessage(context),
-                    isPlaying: true,
-                    style: TextStyle(
-                      color: appColors.textPrimary,
-                      fontSize: 32.sp,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: -0.5,
+                child: _FantasticGreetingEffect(
+                  child: SizedBox(
+                    height: 42.h,
+                    child: MarqueeText(
+                      text: greeting,
+                      isPlaying: true,
+                      style: TextStyle(
+                        color: appColors.textPrimary,
+                        fontSize: 32.sp,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: -0.5,
+                      ),
                     ),
                   ),
                 ),
@@ -73,7 +116,7 @@ class HomeGreetingHeader extends StatelessWidget {
                   appColors: appColors,
                   icon: Icons.shuffle_rounded,
                   label: context.l10n.shuffleMusic,
-                  onTap: onShufflePressed,
+                  onTap: widget.onShufflePressed,
                 ),
               ),
               SizedBox(width: 12.w),
@@ -83,8 +126,8 @@ class HomeGreetingHeader extends StatelessWidget {
                   appColors: appColors,
                   icon: Icons.sync_rounded,
                   label: context.l10n.rescanStorage,
-                  isScanning: isScanning,
-                  onTap: onRescanPressed,
+                  isScanning: widget.isScanning,
+                  onTap: widget.onRescanPressed,
                 ),
               ),
             ],
@@ -117,9 +160,42 @@ class HomeGreetingHeader extends StatelessWidget {
     );
   }
 
+  Widget _buildLiveTimeBadge(AppThemeColors appColors, String timeStr) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+      decoration: BoxDecoration(
+        color: appColors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(20.r),
+        border: Border.all(
+          color: appColors.primaryGold.withValues(alpha: 0.3),
+          width: 1,
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            Icons.access_time_rounded,
+            color: appColors.primaryGold,
+            size: 13.sp,
+          ),
+          SizedBox(width: 4.w),
+          Text(
+            timeStr,
+            style: TextStyle(
+              color: appColors.primaryGold,
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildStatsPill(AppThemeColors appColors, BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
       decoration: BoxDecoration(
         color: appColors.surfaceContainerLow,
         borderRadius: BorderRadius.circular(50.r),
@@ -139,16 +215,16 @@ class HomeGreetingHeader extends StatelessWidget {
               shape: BoxShape.circle,
             ),
           ),
-          SizedBox(width: 8.w),
+          SizedBox(width: 4.w),
           Text(
             context.l10n.tracksAndVideosCount(
-              _formatNumber(tracksCount),
-              _formatNumber(videosCount),
+              _formatNumber(widget.tracksCount),
+              _formatNumber(widget.videosCount),
             ),
             style: TextStyle(
               color: appColors.textPrimary,
-              fontSize: 13.sp,
-              fontWeight: FontWeight.w600,
+              fontSize: 11.sp,
+              fontWeight: FontWeight.w500,
             ),
           ),
         ],
@@ -264,6 +340,121 @@ class HomeGreetingHeader extends StatelessWidget {
   }
 }
 
+class _FantasticGreetingEffect extends StatefulWidget {
+  final Widget child;
+  const _FantasticGreetingEffect({required this.child});
+
+  @override
+  State<_FantasticGreetingEffect> createState() => _FantasticGreetingEffectState();
+}
+
+class _FantasticGreetingEffectState extends State<_FantasticGreetingEffect>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      duration: const Duration(seconds: 5),
+      vsync: this,
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, child) {
+        final t = _controller.value * 2 * math.pi;
+
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            // Glowing pulsing radial aura behind greeting
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16.r),
+                  gradient: RadialGradient(
+                    colors: [
+                      const Color(0xFFD4AF37).withValues(alpha: 0.15 + 0.1 * math.sin(t)),
+                      const Color(0xFFD4AF37).withValues(alpha: 0.0),
+                    ],
+                    radius: 0.85,
+                  ),
+                ),
+              ),
+            ),
+            widget.child,
+            // Floating rotating star/sparkle 1
+            Positioned(
+              top: -12 + 10 * math.sin(t),
+              right: 15 + 16 * math.cos(t),
+              child: Transform.rotate(
+                angle: t,
+                child: Opacity(
+                  opacity: 0.5 + 0.5 * math.sin(t).abs(),
+                  child: Icon(
+                    Icons.auto_awesome_rounded,
+                    color: const Color(0xFFD4AF37),
+                    size: 14 + 6 * math.sin(t).abs(),
+                  ),
+                ),
+              ),
+            ),
+            // Floating rotating sparkle 2
+            Positioned(
+              bottom: -10 + 10 * math.cos(t),
+              left: 25 + 18 * math.sin(t),
+              child: Transform.rotate(
+                angle: -t,
+                child: Opacity(
+                  opacity: 0.4 + 0.6 * math.cos(t).abs(),
+                  child: Icon(
+                    Icons.star_rounded,
+                    color: const Color(0xFFE5C158),
+                    size: 12 + 5 * math.cos(t).abs(),
+                  ),
+                ),
+              ),
+            ),
+            // Glowing light orb drifting across
+            Positioned(
+              top: 5 + 14 * math.sin(t * 1.5),
+              right: 90 + 30 * math.cos(t * 0.8),
+              child: Opacity(
+                opacity: 0.35 + 0.55 * math.sin(t * 2).abs(),
+                child: Container(
+                  width: 7,
+                  height: 7,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFD4AF37),
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFFD4AF37).withValues(alpha: 0.9),
+                        blurRadius: 10,
+                        spreadRadius: 3,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
 class _RotatingIcon extends StatefulWidget {
   final IconData icon;
   final Color color;
@@ -283,7 +474,7 @@ class _RotatingIcon extends StatefulWidget {
 
 class _RotatingIconState extends State<_RotatingIcon>
     with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
+  late final AnimationController _controller;
 
   @override
   void initState() {
