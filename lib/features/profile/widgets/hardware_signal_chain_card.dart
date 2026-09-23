@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class HardwareSignalChainCard extends StatelessWidget {
   final bool bitPerfectEnabled;
@@ -42,7 +43,7 @@ class HardwareSignalChainCard extends StatelessWidget {
                     style: TextStyle(
                       color: appColors.textPrimary,
                       fontSize: 16.sp,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: AppFontWeight.bold,
                     ),
                   ),
                 ],
@@ -88,7 +89,7 @@ class HardwareSignalChainCard extends StatelessWidget {
                         style: TextStyle(
                           color: appColors.textPrimary,
                           fontSize: 15.sp,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: AppFontWeight.bold,
                         ),
                       ),
                       SizedBox(height: 2.h),
@@ -113,7 +114,7 @@ class HardwareSignalChainCard extends StatelessWidget {
                     style: TextStyle(
                       color: Colors.black,
                       fontSize: 9.sp,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: AppFontWeight.extraBold,
                     ),
                   ),
                 ),
@@ -145,7 +146,7 @@ class HardwareSignalChainCard extends StatelessWidget {
           style: TextStyle(
             color: appColors.textPrimary,
             fontSize: 13.sp,
-            fontWeight: FontWeight.w600,
+            fontWeight: AppFontWeight.semiBold,
           ),
         ),
       ],

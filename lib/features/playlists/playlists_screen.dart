@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:maxler_player/core/helpers/helpers.dart';
 import 'package:maxler_player/core/service/navigation/app_routes.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_bloc.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_event.dart';
@@ -37,7 +38,7 @@ class PlaylistsScreen extends StatelessWidget {
                   }
                 },
               ),
-              SizedBox(height: 24.h),
+              verticalSpacing(24),
 
               // Local Metadata Backup Card
               PlaylistsBackupCard(
@@ -45,7 +46,7 @@ class PlaylistsScreen extends StatelessWidget {
                   playlistsBloc.add(const PlaylistsEvent.backupMetadata());
                 },
               ),
-              SizedBox(height: 24.h),
+              verticalSpacing(24),
             ],
           ),
         );

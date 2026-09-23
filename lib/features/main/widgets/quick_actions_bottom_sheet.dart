@@ -8,6 +8,7 @@ import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/player/widgets/now_playing_eq_sheet.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class QuickActionsBottomSheet extends StatelessWidget {
   const QuickActionsBottomSheet({super.key});
@@ -152,7 +153,7 @@ class QuickActionsBottomSheet extends StatelessWidget {
                     style: TextStyle(
                       color: appColors.textPrimary,
                       fontSize: 18.sp,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: AppFontWeight.extraBold,
                     ),
                   ),
                 ],
@@ -218,7 +219,7 @@ class QuickActionsBottomSheet extends StatelessWidget {
                                       style: TextStyle(
                                         color: appColors.textPrimary,
                                         fontSize: 12.5.sp,
-                                        fontWeight: FontWeight.w700,
+                                        fontWeight: AppFontWeight.bold,
                                       ),
                                     ),
                                     SizedBox(height: 1.h),

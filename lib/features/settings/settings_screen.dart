@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:maxler_player/app/cubit/app_cubit.dart';
 import 'package:maxler_player/app/cubit/app_state.dart';
+import 'package:maxler_player/core/helpers/helpers.dart';
 import 'package:maxler_player/core/l10n/enum/app_language.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/navigation/app_routes.dart';
@@ -13,6 +15,8 @@ import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/player/widgets/now_playing_eq_sheet.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
+import 'package:maxler_player/core/theme/maxler_typography.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -27,12 +31,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _replayGain = false;
 
   void _showSnackBar(String message) {
-    ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        duration: const Duration(seconds: 2),
-      ),
+    UiHelper.showSnackBar(
+      context,
+      message: message,
+      duration: const Duration(seconds: 2),
     );
   }
 
@@ -54,7 +56,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             style: TextStyle(
               color: appColors.textPrimary,
               fontSize: 24.sp,
-              fontWeight: FontWeight.w800,
+              fontWeight: AppFontWeight.extraBold,
             ),
           ),
           SizedBox(height: 6.h),
@@ -362,7 +364,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ],
             ),
           ),
-          SizedBox(height: 36.h),
+          verticalSpacing(24),
+
+          // FutureBuilder is used here because `PackageInfo.fromPlatform()` is an async Future call
+          // that queries the native Android/iOS platform channel for version & build metadata.
+          FutureBuilder<PackageInfo>(
+            future: PackageInfo.fromPlatform(),
+            builder: (context, snapshot) {
+              if (snapshot.hasData) {
+                final info = snapshot.data!;
+                return Center(
+                  child: Text(
+                    '${info.appName} v${info.version} (Build ${info.buildNumber})',
+                    style: MaxlerTypography.labelMedium11(
+                      appColors.textSecondary.withValues(alpha: 0.6),
+                    ),
+                  ),
+                );
+              }
+              return const SizedBox.shrink();
+            },
+          ),
+          verticalSpacing(36),
         ],
       ),
     );
@@ -387,7 +410,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           style: TextStyle(
             color: appColors.primaryGold,
             fontSize: 13.sp,
-            fontWeight: FontWeight.w700,
+            fontWeight: AppFontWeight.bold,
           ),
         ),
       ],
@@ -455,7 +478,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       style: TextStyle(
                         color: appColors.textPrimary,
                         fontSize: 14.sp,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: AppFontWeight.bold,
                       ),
                     ),
                     SizedBox(height: 2.h),
@@ -464,7 +487,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       style: TextStyle(
                         color: appColors.textSecondary,
                         fontSize: 11.5.sp,
-                        fontWeight: FontWeight.w400,
+                        fontWeight: AppFontWeight.regular,
                       ),
                     ),
                   ],

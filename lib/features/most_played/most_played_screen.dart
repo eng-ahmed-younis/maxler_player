@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:maxler_player/core/helpers/helpers.dart';
 import 'package:maxler_player/core/database/api/database_repository.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
@@ -18,6 +19,7 @@ import 'package:maxler_player/features/most_played/bloc/most_played_bloc.dart';
 import 'package:maxler_player/features/most_played/bloc/most_played_event.dart';
 import 'package:maxler_player/features/most_played/bloc/most_played_state.dart';
 import 'package:maxler_player/features/music/widgets/music_track_card.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class MostPlayedScreen extends StatelessWidget {
   const MostPlayedScreen({super.key});
@@ -61,7 +63,7 @@ class MostPlayedScreen extends StatelessWidget {
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 18.sp,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: AppFontWeight.bold,
                 ),
               ),
               centerTitle: true,
@@ -84,7 +86,7 @@ class MostPlayedScreen extends StatelessWidget {
                           style: TextStyle(
                             color: appColors.primaryGold,
                             fontSize: 11.sp,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: AppFontWeight.bold,
                           ),
                         ),
                       ),
@@ -150,7 +152,7 @@ class MostPlayedScreen extends StatelessWidget {
                           ),
                         ),
 
-                      SizedBox(height: 8.h),
+                      verticalSpacing(8),
 
                       // List of Ranked Most Played Tracks
                       Expanded(
@@ -164,7 +166,7 @@ class MostPlayedScreen extends StatelessWidget {
                                     padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
                                     physics: const BouncingScrollPhysics(),
                                     itemCount: state.filteredTracks.length,
-                                    separatorBuilder: (context, index) => SizedBox(height: 8.h),
+                                    separatorBuilder: (context, index) => verticalSpacing(8),
                                     itemBuilder: (context, index) {
                                       final track = state.filteredTracks[index];
                                       final isActive = activeTrack?.id == track.id;
@@ -255,7 +257,7 @@ class MostPlayedScreen extends StatelessWidget {
                   size: 26.sp,
                 ),
               ),
-              SizedBox(width: 14.w),
+              horizontalSpacing(14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -265,10 +267,10 @@ class MostPlayedScreen extends StatelessWidget {
                       style: TextStyle(
                         color: appColors.textPrimary,
                         fontSize: 16.sp,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: AppFontWeight.extraBold,
                       ),
                     ),
-                    SizedBox(height: 2.h),
+                    verticalSpacing(2),
                     Text(
                       l10n.heavyRotationSub,
                       style: TextStyle(
@@ -282,7 +284,7 @@ class MostPlayedScreen extends StatelessWidget {
             ],
           ),
           if (state.mostPlayedTracks.isNotEmpty) ...[
-            SizedBox(height: 16.h),
+            verticalSpacing(16),
             Row(
               children: [
                 Expanded(
@@ -309,12 +311,12 @@ class MostPlayedScreen extends StatelessWidget {
                       l10n.shuffleMusic,
                       style: TextStyle(
                         fontSize: 13.sp,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: AppFontWeight.bold,
                       ),
                     ),
                   ),
                 ),
-                SizedBox(width: 12.w),
+                horizontalSpacing(12),
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: () {
@@ -339,7 +341,7 @@ class MostPlayedScreen extends StatelessWidget {
                       l10n.playNumberOne,
                       style: TextStyle(
                         fontSize: 13.sp,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: AppFontWeight.bold,
                       ),
                     ),
                   ),
@@ -381,11 +383,11 @@ class MostPlayedScreen extends StatelessWidget {
             style: TextStyle(
               color: rankColor,
               fontSize: 13.sp,
-              fontWeight: isTop3 ? FontWeight.w800 : FontWeight.w600,
+              fontWeight: isTop3 ? AppFontWeight.extraBold : AppFontWeight.semiBold,
             ),
           ),
         ),
-        SizedBox(width: 6.w),
+        horizontalSpacing(6),
         // Track Card with playCount integrated cleanly in subtitle row
         Expanded(
           child: MusicTrackCard(
@@ -427,16 +429,16 @@ class MostPlayedScreen extends StatelessWidget {
               size: 32.sp,
             ),
           ),
-          SizedBox(height: 16.h),
+          verticalSpacing(16),
           Text(
             isSearch ? l10n.noSongsFound : l10n.noPlayHistoryYet,
             style: TextStyle(
               color: appColors.textPrimary,
               fontSize: 16.sp,
-              fontWeight: FontWeight.w700,
+              fontWeight: AppFontWeight.bold,
             ),
           ),
-          SizedBox(height: 8.h),
+          verticalSpacing(8),
           Text(
             isSearch ? l10n.searchFavoritesEmptySub : l10n.heavyRotationEmptyDesc,
             textAlign: TextAlign.center,

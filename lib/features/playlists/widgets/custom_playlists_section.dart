@@ -5,6 +5,7 @@ import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/playlists/playlist_detail_screen.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_state.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class CustomPlaylistsSection extends StatelessWidget {
   final List<CustomPlaylistItemData> playlists;
@@ -36,7 +37,7 @@ class CustomPlaylistsSection extends StatelessWidget {
               style: TextStyle(
                 color: appColors.textSecondary,
                 fontSize: 11.sp,
-                fontWeight: FontWeight.w800,
+                fontWeight: AppFontWeight.extraBold,
                 letterSpacing: 1.1,
               ),
             ),
@@ -47,7 +48,7 @@ class CustomPlaylistsSection extends StatelessWidget {
                 style: TextStyle(
                   color: appColors.primaryGold,
                   fontSize: 12.sp,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: AppFontWeight.bold,
                 ),
               ),
             ),
@@ -145,7 +146,7 @@ class CustomPlaylistsSection extends StatelessWidget {
                         style: TextStyle(
                           color: appColors.primaryGold,
                           fontSize: 8.sp,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: AppFontWeight.extraBold,
                         ),
                       ),
                     ),
@@ -167,7 +168,7 @@ class CustomPlaylistsSection extends StatelessWidget {
                     style: TextStyle(
                       color: appColors.textPrimary,
                       fontSize: 14.sp,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: AppFontWeight.bold,
                     ),
                   ),
                   SizedBox(height: 2.h),
@@ -178,7 +179,7 @@ class CustomPlaylistsSection extends StatelessWidget {
                     style: TextStyle(
                       color: appColors.textSecondary,
                       fontSize: 11.sp,
-                      fontWeight: FontWeight.w400,
+                      fontWeight: AppFontWeight.regular,
                     ),
                   ),
                   SizedBox(height: 4.h),
@@ -195,7 +196,7 @@ class CustomPlaylistsSection extends StatelessWidget {
                         style: TextStyle(
                           color: appColors.primaryGold,
                           fontSize: 10.sp,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: AppFontWeight.bold,
                         ),
                       ),
                     ],

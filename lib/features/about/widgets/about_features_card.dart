@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/helpers/helpers.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
+import 'package:maxler_player/core/theme/maxler_typography.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class AboutFeaturesCard extends StatelessWidget {
   final AppThemeColors appColors;
@@ -34,33 +37,32 @@ class AboutFeaturesCard extends StatelessWidget {
                 ),
                 child: Icon(Icons.auto_awesome_rounded, color: appColors.primaryGold, size: 22.sp),
               ),
-              SizedBox(width: 14.w),
+              horizontalSpacing(14),
               Expanded(
                 child: Text(
                   l10n.acousticCraftsmanshipTitle,
-                  style: TextStyle(
-                    color: appColors.textPrimary,
+                  style: MaxlerTypography.titleSemiBold18(appColors.textPrimary).copyWith(
                     fontSize: 17.sp,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: AppFontWeight.extraBold,
                     letterSpacing: 0.3,
                   ),
                 ),
               ),
             ],
           ),
-          SizedBox(height: 20.h),
+          verticalSpacing(20),
           _buildFeatureItem(
             icon: Icons.headphones_rounded,
             title: l10n.losslessAudioEngineTitle,
             subtitle: l10n.losslessAudioEngineSub,
           ),
-          SizedBox(height: 16.h),
+          verticalSpacing(16),
           _buildFeatureItem(
             icon: Icons.movie_filter_rounded,
             title: l10n.cinemaVaultTitle,
             subtitle: l10n.cinemaVaultSub,
           ),
-          SizedBox(height: 16.h),
+          verticalSpacing(16),
           _buildFeatureItem(
             icon: Icons.shield_rounded,
             title: l10n.offlinePrivacyTitle,
@@ -84,27 +86,24 @@ class AboutFeaturesCard extends StatelessWidget {
           ),
           child: Icon(icon, color: appColors.primaryGold, size: 20.sp),
         ),
-        SizedBox(width: 16.w),
+        horizontalSpacing(16),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 title,
-                style: TextStyle(
-                  color: appColors.textPrimary,
-                  fontSize: 15.sp,
-                  fontWeight: FontWeight.w700,
+                style: MaxlerTypography.bodyMedium15(appColors.textPrimary).copyWith(
+                  fontWeight: AppFontWeight.bold,
                 ),
               ),
-              SizedBox(height: 4.h),
+              verticalSpacing(4),
               Text(
                 subtitle,
-                style: TextStyle(
-                  color: appColors.textSecondary,
+                style: MaxlerTypography.bodyRegular14(appColors.textSecondary).copyWith(
                   fontSize: 13.5.sp,
                   height: 1.4,
-                  fontWeight: FontWeight.w500,
+                  fontWeight: AppFontWeight.medium,
                 ),
               ),
             ],

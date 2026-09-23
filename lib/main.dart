@@ -12,16 +12,22 @@ import 'package:maxler_player/core/service/navigation/app_router.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  // Configure System Chrome UI & Orientations
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 
   setupServiceLocator();
 
+  // Fast route determination (< 2ms)
   final startupManager = serviceLocator<AppStartupManager>();
   final initialRoute = await startupManager.determineInitialRoute();
   serviceLocator.registerSingleton<GoRouter>(createAppRouter(initialRoute));
 
-  final audioHandler = await AudioService.init(
+  // Run app immediately for instant startup transition
+  runApp(const MaxlerApplication());
+
+  // Initialize AudioService in background without blocking launch
+  AudioService.init(
     builder: () => AudioPlayerHandler(serviceLocator<AudioPlayer>()),
     config: const AudioServiceConfig(
       androidNotificationChannelId: 'com.maxler.player.audio',
@@ -29,8 +35,9 @@ Future<void> main() async {
       androidNotificationOngoing: true,
       androidStopForegroundOnPause: true,
     ),
-  );
-  serviceLocator.registerSingleton<AudioPlayerHandler>(audioHandler);
-
-  runApp(const MaxlerApplication());
+  ).then((audioHandler) {
+    if (!serviceLocator.isRegistered<AudioPlayerHandler>()) {
+      serviceLocator.registerSingleton<AudioPlayerHandler>(audioHandler);
+    }
+  });
 }

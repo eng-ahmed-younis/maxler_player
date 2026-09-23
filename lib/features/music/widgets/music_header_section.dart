@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class MusicHeaderSection extends StatelessWidget {
   final int audioCount;
@@ -26,7 +27,7 @@ class MusicHeaderSection extends StatelessWidget {
             style: TextStyle(
               color: appColors.textPrimary,
               fontSize: 26.sp,
-              fontWeight: FontWeight.w700,
+              fontWeight: AppFontWeight.bold,
               letterSpacing: -0.5,
             ),
           ),
@@ -46,7 +47,7 @@ class MusicHeaderSection extends StatelessWidget {
               style: TextStyle(
                 color: appColors.primaryGold,
                 fontSize: 11.sp,
-                fontWeight: FontWeight.w600,
+                fontWeight: AppFontWeight.semiBold,
               ),
             ),
           ),

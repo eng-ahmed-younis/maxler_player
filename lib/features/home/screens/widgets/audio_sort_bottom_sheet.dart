@@ -4,6 +4,8 @@ import 'package:maxler_player/core/constants/sort/audio_sort_order.dart';
 import 'package:maxler_player/core/constants/sort/audio_sort_type.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/maxler_typography.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class AudioSortBottomSheetResult {
   final AudioSortType sortType;
@@ -114,10 +116,8 @@ class _AudioSortBottomSheetState extends State<AudioSortBottomSheet> {
                       SizedBox(width: 8.w),
                       Text(
                         context.l10n.sortAudioLibrary,
-                        style: TextStyle(
-                          color: appColors.textPrimary,
-                          fontSize: 18.sp,
-                          fontWeight: FontWeight.w700,
+                        style: MaxlerTypography.titleSemiBold18(appColors.textPrimary).copyWith(
+                          fontWeight: AppFontWeight.bold,
                         ),
                       ),
                     ],
@@ -137,10 +137,8 @@ class _AudioSortBottomSheetState extends State<AudioSortBottomSheet> {
               // Section 1: Sort Order (Ascending / Descending)
               Text(
                 context.l10n.sortOrder,
-                style: TextStyle(
-                  color: appColors.primaryGold,
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.w800,
+                style: MaxlerTypography.labelMedium11(appColors.primaryGold).copyWith(
+                  fontWeight: AppFontWeight.extraBold,
                   letterSpacing: 1.1,
                 ),
               ),
@@ -191,14 +189,10 @@ class _AudioSortBottomSheetState extends State<AudioSortBottomSheet> {
                               SizedBox(width: 6.w),
                               Text(
                                 order.getLocalizedName(context.l10n),
-                                style: TextStyle(
-                                  color: isSelected
-                                      ? appColors.primaryGold
-                                      : appColors.textPrimary,
-                                  fontSize: 13.sp,
+                                style: MaxlerTypography.labelSemiBold13(isSelected ? appColors.primaryGold : appColors.textPrimary).copyWith(
                                   fontWeight: isSelected
-                                      ? FontWeight.w700
-                                      : FontWeight.w500,
+                                      ? AppFontWeight.bold
+                                      : AppFontWeight.medium,
                                 ),
                               ),
                             ],
@@ -214,10 +208,8 @@ class _AudioSortBottomSheetState extends State<AudioSortBottomSheet> {
               // Section 2: Sort Criteria (AudioSortType)
               Text(
                 context.l10n.sortCriteria,
-                style: TextStyle(
-                  color: appColors.primaryGold,
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.w800,
+                style: MaxlerTypography.labelMedium11(appColors.primaryGold).copyWith(
+                  fontWeight: AppFontWeight.extraBold,
                   letterSpacing: 1.1,
                 ),
               ),
@@ -255,14 +247,10 @@ class _AudioSortBottomSheetState extends State<AudioSortBottomSheet> {
                       children: [
                         Text(
                           type.getLocalizedName(context.l10n),
-                          style: TextStyle(
-                            color: isSelected
-                                ? appColors.textPrimary
-                                : appColors.textSecondary,
-                            fontSize: 14.sp,
+                          style: MaxlerTypography.bodyRegular14(isSelected ? appColors.textPrimary : appColors.textSecondary).copyWith(
                             fontWeight: isSelected
-                                ? FontWeight.w700
-                                : FontWeight.w500,
+                                ? AppFontWeight.bold
+                                : AppFontWeight.medium,
                           ),
                         ),
                         AnimatedContainer(
@@ -327,10 +315,8 @@ class _AudioSortBottomSheetState extends State<AudioSortBottomSheet> {
                     child: Center(
                       child: Text(
                         context.l10n.applySort,
-                        style: TextStyle(
-                          color: Colors.black,
-                          fontSize: 15.sp,
-                          fontWeight: FontWeight.w700,
+                        style: MaxlerTypography.bodyMedium15(Colors.black).copyWith(
+                          fontWeight: AppFontWeight.bold,
                         ),
                       ),
                     ),

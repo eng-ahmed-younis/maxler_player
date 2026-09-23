@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:maxler_player/core/helpers/helpers.dart';
 import 'package:maxler_player/core/service/navigation/app_routes.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/maxler_typography.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
@@ -47,10 +50,8 @@ class MoreScreen extends StatelessWidget {
           ),
           title: Text(
             isRtl ? 'المزيد' : 'More',
-            style: TextStyle(
-              color: appColors.textPrimary,
-              fontSize: 20.sp,
-              fontWeight: FontWeight.w800,
+            style: MaxlerTypography.headlineSemiBold20(appColors.textPrimary).copyWith(
+              fontWeight: AppFontWeight.extraBold,
             ),
           ),
           centerTitle: true,
@@ -67,20 +68,18 @@ class MoreScreen extends StatelessWidget {
                   padding: EdgeInsets.symmetric(horizontal: 4.w),
                   child: Text(
                     isRtl ? 'أدوات وموديولات مخصصة' : 'CUSTOM UTILITIES & MODULES',
-                    style: TextStyle(
-                      color: appColors.primaryGold,
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w800,
+                    style: MaxlerTypography.bodyRegular12(appColors.primaryGold).copyWith(
+                      fontWeight: AppFontWeight.extraBold,
                       letterSpacing: 1.2,
                     ),
                   ),
                 ),
-                SizedBox(height: 14.h),
+                verticalSpacing(14),
 
                 // 1. Download Manager Single Card
                 _buildDownloadManagerCard(context, appColors, isRtl),
 
-                SizedBox(height: 16.h),
+                verticalSpacing(16),
 
                 // 2. Future Module Reserved Slot Card
                 _buildFutureSlotCard(appColors, isRtl),
@@ -118,16 +117,12 @@ class MoreScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(20.r),
         child: InkWell(
           onTap: () {
-            ScaffoldMessenger.of(context).clearSnackBars();
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  isRtl
-                      ? 'فتح مدير التنزيلات...'
-                      : 'Opening Download Manager...',
-                ),
-                behavior: SnackBarBehavior.floating,
-              ),
+            UiHelper.showSnackBar(
+              context,
+              message: isRtl
+                  ? 'فتح مدير التنزيلات...'
+                  : 'Opening Download Manager...',
+              icon: Icons.download_rounded,
             );
           },
           borderRadius: BorderRadius.circular(20.r),
@@ -155,7 +150,7 @@ class MoreScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(width: 14.w),
+                horizontalSpacing(14),
 
                 // Title & Subtitle Info
                 Expanded(
@@ -167,10 +162,8 @@ class MoreScreen extends StatelessWidget {
                           Expanded(
                             child: Text(
                               isRtl ? 'مدير التنزيلات' : 'Download Manager',
-                              style: TextStyle(
-                                color: appColors.textPrimary,
-                                fontSize: 16.sp,
-                                fontWeight: FontWeight.w800,
+                              style: MaxlerTypography.titleSemiBold16(appColors.textPrimary).copyWith(
+                                fontWeight: AppFontWeight.extraBold,
                               ),
                             ),
                           ),
@@ -189,30 +182,26 @@ class MoreScreen extends StatelessWidget {
                             ),
                             child: Text(
                               isRtl ? '٠ نشط • جاهز' : '0 Active • Ready',
-                              style: TextStyle(
-                                color: appColors.primaryGold,
-                                fontSize: 10.sp,
-                                fontWeight: FontWeight.w700,
+                              style: MaxlerTypography.labelMedium10(appColors.primaryGold).copyWith(
+                                fontWeight: AppFontWeight.bold,
                               ),
                             ),
                           ),
                         ],
                       ),
-                      SizedBox(height: 4.h),
+                      verticalSpacing(4),
                       Text(
                         isRtl
                             ? 'إدارة تنزيلات الوسائط، طابور وسرعة التنزيل'
                             : 'Manage offline media downloads, queue & progress',
-                        style: TextStyle(
-                          color: appColors.textSecondary,
-                          fontSize: 12.sp,
+                        style: MaxlerTypography.bodyRegular12(appColors.textSecondary).copyWith(
                           height: 1.3,
                         ),
                       ),
                     ],
                   ),
                 ),
-                SizedBox(width: 10.w),
+                horizontalSpacing(10),
 
                 // Directional Chevron
                 Icon(
@@ -252,10 +241,8 @@ class MoreScreen extends StatelessWidget {
             isRtl
                 ? 'مساحة مخصصة لإضافة الموديولات القادمة'
                 : 'Slot reserved for future modules',
-            style: TextStyle(
-              color: appColors.textSecondary.withValues(alpha: 0.6),
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w500,
+            style: MaxlerTypography.bodyRegular12(appColors.textSecondary.withValues(alpha: 0.6)).copyWith(
+              fontWeight: AppFontWeight.medium,
             ),
           ),
         ],

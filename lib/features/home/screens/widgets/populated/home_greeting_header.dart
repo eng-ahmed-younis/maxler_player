@@ -7,6 +7,7 @@ import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/core/widgets/marquee_text.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class HomeGreetingHeader extends StatefulWidget {
   final int tracksCount;
@@ -98,7 +99,7 @@ class _HomeGreetingHeaderState extends State<HomeGreetingHeader> {
                       style: TextStyle(
                         color: appColors.textPrimary,
                         fontSize: 32.sp,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: AppFontWeight.bold,
                         letterSpacing: -0.5,
                       ),
                     ),
@@ -152,7 +153,7 @@ class _HomeGreetingHeaderState extends State<HomeGreetingHeader> {
           style: TextStyle(
             color: appColors.primaryGold,
             fontSize: 13.sp,
-            fontWeight: FontWeight.w800,
+            fontWeight: AppFontWeight.extraBold,
             letterSpacing: 1.1,
           ),
         ),
@@ -185,7 +186,7 @@ class _HomeGreetingHeaderState extends State<HomeGreetingHeader> {
             style: TextStyle(
               color: appColors.primaryGold,
               fontSize: 12.sp,
-              fontWeight: FontWeight.w600,
+              fontWeight: AppFontWeight.semiBold,
             ),
           ),
         ],
@@ -224,7 +225,7 @@ class _HomeGreetingHeaderState extends State<HomeGreetingHeader> {
             style: TextStyle(
               color: appColors.textPrimary,
               fontSize: 11.sp,
-              fontWeight: FontWeight.w500,
+              fontWeight: AppFontWeight.medium,
             ),
           ),
         ],
@@ -271,7 +272,7 @@ class _HomeGreetingHeaderState extends State<HomeGreetingHeader> {
                 style: TextStyle(
                   color: appColors.onPrimary,
                   fontSize: 15.sp,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: AppFontWeight.bold,
                 ),
               ),
             ],
@@ -322,7 +323,7 @@ class _HomeGreetingHeaderState extends State<HomeGreetingHeader> {
                 style: TextStyle(
                   color: isScanning ? appColors.primaryGold : appColors.textPrimary,
                   fontSize: 15.sp,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: AppFontWeight.semiBold,
                 ),
               ),
             ],

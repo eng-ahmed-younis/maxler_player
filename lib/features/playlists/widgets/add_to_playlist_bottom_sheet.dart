@@ -7,6 +7,7 @@ import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/playlists/widgets/create_playlist_bottom_sheet.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class AddToPlaylistBottomSheet extends StatefulWidget {
   final LocalAudioTrack track;
@@ -163,7 +164,7 @@ class _AddToPlaylistBottomSheetState extends State<AddToPlaylistBottomSheet> {
                         style: TextStyle(
                           color: appColors.textPrimary,
                           fontSize: 18.sp,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: AppFontWeight.bold,
                         ),
                       ),
                     ],
@@ -185,7 +186,7 @@ class _AddToPlaylistBottomSheetState extends State<AddToPlaylistBottomSheet> {
                       style: TextStyle(
                         color: appColors.primaryGold,
                         fontSize: 12.sp,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: AppFontWeight.bold,
                       ),
                     ),
                   ),
@@ -268,7 +269,7 @@ class _AddToPlaylistBottomSheetState extends State<AddToPlaylistBottomSheet> {
                                           style: TextStyle(
                                             color: appColors.textPrimary,
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w700,
+                                            fontWeight: AppFontWeight.bold,
                                           ),
                                         ),
                                         SizedBox(height: 2.h),
@@ -277,7 +278,7 @@ class _AddToPlaylistBottomSheetState extends State<AddToPlaylistBottomSheet> {
                                           style: TextStyle(
                                             color: appColors.primaryGold,
                                             fontSize: 10.sp,
-                                            fontWeight: FontWeight.w700,
+                                            fontWeight: AppFontWeight.bold,
                                           ),
                                         ),
                                       ],

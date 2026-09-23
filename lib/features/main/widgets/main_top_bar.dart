@@ -9,6 +9,7 @@ import 'package:maxler_player/core/utils/extention/theme_context_extension.dart'
 import 'package:maxler_player/features/profile/bloc/profile_bloc.dart';
 import 'package:maxler_player/features/profile/bloc/profile_event.dart';
 import 'package:maxler_player/features/profile/bloc/profile_state.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class MainTopBar extends StatelessWidget {
   final String? title;
@@ -44,7 +45,7 @@ class MainTopBar extends StatelessWidget {
                   style: TextStyle(
                     color: appColors.primaryGold,
                     fontSize: 11.sp,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: AppFontWeight.extraBold,
                     letterSpacing: 0.8,
                   ),
                 ),
@@ -54,7 +55,7 @@ class MainTopBar extends StatelessWidget {
                   style: TextStyle(
                     color: appColors.textPrimary,
                     fontSize: 24.sp,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: AppFontWeight.bold,
                     letterSpacing: -0.5,
                   ),
                 ),

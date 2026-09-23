@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/helpers/helpers.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
+import 'package:maxler_player/core/theme/maxler_typography.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class AboutQrCard extends StatelessWidget {
   final AppThemeColors appColors;
@@ -42,19 +45,17 @@ class AboutQrCard extends StatelessWidget {
                 color: appColors.primaryGold,
                 size: 20.sp,
               ),
-              SizedBox(width: 8.w),
+              horizontalSpacing(8),
               Text(
                 context.l10n.scanToDownload,
-                style: TextStyle(
-                  color: appColors.textPrimary,
-                  fontSize: 15.sp,
-                  fontWeight: FontWeight.w700,
+                style: MaxlerTypography.bodyMedium15(appColors.textPrimary).copyWith(
+                  fontWeight: AppFontWeight.bold,
                 ),
               ),
             ],
           ),
 
-          SizedBox(height: 18.h),
+          verticalSpacing(18),
 
           // Styled QR Container with Gold Accent Framing
           Container(
@@ -86,7 +87,7 @@ class AboutQrCard extends StatelessWidget {
             ),
           ),
 
-          SizedBox(height: 18.h),
+          verticalSpacing(18),
 
           // Clickable URL Preview Pill
           InkWell(
@@ -111,13 +112,11 @@ class AboutQrCard extends StatelessWidget {
                     color: isLinkCopied ? appColors.success : appColors.primaryGold,
                     size: 16.sp,
                   ),
-                  SizedBox(width: 8.w),
+                  horizontalSpacing(8),
                   Text(
                     isLinkCopied ? 'Link copied to clipboard!' : appLink,
-                    style: TextStyle(
-                      color: isLinkCopied ? appColors.success : appColors.textSecondary,
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w500,
+                    style: MaxlerTypography.bodyRegular12(isLinkCopied ? appColors.success : appColors.textSecondary).copyWith(
+                      fontWeight: AppFontWeight.medium,
                     ),
                   ),
                 ],
@@ -125,7 +124,7 @@ class AboutQrCard extends StatelessWidget {
             ),
           ),
 
-          SizedBox(height: 18.h),
+          verticalSpacing(18),
 
           // Action Buttons Row
           Row(
@@ -145,14 +144,13 @@ class AboutQrCard extends StatelessWidget {
                   icon: Icon(Icons.share_rounded, size: 18.sp),
                   label: Text(
                     context.l10n.shareMaxlerPlayer,
-                    style: TextStyle(
-                      fontSize: 13.sp,
+                    style: MaxlerTypography.labelSemiBold13(Colors.black).copyWith(
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),
               ),
-              SizedBox(width: 10.w),
+              horizontalSpacing(10),
               Material(
                 color: Colors.transparent,
                 child: InkWell(

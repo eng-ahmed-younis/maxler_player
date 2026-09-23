@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/core/widgets/marquee_text.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class NowPlayingTrackInfo extends StatelessWidget {
   final String title;
@@ -47,7 +48,7 @@ class NowPlayingTrackInfo extends StatelessWidget {
                           style: TextStyle(
                             color: appColors.textPrimary,
                             fontSize: 24.sp,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: AppFontWeight.bold,
                             letterSpacing: -0.5,
                           ),
                         ),
@@ -71,7 +72,7 @@ class NowPlayingTrackInfo extends StatelessWidget {
                         style: TextStyle(
                           color: appColors.primaryGold,
                           fontSize: 10.sp,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: AppFontWeight.extraBold,
                           letterSpacing: 0.8,
                         ),
                       ),
@@ -87,7 +88,7 @@ class NowPlayingTrackInfo extends StatelessWidget {
                     style: TextStyle(
                       color: appColors.textSecondary,
                       fontSize: 14.sp,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: AppFontWeight.medium,
                     ),
                   ),
                 ),

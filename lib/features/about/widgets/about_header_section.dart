@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/helpers/helpers.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
+import 'package:maxler_player/core/theme/maxler_typography.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class AboutHeaderSection extends StatefulWidget {
   final AppThemeColors appColors;
@@ -60,7 +63,7 @@ class _AboutHeaderSectionState extends State<AboutHeaderSection>
 
     return Column(
       children: [
-        SizedBox(height: 16.h),
+        verticalSpacing(16),
 
         // Glowing Animated Logo Container
         AnimatedBuilder(
@@ -98,20 +101,19 @@ class _AboutHeaderSectionState extends State<AboutHeaderSection>
           ),
         ),
 
-        SizedBox(height: 24.h),
+        verticalSpacing(24),
 
         // App Name
         Text(
           widget.appName,
-          style: TextStyle(
-            color: appColors.textPrimary,
+          style: MaxlerTypography.displayBold28(appColors.textPrimary).copyWith(
             fontSize: 30.sp,
-            fontWeight: FontWeight.w800,
+            fontWeight: AppFontWeight.extraBold,
             letterSpacing: 0.8,
           ),
         ),
 
-        SizedBox(height: 12.h),
+        verticalSpacing(12),
 
         // Engine Status & Acoustic Badge
         Container(
@@ -141,13 +143,11 @@ class _AboutHeaderSectionState extends State<AboutHeaderSection>
                   ],
                 ),
               ),
-              SizedBox(width: 10.w),
+              horizontalSpacing(10),
               Text(
                 'PURE ACOUSTIC ENGINE • 32-BIT / 384kHz',
-                style: TextStyle(
-                  color: appColors.primaryGold,
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.w800,
+                style: MaxlerTypography.labelMedium11(appColors.primaryGold).copyWith(
+                  fontWeight: AppFontWeight.extraBold,
                   letterSpacing: 1.0,
                 ),
               ),
@@ -155,7 +155,7 @@ class _AboutHeaderSectionState extends State<AboutHeaderSection>
           ),
         ),
 
-        SizedBox(height: 18.h),
+        verticalSpacing(18),
 
         // Version & Build Badge Row + Check Updates button
         Wrap(
@@ -175,11 +175,7 @@ class _AboutHeaderSectionState extends State<AboutHeaderSection>
               ),
               child: Text(
                 '${context.l10n.versionInfo(widget.version)} (${widget.buildNumber})',
-                style: TextStyle(
-                  color: appColors.textSecondary,
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: MaxlerTypography.labelSemiBold13(appColors.textSecondary),
               ),
             ),
             InkWell(
@@ -206,21 +202,19 @@ class _AboutHeaderSectionState extends State<AboutHeaderSection>
                           color: appColors.primaryGold,
                         ),
                       ),
-                      SizedBox(width: 8.w),
+                      horizontalSpacing(8),
                     ] else ...[
                       Icon(
                         Icons.sync_rounded,
                         color: appColors.primaryGold,
                         size: 15.sp,
                       ),
-                      SizedBox(width: 6.w),
+                      horizontalSpacing(6),
                     ],
                     Text(
                       widget.isCheckingUpdate ? 'Checking Updates...' : 'Check for Updates',
-                      style: TextStyle(
-                        color: appColors.primaryGold,
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w700,
+                      style: MaxlerTypography.bodyRegular12(appColors.primaryGold).copyWith(
+                        fontWeight: AppFontWeight.bold,
                       ),
                     ),
                   ],
@@ -231,7 +225,7 @@ class _AboutHeaderSectionState extends State<AboutHeaderSection>
         ),
 
         if (widget.updateStatus != null) ...[
-          SizedBox(height: 14.h),
+          verticalSpacing(14),
           AnimatedContainer(
             duration: const Duration(milliseconds: 300),
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
@@ -250,15 +244,11 @@ class _AboutHeaderSectionState extends State<AboutHeaderSection>
                   color: appColors.success,
                   size: 16.sp,
                 ),
-                SizedBox(width: 8.w),
+                horizontalSpacing(8),
                 Flexible(
                   child: Text(
                     widget.updateStatus!,
-                    style: TextStyle(
-                      color: appColors.textPrimary,
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: MaxlerTypography.labelSemiBold13(appColors.textPrimary),
                     textAlign: TextAlign.center,
                   ),
                 ),

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/helpers/helpers.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
+import 'package:maxler_player/core/theme/maxler_typography.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class AboutSocialLinks extends StatelessWidget {
   final AppThemeColors appColors;
@@ -19,14 +22,12 @@ class AboutSocialLinks extends StatelessWidget {
       children: [
         Text(
           context.l10n.followUs.toUpperCase(),
-          style: TextStyle(
-            color: appColors.textSecondary,
-            fontSize: 12.sp,
-            fontWeight: FontWeight.w700,
+          style: MaxlerTypography.bodyRegular12(appColors.textSecondary).copyWith(
+            fontWeight: AppFontWeight.bold,
             letterSpacing: 1.5,
           ),
         ),
-        SizedBox(height: 16.h),
+        verticalSpacing(16),
         Wrap(
           spacing: 10.w,
           runSpacing: 10.h,
@@ -62,12 +63,11 @@ class AboutSocialLinks extends StatelessWidget {
             ),
           ],
         ),
-        SizedBox(height: 24.h),
+        verticalSpacing(24),
         Text(
           'Crafted with precision for audiophiles worldwide.\n© ${DateTime.now().year} Maxler Acoustic Audio.',
           textAlign: TextAlign.center,
-          style: TextStyle(
-            color: appColors.textSecondary.withValues(alpha: 0.6),
+          style: MaxlerTypography.labelMedium11(appColors.textSecondary.withValues(alpha: 0.6)).copyWith(
             fontSize: 11.sp,
             height: 1.4,
           ),
@@ -106,14 +106,10 @@ class AboutSocialLinks extends StatelessWidget {
                 color: color,
                 size: 20.sp,
               ),
-              SizedBox(width: 6.w),
+              horizontalSpacing(6),
               Text(
                 label,
-                style: TextStyle(
-                  color: appColors.textPrimary,
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: MaxlerTypography.labelSemiBold13(appColors.textPrimary),
               ),
             ],
           ),

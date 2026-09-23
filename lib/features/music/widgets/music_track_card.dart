@@ -6,6 +6,7 @@ import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/widgets/animated_equalizer_bars.dart';
 import 'package:maxler_player/core/widgets/marquee_text.dart';
 import 'package:maxler_player/features/music/widgets/music_track_options_sheet.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class MusicTrackCard extends StatelessWidget {
   final AppThemeColors appColors;
@@ -127,7 +128,7 @@ class MusicTrackCard extends StatelessWidget {
                                     ? appColors.primaryGold
                                     : appColors.textPrimary,
                                 fontSize: 15.sp,
-                                fontWeight: FontWeight.w700,
+                                fontWeight: AppFontWeight.bold,
                               ),
                             ),
                           ),
@@ -162,7 +163,7 @@ class MusicTrackCard extends StatelessWidget {
                             style: TextStyle(
                               color: appColors.textSecondary,
                               fontSize: 12.sp,
-                              fontWeight: FontWeight.w400,
+                              fontWeight: AppFontWeight.regular,
                             ),
                           ),
                         ),
@@ -186,7 +187,7 @@ class MusicTrackCard extends StatelessWidget {
                               style: TextStyle(
                                 color: appColors.primaryGold,
                                 fontSize: 9.sp,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: AppFontWeight.extraBold,
                               ),
                             ),
                           ),
@@ -202,7 +203,7 @@ class MusicTrackCard extends StatelessWidget {
                 style: TextStyle(
                   color: appColors.textSecondary,
                   fontSize: 12.sp,
-                  fontWeight: FontWeight.w500,
+                  fontWeight: AppFontWeight.medium,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),

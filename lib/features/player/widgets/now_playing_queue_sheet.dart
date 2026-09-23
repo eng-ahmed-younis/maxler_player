@@ -4,6 +4,7 @@ import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 
 import '../../../core/theme/app_theme_colors.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class QueueItem {
   final String title;
@@ -117,7 +118,7 @@ class NowPlayingQueueSheet extends StatelessWidget {
                         style: TextStyle(
                           color: appColors.textPrimary,
                           fontSize: 18.sp,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: AppFontWeight.bold,
                         ),
                       ),
                     ],
@@ -129,7 +130,7 @@ class NowPlayingQueueSheet extends StatelessWidget {
                       style: TextStyle(
                         color: appColors.primaryGold,
                         fontSize: 12.sp,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: AppFontWeight.semiBold,
                       ),
                     ),
                   ),
@@ -211,7 +212,7 @@ class NowPlayingQueueSheet extends StatelessWidget {
                 ? appColors.primaryGold
                 : appColors.textPrimary,
             fontSize: 14.sp,
-            fontWeight: item.isCurrentlyPlaying ? FontWeight.w700 : FontWeight.w600,
+            fontWeight: item.isCurrentlyPlaying ? AppFontWeight.bold : AppFontWeight.semiBold,
           ),
         ),
         subtitle: Text(
@@ -219,7 +220,7 @@ class NowPlayingQueueSheet extends StatelessWidget {
           style: TextStyle(
             color: appColors.textSecondary,
             fontSize: 12.sp,
-            fontWeight: FontWeight.w400,
+            fontWeight: AppFontWeight.regular,
           ),
         ),
         trailing: Row(
@@ -230,7 +231,7 @@ class NowPlayingQueueSheet extends StatelessWidget {
               style: TextStyle(
                 color: appColors.textSecondary,
                 fontSize: 12.sp,
-                fontWeight: FontWeight.w500,
+                fontWeight: AppFontWeight.medium,
               ),
             ),
             SizedBox(width: 8.w),

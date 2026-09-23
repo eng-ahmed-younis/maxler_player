@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
+import 'package:maxler_player/core/theme/maxler_typography.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 
 class HomeAcousticTestCard extends StatelessWidget {
   final VoidCallback? onRunTestPressed;
 
-  const HomeAcousticTestCard({
-    super.key,
-    this.onRunTestPressed,
-  });
+  const HomeAcousticTestCard({super.key, this.onRunTestPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -52,23 +51,16 @@ class HomeAcousticTestCard extends StatelessWidget {
             Text(
               context.l10n.noTracksStoredYet,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                color: appColors.textPrimary,
-                fontSize: 18.sp,
-                fontWeight: FontWeight.w700,
-                letterSpacing: -0.3,
-              ),
+              style: MaxlerTypography.titleSemiBold18(
+                appColors.textPrimary,
+              ).copyWith(fontWeight: AppFontWeight.bold, letterSpacing: -0.3),
             ),
             SizedBox(height: 8.h),
             Text(
               context.l10n.acousticTestDesc,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                color: appColors.textSecondary,
-                fontSize: 12.sp,
-                height: 1.4,
-                fontWeight: FontWeight.w400,
-              ),
+              style: MaxlerTypography.bodyRegular12(appColors.textSecondary)
+                  .copyWith(height: 1.4),
             ),
             SizedBox(height: 18.h),
             Container(
@@ -92,11 +84,9 @@ class HomeAcousticTestCard extends StatelessWidget {
                     child: Center(
                       child: Text(
                         context.l10n.runNoiseTest,
-                        style: TextStyle(
-                          color: appColors.primaryGold,
-                          fontSize: 13.sp,
-                          fontWeight: FontWeight.w700,
-                        ),
+                        style: MaxlerTypography.labelSemiBold13(
+                          appColors.primaryGold,
+                        ).copyWith(fontWeight: AppFontWeight.bold),
                       ),
                     ),
                   ),

@@ -4,6 +4,7 @@ import 'package:on_audio_query/on_audio_query.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class NowPlayingAlbumCard extends StatefulWidget {
   final LocalAudioTrack? activeTrack;
@@ -222,7 +223,7 @@ class _NowPlayingAlbumCardState extends State<NowPlayingAlbumCard>
                       style: TextStyle(
                         color: appColors.primaryGold,
                         fontSize: 11.sp,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: AppFontWeight.bold,
                         letterSpacing: 0.5,
                       ),
                     ),
@@ -265,7 +266,7 @@ class _NowPlayingAlbumCardState extends State<NowPlayingAlbumCard>
               style: TextStyle(
                 color: appColors.onPrimary,
                 fontSize: 8.sp,
-                fontWeight: FontWeight.w900,
+                fontWeight: AppFontWeight.black,
                 letterSpacing: 1.2,
               ),
             ),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/helpers/helpers.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
@@ -20,6 +21,7 @@ import 'package:maxler_player/features/profile/widgets/select_photo_bottom_sheet
 import 'package:go_router/go_router.dart';
 
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -146,7 +148,7 @@ class ProfileScreen extends StatelessWidget {
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 20.sp,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: AppFontWeight.bold,
                 ),
               ),
             ),
@@ -168,7 +170,7 @@ class ProfileScreen extends StatelessWidget {
                           onEditPhotoPressed: () => _showSelectPhotoBottomSheet(context, state.userPhotoPath),
                           onQrPressed: () => context.push(AppRoutes.about),
                         ),
-                        SizedBox(height: 24.h),
+                        verticalSpacing(24),
 
                         // Storage Vault Card
                         Container(
@@ -194,7 +196,7 @@ class ProfileScreen extends StatelessWidget {
                                         style: TextStyle(
                                           color: appColors.textPrimary,
                                           fontSize: 16.sp,
-                                          fontWeight: FontWeight.w700,
+                                          fontWeight: AppFontWeight.bold,
                                         ),
                                       ),
                                     ],
@@ -204,7 +206,7 @@ class ProfileScreen extends StatelessWidget {
                                     style: TextStyle(
                                       color: appColors.primaryGold,
                                       fontSize: 10.sp,
-                                      fontWeight: FontWeight.w800,
+                                      fontWeight: AppFontWeight.extraBold,
                                     ),
                                   ),
                                 ],
@@ -218,7 +220,7 @@ class ProfileScreen extends StatelessWidget {
                                     style: TextStyle(
                                       color: appColors.textPrimary,
                                       fontSize: 18.sp,
-                                      fontWeight: FontWeight.w800,
+                                      fontWeight: AppFontWeight.extraBold,
                                     ),
                                   ),
                                   Text(
@@ -226,7 +228,7 @@ class ProfileScreen extends StatelessWidget {
                                     style: TextStyle(
                                       color: appColors.primaryGold,
                                       fontSize: 12.sp,
-                                      fontWeight: FontWeight.w700,
+                                      fontWeight: AppFontWeight.bold,
                                     ),
                                   ),
                                 ],
@@ -278,7 +280,7 @@ class ProfileScreen extends StatelessWidget {
                             ],
                           ),
                         ),
-                        SizedBox(height: 16.h),
+                        verticalSpacing(16),
 
                         // Listening & Viewing History Card
                         InkWell(
@@ -307,7 +309,7 @@ class ProfileScreen extends StatelessWidget {
                                   ),
                                   child: Icon(Icons.history_rounded, color: appColors.primaryGold, size: 22.sp),
                                 ),
-                                SizedBox(width: 14.w),
+                                horizontalSpacing(14),
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -317,7 +319,7 @@ class ProfileScreen extends StatelessWidget {
                                         style: TextStyle(
                                           color: appColors.textPrimary,
                                           fontSize: 15.sp,
-                                          fontWeight: FontWeight.w700,
+                                          fontWeight: AppFontWeight.bold,
                                         ),
                                       ),
                                       SizedBox(height: 2.h),
@@ -342,7 +344,7 @@ class ProfileScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        SizedBox(height: 16.h),
+                        verticalSpacing(16),
 
                         // About App Card
                         InkWell(
@@ -366,7 +368,7 @@ class ProfileScreen extends StatelessWidget {
                                   ),
                                   child: Icon(Icons.info_outline_rounded, color: appColors.primaryGold, size: 22.sp),
                                 ),
-                                SizedBox(width: 14.w),
+                                horizontalSpacing(14),
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -376,7 +378,7 @@ class ProfileScreen extends StatelessWidget {
                                         style: TextStyle(
                                           color: appColors.textPrimary,
                                           fontSize: 15.sp,
-                                          fontWeight: FontWeight.w700,
+                                          fontWeight: AppFontWeight.bold,
                                         ),
                                       ),
                                       SizedBox(height: 2.h),
@@ -401,7 +403,7 @@ class ProfileScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        SizedBox(height: 16.h),
+                        verticalSpacing(16),
 
                         // Audio & Hardware Card
                         Container(
@@ -424,7 +426,7 @@ class ProfileScreen extends StatelessWidget {
                                     style: TextStyle(
                                       color: appColors.textPrimary,
                                       fontSize: 16.sp,
-                                      fontWeight: FontWeight.w700,
+                                      fontWeight: AppFontWeight.bold,
                                     ),
                                   ),
                                 ],
@@ -448,13 +450,13 @@ class ProfileScreen extends StatelessWidget {
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(l10n.outputPipeline, style: TextStyle(color: appColors.textSecondary, fontSize: 13.sp)),
-                                  Text(l10n.directPcmVal, style: TextStyle(color: appColors.textPrimary, fontSize: 13.sp, fontWeight: FontWeight.w600)),
+                                  Text(l10n.directPcmVal, style: TextStyle(color: appColors.textPrimary, fontSize: 13.sp, fontWeight: AppFontWeight.semiBold)),
                                 ],
                               ),
                             ],
                           ),
                         ),
-                        SizedBox(height: 16.h),
+                        verticalSpacing(16),
 
                         // Privacy Guarantee Card
                         Container(
@@ -469,7 +471,7 @@ class ProfileScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Icon(Icons.security_rounded, color: appColors.primaryGold, size: 24.sp),
-                              SizedBox(width: 12.w),
+                              horizontalSpacing(12),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -479,7 +481,7 @@ class ProfileScreen extends StatelessWidget {
                                       style: TextStyle(
                                         color: appColors.textPrimary,
                                         fontSize: 14.sp,
-                                        fontWeight: FontWeight.w700,
+                                        fontWeight: AppFontWeight.bold,
                                       ),
                                     ),
                                     SizedBox(height: 4.h),
@@ -544,7 +546,7 @@ class ProfileScreen extends StatelessWidget {
                   style: TextStyle(
                     color: appColors.textSecondary,
                     fontSize: 11.sp,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: AppFontWeight.semiBold,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -558,7 +560,7 @@ class ProfileScreen extends StatelessWidget {
             style: TextStyle(
               color: appColors.textPrimary,
               fontSize: 13.sp,
-              fontWeight: FontWeight.w800,
+              fontWeight: AppFontWeight.extraBold,
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -621,7 +623,7 @@ class _EditAliasDialogState extends State<_EditAliasDialog> {
         style: TextStyle(
           color: appColors.textPrimary,
           fontSize: 18.sp,
-          fontWeight: FontWeight.w700,
+          fontWeight: AppFontWeight.bold,
         ),
       ),
       content: TextField(

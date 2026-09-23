@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'app_font_weight.dart';
 import 'app_theme_colors.dart';
 import 'color/app_colors.dart';
 
@@ -115,7 +116,7 @@ final class AppThemes {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
-          textStyle: const TextStyle(fontWeight: FontWeight.w700),
+          textStyle: const TextStyle(fontWeight: AppFontWeight.bold),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -126,7 +127,7 @@ final class AppThemes {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
-          textStyle: const TextStyle(fontWeight: FontWeight.w700),
+          textStyle: const TextStyle(fontWeight: AppFontWeight.bold),
         ),
       ),
       cardTheme: CardThemeData(

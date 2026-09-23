@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class SelectPhotoBottomSheet extends StatelessWidget {
   final String? currentPhotoPath;
@@ -34,32 +35,32 @@ class SelectPhotoBottomSheet extends StatelessWidget {
     {
       'id': 'preset_headphones',
       'label': 'Headphones',
-      'icon': Icons.headphones_rounded,
+      'icons': Icons.headphones_rounded,
     },
     {
       'id': 'preset_vinyl',
       'label': 'Vinyl',
-      'icon': Icons.album_rounded,
+      'icons': Icons.album_rounded,
     },
     {
       'id': 'preset_tube',
       'label': 'Tube Amp',
-      'icon': Icons.radio_rounded,
+      'icons': Icons.radio_rounded,
     },
     {
       'id': 'preset_mic',
       'label': 'Studio Mic',
-      'icon': Icons.mic_rounded,
+      'icons': Icons.mic_rounded,
     },
     {
       'id': 'preset_cassette',
       'label': 'Cassette',
-      'icon': Icons.graphic_eq_rounded,
+      'icons': Icons.graphic_eq_rounded,
     },
     {
       'id': 'preset_wave',
       'label': 'Sound Wave',
-      'icon': Icons.equalizer_rounded,
+      'icons': Icons.equalizer_rounded,
     },
   ];
 
@@ -108,7 +109,7 @@ class SelectPhotoBottomSheet extends StatelessWidget {
                   style: TextStyle(
                     color: appColors.textPrimary,
                     fontSize: 18.sp,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: AppFontWeight.bold,
                   ),
                 ),
                 if (currentPhotoPath != null && currentPhotoPath!.isNotEmpty)
@@ -162,7 +163,7 @@ class SelectPhotoBottomSheet extends StatelessWidget {
                             style: TextStyle(
                               color: appColors.textPrimary,
                               fontSize: 14.sp,
-                              fontWeight: FontWeight.w700,
+                              fontWeight: AppFontWeight.bold,
                             ),
                           ),
                           SizedBox(height: 2.h),
@@ -213,7 +214,7 @@ class SelectPhotoBottomSheet extends StatelessWidget {
                             style: TextStyle(
                               color: appColors.textPrimary,
                               fontSize: 14.sp,
-                              fontWeight: FontWeight.w700,
+                              fontWeight: AppFontWeight.bold,
                             ),
                           ),
                           SizedBox(height: 2.h),
@@ -240,7 +241,7 @@ class SelectPhotoBottomSheet extends StatelessWidget {
               style: TextStyle(
                 color: appColors.textSecondary,
                 fontSize: 11.sp,
-                fontWeight: FontWeight.w700,
+                fontWeight: AppFontWeight.bold,
                 letterSpacing: 1.2,
               ),
             ),
@@ -280,7 +281,7 @@ class SelectPhotoBottomSheet extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Icon(
-                            preset['icon'] as IconData,
+                            preset['icons'] as IconData,
                             color: appColors.primaryGold,
                             size: 26.sp,
                           ),
@@ -290,7 +291,7 @@ class SelectPhotoBottomSheet extends StatelessWidget {
                             style: TextStyle(
                               color: appColors.textPrimary,
                               fontSize: 10.sp,
-                              fontWeight: FontWeight.w600,
+                              fontWeight: AppFontWeight.semiBold,
                             ),
                             textAlign: TextAlign.center,
                             maxLines: 1,

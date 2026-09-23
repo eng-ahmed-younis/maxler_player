@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class OnboardingNextButton extends StatelessWidget {
   final VoidCallback onPressed;
@@ -49,7 +50,7 @@ class OnboardingNextButton extends StatelessWidget {
                   style: TextStyle(
                     color: Colors.black,
                     fontSize: 17.sp,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: AppFontWeight.bold,
                   ),
                 ),
                 SizedBox(width: 10.w),

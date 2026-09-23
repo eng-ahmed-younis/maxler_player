@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/helpers/helpers.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
@@ -11,6 +12,7 @@ import 'package:maxler_player/features/music/bloc/music_state.dart';
 import 'package:maxler_player/features/music/widgets/widgets.dart';
 
 import '../home/screens/bloc/home_bloc.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class MusicScreen extends StatefulWidget {
   final VoidCallback? onPlayTrack;
@@ -78,9 +80,9 @@ class _MusicScreenState extends State<MusicScreen>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 16.h),
+              verticalSpacing(16),
               MusicHeaderSection(audioCount: state.audioCount),
-              SizedBox(height: 16.h),
+              verticalSpacing(16),
               MusicSearchBar(
                 controller: _searchController,
                 onChanged: (query) {
@@ -90,7 +92,7 @@ class _MusicScreenState extends State<MusicScreen>
                   musicBloc.add(const MusicEvent.searchMusic(query: ''));
                 },
               ),
-              SizedBox(height: 16.h),
+              verticalSpacing(16),
               MusicFilterChips(
                 selectedIndex: _selectedFilterIndex,
                 onSelected: (index) {
@@ -99,7 +101,7 @@ class _MusicScreenState extends State<MusicScreen>
                   });
                 },
               ),
-              SizedBox(height: 16.h),
+              verticalSpacing(16),
               MusicSortLayoutBar(
                 sortType: state.currentSortType,
                 sortOrder: state.currentSortOrder,
@@ -128,7 +130,7 @@ class _MusicScreenState extends State<MusicScreen>
                   }
                 },
               ),
-              SizedBox(height: 12.h),
+              verticalSpacing(12),
               if (tracks.isEmpty)
                 MusicEmptyState(appColors: appColors)
               else if (groupedTracks != null)
@@ -138,7 +140,7 @@ class _MusicScreenState extends State<MusicScreen>
                   physics: const NeverScrollableScrollPhysics(),
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   itemCount: groupedTracks.keys.length,
-                  separatorBuilder: (context, index) => SizedBox(height: 12.h),
+                  separatorBuilder: (context, index) => verticalSpacing(12),
                   itemBuilder: (context, index) {
                     final groupKey = groupedTracks.keys.elementAt(index);
                     final groupList = groupedTracks[groupKey]!;
@@ -188,7 +190,7 @@ class _MusicScreenState extends State<MusicScreen>
                         physics: const NeverScrollableScrollPhysics(),
                         padding: EdgeInsets.symmetric(horizontal: 16.w),
                         itemCount: tracks.length,
-                        separatorBuilder: (context, index) => SizedBox(height: 10.h),
+                        separatorBuilder: (context, index) => verticalSpacing(10),
                         itemBuilder: (context, index) {
                           final track = tracks[index];
                           final isActive = activeTrack?.id == track.id;
@@ -205,7 +207,7 @@ class _MusicScreenState extends State<MusicScreen>
                           );
                         },
                       ),
-              SizedBox(height: 24.h),
+              verticalSpacing(24),
             ],
           ),
         );
@@ -262,7 +264,7 @@ class _MusicScreenState extends State<MusicScreen>
           style: TextStyle(
             color: appColors.textPrimary,
             fontSize: 15.sp,
-            fontWeight: FontWeight.w700,
+            fontWeight: AppFontWeight.bold,
           ),
         ),
         subtitle: Text(
@@ -270,7 +272,7 @@ class _MusicScreenState extends State<MusicScreen>
           style: TextStyle(
             color: appColors.textSecondary,
             fontSize: 12.sp,
-            fontWeight: FontWeight.w500,
+            fontWeight: AppFontWeight.medium,
           ),
         ),
         children: groupTracks.map((track) {

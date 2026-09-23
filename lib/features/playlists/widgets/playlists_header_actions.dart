@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class PlaylistsHeaderActions extends StatelessWidget {
   final String currentSortType;
@@ -55,7 +56,7 @@ class PlaylistsHeaderActions extends StatelessWidget {
                   style: TextStyle(
                     color: appColors.textPrimary,
                     fontSize: 12.sp,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: AppFontWeight.semiBold,
                   ),
                 ),
               ],
@@ -122,7 +123,7 @@ class PlaylistsHeaderActions extends StatelessWidget {
                     style: TextStyle(
                       color: Colors.black,
                       fontSize: 13.sp,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: AppFontWeight.extraBold,
                     ),
                   ),
                 ],

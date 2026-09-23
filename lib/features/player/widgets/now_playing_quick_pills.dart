@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class NowPlayingQuickPills extends StatelessWidget {
   final String eqPreset;
@@ -103,7 +104,7 @@ class NowPlayingQuickPills extends StatelessWidget {
                 style: TextStyle(
                   color: isHighlight ? appColors.primaryGold : appColors.textPrimary,
                   fontSize: 12.sp,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: AppFontWeight.semiBold,
                 ),
               ),
             ],

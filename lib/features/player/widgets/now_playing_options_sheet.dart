@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class NowPlayingOptionsSheet extends StatelessWidget {
   final String title;
@@ -137,7 +138,7 @@ class NowPlayingOptionsSheet extends StatelessWidget {
                         style: TextStyle(
                           color: appColors.textPrimary,
                           fontSize: 16.sp,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: AppFontWeight.bold,
                         ),
                       ),
                       SizedBox(height: 2.h),
@@ -148,7 +149,7 @@ class NowPlayingOptionsSheet extends StatelessWidget {
                         style: TextStyle(
                           color: appColors.textSecondary,
                           fontSize: 12.sp,
-                          fontWeight: FontWeight.w400,
+                          fontWeight: AppFontWeight.regular,
                         ),
                       ),
                     ],
@@ -190,7 +191,7 @@ class NowPlayingOptionsSheet extends StatelessWidget {
                         ? appColors.errorState
                         : appColors.textPrimary,
                     fontSize: 14.sp,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: AppFontWeight.semiBold,
                   ),
                 ),
               );

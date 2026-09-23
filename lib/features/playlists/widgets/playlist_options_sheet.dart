@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_state.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class PlaylistOptionsSheet extends StatelessWidget {
   final CustomPlaylistItemData playlist;
@@ -70,7 +71,7 @@ class PlaylistOptionsSheet extends StatelessWidget {
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 17.sp,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: AppFontWeight.bold,
                 ),
               ),
             ],
@@ -194,7 +195,7 @@ class PlaylistOptionsSheet extends StatelessWidget {
                             style: TextStyle(
                               color: appColors.textPrimary,
                               fontSize: 16.sp,
-                              fontWeight: FontWeight.w700,
+                              fontWeight: AppFontWeight.bold,
                             ),
                           ),
                           SizedBox(height: 2.h),
@@ -261,7 +262,7 @@ class PlaylistOptionsSheet extends StatelessWidget {
                                 style: TextStyle(
                                   color: appColors.primaryGold,
                                   fontSize: 15.sp,
-                                  fontWeight: FontWeight.w700,
+                                  fontWeight: AppFontWeight.bold,
                                 ),
                               ),
                               SizedBox(height: 1.h),
@@ -337,7 +338,7 @@ class PlaylistOptionsSheet extends StatelessWidget {
                                 style: TextStyle(
                                   color: appColors.textPrimary,
                                   fontSize: 14.sp,
-                                  fontWeight: FontWeight.w600,
+                                  fontWeight: AppFontWeight.semiBold,
                                 ),
                               ),
                               SizedBox(height: 1.h),
@@ -401,7 +402,7 @@ class PlaylistOptionsSheet extends StatelessWidget {
                                 style: TextStyle(
                                   color: Colors.redAccent,
                                   fontSize: 14.sp,
-                                  fontWeight: FontWeight.w600,
+                                  fontWeight: AppFontWeight.semiBold,
                                 ),
                               ),
                               SizedBox(height: 1.h),

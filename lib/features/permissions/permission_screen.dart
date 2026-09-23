@@ -14,6 +14,7 @@ import 'package:maxler_player/core/utils/extention/theme_context_extension.dart'
 import 'package:maxler_player/features/permissions/bloc/permission_bloc.dart';
 
 import '../../core/utils/app_side_effect.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class PermissionScreen extends StatelessWidget {
   const PermissionScreen({super.key});
@@ -137,7 +138,7 @@ class PermissionScreen extends StatelessWidget {
                     style: TextStyle(
                       color: appColors.primaryGold,
                       fontSize: 16.sp,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: AppFontWeight.black,
                       letterSpacing: 1.2,
                     ),
                   ),
@@ -146,7 +147,7 @@ class PermissionScreen extends StatelessWidget {
                     style: TextStyle(
                       color: appColors.textSecondary,
                       fontSize: 13.sp,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: AppFontWeight.medium,
                     ),
                   ),
                 ],
@@ -174,7 +175,7 @@ class PermissionScreen extends StatelessWidget {
                   style: TextStyle(
                     color: appColors.textSecondary,
                     fontSize: 14.sp,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: AppFontWeight.semiBold,
                   ),
                 ),
               ),
@@ -210,7 +211,7 @@ class PermissionScreen extends StatelessWidget {
             style: TextStyle(
               color: appColors.textPrimary,
               fontSize: 28.sp,
-              fontWeight: FontWeight.w700,
+              fontWeight: AppFontWeight.bold,
               letterSpacing: -0.5,
             ),
           ),
@@ -221,7 +222,7 @@ class PermissionScreen extends StatelessWidget {
             style: TextStyle(
               color: appColors.textSecondary,
               fontSize: 14.sp,
-              fontWeight: FontWeight.w400,
+              fontWeight: AppFontWeight.regular,
               height: 1.4,
             ),
           ),
@@ -278,7 +279,7 @@ class PermissionScreen extends StatelessWidget {
                       style: TextStyle(
                         color: appColors.textPrimary,
                         fontSize: 15.sp,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: AppFontWeight.bold,
                       ),
                     ),
                     SizedBox(width: 6.w),
@@ -295,7 +296,7 @@ class PermissionScreen extends StatelessWidget {
                   style: TextStyle(
                     color: appColors.textSecondary,
                     fontSize: 13.sp,
-                    fontWeight: FontWeight.w400,
+                    fontWeight: AppFontWeight.regular,
                     height: 1.4,
                   ),
                 ),
@@ -333,7 +334,7 @@ class PermissionScreen extends StatelessWidget {
                 style: TextStyle(
                   color: appColors.textSecondary,
                   fontSize: 12.sp,
-                  fontWeight: FontWeight.w400,
+                  fontWeight: AppFontWeight.regular,
                   height: 1.4,
                 ),
                 children: [
@@ -344,7 +345,7 @@ class PermissionScreen extends StatelessWidget {
                     text: context.l10n.permissionInfoHighlight,
                     style: TextStyle(
                       color: appColors.textPrimary,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: AppFontWeight.semiBold,
                     ),
                   ),
                   const TextSpan(text: '.'),
@@ -394,7 +395,7 @@ class PermissionScreen extends StatelessWidget {
                   style: TextStyle(
                     color: Colors.black,
                     fontSize: 16.sp,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: AppFontWeight.bold,
                   ),
                 ),
               ],
@@ -417,7 +418,7 @@ class PermissionScreen extends StatelessWidget {
           style: TextStyle(
             color: appColors.textSecondary,
             fontSize: 13.sp,
-            fontWeight: FontWeight.w500,
+            fontWeight: AppFontWeight.medium,
           ),
         ),
       ),

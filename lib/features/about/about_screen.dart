@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:maxler_player/core/helpers/helpers.dart';
 import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
@@ -10,6 +11,8 @@ import 'package:maxler_player/features/about/bloc/about_bloc.dart';
 import 'package:maxler_player/features/about/bloc/about_event.dart';
 import 'package:maxler_player/features/about/bloc/about_state.dart';
 import 'package:maxler_player/features/about/widgets/widgets.dart';
+import 'package:maxler_player/core/theme/maxler_typography.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
@@ -44,10 +47,8 @@ class AboutScreen extends StatelessWidget {
                 ),
                 title: Text(
                   context.l10n.aboutMaxlerPlayer,
-                  style: TextStyle(
-                    color: appColors.textPrimary,
-                    fontSize: 20.sp,
-                    fontWeight: FontWeight.w800,
+                  style: MaxlerTypography.headlineSemiBold20(appColors.textPrimary).copyWith(
+                    fontWeight: AppFontWeight.extraBold,
                   ),
                 ),
                 centerTitle: true,
@@ -68,11 +69,11 @@ class AboutScreen extends StatelessWidget {
                         aboutBloc.add(const CheckUpdateEvent());
                       },
                     ),
-                    SizedBox(height: 32.h),
+                    verticalSpacing(32),
                     AboutFeaturesCard(appColors: appColors),
-                    SizedBox(height: 32.h),
+                    verticalSpacing(32),
                     AboutSpecsSection(appColors: appColors),
-                    SizedBox(height: 32.h),
+                    verticalSpacing(32),
                     AboutQrCard(
                       appColors: appColors,
                       appLink: state.appLink,
@@ -84,21 +85,21 @@ class AboutScreen extends StatelessWidget {
                         aboutBloc.add(const CopyAppLinkEvent());
                       },
                     ),
-                    SizedBox(height: 32.h),
+                    verticalSpacing(32),
                     AboutQuickActions(
                       appColors: appColors,
                       onActionTap: (url) {
                         aboutBloc.add(OpenSocialLinkEvent(url: url));
                       },
                     ),
-                    SizedBox(height: 32.h),
+                    verticalSpacing(32),
                     AboutSocialLinks(
                       appColors: appColors,
                       onSocialTap: (url) {
                         aboutBloc.add(OpenSocialLinkEvent(url: url));
                       },
                     ),
-                    SizedBox(height: 48.h),
+                    verticalSpacing(48),
                   ],
                 ),
               ),

@@ -4,6 +4,7 @@ import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class VaultOperationsCard extends StatelessWidget {
   final VoidCallback onRescanPressed;
@@ -47,7 +48,7 @@ class VaultOperationsCard extends StatelessWidget {
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 16.sp,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: AppFontWeight.bold,
                 ),
               ),
             ],
@@ -134,7 +135,7 @@ class VaultOperationsCard extends StatelessWidget {
                     style: TextStyle(
                       color: appColors.textPrimary,
                       fontSize: 14.sp,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: AppFontWeight.semiBold,
                     ),
                   ),
                   SizedBox(height: 2.h),
@@ -169,7 +170,7 @@ class VaultOperationsCard extends StatelessWidget {
                 ),
                 child: Text(
                   actionText,
-                  style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w700),
+                  style: TextStyle(fontSize: 12.sp, fontWeight: AppFontWeight.bold),
                 ),
               ),
           ],

@@ -7,6 +7,7 @@ import 'package:maxler_player/core/utils/extention/theme_context_extension.dart'
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/videos/video_player_screen.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class VideoOptionsSheet extends StatelessWidget {
   final LocalVideoFile video;
@@ -88,7 +89,7 @@ class VideoOptionsSheet extends StatelessWidget {
                           style: TextStyle(
                             color: appColors.textPrimary,
                             fontSize: 15.sp,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: AppFontWeight.bold,
                           ),
                         ),
                         SizedBox(height: 2.h),
@@ -99,7 +100,7 @@ class VideoOptionsSheet extends StatelessWidget {
                           style: TextStyle(
                             color: appColors.textSecondary,
                             fontSize: 11.sp,
-                            fontWeight: FontWeight.w400,
+                            fontWeight: AppFontWeight.regular,
                           ),
                         ),
                       ],
@@ -133,7 +134,7 @@ class VideoOptionsSheet extends StatelessWidget {
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: AppFontWeight.semiBold,
                 ),
               ),
             ),
@@ -165,7 +166,7 @@ class VideoOptionsSheet extends StatelessWidget {
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: AppFontWeight.semiBold,
                 ),
               ),
             ),
@@ -184,7 +185,7 @@ class VideoOptionsSheet extends StatelessWidget {
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: AppFontWeight.semiBold,
                 ),
               ),
             ),
@@ -203,7 +204,7 @@ class VideoOptionsSheet extends StatelessWidget {
                 style: TextStyle(
                   color: Colors.redAccent,
                   fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: AppFontWeight.semiBold,
                 ),
               ),
             ),
@@ -223,7 +224,7 @@ class VideoOptionsSheet extends StatelessWidget {
                 style: TextStyle(
                   color: appColors.textSecondary,
                   fontSize: 12.sp,
-                  fontWeight: FontWeight.w400,
+                  fontWeight: AppFontWeight.regular,
                 ),
               ),
             ),

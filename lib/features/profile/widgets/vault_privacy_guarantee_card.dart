@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class VaultPrivacyGuaranteeCard extends StatelessWidget {
   const VaultPrivacyGuaranteeCard({super.key});
@@ -42,7 +43,7 @@ class VaultPrivacyGuaranteeCard extends StatelessWidget {
                       style: TextStyle(
                         color: appColors.textPrimary,
                         fontSize: 15.sp,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: AppFontWeight.bold,
                       ),
                     ),
                     Container(
@@ -56,7 +57,7 @@ class VaultPrivacyGuaranteeCard extends StatelessWidget {
                         style: TextStyle(
                           color: Colors.greenAccent,
                           fontSize: 9.sp,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: AppFontWeight.extraBold,
                         ),
                       ),
                     ),

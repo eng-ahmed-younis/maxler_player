@@ -9,14 +9,21 @@ class AppStartupManager {
 
   AppStartupManager(this._storageService);
 
-  /// Determines the initial route based on onboarding completion and permission status.
+  /// Determines the initial route based on onboarding completion and permission status in parallel.
   Future<String> determineInitialRoute() async {
-    final isCompleted = await _storageService.getHasCompletedOnboarding();
+    // Fetch both keys concurrently to minimize startup latency
+    final results = await Future.wait<dynamic>([
+      _storageService.getHasCompletedOnboarding(),
+      _storageService.getBool(LocalStorageKeys.permissionsKey),
+    ]);
+
+    final isCompleted = (results[0] as bool?) ?? false;
+    final isGranted = (results[1] as bool?) ?? false;
+
     if (!isCompleted) {
       return AppRoutes.onboarding;
     }
 
-    final isGranted = await _storageService.getBool(LocalStorageKeys.permissionsKey) ?? false;
     if (!isGranted) {
       return AppRoutes.permissions;
     }

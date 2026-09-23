@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class NowPlayingEqSheet extends StatefulWidget {
   const NowPlayingEqSheet({super.key});
@@ -84,7 +85,7 @@ class _NowPlayingEqSheetState extends State<NowPlayingEqSheet> {
                     style: TextStyle(
                       color: appColors.textPrimary,
                       fontSize: 16.sp,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: AppFontWeight.bold,
                     ),
                   ),
                 ],
@@ -138,7 +139,7 @@ class _NowPlayingEqSheetState extends State<NowPlayingEqSheet> {
                         color: isSelected ? Colors.black : appColors.textPrimary,
                         fontSize: 12.sp,
                         fontWeight:
-                            isSelected ? FontWeight.w800 : FontWeight.w500,
+                            isSelected ? AppFontWeight.extraBold : AppFontWeight.medium,
                       ),
                     ),
                   ),
@@ -161,7 +162,7 @@ class _NowPlayingEqSheetState extends State<NowPlayingEqSheet> {
                       style: TextStyle(
                         color: appColors.primaryGold,
                         fontSize: 10.sp,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: AppFontWeight.bold,
                       ),
                     ),
                     SizedBox(height: 8.h),
@@ -198,7 +199,7 @@ class _NowPlayingEqSheetState extends State<NowPlayingEqSheet> {
                       style: TextStyle(
                         color: appColors.textSecondary,
                         fontSize: 11.sp,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: AppFontWeight.semiBold,
                       ),
                     ),
                   ],

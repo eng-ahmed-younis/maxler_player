@@ -4,6 +4,7 @@ import 'package:maxler_player/core/service/audio/api/audio_player_service.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class NowPlayingLyricsSheet extends StatefulWidget {
   final LocalAudioTrack? track;
@@ -144,7 +145,7 @@ class _NowPlayingLyricsSheetState extends State<NowPlayingLyricsSheet> {
                                   style: TextStyle(
                                     color: appColors.textPrimary,
                                     fontSize: 16.sp,
-                                    fontWeight: FontWeight.w700,
+                                    fontWeight: AppFontWeight.bold,
                                   ),
                                 ),
                                 Text(
@@ -154,7 +155,7 @@ class _NowPlayingLyricsSheetState extends State<NowPlayingLyricsSheet> {
                                   style: TextStyle(
                                     color: appColors.textSecondary,
                                     fontSize: 11.sp,
-                                    fontWeight: FontWeight.w400,
+                                    fontWeight: AppFontWeight.regular,
                                   ),
                                 ),
                               ],
@@ -200,7 +201,7 @@ class _NowPlayingLyricsSheetState extends State<NowPlayingLyricsSheet> {
                                   : appColors.textPrimary.withValues(alpha: 0.65),
                               fontSize: isActiveVerse ? 18.sp : 14.sp,
                               fontWeight:
-                                  isActiveVerse ? FontWeight.w800 : FontWeight.w500,
+                                  isActiveVerse ? AppFontWeight.extraBold : AppFontWeight.medium,
                               height: 1.4,
                             ),
                           ),

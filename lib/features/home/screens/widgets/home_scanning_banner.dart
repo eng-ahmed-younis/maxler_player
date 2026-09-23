@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
+import 'package:maxler_player/core/theme/maxler_typography.dart';
 
 class HomeScanningBanner extends StatefulWidget {
   final AppThemeColors appColors;
@@ -75,10 +77,12 @@ class _HomeScanningBannerState extends State<HomeScanningBanner>
                       return Container(
                         padding: EdgeInsets.all(10.r),
                         decoration: BoxDecoration(
-                          color: appColors.primaryGold.withValues(alpha: 0.15 * _pulseAnimation.value),
+                          color: appColors.primaryGold.withValues(
+                              alpha: 0.15 * _pulseAnimation.value),
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: appColors.primaryGold.withValues(alpha: 0.5 * _pulseAnimation.value),
+                            color: appColors.primaryGold
+                                .withValues(alpha: 0.5 * _pulseAnimation.value),
                           ),
                         ),
                         child: child,
@@ -99,10 +103,10 @@ class _HomeScanningBannerState extends State<HomeScanningBanner>
                           children: [
                             Text(
                               'Scanning Device Media...',
-                              style: TextStyle(
-                                color: appColors.textPrimary,
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w700,
+                              style: MaxlerTypography.bodyRegular14(
+                                      appColors.textPrimary)
+                                  .copyWith(
+                                fontWeight: AppFontWeight.bold,
                               ),
                             ),
                             SizedBox(width: 8.w),
@@ -119,10 +123,8 @@ class _HomeScanningBannerState extends State<HomeScanningBanner>
                         SizedBox(height: 3.h),
                         Text(
                           'Indexing local FLAC, DSD, audio tracks & 4K video files',
-                          style: TextStyle(
-                            color: appColors.textSecondary,
-                            fontSize: 11.sp,
-                          ),
+                          style: MaxlerTypography.labelMedium11(
+                              appColors.textSecondary),
                         ),
                       ],
                     ),
@@ -131,7 +133,8 @@ class _HomeScanningBannerState extends State<HomeScanningBanner>
               ),
             ),
             ClipRRect(
-              borderRadius: BorderRadius.vertical(bottom: Radius.circular(16.r)),
+              borderRadius:
+                  BorderRadius.vertical(bottom: Radius.circular(16.r)),
               child: LinearProgressIndicator(
                 minHeight: 3.h,
                 backgroundColor: appColors.surfaceContainerHigh,

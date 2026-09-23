@@ -4,6 +4,7 @@ import 'package:maxler_player/core/constants/sort/audio_sort_order.dart';
 import 'package:maxler_player/core/constants/sort/audio_sort_type.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class MusicSortLayoutBar extends StatelessWidget {
   final AudioSortType sortType;
@@ -62,7 +63,7 @@ class MusicSortLayoutBar extends StatelessWidget {
                       style: TextStyle(
                         color: appColors.textPrimary,
                         fontSize: 15.sp,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: AppFontWeight.bold,
                       ),
                     ),
                     SizedBox(width: 6.w),

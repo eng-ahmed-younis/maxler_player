@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class CreatePlaylistResult {
   final String name;
@@ -118,7 +119,7 @@ class _CreatePlaylistBottomSheetState extends State<CreatePlaylistBottomSheet> {
                       style: TextStyle(
                         color: appColors.textPrimary,
                         fontSize: 18.sp,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: AppFontWeight.extraBold,
                       ),
                     ),
                   ],
@@ -131,7 +132,7 @@ class _CreatePlaylistBottomSheetState extends State<CreatePlaylistBottomSheet> {
                   style: TextStyle(
                     color: appColors.textSecondary,
                     fontSize: 12.sp,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: AppFontWeight.bold,
                   ),
                 ),
                 SizedBox(height: 8.h),
@@ -142,7 +143,7 @@ class _CreatePlaylistBottomSheetState extends State<CreatePlaylistBottomSheet> {
                   style: TextStyle(
                     color: appColors.textPrimary,
                     fontSize: 14.sp,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: AppFontWeight.semiBold,
                   ),
                   cursorColor: appColors.primaryGold,
                   decoration: InputDecoration(
@@ -179,7 +180,7 @@ class _CreatePlaylistBottomSheetState extends State<CreatePlaylistBottomSheet> {
                   style: TextStyle(
                     color: appColors.textSecondary,
                     fontSize: 12.sp,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: AppFontWeight.bold,
                   ),
                 ),
                 SizedBox(height: 10.h),
@@ -220,7 +221,7 @@ class _CreatePlaylistBottomSheetState extends State<CreatePlaylistBottomSheet> {
                                 ? appColors.primaryGold
                                 : appColors.textSecondary,
                             fontSize: 11.sp,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: AppFontWeight.bold,
                           ),
                         ),
                       ),
@@ -249,7 +250,7 @@ class _CreatePlaylistBottomSheetState extends State<CreatePlaylistBottomSheet> {
                           style: TextStyle(
                             color: appColors.textSecondary,
                             fontSize: 14.sp,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: AppFontWeight.bold,
                           ),
                         ),
                       ),
@@ -282,7 +283,7 @@ class _CreatePlaylistBottomSheetState extends State<CreatePlaylistBottomSheet> {
                           style: TextStyle(
                             color: Colors.black,
                             fontSize: 14.sp,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: AppFontWeight.extraBold,
                           ),
                         ),
                       ),

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/helpers/helpers.dart';
 import 'package:maxler_player/core/service/media/model/local_video_file.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
@@ -9,6 +10,7 @@ import 'package:maxler_player/core/utils/extention/theme_context_extension.dart'
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/videos/video_player_screen.dart';
 import 'package:maxler_player/features/videos/widgets/widgets.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class VideosScreen extends StatefulWidget {
   const VideosScreen({super.key});
@@ -57,7 +59,7 @@ class _VideosScreenState extends State<VideosScreen>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 12.h),
+              verticalSpacing(12),
 
               // Section Header
               Padding(
@@ -70,7 +72,7 @@ class _VideosScreenState extends State<VideosScreen>
                       style: TextStyle(
                         color: appColors.textPrimary,
                         fontSize: 18.sp,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: AppFontWeight.bold,
                       ),
                     ),
                     Text(
@@ -84,13 +86,13 @@ class _VideosScreenState extends State<VideosScreen>
                       style: TextStyle(
                         color: appColors.primaryGold,
                         fontSize: 13.sp,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: AppFontWeight.semiBold,
                       ),
                     ),
                   ],
                 ),
               ),
-              SizedBox(height: 12.h),
+              verticalSpacing(12),
 
               // Search Bar
               VideoSearchBar(
@@ -112,7 +114,7 @@ class _VideosScreenState extends State<VideosScreen>
                       .add(const HomeEvent.searchMedia(query: ''));
                 },
               ),
-              SizedBox(height: 16.h),
+              verticalSpacing(16),
 
               // Video List or Empty State
               if (allVideos.isEmpty)
@@ -128,14 +130,14 @@ class _VideosScreenState extends State<VideosScreen>
                           color: appColors.primaryGold.withValues(alpha: 0.5),
                           size: 48.sp,
                         ),
-                        SizedBox(height: 12.h),
+                        verticalSpacing(12),
                         Text(
                           context.l10n.selectTrackOrScan,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: appColors.textSecondary,
                             fontSize: 14.sp,
-                            fontWeight: FontWeight.w500,
+                            fontWeight: AppFontWeight.medium,
                           ),
                         ),
                       ],
@@ -155,14 +157,14 @@ class _VideosScreenState extends State<VideosScreen>
                           color: appColors.primaryGold.withValues(alpha: 0.5),
                           size: 48.sp,
                         ),
-                        SizedBox(height: 12.h),
+                        verticalSpacing(12),
                         Text(
                           context.l10n.noVideosFound,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: appColors.textSecondary,
                             fontSize: 14.sp,
-                            fontWeight: FontWeight.w500,
+                            fontWeight: AppFontWeight.medium,
                           ),
                         ),
                       ],
@@ -181,7 +183,7 @@ class _VideosScreenState extends State<VideosScreen>
                     return _buildRealVideoCard(context, appColors, video);
                   },
                 ),
-              SizedBox(height: 24.h),
+              verticalSpacing(24),
             ],
           ),
         );
@@ -303,7 +305,7 @@ class _VideosScreenState extends State<VideosScreen>
                               style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 10.sp,
-                                fontWeight: FontWeight.w700,
+                                fontWeight: AppFontWeight.bold,
                               ),
                             ),
                           );
@@ -355,7 +357,7 @@ class _VideosScreenState extends State<VideosScreen>
                           style: TextStyle(
                             color: appColors.textPrimary,
                             fontSize: 14.sp,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: AppFontWeight.bold,
                           ),
                         ),
                         SizedBox(height: 4.h),
@@ -366,7 +368,7 @@ class _VideosScreenState extends State<VideosScreen>
                           style: TextStyle(
                             color: appColors.textSecondary,
                             fontSize: 11.sp,
-                            fontWeight: FontWeight.w400,
+                            fontWeight: AppFontWeight.regular,
                           ),
                         ),
                       ],

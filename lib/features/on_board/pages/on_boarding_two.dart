@@ -6,6 +6,7 @@ import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/on_board/widgets/on_boarding_indicator.dart';
 import 'package:maxler_player/features/on_board/widgets/on_boarding_next_button.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class OnBoardingTwo extends StatelessWidget {
   final VoidCallback? onNext;
@@ -122,7 +123,7 @@ Widget _topBar({
                 style: TextStyle(
                   color: appColors.textSecondary,
                   fontSize: 16.sp,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: AppFontWeight.semiBold,
                   decoration: TextDecoration.none,
                 ),
               ),
@@ -193,7 +194,7 @@ Widget _badge({required BuildContext context, required AppThemeColors appColors}
           style: TextStyle(
             color: appColors.primaryGold,
             fontSize: 12.sp,
-            fontWeight: FontWeight.w700,
+            fontWeight: AppFontWeight.bold,
             letterSpacing: 1.2,
             decoration: TextDecoration.none,
           ),
@@ -218,7 +219,7 @@ Widget _onBoardingTextContent({
           style: TextStyle(
             color: appColors.textPrimary,
             fontSize: 28.sp,
-            fontWeight: FontWeight.w700,
+            fontWeight: AppFontWeight.bold,
             height: 1.2,
             letterSpacing: -0.5,
             decoration: TextDecoration.none,
@@ -231,7 +232,7 @@ Widget _onBoardingTextContent({
           style: TextStyle(
             color: appColors.textSecondary,
             fontSize: 13.sp,
-            fontWeight: FontWeight.w400,
+            fontWeight: AppFontWeight.regular,
             height: 1.4,
             decoration: TextDecoration.none,
           ),

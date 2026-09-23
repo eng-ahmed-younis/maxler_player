@@ -31,54 +31,48 @@ dependencies:
   flutter:
     sdk: flutter
 
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.8
-  # Navigation router package
-  go_router: ^18.0.1
-  flutter_screenutil: ^5.9.3
-  get_it: ^9.2.1
-  injectable: ^3.0.0
-  shared_preferences: ^2.5.5
-  flutter_bloc: ^9.1.1
-  equatable: ^3.0.0
-  bloc: ^9.2.1
-  intl: ^0.20.3
-  flutter_localizations:
+  cupertino_icons: ^1.0.8 # iOS style Cupertino icons
+  go_router: ^18.0.1 # Declarative routing and app navigation
+  flutter_screenutil: ^5.9.3 # Responsive UI sizing and screen scaling
+  get_it: ^9.2.1 # Service locator for dependency injection
+  injectable: ^3.0.0 # Dependency injection annotations for GetIt
+  shared_preferences: ^2.5.5 # Local key-value persistent storage
+  flutter_bloc: ^9.1.1 # BLoC state management widgets for Flutter
+  equatable: ^3.0.0 # Value equality comparison for state objects
+  bloc: ^9.2.1 # Core BLoC library for business logic separation
+  intl: ^0.20.3 # Date formatting, number formatting, and i18n
+  flutter_localizations: # App localization support (English & Arabic RTL)
     sdk: flutter
-  permission_handler: ^12.0.1
-  on_audio_query: ^2.9.0
-  photo_manager: ^3.12.0
-  just_audio: ^0.9.46
-  audio_session: ^0.1.25
-  audio_service: ^0.18.19
-  path_provider: ^2.1.5
-  path: ^1.9.0
-  video_player: ^2.9.2
-  get_thumbnail_video: ^0.7.3
-  share_plus: ^13.3.0
-  disk_space_plus: ^0.2.6
-  qr_flutter: ^4.1.0
-  url_launcher: ^6.3.2
-  package_info_plus: ^10.2.1
-  drift: ^2.18.0
-  sqlite3_flutter_libs: ^0.5.20
-  image_picker: ^1.2.3
+  permission_handler: ^12.0.1 # Storage, camera, and system permissions manager
+  on_audio_query: ^2.9.0 # Query local audio tracks, albums, artists & playlists
+  photo_manager: ^3.12.0 # Access local device media (videos & photos)
+  just_audio: ^0.9.46 # Feature-rich audio player engine
+  audio_session: ^0.1.25 # Manages audio hardware focus and sessions
+  audio_service: ^0.18.19 # Background playback and system lock screen controls
+  path_provider: ^2.1.5 # Access device directories (documents, temporary cache)
+  path: ^1.9.0 # String path manipulation utilities
+  video_player: ^2.9.2 # Hardware-accelerated local video player
+  get_thumbnail_video: ^0.7.3 # Generate video thumbnails from local files
+  share_plus: ^13.3.0 # Cross-platform native share sheet integration
+  disk_space_plus: ^0.2.6 # Query available storage disk space on device
+  qr_flutter: ^4.1.0 # QR code generation for app sharing
+  url_launcher: ^6.3.2 # Launch web links, emails, and external applications
+  package_info_plus: ^10.2.1 # Inspect app version, build number, and package ID
+  drift: ^2.18.0 # Reactive SQLite database ORM for custom playlists & metadata
+  sqlite3_flutter_libs: ^0.5.20 # Native SQLite3 binaries for Android and iOS
+  image_picker: ^1.2.3 # Pick user avatar image from gallery or camera
+  flutter_native_splash: ^2.4.4 # Native splash screen controller and generator
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
-  # The "flutter_lints" package below contains a set of recommended lints to
-  # encourage good coding practices. The lint set provided by the package is
-  # activated in the `analysis_options.yaml` file located at the root of your
-  # package. See that file for information about deactivating specific lint
-  # rules and activating additional ones.
-  flutter_lints: ^6.0.0
-  flutter_launcher_icons: ^0.14.4
-  injectable_generator: ^3.1.3
-  build_runner: ^2.16.1
-  drift_dev: ^2.18.0
-  flutter_native_splash: ^2.4.4
+  flutter_lints: ^6.0.0 # Recommended Flutter lint rules and code quality checks
+  flutter_launcher_icons: ^0.14.4 # Generate launcher icons for Android & iOS
+  injectable_generator: ^3.1.3 # Code generator for injectable dependency injection
+  build_runner: ^2.16.1 # Build system for Dart code generation (Drift & Injectable)
+  drift_dev: ^2.18.0 # Code generator for Drift SQLite database schema
+  package_rename: ^1.7.0 # Renames native Application ID and Bundle Identifier
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -97,40 +91,30 @@ flutter:
     - assets/images/maxler_app_icon.png
     - assets/images/on_board/
     - assets/images/permission_banner.png
+    - assets/icons/
   #   - images/a_dot_ham.jpeg
 
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: "assets/images/app_icon.png"
+  image_path: "assets/icons/app_icon.png"
   remove_alpha_ios: true
   min_sdk_android: 21
   adaptive_icon_background: "#0E0D10"
-  adaptive_icon_foreground: "assets/images/app_icon.png"
+  adaptive_icon_foreground: "assets/icons/app_icon.png"
 
-  # An image asset can refer to one or more resolution-specific "variants", see
-  # https://flutter.dev/to/resolution-aware-images
 
-  # For details regarding adding assets from package dependencies, see
-  # https://flutter.dev/to/asset-from-package
 
-  # To add custom fonts to your application, add a fonts section here,
-  # in this "flutter" section. Each entry in this list should have a
-  # "family" key with the font family name, and a "fonts" key with a
-  # list giving the asset and other descriptors for the font. For
-  # example:
-  # fonts:
-  #   - family: Schyler
-  #     fonts:
-  #       - asset: fonts/Schyler-Regular.ttf
-  #       - asset: fonts/Schyler-Italic.ttf
-  #         style: italic
-  #   - family: Trajan Pro
-  #     fonts:
-  #       - asset: fonts/TrajanPro.ttf
-  #       - asset: fonts/TrajanPro_Bold.ttf
-  #         weight: 700
-  #
-  # For details regarding fonts from package dependencies,
-  # see https://flutter.dev/to/font-from-package
+# package_rename vs package_info_plus:
+# - package_rename (dev_dependency): Renames native Application ID / Bundle Identifier across Android (AndroidManifest.xml, build.gradle.kts) & iOS (Info.plist, project.pbxproj) at build time.
+# - package_info_plus (dependency): Reads app name, version number, build number, and package ID at runtime inside Dart code.
+package_rename_config:
+  android:
+    app_name: "Maxler Player"
+    package_name: "com.maxler.player"
+  ios:
+    app_name: "Maxler Player"
+    bundle_name: "Maxler Player"
+    package_name: "com.maxler.player"
+
 

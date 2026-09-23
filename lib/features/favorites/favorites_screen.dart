@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:maxler_player/core/helpers/helpers.dart';
 import 'package:maxler_player/core/database/api/database_repository.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
@@ -18,6 +19,8 @@ import 'package:maxler_player/features/favorites/bloc/favorites_state.dart';
 import 'package:maxler_player/features/home/domain/usecase/get_audio_tracks_use_case.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/music/widgets/music_track_card.dart';
+import 'package:maxler_player/core/theme/maxler_typography.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class FavoritesScreen extends StatelessWidget {
   const FavoritesScreen({super.key});
@@ -58,10 +61,8 @@ class FavoritesScreen extends StatelessWidget {
               ),
               title: Text(
                 l10n.favorites,
-                style: TextStyle(
-                  color: appColors.textPrimary,
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.w700,
+                style: MaxlerTypography.titleSemiBold18(appColors.textPrimary).copyWith(
+                  fontWeight: AppFontWeight.bold,
                 ),
               ),
               centerTitle: true,
@@ -81,10 +82,8 @@ class FavoritesScreen extends StatelessWidget {
                         ),
                         child: Text(
                           l10n.tracksCount(state.favoriteTracks.length.toString()),
-                          style: TextStyle(
-                            color: appColors.primaryGold,
-                            fontSize: 11.sp,
-                            fontWeight: FontWeight.w700,
+                          style: MaxlerTypography.labelMedium11(appColors.primaryGold).copyWith(
+                            fontWeight: AppFontWeight.bold,
                           ),
                         ),
                       ),
@@ -110,16 +109,10 @@ class FavoritesScreen extends StatelessWidget {
                               favoritesBloc.add(SearchFavoritesEvent(query: query));
                             },
                             cursorColor: appColors.primaryGold,
-                            style: TextStyle(
-                              color: appColors.textPrimary,
-                              fontSize: 14.sp,
-                            ),
+                            style: MaxlerTypography.bodyRegular14(appColors.textPrimary),
                             decoration: InputDecoration(
                               hintText: l10n.searchFavoritesHint,
-                              hintStyle: TextStyle(
-                                color: appColors.textSecondary,
-                                fontSize: 13.sp,
-                              ),
+                              hintStyle: MaxlerTypography.labelSemiBold13(appColors.textSecondary),
                               prefixIcon: Icon(
                                 Icons.search_rounded,
                                 color: appColors.primaryGold,
@@ -150,7 +143,7 @@ class FavoritesScreen extends StatelessWidget {
                           ),
                         ),
 
-                      SizedBox(height: 8.h),
+                      verticalSpacing(8),
 
                       // List of Favorite Songs
                       Expanded(
@@ -164,7 +157,7 @@ class FavoritesScreen extends StatelessWidget {
                                     padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
                                     physics: const BouncingScrollPhysics(),
                                     itemCount: state.filteredTracks.length,
-                                    separatorBuilder: (context, index) => SizedBox(height: 8.h),
+                                    separatorBuilder: (context, index) => verticalSpacing(8),
                                     itemBuilder: (context, index) {
                                       final track = state.filteredTracks[index];
                                       final isActive = activeTrack?.id == track.id;
@@ -256,26 +249,21 @@ class FavoritesScreen extends StatelessWidget {
                   size: 24.sp,
                 ),
               ),
-              SizedBox(width: 14.w),
+              horizontalSpacing(14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       l10n.losslessFavoritesVault,
-                      style: TextStyle(
-                        color: appColors.textPrimary,
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w800,
+                      style: MaxlerTypography.titleSemiBold16(appColors.textPrimary).copyWith(
+                        fontWeight: AppFontWeight.extraBold,
                       ),
                     ),
-                    SizedBox(height: 2.h),
+                    verticalSpacing(2),
                     Text(
                       l10n.favoritesVaultSub,
-                      style: TextStyle(
-                        color: appColors.textSecondary,
-                        fontSize: 11.sp,
-                      ),
+                      style: MaxlerTypography.labelMedium11(appColors.textSecondary),
                     ),
                   ],
                 ),
@@ -283,7 +271,7 @@ class FavoritesScreen extends StatelessWidget {
             ],
           ),
           if (state.favoriteTracks.isNotEmpty) ...[
-            SizedBox(height: 16.h),
+            verticalSpacing(16),
             Row(
               children: [
                 Expanded(
@@ -308,14 +296,13 @@ class FavoritesScreen extends StatelessWidget {
                     icon: Icon(Icons.shuffle_rounded, size: 18.sp),
                     label: Text(
                       l10n.shuffleMusic,
-                      style: TextStyle(
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w700,
+                      style: MaxlerTypography.labelSemiBold13(Colors.black).copyWith(
+                        fontWeight: AppFontWeight.bold,
                       ),
                     ),
                   ),
                 ),
-                SizedBox(width: 12.w),
+                horizontalSpacing(12),
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: () {
@@ -338,9 +325,8 @@ class FavoritesScreen extends StatelessWidget {
                     icon: Icon(Icons.play_arrow_rounded, size: 20.sp),
                     label: Text(
                       l10n.playTrack,
-                      style: TextStyle(
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w700,
+                      style: MaxlerTypography.labelSemiBold13(appColors.primaryGold).copyWith(
+                        fontWeight: AppFontWeight.bold,
                       ),
                     ),
                   ),
@@ -375,22 +361,18 @@ class FavoritesScreen extends StatelessWidget {
               size: 32.sp,
             ),
           ),
-          SizedBox(height: 16.h),
+          verticalSpacing(16),
           Text(
             isSearch ? l10n.noSongsFound : l10n.noFavoriteSongsYet,
-            style: TextStyle(
-              color: appColors.textPrimary,
-              fontSize: 16.sp,
-              fontWeight: FontWeight.w700,
+            style: MaxlerTypography.titleSemiBold16(appColors.textPrimary).copyWith(
+              fontWeight: AppFontWeight.bold,
             ),
           ),
-          SizedBox(height: 8.h),
+          verticalSpacing(8),
           Text(
             isSearch ? l10n.searchFavoritesEmptySub : l10n.favoriteEmptyDesc,
             textAlign: TextAlign.center,
-            style: TextStyle(
-              color: appColors.textSecondary,
-              fontSize: 12.sp,
+            style: MaxlerTypography.bodyRegular12(appColors.textSecondary).copyWith(
               height: 1.4,
             ),
           ),

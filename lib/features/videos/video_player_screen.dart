@@ -13,6 +13,7 @@ import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class VideoPlayerScreen extends StatefulWidget {
   final LocalVideoFile videoFile;
@@ -355,7 +356,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 16.sp,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: AppFontWeight.extraBold,
                               letterSpacing: 0.5,
                             ),
                           ),
@@ -457,7 +458,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
               style: TextStyle(
                 color: appColors.primaryGold,
                 fontSize: 12.sp,
-                fontWeight: FontWeight.w800,
+                fontWeight: AppFontWeight.extraBold,
                 letterSpacing: 1.5,
               ),
             ),
@@ -472,7 +473,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 15.sp,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: AppFontWeight.semiBold,
                 ),
               ),
             ),
@@ -521,7 +522,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
               style: TextStyle(
                 color: appColors.textPrimary,
                 fontSize: 20.sp,
-                fontWeight: FontWeight.w700,
+                fontWeight: AppFontWeight.bold,
               ),
             ),
             SizedBox(height: 8.h),
@@ -618,7 +619,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 16.sp,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: AppFontWeight.bold,
                   letterSpacing: 0.3,
                 ),
               ),
@@ -641,7 +642,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                       style: TextStyle(
                         color: appColors.primaryGold,
                         fontSize: 10.sp,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: AppFontWeight.extraBold,
                         letterSpacing: 0.5,
                       ),
                     ),
@@ -652,7 +653,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                     style: TextStyle(
                       color: appColors.textSecondary,
                       fontSize: 11.sp,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: AppFontWeight.medium,
                     ),
                   ),
                 ],
@@ -794,7 +795,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 12.sp,
-                fontWeight: FontWeight.w700,
+                fontWeight: AppFontWeight.bold,
               ),
             ),
             Expanded(
@@ -824,7 +825,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
               style: TextStyle(
                 color: appColors.textSecondary,
                 fontSize: 12.sp,
-                fontWeight: FontWeight.w600,
+                fontWeight: AppFontWeight.semiBold,
               ),
             ),
           ],
@@ -871,7 +872,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                       style: TextStyle(
                         color: appColors.primaryGold,
                         fontSize: 12.sp,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: AppFontWeight.bold,
                       ),
                     ),
                   ],
@@ -910,7 +911,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                           style: TextStyle(
                             color: appColors.primaryGold,
                             fontSize: 11.sp,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: AppFontWeight.bold,
                           ),
                         ),
                       ],
@@ -946,7 +947,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 11.sp,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: AppFontWeight.bold,
                           ),
                         ),
                       ],
@@ -987,7 +988,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 11.sp,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: AppFontWeight.bold,
                       ),
                     ),
                   ],
@@ -1040,7 +1041,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                     style: TextStyle(
                       color: Colors.black,
                       fontSize: 12.sp,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: AppFontWeight.extraBold,
                     ),
                   ),
                 ],

@@ -5,6 +5,7 @@ import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/on_board/widgets/on_boarding_indicator.dart';
 import 'package:maxler_player/features/on_board/widgets/on_boarding_next_button.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class OnBoardingThird extends StatelessWidget {
   final VoidCallback? onNext;
@@ -139,7 +140,7 @@ Widget _topBar({
               style: TextStyle(
                 color: appColors.textPrimary,
                 fontSize: 12.sp,
-                fontWeight: FontWeight.w600,
+                fontWeight: AppFontWeight.semiBold,
                 letterSpacing: 1.4,
                 decoration: TextDecoration.none,
               ),
@@ -164,7 +165,7 @@ Widget _topBar({
             style: TextStyle(
               color: appColors.primaryGold,
               fontSize: 14.sp,
-              fontWeight: FontWeight.w600,
+              fontWeight: AppFontWeight.semiBold,
               decoration: TextDecoration.none,
             ),
           ),
@@ -270,7 +271,7 @@ Widget _titleAndSubtitle({
         style: TextStyle(
           color: appColors.textPrimary,
           fontSize: 26.sp,
-          fontWeight: FontWeight.w700,
+          fontWeight: AppFontWeight.bold,
           height: 1.12,
           letterSpacing: -0.4,
           decoration: TextDecoration.none,
@@ -285,7 +286,7 @@ Widget _titleAndSubtitle({
           style: TextStyle(
             color: appColors.textSecondary,
             fontSize: 14.sp,
-            fontWeight: FontWeight.w400,
+            fontWeight: AppFontWeight.regular,
             height: 1.45,
             decoration: TextDecoration.none,
           ),
@@ -348,7 +349,7 @@ Widget _featureCard({
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 16.sp,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: AppFontWeight.semiBold,
                   height: 1.0,
                   decoration: TextDecoration.none,
                 ),
@@ -359,7 +360,7 @@ Widget _featureCard({
                 style: TextStyle(
                   color: appColors.textSecondary,
                   fontSize: 12.sp,
-                  fontWeight: FontWeight.w400,
+                  fontWeight: AppFontWeight.regular,
                   height: 1.2,
                   decoration: TextDecoration.none,
                 ),

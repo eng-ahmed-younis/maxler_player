@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/helpers/helpers.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/features/history/bloc/history_bloc.dart';
 import 'package:maxler_player/core/service/navigation/app_routes.dart';
@@ -14,6 +15,8 @@ import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
 import 'package:maxler_player/features/main/widgets/main_mini_player.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/maxler_typography.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class HistoryScreen extends StatelessWidget {
   const HistoryScreen({super.key});
@@ -50,10 +53,8 @@ class HistoryScreen extends StatelessWidget {
                 ),
                 title: Text(
                   l10n.historyTitle,
-                  style: TextStyle(
-                    color: appColors.textPrimary,
-                    fontSize: 18.sp,
-                    fontWeight: FontWeight.w700,
+                  style: MaxlerTypography.titleSemiBold18(appColors.textPrimary).copyWith(
+                    fontWeight: AppFontWeight.bold,
                   ),
                 ),
                 actions: [
@@ -66,7 +67,9 @@ class HistoryScreen extends StatelessWidget {
                       icon: Icon(Icons.delete_sweep_rounded, color: appColors.primaryGold, size: 18.sp),
                       label: Text(
                         l10n.clearHistory,
-                        style: TextStyle(color: appColors.primaryGold, fontSize: 12.sp, fontWeight: FontWeight.w600),
+                        style: MaxlerTypography.bodyRegular12(appColors.primaryGold).copyWith(
+                          fontWeight: AppFontWeight.semiBold,
+                        ),
                       ),
                     ),
                 ],
@@ -105,11 +108,10 @@ class HistoryScreen extends StatelessWidget {
                                       child: InkWell(
                                         onTap: () {
                                           context.read<HomeBloc>().add(HomeEvent.playTrack(track: track));
-                                          ScaffoldMessenger.of(context).showSnackBar(
-                                            SnackBar(
-                                              content: Text('Playing "${track.title}"'),
-                                              behavior: SnackBarBehavior.floating,
-                                            ),
+                                          UiHelper.showSnackBar(
+                                            context,
+                                            message: 'Playing "${track.title}"',
+                                            icon: Icons.play_arrow_rounded,
                                           );
                                         },
                                         borderRadius: BorderRadius.circular(12.r),
@@ -132,10 +134,8 @@ class HistoryScreen extends StatelessWidget {
                                                   children: [
                                                     Text(
                                                       track.title,
-                                                      style: TextStyle(
-                                                        color: appColors.textPrimary,
-                                                        fontSize: 14.sp,
-                                                        fontWeight: FontWeight.w600,
+                                                      style: MaxlerTypography.bodyRegular14(appColors.textPrimary).copyWith(
+                                                        fontWeight: AppFontWeight.semiBold,
                                                       ),
                                                       maxLines: 1,
                                                       overflow: TextOverflow.ellipsis,
@@ -143,10 +143,7 @@ class HistoryScreen extends StatelessWidget {
                                                     SizedBox(height: 2.h),
                                                     Text(
                                                       '${track.artist} • ${track.durationFormatted}',
-                                                      style: TextStyle(
-                                                        color: appColors.textSecondary,
-                                                        fontSize: 12.sp,
-                                                      ),
+                                                      style: MaxlerTypography.bodyRegular12(appColors.textSecondary),
                                                       maxLines: 1,
                                                       overflow: TextOverflow.ellipsis,
                                                     ),
@@ -162,10 +159,9 @@ class HistoryScreen extends StatelessWidget {
                                                 ),
                                                 child: Text(
                                                   track.fileFormat.toUpperCase(),
-                                                  style: TextStyle(
-                                                    color: appColors.primaryGold,
+                                                  style: MaxlerTypography.labelMedium11(appColors.primaryGold).copyWith(
                                                     fontSize: 9.sp,
-                                                    fontWeight: FontWeight.w800,
+                                                    fontWeight: AppFontWeight.extraBold,
                                                   ),
                                                 ),
                                               ),
@@ -224,10 +220,8 @@ class HistoryScreen extends StatelessWidget {
                                                   children: [
                                                     Text(
                                                       video.title,
-                                                      style: TextStyle(
-                                                        color: appColors.textPrimary,
-                                                        fontSize: 14.sp,
-                                                        fontWeight: FontWeight.w600,
+                                                      style: MaxlerTypography.bodyRegular14(appColors.textPrimary).copyWith(
+                                                        fontWeight: AppFontWeight.semiBold,
                                                       ),
                                                       maxLines: 1,
                                                       overflow: TextOverflow.ellipsis,
@@ -235,10 +229,7 @@ class HistoryScreen extends StatelessWidget {
                                                     SizedBox(height: 2.h),
                                                     Text(
                                                       '${video.resolution} • ${video.durationFormatted}',
-                                                      style: TextStyle(
-                                                        color: appColors.textSecondary,
-                                                        fontSize: 12.sp,
-                                                      ),
+                                                      style: MaxlerTypography.bodyRegular12(appColors.textSecondary),
                                                       maxLines: 1,
                                                       overflow: TextOverflow.ellipsis,
                                                     ),
@@ -302,10 +293,8 @@ class HistoryScreen extends StatelessWidget {
           SizedBox(height: 16.h),
           Text(
             message,
-            style: TextStyle(
-              color: appColors.textSecondary,
-              fontSize: 15.sp,
-              fontWeight: FontWeight.w600,
+            style: MaxlerTypography.bodyMedium15(appColors.textSecondary).copyWith(
+              fontWeight: AppFontWeight.semiBold,
             ),
           ),
         ],

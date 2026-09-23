@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:maxler_player/core/helpers/helpers.dart';
 import 'package:maxler_player/core/service/navigation/app_routes.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/utils/app_side_effect.dart';
@@ -32,44 +32,13 @@ class _HomeScreenState extends State<HomeScreen>
           previous.effectId != current.effectId &&
           current.effect == AppSideEffect.showMessage,
       listener: (context, state) {
-        final appColors = context.appColors;
-        ScaffoldMessenger.of(context).hideCurrentSnackBar();
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            backgroundColor: appColors.surfaceContainerLow,
-            behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14.r),
-              side: BorderSide(
-                color: appColors.primaryGold.withValues(alpha: 0.4),
-                width: 1,
-              ),
-            ),
-            duration: const Duration(seconds: 3),
-            content: Row(
-              children: [
-                Icon(
-                  Icons.check_circle_rounded,
-                  color: appColors.primaryGold,
-                  size: 20.sp,
-                ),
-                SizedBox(width: 10.w),
-                Expanded(
-                  child: Text(
-                    context.l10n.rescanSuccessMessage(
-                      state.audioCount.toString(),
-                      state.videoCount.toString(),
-                    ),
-                    style: TextStyle(
-                      color: appColors.textPrimary,
-                      fontSize: 13.sp,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ],
-            ),
+        UiHelper.showSnackBar(
+          context,
+          message: context.l10n.rescanSuccessMessage(
+            state.audioCount.toString(),
+            state.videoCount.toString(),
           ),
+          icon: Icons.check_circle_rounded,
         );
       },
       buildWhen: (previous, current) =>
@@ -112,12 +81,11 @@ class _HomeScreenState extends State<HomeScreen>
                     context.read<HomeBloc>().add(HomeEvent.playTrack(
                           track: shuffled.first,
                         ));
-                    ScaffoldMessenger.of(context).clearSnackBars();
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Shuffling music library...'),
-                        duration: Duration(seconds: 2),
-                      ),
+                    UiHelper.showSnackBar(
+                      context,
+                      message: 'Shuffling music library...',
+                      icon: Icons.shuffle_rounded,
+                      duration: const Duration(seconds: 2),
                     );
                   } else {
                     context
@@ -131,7 +99,7 @@ class _HomeScreenState extends State<HomeScreen>
                       .add(const HomeEvent.scanDeviceStorage());
                 },
               ),
-              SizedBox(height: 12.h),
+              verticalSpacing(12),
 
               // 2. Continue Watching (Recent Videos)
               if (recentVideos.isNotEmpty) ...[
@@ -145,7 +113,7 @@ class _HomeScreenState extends State<HomeScreen>
                     );
                   },
                 ),
-                SizedBox(height: 20.h),
+                verticalSpacing(20),
               ],
 
               // 3. Jump Back In (Recent Audio Tracks)
@@ -164,7 +132,7 @@ class _HomeScreenState extends State<HomeScreen>
                     }
                   },
                 ),
-                SizedBox(height: 20.h),
+                verticalSpacing(20),
               ],
 
               // 4. Storage Vault Locations Grid
@@ -176,11 +144,11 @@ class _HomeScreenState extends State<HomeScreen>
                   }
                 },
               ),
-              SizedBox(height: 16.h),
+              verticalSpacing(16),
 
               // 6. Maxler Craftsmanship Principles Card
               const HomeCraftsmanshipPrinciplesCard(),
-              SizedBox(height: 16.h),
+              verticalSpacing(16),
 
               // 7. Acoustic Tone Generator Test Card
               HomeAcousticTestCard(
@@ -202,7 +170,7 @@ class _HomeScreenState extends State<HomeScreen>
                       );
                 },
               ),
-              SizedBox(height: 24.h),
+              verticalSpacing(24),
             ],
           ),
         );

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class ProfileHeaderCard extends StatelessWidget {
   final String userAlias;
@@ -106,7 +107,7 @@ class ProfileHeaderCard extends StatelessWidget {
           style: TextStyle(
             color: appColors.textPrimary,
             fontSize: 22.sp,
-            fontWeight: FontWeight.w800,
+            fontWeight: AppFontWeight.extraBold,
             letterSpacing: -0.3,
           ),
         ),
@@ -116,7 +117,7 @@ class ProfileHeaderCard extends StatelessWidget {
           style: TextStyle(
             color: appColors.primaryGold,
             fontSize: 12.sp,
-            fontWeight: FontWeight.w600,
+            fontWeight: AppFontWeight.semiBold,
           ),
         ),
         SizedBox(height: 16.h),
@@ -139,7 +140,7 @@ class ProfileHeaderCard extends StatelessWidget {
                 icon: Icon(Icons.edit_note_rounded, size: 18.sp),
                 label: Text(
                   l10n.editLocalAlias,
-                  style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w600),
+                  style: TextStyle(fontSize: 13.sp, fontWeight: AppFontWeight.semiBold),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),

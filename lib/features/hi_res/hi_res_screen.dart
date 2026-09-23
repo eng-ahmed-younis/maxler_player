@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:maxler_player/core/helpers/helpers.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
@@ -17,6 +18,8 @@ import 'package:maxler_player/features/hi_res/bloc/hi_res_state.dart';
 import 'package:maxler_player/features/home/domain/usecase/get_audio_tracks_use_case.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/music/widgets/music_track_card.dart';
+import 'package:maxler_player/core/theme/maxler_typography.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class HiResScreen extends StatelessWidget {
   const HiResScreen({super.key});
@@ -56,10 +59,8 @@ class HiResScreen extends StatelessWidget {
               ),
               title: Text(
                 l10n.hiResLossless,
-                style: TextStyle(
-                  color: appColors.textPrimary,
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.w700,
+                style: MaxlerTypography.titleSemiBold18(appColors.textPrimary).copyWith(
+                  fontWeight: AppFontWeight.bold,
                 ),
               ),
               centerTitle: true,
@@ -79,10 +80,8 @@ class HiResScreen extends StatelessWidget {
                         ),
                         child: Text(
                           state.totalSizeFormatted,
-                          style: TextStyle(
-                            color: appColors.primaryGold,
-                            fontSize: 11.sp,
-                            fontWeight: FontWeight.w700,
+                          style: MaxlerTypography.labelMedium11(appColors.primaryGold).copyWith(
+                            fontWeight: AppFontWeight.bold,
                           ),
                         ),
                       ),
@@ -112,16 +111,10 @@ class HiResScreen extends StatelessWidget {
                               bloc.add(SearchHiResEvent(query: query));
                             },
                             cursorColor: appColors.primaryGold,
-                            style: TextStyle(
-                              color: appColors.textPrimary,
-                              fontSize: 14.sp,
-                            ),
+                            style: MaxlerTypography.bodyRegular14(appColors.textPrimary),
                             decoration: InputDecoration(
                               hintText: l10n.searchHiResHint,
-                              hintStyle: TextStyle(
-                                color: appColors.textSecondary,
-                                fontSize: 13.sp,
-                              ),
+                              hintStyle: MaxlerTypography.labelSemiBold13(appColors.textSecondary),
                               prefixIcon: Icon(
                                 Icons.search_rounded,
                                 color: appColors.primaryGold,
@@ -152,7 +145,7 @@ class HiResScreen extends StatelessWidget {
                           ),
                         ),
 
-                      SizedBox(height: 8.h),
+                      verticalSpacing(8),
 
                       // List of Hi-Res Tracks
                       Expanded(
@@ -166,7 +159,7 @@ class HiResScreen extends StatelessWidget {
                                     padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
                                     physics: const BouncingScrollPhysics(),
                                     itemCount: state.filteredTracks.length,
-                                    separatorBuilder: (context, index) => SizedBox(height: 8.h),
+                                    separatorBuilder: (context, index) => verticalSpacing(8),
                                     itemBuilder: (context, index) {
                                       final track = state.filteredTracks[index];
                                       final isActive = activeTrack?.id == track.id;
@@ -258,26 +251,21 @@ class HiResScreen extends StatelessWidget {
                   size: 26.sp,
                 ),
               ),
-              SizedBox(width: 14.w),
+              horizontalSpacing(14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       l10n.hiResLosslessVault,
-                      style: TextStyle(
-                        color: appColors.textPrimary,
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w800,
+                      style: MaxlerTypography.titleSemiBold16(appColors.textPrimary).copyWith(
+                        fontWeight: AppFontWeight.extraBold,
                       ),
                     ),
-                    SizedBox(height: 2.h),
+                    verticalSpacing(2),
                     Text(
                       l10n.hiResLosslessSub,
-                      style: TextStyle(
-                        color: appColors.textSecondary,
-                        fontSize: 11.sp,
-                      ),
+                      style: MaxlerTypography.labelMedium11(appColors.textSecondary),
                     ),
                   ],
                 ),
@@ -285,7 +273,7 @@ class HiResScreen extends StatelessWidget {
             ],
           ),
           if (state.hiResTracks.isNotEmpty) ...[
-            SizedBox(height: 16.h),
+            verticalSpacing(16),
             Row(
               children: [
                 Expanded(
@@ -310,14 +298,13 @@ class HiResScreen extends StatelessWidget {
                     icon: Icon(Icons.shuffle_rounded, size: 18.sp),
                     label: Text(
                       l10n.shuffleMusic,
-                      style: TextStyle(
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w700,
+                      style: MaxlerTypography.labelSemiBold13(Colors.black).copyWith(
+                        fontWeight: AppFontWeight.bold,
                       ),
                     ),
                   ),
                 ),
-                SizedBox(width: 12.w),
+                horizontalSpacing(12),
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: () {
@@ -340,9 +327,8 @@ class HiResScreen extends StatelessWidget {
                     icon: Icon(Icons.play_arrow_rounded, size: 20.sp),
                     label: Text(
                       l10n.playTrack,
-                      style: TextStyle(
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w700,
+                      style: MaxlerTypography.labelSemiBold13(appColors.primaryGold).copyWith(
+                        fontWeight: AppFontWeight.bold,
                       ),
                     ),
                   ),
@@ -370,7 +356,7 @@ class HiResScreen extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 20.w),
         scrollDirection: Axis.horizontal,
         itemCount: codecs.length,
-        separatorBuilder: (context, index) => SizedBox(width: 8.w),
+        separatorBuilder: (context, index) => horizontalSpacing(8),
         itemBuilder: (context, index) {
           final c = codecs[index];
           final isSelected = state.selectedCodec == c['id'];
@@ -397,10 +383,8 @@ class HiResScreen extends StatelessWidget {
               child: Center(
                 child: Text(
                   c['label']!,
-                  style: TextStyle(
-                    color: isSelected ? appColors.primaryGold : appColors.textSecondary,
-                    fontSize: 12.sp,
-                    fontWeight: isSelected ? FontWeight.w800 : FontWeight.w500,
+                  style: MaxlerTypography.bodyRegular12(isSelected ? appColors.primaryGold : appColors.textSecondary).copyWith(
+                    fontWeight: isSelected ? AppFontWeight.extraBold : AppFontWeight.medium,
                   ),
                 ),
               ),
@@ -433,22 +417,18 @@ class HiResScreen extends StatelessWidget {
               size: 32.sp,
             ),
           ),
-          SizedBox(height: 16.h),
+          verticalSpacing(16),
           Text(
             isSearch ? l10n.noSongsFound : l10n.noHiResTracks,
-            style: TextStyle(
-              color: appColors.textPrimary,
-              fontSize: 16.sp,
-              fontWeight: FontWeight.w700,
+            style: MaxlerTypography.titleSemiBold16(appColors.textPrimary).copyWith(
+              fontWeight: AppFontWeight.bold,
             ),
           ),
-          SizedBox(height: 8.h),
+          verticalSpacing(8),
           Text(
             isSearch ? l10n.searchFavoritesEmptySub : l10n.hiResEmptyDesc,
             textAlign: TextAlign.center,
-            style: TextStyle(
-              color: appColors.textSecondary,
-              fontSize: 12.sp,
+            style: MaxlerTypography.bodyRegular12(appColors.textSecondary).copyWith(
               height: 1.4,
             ),
           ),

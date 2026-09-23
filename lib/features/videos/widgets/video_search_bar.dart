@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class VideoSearchBar extends StatefulWidget {
   final TextEditingController controller;
@@ -86,7 +87,7 @@ class _VideoSearchBarState extends State<VideoSearchBar> {
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 14.sp,
-                  fontWeight: FontWeight.w500,
+                  fontWeight: AppFontWeight.medium,
                 ),
                 decoration: InputDecoration(
                   border: InputBorder.none,
@@ -100,7 +101,7 @@ class _VideoSearchBarState extends State<VideoSearchBar> {
                   hintStyle: TextStyle(
                     color: appColors.textSecondary.withValues(alpha: 0.6),
                     fontSize: 14.sp,
-                    fontWeight: FontWeight.w400,
+                    fontWeight: AppFontWeight.regular,
                   ),
                   isDense: true,
                   contentPadding: EdgeInsets.zero,

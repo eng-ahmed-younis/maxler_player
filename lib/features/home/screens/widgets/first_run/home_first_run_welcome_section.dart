@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
+import 'package:maxler_player/core/theme/maxler_typography.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 
@@ -27,21 +29,19 @@ class HomeFirstRunWelcomeSection extends StatelessWidget {
           SizedBox(height: 10.h),
           Text(
             context.l10n.welcomeToMaxler,
-            style: TextStyle(
-              color: appColors.textPrimary,
-              fontSize: 32.sp,
-              fontWeight: FontWeight.w800,
+            style: MaxlerTypography.displayBold32(appColors.textPrimary)
+                .copyWith(
+              fontWeight: AppFontWeight.extraBold,
               letterSpacing: -0.6,
             ),
           ),
           SizedBox(height: 8.h),
           Text(
             context.l10n.welcomeSubtitle,
-            style: TextStyle(
-              color: appColors.textSecondary,
-              fontSize: 13.sp,
+            style: MaxlerTypography.labelSemiBold13(appColors.textSecondary)
+                .copyWith(
               height: 1.45,
-              fontWeight: FontWeight.w400,
+              fontWeight: AppFontWeight.regular,
             ),
           ),
           SizedBox(height: 20.h),
@@ -63,10 +63,10 @@ class HomeFirstRunWelcomeSection extends StatelessWidget {
             child: Text(
               context.l10n.scanStorageNote,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                color: appColors.textSecondary.withValues(alpha: 0.7),
-                fontSize: 11.sp,
-                fontWeight: FontWeight.w400,
+              style: MaxlerTypography.labelMedium11(
+                      appColors.textSecondary.withValues(alpha: 0.7))
+                  .copyWith(
+                fontWeight: AppFontWeight.regular,
               ),
             ),
           ),
@@ -100,10 +100,9 @@ class HomeFirstRunWelcomeSection extends StatelessWidget {
         SizedBox(width: 8.w),
         Text(
           context.l10n.offlineSanctuary,
-          style: TextStyle(
-            color: appColors.primaryGold,
-            fontSize: 12.sp,
-            fontWeight: FontWeight.w800,
+          style: MaxlerTypography.bodyRegular12(appColors.primaryGold)
+              .copyWith(
+            fontWeight: AppFontWeight.extraBold,
             letterSpacing: 1.2,
           ),
         ),
@@ -148,10 +147,8 @@ class HomeFirstRunWelcomeSection extends StatelessWidget {
               SizedBox(width: 10.w),
               Text(
                 label,
-                style: TextStyle(
-                  color: Colors.black,
-                  fontSize: 15.sp,
-                  fontWeight: FontWeight.w700,
+                style: MaxlerTypography.bodyMedium15(Colors.black).copyWith(
+                  fontWeight: AppFontWeight.bold,
                   letterSpacing: -0.2,
                 ),
               ),
@@ -196,10 +193,9 @@ class HomeFirstRunWelcomeSection extends StatelessWidget {
               SizedBox(width: 10.w),
               Text(
                 label,
-                style: TextStyle(
-                  color: appColors.textPrimary,
-                  fontSize: 15.sp,
-                  fontWeight: FontWeight.w600,
+                style: MaxlerTypography.bodyMedium15(appColors.textPrimary)
+                    .copyWith(
+                  fontWeight: AppFontWeight.semiBold,
                   letterSpacing: -0.2,
                 ),
               ),

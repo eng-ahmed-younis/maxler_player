@@ -1,8 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:maxler_player/core/helpers/helpers.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'about_event.dart';
@@ -40,11 +40,9 @@ class AboutBloc extends Bloc<AboutEvent, AboutState> {
     ShareAppEvent event,
     Emitter<AboutState> emit,
   ) async {
-    try {
-      await SharePlus.instance.share(
-        ShareParams(text: 'Check out Maxler Player - Premium Offline Acoustic Player: ${state.appLink}'),
-      );
-    } catch (_) {}
+    await ShareHelper.shareText(
+      'Check out Maxler Player - Premium Offline Acoustic Player: ${state.appLink}',
+    );
   }
 
   Future<void> _onOpenSocialLink(

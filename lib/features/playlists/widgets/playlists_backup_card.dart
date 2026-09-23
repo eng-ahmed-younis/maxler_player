@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class PlaylistsBackupCard extends StatelessWidget {
   final VoidCallback? onBackupTap;
@@ -56,7 +57,7 @@ class PlaylistsBackupCard extends StatelessWidget {
                   style: TextStyle(
                     color: appColors.textPrimary,
                     fontSize: 13.sp,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: AppFontWeight.bold,
                   ),
                 ),
                 SizedBox(height: 2.h),
@@ -67,7 +68,7 @@ class PlaylistsBackupCard extends StatelessWidget {
                   style: TextStyle(
                     color: appColors.textSecondary,
                     fontSize: 11.sp,
-                    fontWeight: FontWeight.w400,
+                    fontWeight: AppFontWeight.regular,
                   ),
                 ),
               ],

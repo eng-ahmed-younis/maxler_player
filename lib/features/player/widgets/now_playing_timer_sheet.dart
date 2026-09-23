@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class NowPlayingTimerSheet extends StatefulWidget {
   final ValueChanged<String>? onTimerSelected;
@@ -81,7 +82,7 @@ class _NowPlayingTimerSheetState extends State<NowPlayingTimerSheet> {
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 18.sp,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: AppFontWeight.bold,
                 ),
               ),
             ],
@@ -123,7 +124,7 @@ class _NowPlayingTimerSheetState extends State<NowPlayingTimerSheet> {
                           : appColors.textPrimary,
                       fontSize: 14.sp,
                       fontWeight:
-                          isSelected ? FontWeight.w700 : FontWeight.w500,
+                          isSelected ? AppFontWeight.bold : AppFontWeight.medium,
                     ),
                   ),
                   trailing: isSelected

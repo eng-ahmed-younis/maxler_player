@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/helpers/helpers.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
+import 'package:maxler_player/core/theme/maxler_typography.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class AboutQuickActions extends StatelessWidget {
   final AppThemeColors appColors;
@@ -24,15 +27,13 @@ class AboutQuickActions extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 4.w),
           child: Text(
             'COMMUNITY & SUPPORT',
-            style: TextStyle(
-              color: appColors.primaryGold,
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w800,
+            style: MaxlerTypography.bodyRegular14(appColors.primaryGold).copyWith(
+              fontWeight: AppFontWeight.extraBold,
               letterSpacing: 1.4,
             ),
           ),
         ),
-        SizedBox(height: 14.h),
+        verticalSpacing(14),
         Container(
           decoration: BoxDecoration(
             color: appColors.surfaceContainerLow,
@@ -118,26 +119,23 @@ class AboutQuickActions extends StatelessWidget {
                 size: 22.sp,
               ),
             ),
-            SizedBox(width: 16.w),
+            horizontalSpacing(16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     title,
-                    style: TextStyle(
-                      color: appColors.textPrimary,
-                      fontSize: 15.sp,
-                      fontWeight: FontWeight.w700,
+                    style: MaxlerTypography.bodyMedium15(appColors.textPrimary).copyWith(
+                      fontWeight: AppFontWeight.bold,
                     ),
                   ),
-                  SizedBox(height: 3.h),
+                  verticalSpacing(3),
                   Text(
                     subtitle,
-                    style: TextStyle(
-                      color: appColors.textSecondary,
+                    style: MaxlerTypography.bodyRegular12(appColors.textSecondary).copyWith(
                       fontSize: 12.5.sp,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: AppFontWeight.medium,
                     ),
                   ),
                 ],

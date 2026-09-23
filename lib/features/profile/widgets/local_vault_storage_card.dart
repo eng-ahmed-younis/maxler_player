@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class LocalVaultStorageCard extends StatelessWidget {
   final double usedSpaceGb;
@@ -54,7 +55,7 @@ class LocalVaultStorageCard extends StatelessWidget {
                     style: TextStyle(
                       color: appColors.textPrimary,
                       fontSize: 16.sp,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: AppFontWeight.bold,
                     ),
                   ),
                 ],
@@ -70,7 +71,7 @@ class LocalVaultStorageCard extends StatelessWidget {
                   style: TextStyle(
                     color: appColors.primaryGold,
                     fontSize: 10.sp,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: AppFontWeight.extraBold,
                     letterSpacing: 0.5,
                   ),
                 ),
@@ -86,7 +87,7 @@ class LocalVaultStorageCard extends StatelessWidget {
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 24.sp,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: AppFontWeight.extraBold,
                 ),
               ),
               Text(
@@ -94,7 +95,7 @@ class LocalVaultStorageCard extends StatelessWidget {
                 style: TextStyle(
                   color: appColors.primaryGold,
                   fontSize: 13.sp,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: AppFontWeight.bold,
                 ),
               ),
             ],
@@ -183,7 +184,7 @@ class LocalVaultStorageCard extends StatelessWidget {
           style: TextStyle(
             color: appColors.textPrimary,
             fontSize: 18.sp,
-            fontWeight: FontWeight.w800,
+            fontWeight: AppFontWeight.extraBold,
           ),
         ),
         SizedBox(height: 2.h),
@@ -192,7 +193,7 @@ class LocalVaultStorageCard extends StatelessWidget {
           style: TextStyle(
             color: appColors.textSecondary,
             fontSize: 12.sp,
-            fontWeight: FontWeight.w600,
+            fontWeight: AppFontWeight.semiBold,
           ),
         ),
         SizedBox(height: 2.h),

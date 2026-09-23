@@ -5,6 +5,7 @@ import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/core/widgets/animated_equalizer_bars.dart';
 import 'package:maxler_player/core/widgets/marquee_text.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class MainMiniPlayer extends StatelessWidget {
   final bool hasActiveTrack;
@@ -134,7 +135,7 @@ class MainMiniPlayer extends StatelessWidget {
                     style: TextStyle(
                       color: appColors.textPrimary,
                       fontSize: 13.sp,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: AppFontWeight.bold,
                       letterSpacing: -0.2,
                     ),
                   ),
@@ -148,7 +149,7 @@ class MainMiniPlayer extends StatelessWidget {
                 style: TextStyle(
                   color: appColors.textSecondary,
                   fontSize: 11.sp,
-                  fontWeight: FontWeight.w400,
+                  fontWeight: AppFontWeight.regular,
                 ),
               ),
             ],
@@ -189,7 +190,7 @@ class MainMiniPlayer extends StatelessWidget {
                       style: TextStyle(
                         color: appColors.primaryGold,
                         fontSize: 12.sp,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: AppFontWeight.bold,
                       ),
                     ),
                   ],
@@ -236,7 +237,7 @@ class MainMiniPlayer extends StatelessWidget {
                     style: TextStyle(
                       color: appColors.primaryGold,
                       fontSize: 10.sp,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: AppFontWeight.extraBold,
                       letterSpacing: 0.8,
                     ),
                   ),
@@ -259,7 +260,7 @@ class MainMiniPlayer extends StatelessWidget {
                   style: TextStyle(
                     color: appColors.textPrimary,
                     fontSize: 13.sp,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: AppFontWeight.semiBold,
                   ),
                 ),
               ),
@@ -271,7 +272,7 @@ class MainMiniPlayer extends StatelessWidget {
                     style: TextStyle(
                       color: appColors.textSecondary,
                       fontSize: 11.sp,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: AppFontWeight.medium,
                     ),
                   ),
                   if (isPlaying) ...[
@@ -287,7 +288,7 @@ class MainMiniPlayer extends StatelessWidget {
                         style: TextStyle(
                           color: appColors.primaryGold,
                           fontSize: 9.sp,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: AppFontWeight.extraBold,
                           letterSpacing: 0.8,
                         ),
                       ),

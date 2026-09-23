@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
+import 'package:maxler_player/core/theme/maxler_typography.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class AboutSpecsSection extends StatelessWidget {
   final AppThemeColors appColors;
@@ -44,10 +46,8 @@ class AboutSpecsSection extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 4.w),
           child: Text(
             l10n.engineAndArchitectureHeading,
-            style: TextStyle(
-              color: appColors.primaryGold,
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w800,
+            style: MaxlerTypography.bodyRegular14(appColors.primaryGold).copyWith(
+              fontWeight: AppFontWeight.extraBold,
               letterSpacing: 1.4,
             ),
           ),
@@ -98,10 +98,8 @@ class AboutSpecsSection extends StatelessWidget {
                   const Spacer(),
                   Text(
                     spec.title,
-                    style: TextStyle(
-                      color: appColors.textPrimary,
-                      fontSize: 15.sp,
-                      fontWeight: FontWeight.w700,
+                    style: MaxlerTypography.bodyMedium15(appColors.textPrimary).copyWith(
+                      fontWeight: AppFontWeight.bold,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -109,11 +107,9 @@ class AboutSpecsSection extends StatelessWidget {
                   SizedBox(height: 4.h),
                   Text(
                     spec.subtitle,
-                    style: TextStyle(
-                      color: appColors.textSecondary,
-                      fontSize: 12.sp,
+                    style: MaxlerTypography.bodyRegular12(appColors.textSecondary).copyWith(
                       height: 1.35,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: AppFontWeight.medium,
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,

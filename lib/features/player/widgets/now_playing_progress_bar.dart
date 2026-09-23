@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class NowPlayingProgressBar extends StatelessWidget {
   final double currentPositionMs;
@@ -58,7 +59,7 @@ class NowPlayingProgressBar extends StatelessWidget {
                   style: TextStyle(
                     color: appColors.textSecondary,
                     fontSize: 12.sp,
-                    fontWeight: FontWeight.w500,
+                    fontWeight: AppFontWeight.medium,
                   ),
                 ),
                 Text(
@@ -66,7 +67,7 @@ class NowPlayingProgressBar extends StatelessWidget {
                   style: TextStyle(
                     color: appColors.textSecondary,
                     fontSize: 12.sp,
-                    fontWeight: FontWeight.w500,
+                    fontWeight: AppFontWeight.medium,
                   ),
                 ),
               ],

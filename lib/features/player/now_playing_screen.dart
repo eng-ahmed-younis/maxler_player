@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:maxler_player/core/helpers/helpers.dart';
 import 'package:on_audio_query/on_audio_query.dart';
 import 'package:maxler_player/core/service/audio/api/audio_player_service.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
@@ -28,6 +29,7 @@ import 'package:maxler_player/features/player/widgets/now_playing_timer_sheet.da
 import 'package:maxler_player/features/player/widgets/now_playing_track_info.dart';
 import 'package:maxler_player/features/player/widgets/now_playing_up_next_hint.dart';
 import 'package:maxler_player/features/player/widgets/now_playing_volume_bar.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class NowPlayingScreen extends StatelessWidget {
   const NowPlayingScreen({super.key});
@@ -163,7 +165,7 @@ class _NowPlayingViewState extends State<_NowPlayingView> {
                                     formatSpec: formatSpec,
                                     isPlaying: isPlaying,
                                   ),
-                                  SizedBox(height: 16.h),
+                                  verticalSpacing(16),
 
                                   // Track Metadata Info & Favorite Button
                                   NowPlayingTrackInfo(
@@ -390,7 +392,7 @@ class _NowPlayingViewState extends State<_NowPlayingView> {
                 style: TextStyle(
                   color: appColors.primaryGold,
                   fontSize: 11.sp,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: AppFontWeight.extraBold,
                   letterSpacing: 1.2,
                 ),
               ),
@@ -400,7 +402,7 @@ class _NowPlayingViewState extends State<_NowPlayingView> {
                 style: TextStyle(
                   color: appColors.textSecondary,
                   fontSize: 12.sp,
-                  fontWeight: FontWeight.w500,
+                  fontWeight: AppFontWeight.medium,
                 ),
               ),
             ],

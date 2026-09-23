@@ -4,6 +4,7 @@ import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class VaultLocationData {
   final String title;
@@ -70,7 +71,7 @@ class HomeVaultLocationsSection extends StatelessWidget {
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 18.sp,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: AppFontWeight.bold,
                   letterSpacing: -0.3,
                 ),
               ),
@@ -79,7 +80,7 @@ class HomeVaultLocationsSection extends StatelessWidget {
                 style: TextStyle(
                   color: appColors.primaryGold,
                   fontSize: 12.sp,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: AppFontWeight.bold,
                   letterSpacing: 0.5,
                 ),
               ),
@@ -170,7 +171,7 @@ class HomeVaultLocationsSection extends StatelessWidget {
                       style: TextStyle(
                         color: appColors.textPrimary,
                         fontSize: 13.sp,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: AppFontWeight.bold,
                       ),
                     ),
                     SizedBox(height: 2.h),
@@ -181,7 +182,7 @@ class HomeVaultLocationsSection extends StatelessWidget {
                       style: TextStyle(
                         color: appColors.textSecondary,
                         fontSize: 11.sp,
-                        fontWeight: FontWeight.w400,
+                        fontWeight: AppFontWeight.regular,
                       ),
                     ),
                   ],

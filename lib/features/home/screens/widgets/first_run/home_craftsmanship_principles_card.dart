@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class HomeCraftsmanshipPrinciplesCard extends StatelessWidget {
   const HomeCraftsmanshipPrinciplesCard({super.key});
@@ -106,7 +107,7 @@ class HomeCraftsmanshipPrinciplesCard extends StatelessWidget {
                                 style: TextStyle(
                                   color: appColors.textPrimary,
                                   fontSize: 17.sp,
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: AppFontWeight.extraBold,
                                   letterSpacing: -0.3,
                                 ),
                               ),
@@ -116,7 +117,7 @@ class HomeCraftsmanshipPrinciplesCard extends StatelessWidget {
                                 style: TextStyle(
                                   color: appColors.textSecondary,
                                   fontSize: 13.sp,
-                                  fontWeight: FontWeight.w500,
+                                  fontWeight: AppFontWeight.medium,
                                   height: 1.35,
                                 ),
                               ),
@@ -161,7 +162,7 @@ class HomeCraftsmanshipPrinciplesCard extends StatelessWidget {
                                   style: TextStyle(
                                     color: appColors.textPrimary,
                                     fontSize: 14.sp,
-                                    fontWeight: FontWeight.w600,
+                                    fontWeight: AppFontWeight.semiBold,
                                     height: 1.4,
                                   ),
                                 ),

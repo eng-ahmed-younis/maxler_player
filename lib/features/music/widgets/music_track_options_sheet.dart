@@ -12,6 +12,7 @@ import 'package:maxler_player/features/music/bloc/music_bloc.dart';
 import 'package:maxler_player/features/music/bloc/music_event.dart';
 import 'package:on_audio_query/on_audio_query.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class MusicTrackOptionsSheet extends StatelessWidget {
   final LocalAudioTrack track;
@@ -122,7 +123,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
                             style: TextStyle(
                               color: appColors.textPrimary,
                               fontSize: 16.sp,
-                              fontWeight: FontWeight.w700,
+                              fontWeight: AppFontWeight.bold,
                               letterSpacing: -0.2,
                             ),
                           ),
@@ -134,7 +135,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
                             style: TextStyle(
                               color: appColors.textSecondary,
                               fontSize: 12.sp,
-                              fontWeight: FontWeight.w400,
+                              fontWeight: AppFontWeight.regular,
                             ),
                           ),
                           SizedBox(height: 6.h),
@@ -156,7 +157,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
                               style: TextStyle(
                                 color: appColors.primaryGold,
                                 fontSize: 10.sp,
-                                fontWeight: FontWeight.w700,
+                                fontWeight: AppFontWeight.bold,
                                 letterSpacing: 0.5,
                               ),
                             ),
@@ -223,7 +224,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
                                 style: TextStyle(
                                   color: appColors.primaryGold,
                                   fontSize: 15.sp,
-                                  fontWeight: FontWeight.w700,
+                                  fontWeight: AppFontWeight.bold,
                                 ),
                               ),
                               SizedBox(height: 1.h),
@@ -234,7 +235,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
                                 style: TextStyle(
                                   color: appColors.primaryGold.withValues(alpha: 0.75),
                                   fontSize: 11.sp,
-                                  fontWeight: FontWeight.w400,
+                                  fontWeight: AppFontWeight.regular,
                                 ),
                               ),
                             ],
@@ -368,7 +369,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
                                 style: TextStyle(
                                   color: Colors.redAccent,
                                   fontSize: 14.sp,
-                                  fontWeight: FontWeight.w600,
+                                  fontWeight: AppFontWeight.semiBold,
                                 ),
                               ),
                               SizedBox(height: 1.h),
@@ -379,7 +380,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
                                 style: TextStyle(
                                   color: Colors.redAccent.withValues(alpha: 0.7),
                                   fontSize: 11.sp,
-                                  fontWeight: FontWeight.w400,
+                                  fontWeight: AppFontWeight.regular,
                                 ),
                               ),
                             ],
@@ -442,7 +443,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
                       style: TextStyle(
                         color: appColors.textPrimary,
                         fontSize: 14.sp,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: AppFontWeight.semiBold,
                       ),
                     ),
                     SizedBox(height: 1.h),
@@ -451,7 +452,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
                       style: TextStyle(
                         color: appColors.textSecondary,
                         fontSize: 11.sp,
-                        fontWeight: FontWeight.w400,
+                        fontWeight: AppFontWeight.regular,
                       ),
                     ),
                   ],
@@ -535,7 +536,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
                           style: TextStyle(
                             color: appColors.textPrimary,
                             fontSize: 16.sp,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: AppFontWeight.extraBold,
                           ),
                         ),
                         SizedBox(height: 2.h),
@@ -564,7 +565,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
                             style: TextStyle(
                               color: appColors.primaryGold,
                               fontSize: 10.sp,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: AppFontWeight.extraBold,
                             ),
                           ),
                         ),
@@ -626,7 +627,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
                               style: TextStyle(
                                 color: appColors.textSecondary,
                                 fontSize: 11.sp,
-                                fontWeight: FontWeight.w700,
+                                fontWeight: AppFontWeight.bold,
                               ),
                             ),
                           ],
@@ -658,7 +659,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
                                   style: TextStyle(
                                     color: appColors.primaryGold,
                                     fontSize: 11.sp,
-                                    fontWeight: FontWeight.w700,
+                                    fontWeight: AppFontWeight.bold,
                                   ),
                                 ),
                               ],
@@ -702,7 +703,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
                     context.l10n.close,
                     style: TextStyle(
                       fontSize: 13.sp,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: AppFontWeight.extraBold,
                     ),
                   ),
                 ),
@@ -726,7 +727,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
             style: TextStyle(
               color: appColors.textSecondary,
               fontSize: 12.sp,
-              fontWeight: FontWeight.w500,
+              fontWeight: AppFontWeight.medium,
             ),
           ),
           const Spacer(),
@@ -739,7 +740,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
               style: TextStyle(
                 color: appColors.textPrimary,
                 fontSize: 12.sp,
-                fontWeight: FontWeight.w700,
+                fontWeight: AppFontWeight.bold,
               ),
             ),
           ),
@@ -792,7 +793,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 16.sp,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: AppFontWeight.bold,
                 ),
               ),
             ],

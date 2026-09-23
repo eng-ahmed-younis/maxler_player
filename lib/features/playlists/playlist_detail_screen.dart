@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:maxler_player/core/helpers/helpers.dart';
 import 'package:maxler_player/core/database/api/database_repository.dart';
 import 'package:maxler_player/core/database/app_database.dart';
 import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
@@ -13,6 +14,7 @@ import 'package:maxler_player/core/service/navigation/app_routes.dart';
 import 'package:maxler_player/features/main/widgets/main_mini_player.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_state.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 
 class PlaylistDetailScreen extends StatefulWidget {
   final CustomPlaylistItemData playlist;
@@ -138,13 +140,13 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
                   ),
                 ),
               ),
-              SizedBox(height: 16.h),
+              verticalSpacing(16),
               Text(
                 isRtl ? 'إضافة مقاطع للقائمة' : 'Add Tracks to Playlist',
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 18.sp,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: AppFontWeight.bold,
                 ),
               ),
               SizedBox(height: 12.h),
@@ -163,7 +165,7 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
                   height: 0.5.sh,
                   child: ListView.separated(
                     itemCount: availableTracks.length,
-                    separatorBuilder: (context, index) => SizedBox(height: 8.h),
+                    separatorBuilder: (context, index) => verticalSpacing(8),
                     itemBuilder: (context, index) {
                       final track = availableTracks[index];
                       return ListTile(
@@ -239,7 +241,7 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
           style: TextStyle(
             color: appColors.textPrimary,
             fontSize: 18.sp,
-            fontWeight: FontWeight.w700,
+            fontWeight: AppFontWeight.bold,
           ),
         ),
         actions: [
@@ -332,7 +334,7 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
                     style: TextStyle(
                       color: appColors.textPrimary,
                       fontSize: 22.sp,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: AppFontWeight.extraBold,
                     ),
                   ),
                   SizedBox(height: 4.h),
@@ -341,10 +343,10 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
                     style: TextStyle(
                       color: appColors.primaryGold,
                       fontSize: 13.sp,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: AppFontWeight.semiBold,
                     ),
                   ),
-                  SizedBox(height: 16.h),
+                  verticalSpacing(16),
 
                   // Play All & Add Tracks Action Buttons
                   Row(
@@ -363,10 +365,10 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
                         icon: const Icon(Icons.play_arrow_rounded, color: Colors.black),
                         label: Text(
                           isRtl ? 'تشغيل الكل' : 'Play All',
-                          style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700),
+                          style: TextStyle(fontSize: 14.sp, fontWeight: AppFontWeight.bold),
                         ),
                       ),
-                      SizedBox(width: 12.w),
+                      horizontalSpacing(12),
                       OutlinedButton.icon(
                         onPressed: _showAddSongsModal,
                         style: OutlinedButton.styleFrom(
@@ -380,7 +382,7 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
                         icon: const Icon(Icons.add_rounded),
                         label: Text(
                           isRtl ? 'إضافة مقطع' : 'Add Tracks',
-                          style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700),
+                          style: TextStyle(fontSize: 14.sp, fontWeight: AppFontWeight.bold),
                         ),
                       ),
                     ],
@@ -395,7 +397,7 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
                       style: TextStyle(
                         color: appColors.textSecondary,
                         fontSize: 12.sp,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: AppFontWeight.extraBold,
                         letterSpacing: 0.8,
                       ),
                     ),
@@ -424,10 +426,10 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
                             style: TextStyle(
                               color: appColors.textSecondary,
                               fontSize: 14.sp,
-                              fontWeight: FontWeight.w600,
+                              fontWeight: AppFontWeight.semiBold,
                             ),
                           ),
-                          SizedBox(height: 8.h),
+                          verticalSpacing(8),
                           Text(
                             isRtl ? 'انقر على "إضافة مقطع" لإضافة أغاني لهذه القائمة' : 'Tap "+ Add Tracks" above to add songs to this custom playlist.',
                             textAlign: TextAlign.center,
@@ -444,7 +446,7 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: _playlistSongs.length,
-                      separatorBuilder: (context, index) => SizedBox(height: 8.h),
+                      separatorBuilder: (context, index) => verticalSpacing(8),
                       itemBuilder: (context, index) {
                         final song = _playlistSongs[index];
                         return Container(
@@ -477,7 +479,7 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
                                         size: 20.sp,
                                       ),
                                     ),
-                                    SizedBox(width: 12.w),
+                                    horizontalSpacing(12),
                                     Expanded(
                                       child: Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -489,10 +491,10 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
                                             style: TextStyle(
                                               color: appColors.textPrimary,
                                               fontSize: 14.sp,
-                                              fontWeight: FontWeight.w700,
+                                              fontWeight: AppFontWeight.bold,
                                             ),
                                           ),
-                                          SizedBox(height: 2.h),
+                                          verticalSpacing(2),
                                           Text(
                                             '${song.artist ?? "Unknown Artist"} • ${song.duration ?? "0:00"}',
                                             maxLines: 1,

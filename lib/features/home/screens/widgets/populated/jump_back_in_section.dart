@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
+import 'package:maxler_player/core/theme/app_font_weight.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
+import 'package:maxler_player/core/theme/maxler_typography.dart';
+import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 
@@ -41,11 +43,9 @@ class JumpBackInSection extends StatelessWidget {
                   SizedBox(width: 8.w),
                   Text(
                     context.l10n.jumpBackIn,
-                    style: TextStyle(
-                      color: appColors.textPrimary,
-                      fontSize: 20.sp,
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: MaxlerTypography.headlineSemiBold20(
+                      appColors.textPrimary,
+                    ).copyWith(fontWeight: AppFontWeight.bold),
                   ),
                 ],
               ),
@@ -53,11 +53,9 @@ class JumpBackInSection extends StatelessWidget {
                 onTap: onSeeAllTap,
                 child: Text(
                   context.l10n.seeAll,
-                  style: TextStyle(
-                    color: appColors.primaryGold,
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: MaxlerTypography.bodyRegular14(
+                    appColors.primaryGold,
+                  ).copyWith(fontWeight: AppFontWeight.bold),
                 ),
               ),
             ],
@@ -148,11 +146,9 @@ class JumpBackInSection extends StatelessWidget {
                       ),
                       child: Text(
                         track.fileFormat.toUpperCase(),
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 11.sp,
-                          fontWeight: FontWeight.w700,
-                        ),
+                        style: MaxlerTypography.labelMedium11(
+                          Colors.white,
+                        ).copyWith(fontWeight: AppFontWeight.bold),
                       ),
                     ),
                   ),
@@ -188,22 +184,18 @@ class JumpBackInSection extends StatelessWidget {
               track.title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: appColors.textPrimary,
-                fontSize: 15.sp,
-                fontWeight: FontWeight.w700,
-              ),
+              style: MaxlerTypography.bodyMedium15(
+                appColors.textPrimary,
+              ).copyWith(fontWeight: AppFontWeight.bold),
             ),
             SizedBox(height: 2.h),
             Text(
               track.artist,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: appColors.textSecondary,
-                fontSize: 13.sp,
-                fontWeight: FontWeight.w500,
-              ),
+              style: MaxlerTypography.labelSemiBold13(
+                appColors.textSecondary,
+              ).copyWith(fontWeight: AppFontWeight.medium),
             ),
           ],
         ),
