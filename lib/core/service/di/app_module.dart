@@ -4,10 +4,11 @@ import 'package:just_audio/just_audio.dart';
 import 'package:on_audio_query/on_audio_query.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:maxler_player/core/database/app_database.dart';
+
 import '../navigation/app_router.dart';
 
 @module
-abstract class RegisterModule {
+abstract class AppModule {
   @lazySingleton
   GoRouter get router => createAppRouter();
 

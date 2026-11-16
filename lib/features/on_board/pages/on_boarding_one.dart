@@ -89,7 +89,7 @@ Widget _onBoardingTextContent({
           text: TextSpan(
             children: [
               TextSpan(
-                text: context.l10n.onboarding1Title1,
+                text: context.currentLocalizations.onboarding1Title1,
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 28.sp,
@@ -100,7 +100,7 @@ Widget _onBoardingTextContent({
                 ),
               ),
               TextSpan(
-                text: context.l10n.onboarding1Title2,
+                text: context.currentLocalizations.onboarding1Title2,
                 style: TextStyle(
                   color: appColors.primaryGold,
                   fontSize: 28.sp,
@@ -115,7 +115,7 @@ Widget _onBoardingTextContent({
         ),
         SizedBox(height: 12.h),
         Text(
-          context.l10n.onboarding1Subtitle,
+          context.currentLocalizations.onboarding1Subtitle,
           style: TextStyle(
             color: appColors.textSecondary,
             fontSize: 13.sp,
@@ -153,7 +153,7 @@ Widget _topBarBannerAndActions({
                 vertical: 4.0,
               ),
               child: Text(
-                context.l10n.skip,
+                context.currentLocalizations.skip,
                 style: TextStyle(
                   color: appColors.textSecondary,
                   fontSize: 18.sp,

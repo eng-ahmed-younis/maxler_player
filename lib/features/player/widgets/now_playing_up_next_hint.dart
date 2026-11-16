@@ -47,7 +47,7 @@ class NowPlayingUpNextHint extends StatelessWidget {
                 ),
                 SizedBox(width: 4.w),
                 Text(
-                  context.l10n.swipeUpForNext(queueCount.toString()),
+                  context.currentLocalizations.swipeUpForNext(queueCount.toString()),
                   style: TextStyle(
                     color: appColors.textSecondary,
                     fontSize: 12.sp,

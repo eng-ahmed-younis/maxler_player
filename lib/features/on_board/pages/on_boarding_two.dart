@@ -118,7 +118,7 @@ Widget _topBar({
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
               child: Text(
-                context.l10n.skip,
+                context.currentLocalizations.skip,
                 style: TextStyle(
                   color: appColors.textSecondary,
                   fontSize: 16.sp,
@@ -189,7 +189,7 @@ Widget _badge({required BuildContext context, required AppThemeColors appColors}
         ),
         SizedBox(width: 8.w),
         Text(
-          context.l10n.onboarding2Badge,
+          context.currentLocalizations.onboarding2Badge,
           style: TextStyle(
             color: appColors.primaryGold,
             fontSize: 12.sp,
@@ -213,7 +213,7 @@ Widget _onBoardingTextContent({
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Text(
-          context.l10n.onboarding2Title,
+          context.currentLocalizations.onboarding2Title,
           textAlign: TextAlign.center,
           style: TextStyle(
             color: appColors.textPrimary,
@@ -226,7 +226,7 @@ Widget _onBoardingTextContent({
         ),
         SizedBox(height: 10.h),
         Text(
-          context.l10n.onboarding2Subtitle,
+          context.currentLocalizations.onboarding2Subtitle,
           textAlign: TextAlign.center,
           style: TextStyle(
             color: appColors.textSecondary,

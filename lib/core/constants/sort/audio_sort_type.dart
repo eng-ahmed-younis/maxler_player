@@ -10,24 +10,24 @@ enum AudioSortType {
 }
 
 extension AudioSortTypeExtension on AudioSortType {
-  String getLocalizedName(AppLocalizations l10n) {
+  String getLocalizedName(AppLocalizations localizations) {
     switch (this) {
       case AudioSortType.dateAdded:
-        return l10n.sortDateAdded;
+        return localizations.sortDateAdded;
       case AudioSortType.title:
-        return l10n.sortTitle;
+        return localizations.sortTitle;
       case AudioSortType.artist:
-        return l10n.sortArtist;
+        return localizations.sortArtist;
       case AudioSortType.album:
-        return l10n.sortAlbum;
+        return localizations.sortAlbum;
       case AudioSortType.duration:
-        return l10n.sortDuration;
+        return localizations.sortDuration;
       case AudioSortType.fileSize:
-        return l10n.sortFileSize;
+        return localizations.sortFileSize;
     }
   }
 
-  @Deprecated('Use getLocalizedName(l10n) instead')
+  @Deprecated('Use getLocalizedName(localizations) instead')
   String get displayName {
     switch (this) {
       case AudioSortType.dateAdded:

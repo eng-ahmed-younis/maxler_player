@@ -453,7 +453,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
             ),
             SizedBox(height: 20.h),
             Text(
-              context.l10n.onDeviceDecoding,
+              context.currentLocalizations.onDeviceDecoding,
               style: TextStyle(
                 color: appColors.primaryGold,
                 fontSize: 12.sp,
@@ -517,7 +517,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
             ),
             SizedBox(height: 20.h),
             Text(
-              context.l10n.unableToPlayVideo,
+              context.currentLocalizations.unableToPlayVideo,
               style: TextStyle(
                 color: appColors.textPrimary,
                 fontSize: 20.sp,
@@ -528,7 +528,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
             Text(
               _errorMessage.isNotEmpty
                   ? _errorMessage
-                  : context.l10n.videoInaccessible,
+                  : context.currentLocalizations.videoInaccessible,
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: appColors.textSecondary,
@@ -556,7 +556,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                         ? Icons.arrow_forward_rounded
                         : Icons.arrow_back_rounded,
                   ),
-                  label: Text(context.l10n.goBack),
+                  label: Text(context.currentLocalizations.goBack),
                 ),
                 SizedBox(width: 14.w),
                 ElevatedButton.icon(
@@ -571,7 +571,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                     ),
                   ),
                   icon: const Icon(Icons.refresh_rounded),
-                  label: Text(context.l10n.retry),
+                  label: Text(context.currentLocalizations.retry),
                 ),
               ],
             ),
@@ -867,7 +867,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                     ),
                     SizedBox(width: 6.w),
                     Text(
-                      _volume == 0 ? context.l10n.muted : context.l10n.audioOn,
+                      _volume == 0 ? context.currentLocalizations.muted : context.currentLocalizations.audioOn,
                       style: TextStyle(
                         color: appColors.primaryGold,
                         fontSize: 12.sp,
@@ -983,7 +983,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                     ),
                     SizedBox(width: 4.w),
                     Text(
-                      context.l10n.lock,
+                      context.currentLocalizations.lock,
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 11.sp,
@@ -1036,7 +1036,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                   ),
                   SizedBox(width: 6.w),
                   Text(
-                    context.l10n.unlockControls,
+                    context.currentLocalizations.unlockControls,
                     style: TextStyle(
                       color: Colors.black,
                       fontSize: 12.sp,

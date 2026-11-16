@@ -122,7 +122,7 @@ class ProfileScreen extends StatelessWidget {
         },
         builder: (context, state) {
           final appColors = context.appColors;
-          final l10n = context.l10n;
+          final l10n = context.currentLocalizations;
           final isRtl = context.isRtl;
           final percent = state.totalSpaceGb > 0 ? (state.usedSpaceGb / state.totalSpaceGb) * 100 : 0.0;
           final freeGb = state.totalSpaceGb - state.usedSpaceGb > 0 ? state.totalSpaceGb - state.usedSpaceGb : 0.0;
@@ -606,7 +606,7 @@ class _EditAliasDialogState extends State<_EditAliasDialog> {
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
-    final l10n = context.l10n;
+    final l10n = context.currentLocalizations;
 
     return AlertDialog(
       backgroundColor: appColors.surfaceContainerLow,

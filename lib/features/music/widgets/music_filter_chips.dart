@@ -17,10 +17,10 @@ class MusicFilterChips extends StatelessWidget {
   Widget build(BuildContext context) {
     final appColors = context.appColors;
     final filters = [
-      context.l10n.allSongs,
-      context.l10n.albums,
-      context.l10n.artists,
-      context.l10n.filterFolders,
+      context.currentLocalizations.allSongs,
+      context.currentLocalizations.albums,
+      context.currentLocalizations.artists,
+      context.currentLocalizations.filterFolders,
     ];
 
     return SizedBox(

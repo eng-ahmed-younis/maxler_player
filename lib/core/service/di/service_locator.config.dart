@@ -64,7 +64,7 @@ import '../permission/api/permission_manager.dart' as _i781;
 import '../permission/impl/permission_manager_impl.dart' as _i165;
 import '../storage/local_storage_service.dart' as _i744;
 import '../storage/storage_service.dart' as _i865;
-import 'register_module.dart' as _i291;
+import 'app_module.dart' as _i291;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -73,15 +73,15 @@ extension GetItInjectableX on _i174.GetIt {
     _i526.EnvironmentFilter? environmentFilter,
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
-    final registerModule = _$RegisterModule();
+    final appModule = _$AppModule();
     gh.factory<_i247.AboutBloc>(() => _i247.AboutBloc());
-    gh.lazySingleton<_i583.GoRouter>(() => registerModule.router);
+    gh.lazySingleton<_i583.GoRouter>(() => appModule.router);
     gh.lazySingleton<_i460.SharedPreferencesAsync>(
-      () => registerModule.sharedPreferencesAsync,
+      () => appModule.sharedPreferencesAsync,
     );
-    gh.lazySingleton<_i859.OnAudioQuery>(() => registerModule.onAudioQuery);
-    gh.lazySingleton<_i501.AudioPlayer>(() => registerModule.audioPlayer);
-    gh.lazySingleton<_i234.AppDatabase>(() => registerModule.appDatabase);
+    gh.lazySingleton<_i859.OnAudioQuery>(() => appModule.onAudioQuery);
+    gh.lazySingleton<_i501.AudioPlayer>(() => appModule.audioPlayer);
+    gh.lazySingleton<_i234.AppDatabase>(() => appModule.appDatabase);
     gh.lazySingleton<_i458.DatabaseRepository>(
       () => _i988.DatabaseRepositoryImpl(gh<_i234.AppDatabase>()),
     );
@@ -125,9 +125,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i781.PermissionManager>(),
       ),
     );
-    gh.factory<_i875.SplashBloc>(
-      () => _i875.SplashBloc(gh<_i865.StorageService>()),
-    );
     gh.lazySingleton<_i491.AppCubit>(
       () => _i491.AppCubit(gh<_i865.StorageService>()),
     );
@@ -163,6 +160,14 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i685.GetVideoFilesUseCase>(
       () => _i685.GetVideoFilesUseCase(gh<_i1023.HomeRepository>()),
+    );
+    gh.factory<_i875.SplashBloc>(
+      () => _i875.SplashBloc(
+        gh<_i865.StorageService>(),
+        gh<_i257.GetAudioTracksUseCase>(),
+        gh<_i685.GetVideoFilesUseCase>(),
+        gh<_i153.GetRecentMediaUseCase>(),
+      ),
     );
     gh.lazySingleton<_i635.SearchMediaUseCase>(
       () => _i635.SearchMediaUseCase(gh<_i1023.HomeRepository>()),
@@ -213,4 +218,4 @@ extension GetItInjectableX on _i174.GetIt {
   }
 }
 
-class _$RegisterModule extends _i291.RegisterModule {}
+class _$AppModule extends _i291.AppModule {}

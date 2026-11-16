@@ -11,9 +11,9 @@ class HomeCraftsmanshipPrinciplesCard extends StatelessWidget {
     final appColors = context.appColors;
 
     final principles = [
-      context.l10n.principle1,
-      context.l10n.principle2,
-      context.l10n.principle3,
+      context.currentLocalizations.principle1,
+      context.currentLocalizations.principle2,
+      context.currentLocalizations.principle3,
     ];
 
     return Padding(
@@ -56,7 +56,7 @@ class HomeCraftsmanshipPrinciplesCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        context.l10n.craftsmanshipPrinciplesTitle,
+                        context.currentLocalizations.craftsmanshipPrinciplesTitle,
                         style: TextStyle(
                           color: appColors.textPrimary,
                           fontSize: 14.sp,
@@ -65,7 +65,7 @@ class HomeCraftsmanshipPrinciplesCard extends StatelessWidget {
                       ),
                       SizedBox(height: 2.h),
                       Text(
-                        context.l10n.craftsmanshipSubtitle,
+                        context.currentLocalizations.craftsmanshipSubtitle,
                         style: TextStyle(
                           color: appColors.textSecondary,
                           fontSize: 11.sp,

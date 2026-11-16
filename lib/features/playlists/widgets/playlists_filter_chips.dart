@@ -18,9 +18,9 @@ class PlaylistsFilterChips extends StatelessWidget {
     final appColors = context.appColors;
 
     final categories = [
-      context.l10n.allCollections,
-      context.l10n.pureAudio,
-      context.l10n.cinemaAndVideo,
+      context.currentLocalizations.allCollections,
+      context.currentLocalizations.pureAudio,
+      context.currentLocalizations.cinemaAndVideo,
     ];
 
     return SizedBox(

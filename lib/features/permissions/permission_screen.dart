@@ -65,24 +65,24 @@ class PermissionScreen extends StatelessWidget {
                         _buildFeatureCard(
                           appColors: appColors,
                           icon: Icons.folder_shared_outlined,
-                          title: context.l10n.permissionFeature1Title,
-                          subtitle: context.l10n.permissionFeature1Subtitle,
+                          title: context.currentLocalizations.permissionFeature1Title,
+                          subtitle: context.currentLocalizations.permissionFeature1Subtitle,
                           trailingIcon: Icons.check_circle_outline,
                         ),
                         SizedBox(height: 12.h),
                         _buildFeatureCard(
                           appColors: appColors,
                           icon: Icons.speed_rounded,
-                          title: context.l10n.permissionFeature2Title,
-                          subtitle: context.l10n.permissionFeature2Subtitle,
+                          title: context.currentLocalizations.permissionFeature2Title,
+                          subtitle: context.currentLocalizations.permissionFeature2Subtitle,
                           trailingIcon: Icons.auto_awesome,
                         ),
                         SizedBox(height: 12.h),
                         _buildFeatureCard(
                           appColors: appColors,
                           icon: Icons.verified_user_outlined,
-                          title: context.l10n.permissionFeature3Title,
-                          subtitle: context.l10n.permissionFeature3Subtitle,
+                          title: context.currentLocalizations.permissionFeature3Title,
+                          subtitle: context.currentLocalizations.permissionFeature3Subtitle,
                           trailingIcon: Icons.shield_outlined,
                         ),
                         SizedBox(height: 24.h),
@@ -133,7 +133,7 @@ class PermissionScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    context.l10n.permissionAppTitle,
+                    context.currentLocalizations.permissionAppTitle,
                     style: TextStyle(
                       color: appColors.primaryGold,
                       fontSize: 16.sp,
@@ -142,7 +142,7 @@ class PermissionScreen extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    context.l10n.permissionAppSubtitle,
+                    context.currentLocalizations.permissionAppSubtitle,
                     style: TextStyle(
                       color: appColors.textSecondary,
                       fontSize: 13.sp,
@@ -170,7 +170,7 @@ class PermissionScreen extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  context.l10n.skipForNow,
+                  context.currentLocalizations.skipForNow,
                   style: TextStyle(
                     color: appColors.textSecondary,
                     fontSize: 14.sp,
@@ -205,7 +205,7 @@ class PermissionScreen extends StatelessWidget {
         children: [
           SizedBox(height: 8.h),
           Text(
-            context.l10n.permissionTitle,
+            context.currentLocalizations.permissionTitle,
             textAlign: TextAlign.center,
             style: TextStyle(
               color: appColors.textPrimary,
@@ -216,7 +216,7 @@ class PermissionScreen extends StatelessWidget {
           ),
           SizedBox(height: 12.h),
           Text(
-            context.l10n.permissionSubtitle,
+            context.currentLocalizations.permissionSubtitle,
             textAlign: TextAlign.center,
             style: TextStyle(
               color: appColors.textSecondary,
@@ -338,10 +338,10 @@ class PermissionScreen extends StatelessWidget {
                 ),
                 children: [
                   TextSpan(
-                    text: context.l10n.permissionInfoPrefix,
+                    text: context.currentLocalizations.permissionInfoPrefix,
                   ),
                   TextSpan(
-                    text: context.l10n.permissionInfoHighlight,
+                    text: context.currentLocalizations.permissionInfoHighlight,
                     style: TextStyle(
                       color: appColors.textPrimary,
                       fontWeight: FontWeight.w600,
@@ -390,7 +390,7 @@ class PermissionScreen extends StatelessWidget {
                 ),
                 SizedBox(width: 10.w),
                 Text(
-                  context.l10n.allowMediaAccess,
+                  context.currentLocalizations.allowMediaAccess,
                   style: TextStyle(
                     color: Colors.black,
                     fontSize: 16.sp,
@@ -413,7 +413,7 @@ class PermissionScreen extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: 8.h),
         child: Text(
-          context.l10n.continueWithoutPermission,
+          context.currentLocalizations.continueWithoutPermission,
           style: TextStyle(
             color: appColors.textSecondary,
             fontSize: 13.sp,

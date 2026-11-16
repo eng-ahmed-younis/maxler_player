@@ -9,7 +9,7 @@ class VaultPrivacyGuaranteeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
-    final l10n = context.l10n;
+    final l10n = context.currentLocalizations;
 
     return Container(
       padding: EdgeInsets.all(16.r),

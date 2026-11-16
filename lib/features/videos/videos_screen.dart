@@ -66,7 +66,7 @@ class _VideosScreenState extends State<VideosScreen>
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      context.l10n.moviesAndShows,
+                      context.currentLocalizations.moviesAndShows,
                       style: TextStyle(
                         color: appColors.textPrimary,
                         fontSize: 18.sp,
@@ -74,7 +74,7 @@ class _VideosScreenState extends State<VideosScreen>
                       ),
                     ),
                     Text(
-                      context.l10n.filesCount(
+                      context.currentLocalizations.filesCount(
                         filteredVideos.isNotEmpty
                             ? filteredVideos.length.toString()
                             : (_searchQuery.isEmpty
@@ -121,7 +121,7 @@ class _VideosScreenState extends State<VideosScreen>
                       EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
                   child: Center(
                     child: Text(
-                      context.l10n.selectTrackOrScan,
+                      context.currentLocalizations.selectTrackOrScan,
                       style: TextStyle(
                         color: appColors.textSecondary,
                         fontSize: 14.sp,
@@ -144,7 +144,7 @@ class _VideosScreenState extends State<VideosScreen>
                         ),
                         SizedBox(height: 12.h),
                         Text(
-                          context.l10n.noVideosFound,
+                          context.currentLocalizations.noVideosFound,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: appColors.textSecondary,

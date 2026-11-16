@@ -40,7 +40,7 @@ class JumpBackInSection extends StatelessWidget {
                   ),
                   SizedBox(width: 8.w),
                   Text(
-                    context.l10n.jumpBackIn,
+                    context.currentLocalizations.jumpBackIn,
                     style: TextStyle(
                       color: appColors.textPrimary,
                       fontSize: 20.sp,
@@ -52,7 +52,7 @@ class JumpBackInSection extends StatelessWidget {
               GestureDetector(
                 onTap: onSeeAllTap,
                 child: Text(
-                  context.l10n.seeAll,
+                  context.currentLocalizations.seeAll,
                   style: TextStyle(
                     color: appColors.primaryGold,
                     fontSize: 14.sp,

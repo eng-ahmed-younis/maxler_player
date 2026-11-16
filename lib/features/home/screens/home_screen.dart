@@ -56,7 +56,7 @@ class _HomeScreenState extends State<HomeScreen>
                 SizedBox(width: 10.w),
                 Expanded(
                   child: Text(
-                    context.l10n.rescanSuccessMessage(
+                    context.currentLocalizations.rescanSuccessMessage(
                       state.audioCount.toString(),
                       state.videoCount.toString(),
                     ),

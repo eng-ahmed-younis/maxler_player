@@ -130,7 +130,7 @@ class MainMiniPlayer extends StatelessWidget {
                   ),
                   SizedBox(width: 6.w),
                   Text(
-                    context.l10n.playerReady,
+                    context.currentLocalizations.playerReady,
                     style: TextStyle(
                       color: appColors.textPrimary,
                       fontSize: 13.sp,
@@ -142,7 +142,7 @@ class MainMiniPlayer extends StatelessWidget {
               ),
               SizedBox(height: 3.h),
               Text(
-                context.l10n.selectTrackOrScan,
+                context.currentLocalizations.selectTrackOrScan,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -185,7 +185,7 @@ class MainMiniPlayer extends StatelessWidget {
                     ),
                     SizedBox(width: 6.w),
                     Text(
-                      context.l10n.selectTrack,
+                      context.currentLocalizations.selectTrack,
                       style: TextStyle(
                         color: appColors.primaryGold,
                         fontSize: 12.sp,
@@ -232,7 +232,7 @@ class MainMiniPlayer extends StatelessWidget {
                   ),
                   SizedBox(width: 4.w),
                   Text(
-                    context.l10n.onDeviceBadge,
+                    context.currentLocalizations.onDeviceBadge,
                     style: TextStyle(
                       color: appColors.primaryGold,
                       fontSize: 10.sp,

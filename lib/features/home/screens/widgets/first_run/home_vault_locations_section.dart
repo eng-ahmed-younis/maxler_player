@@ -34,23 +34,23 @@ class HomeVaultLocationsSection extends StatelessWidget {
 
     final defaultVaults = [
       VaultLocationData(
-        title: context.l10n.internalStorage,
-        subtitle: context.l10n.internalStorageDesc,
+        title: context.currentLocalizations.internalStorage,
+        subtitle: context.currentLocalizations.internalStorageDesc,
         icon: Icons.phone_android_rounded,
       ),
       VaultLocationData(
-        title: context.l10n.microSdCard,
-        subtitle: context.l10n.microSdCardDesc,
+        title: context.currentLocalizations.microSdCard,
+        subtitle: context.currentLocalizations.microSdCardDesc,
         icon: Icons.sd_card_rounded,
       ),
       VaultLocationData(
-        title: context.l10n.downloadsFolder,
-        subtitle: context.l10n.downloadsFolderDesc,
+        title: context.currentLocalizations.downloadsFolder,
+        subtitle: context.currentLocalizations.downloadsFolderDesc,
         icon: Icons.file_download_outlined,
       ),
       VaultLocationData(
-        title: context.l10n.audiobooksPodcasts,
-        subtitle: context.l10n.audiobooksPodcastsDesc,
+        title: context.currentLocalizations.audiobooksPodcasts,
+        subtitle: context.currentLocalizations.audiobooksPodcastsDesc,
         icon: Icons.menu_book_rounded,
       ),
     ];
@@ -66,7 +66,7 @@ class HomeVaultLocationsSection extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                context.l10n.vaultLocations,
+                context.currentLocalizations.vaultLocations,
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 18.sp,
@@ -75,7 +75,7 @@ class HomeVaultLocationsSection extends StatelessWidget {
                 ),
               ),
               Text(
-                context.l10n.mountedCount(items.length.toString()),
+                context.currentLocalizations.mountedCount(items.length.toString()),
                 style: TextStyle(
                   color: appColors.primaryGold,
                   fontSize: 12.sp,

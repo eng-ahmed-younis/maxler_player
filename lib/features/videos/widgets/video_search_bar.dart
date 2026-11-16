@@ -67,7 +67,7 @@ class _VideoSearchBarState extends State<VideoSearchBar> {
                   errorBorder: InputBorder.none,
                   focusedErrorBorder: InputBorder.none,
                   filled: false,
-                  hintText: context.l10n.searchVideosHint,
+                  hintText: context.currentLocalizations.searchVideosHint,
                   hintStyle: TextStyle(
                     color: appColors.textSecondary.withValues(alpha: 0.6),
                     fontSize: 14.sp,

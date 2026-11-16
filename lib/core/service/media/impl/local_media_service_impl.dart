@@ -14,10 +14,19 @@ import 'package:maxler_player/core/utils/default_values.dart';
 
 @LazySingleton(as: LocalMediaService)
 class LocalMediaServiceImpl implements LocalMediaService {
+
+
+  // Native platform plugin from 'on_audio_query' package used to query local audio files (MediaStore on Android).
+  // and native iOS MPMediaQuery / MediaPlayer (not built into core SDK).
   final OnAudioQuery _audioQuery;
 
+  // In-memory cache for scanned audio tracks to avoid repeated disk scans.
   List<LocalAudioTrack>? _cachedAudioTracks;
+
+  // In-memory cache for scanned video files and their generated thumbnail image bytes.
   List<LocalVideoFile>? _cachedVideoFiles;
+
+  // Active query Future used for request deduplication when multiple callers trigger media scans concurrently.
   Future<List<SongModel>>? _ongoingQuerySongsFuture;
 
   static const List<String> _coverWallpapers = [

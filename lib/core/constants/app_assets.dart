@@ -2,7 +2,7 @@ class AppAssets {
   AppAssets._();
 
   // App Icon
-  static const String appIcon = 'assets/images/app_icon.png';
+  static const String appIcon = 'assets/images/launcher/app_launcher.png';
 
   // Onboarding
   static const String soundWave = 'assets/images/on_board/sound_wave.png';

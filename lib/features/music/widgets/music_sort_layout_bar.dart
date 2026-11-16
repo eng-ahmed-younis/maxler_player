@@ -58,7 +58,7 @@ class MusicSortLayoutBar extends StatelessWidget {
                     ),
                     SizedBox(width: 8.w),
                     Text(
-                      sortType.getLocalizedName(context.l10n),
+                      sortType.getLocalizedName(context.currentLocalizations),
                       style: TextStyle(
                         color: appColors.textPrimary,
                         fontSize: 15.sp,

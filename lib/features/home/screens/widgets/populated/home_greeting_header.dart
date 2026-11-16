@@ -24,11 +24,11 @@ class HomeGreetingHeader extends StatelessWidget {
   String _getGreetingMessage(BuildContext context) {
     final hour = DateTime.now().hour;
     if (hour >= 5 && hour < 12) {
-      return context.l10n.goodMorning;
+      return context.currentLocalizations.goodMorning;
     } else if (hour >= 12 && hour < 17) {
-      return context.l10n.goodAfternoon;
+      return context.currentLocalizations.goodAfternoon;
     } else {
-      return context.l10n.goodEvening;
+      return context.currentLocalizations.goodEvening;
     }
   }
 
@@ -72,7 +72,7 @@ class HomeGreetingHeader extends StatelessWidget {
                 child: _buildPrimaryActionButton(
                   appColors: appColors,
                   icon: Icons.shuffle_rounded,
-                  label: context.l10n.shuffleMusic,
+                  label: context.currentLocalizations.shuffleMusic,
                   onTap: onShufflePressed,
                 ),
               ),
@@ -82,7 +82,7 @@ class HomeGreetingHeader extends StatelessWidget {
                   context: context,
                   appColors: appColors,
                   icon: Icons.sync_rounded,
-                  label: context.l10n.rescanStorage,
+                  label: context.currentLocalizations.rescanStorage,
                   isScanning: isScanning,
                   onTap: onRescanPressed,
                 ),
@@ -105,7 +105,7 @@ class HomeGreetingHeader extends StatelessWidget {
         ),
         SizedBox(width: 6.w),
         Text(
-          context.l10n.onDeviceBadge,
+          context.currentLocalizations.onDeviceBadge,
           style: TextStyle(
             color: appColors.primaryGold,
             fontSize: 13.sp,
@@ -141,7 +141,7 @@ class HomeGreetingHeader extends StatelessWidget {
           ),
           SizedBox(width: 8.w),
           Text(
-            context.l10n.tracksAndVideosCount(
+            context.currentLocalizations.tracksAndVideosCount(
               _formatNumber(tracksCount),
               _formatNumber(videosCount),
             ),

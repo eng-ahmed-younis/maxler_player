@@ -60,7 +60,8 @@ class _MusicScreenState extends State<MusicScreen>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 16.h),
+              SizedBox(height: 30.h),
+              // section for music player title + number of tracks + albums
               MusicHeaderSection(audioCount: state.audioCount),
               SizedBox(height: 16.h),
               MusicSearchBar(

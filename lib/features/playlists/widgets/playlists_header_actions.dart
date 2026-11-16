@@ -51,7 +51,7 @@ class PlaylistsHeaderActions extends StatelessWidget {
                 Text(
                   currentSortType.isNotEmpty
                       ? currentSortType
-                      : context.l10n.dateModified,
+                      : context.currentLocalizations.dateModified,
                   style: TextStyle(
                     color: appColors.textPrimary,
                     fontSize: 12.sp,
@@ -118,7 +118,7 @@ class PlaylistsHeaderActions extends StatelessWidget {
                   ),
                   SizedBox(width: 6.w),
                   Text(
-                    context.l10n.newPlaylist,
+                    context.currentLocalizations.newPlaylist,
                     style: TextStyle(
                       color: Colors.black,
                       fontSize: 13.sp,

@@ -50,7 +50,7 @@ class HomeAcousticTestCard extends StatelessWidget {
             ),
             SizedBox(height: 12.h),
             Text(
-              context.l10n.noTracksStoredYet,
+              context.currentLocalizations.noTracksStoredYet,
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: appColors.textPrimary,
@@ -61,7 +61,7 @@ class HomeAcousticTestCard extends StatelessWidget {
             ),
             SizedBox(height: 8.h),
             Text(
-              context.l10n.acousticTestDesc,
+              context.currentLocalizations.acousticTestDesc,
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: appColors.textSecondary,
@@ -91,7 +91,7 @@ class HomeAcousticTestCard extends StatelessWidget {
                     padding: EdgeInsets.symmetric(horizontal: 20.w),
                     child: Center(
                       child: Text(
-                        context.l10n.runNoiseTest,
+                        context.currentLocalizations.runNoiseTest,
                         style: TextStyle(
                           color: appColors.primaryGold,
                           fontSize: 13.sp,

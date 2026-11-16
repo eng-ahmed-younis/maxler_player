@@ -18,14 +18,14 @@ class MainBottomNavBar extends StatelessWidget {
     final appColors = context.appColors;
 
     final navItems = [
-      _NavItem(label: context.l10n.navHome, icon: Icons.home_filled),
-      _NavItem(label: context.l10n.navMusic, icon: Icons.graphic_eq_rounded),
-      _NavItem(label: context.l10n.navVideos, icon: Icons.slideshow_rounded),
+      _NavItem(label: context.currentLocalizations.navHome, icon: Icons.home_filled),
+      _NavItem(label: context.currentLocalizations.navMusic, icon: Icons.graphic_eq_rounded),
+      _NavItem(label: context.currentLocalizations.navVideos, icon: Icons.slideshow_rounded),
       _NavItem(
-        label: context.l10n.navPlaylists,
+        label: context.currentLocalizations.navPlaylists,
         icon: Icons.queue_music_rounded,
       ),
-      _NavItem(label: context.l10n.navSettings, icon: Icons.tune_rounded),
+      _NavItem(label: context.currentLocalizations.navSettings, icon: Icons.tune_rounded),
     ];
 
     return Container(

@@ -66,7 +66,7 @@ class MusicSearchBar extends StatelessWidget {
                   filled: false,
 
                   // Smooth search hint text
-                  hintText: context.l10n.searchTracksHint,
+                  hintText: context.currentLocalizations.searchTracksHint,
                   hintStyle: TextStyle(
                     color: appColors.textSecondary.withValues(alpha: 0.6),
                     fontSize: 14.sp,

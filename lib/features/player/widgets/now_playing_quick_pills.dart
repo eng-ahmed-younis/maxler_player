@@ -33,7 +33,7 @@ class NowPlayingQuickPills extends StatelessWidget {
           _buildPill(
             appColors: appColors,
             icon: Icons.bar_chart_rounded,
-            label: eqPreset.isNotEmpty ? eqPreset : context.l10n.eqPreset,
+            label: eqPreset.isNotEmpty ? eqPreset : context.currentLocalizations.eqPreset,
             isHighlight: true,
             onTap: onEqPressed,
           ),
@@ -45,7 +45,7 @@ class NowPlayingQuickPills extends StatelessWidget {
             icon: Icons.nightlight_round_outlined,
             label: sleepTimerText.isNotEmpty
                 ? sleepTimerText
-                : context.l10n.sleepTimer('30'),
+                : context.currentLocalizations.sleepTimer('30'),
             isHighlight: false,
             onTap: onTimerPressed,
           ),
@@ -55,7 +55,7 @@ class NowPlayingQuickPills extends StatelessWidget {
           _buildPill(
             appColors: appColors,
             icon: Icons.subtitles_outlined,
-            label: context.l10n.lyrics,
+            label: context.currentLocalizations.lyrics,
             isHighlight: true,
             onTap: onLyricsPressed,
           ),

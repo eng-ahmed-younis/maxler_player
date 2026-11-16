@@ -174,7 +174,7 @@ class _AboutHeaderSectionState extends State<AboutHeaderSection>
                 ),
               ),
               child: Text(
-                '${context.l10n.versionInfo(widget.version)} (${widget.buildNumber})',
+                '${context.currentLocalizations.versionInfo(widget.version)} (${widget.buildNumber})',
                 style: TextStyle(
                   color: appColors.textSecondary,
                   fontSize: 13.sp,

@@ -219,7 +219,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                context.l10n.playTrack,
+                                context.currentLocalizations.playTrack,
                                 style: TextStyle(
                                   color: appColors.primaryGold,
                                   fontSize: 15.sp,
@@ -273,7 +273,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
                       icon: Icons.share_rounded,
                       iconColor: appColors.primaryGold,
                       iconBgColor: appColors.primaryGold.withValues(alpha: 0.12),
-                      title: context.l10n.shareTrack,
+                      title: context.currentLocalizations.shareTrack,
                       subtitle: isRtl
                           ? 'إرسال الملف الصوتي عبر التطبيقات'
                           : 'Send audio file via external apps',
@@ -309,7 +309,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
                       icon: Icons.info_outline_rounded,
                       iconColor: appColors.textPrimary,
                       iconBgColor: appColors.surfaceContainerHigh,
-                      title: context.l10n.audioFormatSpecs,
+                      title: context.currentLocalizations.audioFormatSpecs,
                       subtitle: '${track.fileFormat.toUpperCase()} • ${track.formattedAudioSpec}',
                       onTap: () {
                         Navigator.pop(context);
@@ -364,7 +364,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                context.l10n.deleteFromDeviceStorage,
+                                context.currentLocalizations.deleteFromDeviceStorage,
                                 style: TextStyle(
                                   color: Colors.redAccent,
                                   fontSize: 14.sp,
@@ -699,7 +699,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
                     elevation: 0,
                   ),
                   child: Text(
-                    context.l10n.close,
+                    context.currentLocalizations.close,
                     style: TextStyle(
                       fontSize: 13.sp,
                       fontWeight: FontWeight.w800,
@@ -788,7 +788,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
               ),
               SizedBox(width: 10.w),
               Text(
-                context.l10n.deleteFromDeviceStorage,
+                context.currentLocalizations.deleteFromDeviceStorage,
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 16.sp,
@@ -811,7 +811,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
               child: Text(
-                context.l10n.cancel,
+                context.currentLocalizations.cancel,
                 style: TextStyle(color: appColors.textSecondary),
               ),
             ),
@@ -852,7 +852,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
                 }
               },
               child: Text(
-                context.l10n.delete,
+                context.currentLocalizations.delete,
                 style: const TextStyle(
                   color: Colors.redAccent,
                   fontWeight: FontWeight.bold,

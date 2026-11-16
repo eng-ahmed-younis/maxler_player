@@ -32,23 +32,23 @@ class DeviceVaultsSection extends StatelessWidget {
 
     final defaultVaults = [
       VaultItemData(
-        title: context.l10n.hiResFlacs,
-        subtitle: context.l10n.tracksCount('648'),
+        title: context.currentLocalizations.hiResFlacs,
+        subtitle: context.currentLocalizations.tracksCount('648'),
         icon: Icons.graphic_eq_rounded,
       ),
       VaultItemData(
-        title: context.l10n.moviesAndShows,
-        subtitle: context.l10n.filesAndSize('18', '52 GB'),
+        title: context.currentLocalizations.moviesAndShows,
+        subtitle: context.currentLocalizations.filesAndSize('18', '52 GB'),
         icon: Icons.movie_outlined,
       ),
       VaultItemData(
-        title: context.l10n.recordings,
-        subtitle: context.l10n.filesCount('42'),
+        title: context.currentLocalizations.recordings,
+        subtitle: context.currentLocalizations.filesCount('42'),
         icon: Icons.videocam_outlined,
       ),
       VaultItemData(
-        title: context.l10n.favorites,
-        subtitle: context.l10n.tracksCount('128'),
+        title: context.currentLocalizations.favorites,
+        subtitle: context.currentLocalizations.tracksCount('128'),
         icon: Icons.favorite_border_rounded,
       ),
     ];
@@ -72,7 +72,7 @@ class DeviceVaultsSection extends StatelessWidget {
                   ),
                   SizedBox(width: 8.w),
                   Text(
-                    context.l10n.deviceStorageAndVaults,
+                    context.currentLocalizations.deviceStorageAndVaults,
                     style: TextStyle(
                       color: appColors.textPrimary,
                       fontSize: 20.sp,
@@ -82,7 +82,7 @@ class DeviceVaultsSection extends StatelessWidget {
                 ],
               ),
               Text(
-                context.l10n.directAccess,
+                context.currentLocalizations.directAccess,
                 style: TextStyle(
                   color: appColors.primaryGold,
                   fontSize: 12.sp,
