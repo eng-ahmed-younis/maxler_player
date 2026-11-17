@@ -1124,4 +1124,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String themeModeChangedMsg(Object mode) {
     return 'تم تغيير وضع المظهر إلى $mode';
   }
+
+  @override
+  String get offlineMusicBanner => '١٠٠٪ موسيقى بدون إنترنت';
+
+  @override
+  String get bitPerfectPlayback => 'تشغيل عالي الدقة';
+
+  @override
+  String get deviceStorageLabel => 'ذاكرة الجهاز';
+
+  @override
+  String get losslessMaster => 'تسجيل صوتی\nنقي عالي الدقة';
+
+  @override
+  String get hardwareAccel => 'تسريع العتاد';
+
+  @override
+  String get scenePreview => 'معاينة المشهد';
+
+  @override
+  String get ultraHd => 'فائق الدقة';
+
+  @override
+  String get multiTrack => 'متعدد المسارات';
+
+  @override
+  String get universalFormat => 'شامل التوافق';
+
+  @override
+  String get brandNameMain => 'ماكسلر';
+
+  @override
+  String get brandNameSub => 'مشغل';
 }

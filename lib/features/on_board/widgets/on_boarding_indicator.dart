@@ -1,4 +1,3 @@
-
 import 'package:flutter/cupertino.dart';
 
 class OnboardingIndicator extends StatelessWidget {
@@ -15,26 +14,21 @@ class OnboardingIndicator extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
-      children: List.generate(
-        pageCount,
-            (index) {
-          final isActive = index == currentPage;
+      children: List.generate(pageCount, (index) {
+        final isActive = index == currentPage;
 
-          return AnimatedContainer(
-            duration: const Duration(milliseconds: 250),
-            curve: Curves.easeInOut,
-            margin: const EdgeInsets.symmetric(horizontal: 4),
-            width: isActive ? 24 : 8,
-            height: 8,
-            decoration: BoxDecoration(
-              color: isActive
-                  ? const Color(0xFFD4AF37)
-                  : const Color(0xFF4A4A4A),
-              borderRadius: BorderRadius.circular(50),
-            ),
-          );
-        },
-      ),
+        return AnimatedContainer(
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeInOut,
+          margin: const EdgeInsets.symmetric(horizontal: 4),
+          width: isActive ? 24 : 8,
+          height: 8,
+          decoration: BoxDecoration(
+            color: isActive ? const Color(0xFFD4AF37) : const Color(0xFF4A4A4A),
+            borderRadius: BorderRadius.circular(50),
+          ),
+        );
+      }),
     );
   }
 }

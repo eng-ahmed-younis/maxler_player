@@ -1130,4 +1130,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String themeModeChangedMsg(Object mode) {
     return 'Theme mode changed to $mode';
   }
+
+  @override
+  String get offlineMusicBanner => '100% OFFLINE MUSIC';
+
+  @override
+  String get bitPerfectPlayback => 'Bit-perfect playback';
+
+  @override
+  String get deviceStorageLabel => 'Device Storage';
+
+  @override
+  String get losslessMaster => 'LOSSLESS\nMASTER';
+
+  @override
+  String get hardwareAccel => 'Hardware Accel';
+
+  @override
+  String get scenePreview => 'Scene Preview';
+
+  @override
+  String get ultraHd => 'Ultra HD';
+
+  @override
+  String get multiTrack => 'Multi-Track';
+
+  @override
+  String get universalFormat => 'Universal';
+
+  @override
+  String get brandNameMain => 'MAXLER';
+
+  @override
+  String get brandNameSub => 'Player';
 }

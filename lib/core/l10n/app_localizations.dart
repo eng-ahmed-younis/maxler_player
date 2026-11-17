@@ -2143,6 +2143,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Theme mode changed to {mode}'**
   String themeModeChangedMsg(Object mode);
+
+  /// No description provided for @offlineMusicBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'100% OFFLINE MUSIC'**
+  String get offlineMusicBanner;
+
+  /// No description provided for @bitPerfectPlayback.
+  ///
+  /// In en, this message translates to:
+  /// **'Bit-perfect playback'**
+  String get bitPerfectPlayback;
+
+  /// No description provided for @deviceStorageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Device Storage'**
+  String get deviceStorageLabel;
+
+  /// No description provided for @losslessMaster.
+  ///
+  /// In en, this message translates to:
+  /// **'LOSSLESS\nMASTER'**
+  String get losslessMaster;
+
+  /// No description provided for @hardwareAccel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardware Accel'**
+  String get hardwareAccel;
+
+  /// No description provided for @scenePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Scene Preview'**
+  String get scenePreview;
+
+  /// No description provided for @ultraHd.
+  ///
+  /// In en, this message translates to:
+  /// **'Ultra HD'**
+  String get ultraHd;
+
+  /// No description provided for @multiTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Multi-Track'**
+  String get multiTrack;
+
+  /// No description provided for @universalFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Universal'**
+  String get universalFormat;
+
+  /// No description provided for @brandNameMain.
+  ///
+  /// In en, this message translates to:
+  /// **'MAXLER'**
+  String get brandNameMain;
+
+  /// No description provided for @brandNameSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Player'**
+  String get brandNameSub;
 }
 
 class _AppLocalizationsDelegate

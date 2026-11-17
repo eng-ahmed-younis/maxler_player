@@ -459,5 +459,16 @@
   "themeSystem": "النظام",
   "themeLight": "فاتح",
   "themeDark": "داكن",
-  "themeModeChangedMsg": "تم تغيير وضع المظهر إلى {mode}"
+  "themeModeChangedMsg": "تم تغيير وضع المظهر إلى {mode}",
+  "offlineMusicBanner": "١٠٠٪ موسيقى بدون إنترنت",
+  "bitPerfectPlayback": "تشغيل عالي الدقة",
+  "deviceStorageLabel": "ذاكرة الجهاز",
+  "losslessMaster": "تسجيل صوتی\nنقي عالي الدقة",
+  "hardwareAccel": "تسريع العتاد",
+  "scenePreview": "معاينة المشهد",
+  "ultraHd": "فائق الدقة",
+  "multiTrack": "متعدد المسارات",
+  "universalFormat": "شامل التوافق",
+  "brandNameMain": "ماكسلر",
+  "brandNameSub": "مشغل"
 }

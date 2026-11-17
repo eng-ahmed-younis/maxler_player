@@ -138,7 +138,7 @@ Widget _topBar({
               context.currentLocalizations.onboarding3Step,
               style: TextStyle(
                 color: appColors.textPrimary,
-                fontSize: 12.sp,
+                fontSize: 16.sp,
                 fontWeight: FontWeight.w600,
                 letterSpacing: 1.4,
                 decoration: TextDecoration.none,
@@ -166,6 +166,7 @@ Widget _topBar({
               fontSize: 14.sp,
               fontWeight: FontWeight.w600,
               decoration: TextDecoration.none,
+              letterSpacing: 1.4,
             ),
           ),
         ),

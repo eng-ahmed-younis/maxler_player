@@ -459,5 +459,16 @@
   "themeSystem": "System",
   "themeLight": "Light",
   "themeDark": "Dark",
-  "themeModeChangedMsg": "Theme mode changed to {mode}"
+  "themeModeChangedMsg": "Theme mode changed to {mode}",
+  "offlineMusicBanner": "100% OFFLINE MUSIC",
+  "bitPerfectPlayback": "Bit-perfect playback",
+  "deviceStorageLabel": "Device Storage",
+  "losslessMaster": "LOSSLESS\nMASTER",
+  "hardwareAccel": "Hardware Accel",
+  "scenePreview": "Scene Preview",
+  "ultraHd": "Ultra HD",
+  "multiTrack": "Multi-Track",
+  "universalFormat": "Universal",
+  "brandNameMain": "MAXLER",
+  "brandNameSub": "Player"
 }

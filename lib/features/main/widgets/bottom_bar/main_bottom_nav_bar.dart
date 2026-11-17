@@ -3,6 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 
+import 'nav_item.dart';
+
 class MainBottomNavBar extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int>? onDestinationSelected;
@@ -18,14 +20,11 @@ class MainBottomNavBar extends StatelessWidget {
     final appColors = context.appColors;
 
     final navItems = [
-      _NavItem(label: context.currentLocalizations.navHome, icon: Icons.home_filled),
-      _NavItem(label: context.currentLocalizations.navMusic, icon: Icons.graphic_eq_rounded),
-      _NavItem(label: context.currentLocalizations.navVideos, icon: Icons.slideshow_rounded),
-      _NavItem(
-        label: context.currentLocalizations.navPlaylists,
-        icon: Icons.queue_music_rounded,
-      ),
-      _NavItem(label: context.currentLocalizations.navSettings, icon: Icons.tune_rounded),
+      NavItem(label: context.currentLocalizations.navHome, icon: Icons.home_filled),
+      NavItem(label: context.currentLocalizations.navMusic, icon: Icons.graphic_eq_rounded),
+      NavItem(label: context.currentLocalizations.navVideos, icon: Icons.slideshow_rounded),
+      NavItem(label: context.currentLocalizations.navPlaylists, icon: Icons.queue_music_rounded),
+      NavItem(label: context.currentLocalizations.navSettings, icon: Icons.tune_rounded),
     ];
 
     return Container(
@@ -43,10 +42,13 @@ class MainBottomNavBar extends StatelessWidget {
         top: false,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
+          // List.generate like repeat in kotlin the diff that generate
+          // execute code num of times and return list
           children: List.generate(navItems.length, (index) {
             final isSelected = index == selectedIndex;
             final item = navItems[index];
 
+            // like Surface in compose
             return Material(
               color: Colors.transparent,
               borderRadius: BorderRadius.circular(16.r),
@@ -74,7 +76,7 @@ class MainBottomNavBar extends StatelessWidget {
                           color: isSelected
                               ? appColors.primaryGold
                               : appColors.textSecondary,
-                          size: 22.sp,
+                          size: 24.sp,
                         ),
                       ),
                       SizedBox(height: 4.h),
@@ -84,7 +86,7 @@ class MainBottomNavBar extends StatelessWidget {
                           color: isSelected
                               ? appColors.primaryGold
                               : appColors.textSecondary,
-                          fontSize: 12.sp,
+                          fontSize: 14.sp,
                           fontWeight:
                               isSelected ? FontWeight.w700 : FontWeight.w500,
                         ),
@@ -99,11 +101,4 @@ class MainBottomNavBar extends StatelessWidget {
       ),
     );
   }
-}
-
-class _NavItem {
-  final String label;
-  final IconData icon;
-
-  const _NavItem({required this.label, required this.icon});
 }

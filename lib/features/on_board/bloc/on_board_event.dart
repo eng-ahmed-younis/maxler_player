@@ -4,7 +4,7 @@ sealed class OnBoardEvent {
   const OnBoardEvent();
 
   const factory OnBoardEvent.pageChanged({required int pageIndex}) =
-      PageChangedEvent;
+  PageChangedEvent;
 
   const factory OnBoardEvent.completeOnboarding() = CompleteOnboardingEvent;
 }

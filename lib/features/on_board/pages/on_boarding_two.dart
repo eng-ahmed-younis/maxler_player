@@ -1,18 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:maxler_player/core/constants/app_assets.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
+import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/on_board/widgets/on_boarding_indicator.dart';
 import 'package:maxler_player/features/on_board/widgets/on_boarding_next_button.dart';
+import 'package:maxler_player/features/on_board/widgets/video_player_illustration.dart';
 
 class OnBoardingTwo extends StatelessWidget {
-  final VoidCallback? onNext;
-  final VoidCallback? onBack;
-  final VoidCallback? onSkip;
-  final int currentPage;
-
   const OnBoardingTwo({
     super.key,
     this.onNext,
@@ -21,17 +17,24 @@ class OnBoardingTwo extends StatelessWidget {
     this.currentPage = 1,
   });
 
+  final VoidCallback? onNext;
+  final VoidCallback? onBack;
+  final VoidCallback? onSkip;
+  final int currentPage;
+
   @override
   Widget build(BuildContext context) {
-    final appColors = context.appColors;
-    return Container(
+    final colors = context.appColors;
+    final l10n = context.currentLocalizations;
+
+    return DecoratedBox(
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
           colors: [
-            appColors.surfaceContainerLow,
-            appColors.surfaceContainerLowest,
+            colors.surfaceContainerLow,
+            colors.surfaceContainerLowest,
             Colors.black,
           ],
         ),
@@ -41,31 +44,80 @@ class OnBoardingTwo extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             const SizedBox(height: 16),
-            _topBar(
-              context: context,
-              appColors: appColors,
-              onSkip: onSkip,
-              onBack: onBack,
+            Padding(
+              padding: EdgeInsetsDirectional.symmetric(horizontal: 24.w),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _BackButton(
+                    colors: colors,
+                    onPressed: onBack,
+                    circular: true,
+                  ),
+                  TextButton(
+                    onPressed: onSkip,
+                    style: TextButton.styleFrom(
+                      foregroundColor: colors.textSecondary,
+                      textStyle: TextStyle(
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    child: Text(l10n.skip),
+                  ),
+                ],
+              ),
             ),
             const SizedBox(height: 8),
+
+            // Replaces Image.asset(AppAssets.onBoardingImg2).
             Expanded(
               child: Padding(
                 padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
-                child: SizedBox(
+                child: const SizedBox(
                   width: double.infinity,
-                  height: 400.h,
-                  child: Image.asset(
-                    AppAssets.onBoardingImg2,
-                    fit: BoxFit.fill,
-                    filterQuality: FilterQuality.high,
-                  ),
+                  child: VideoPlayerIllustration(),
                 ),
               ),
             ),
+
             const SizedBox(height: 12),
-            _badge(context: context, appColors: appColors),
+            _VideoBadge(
+              label: l10n.onboarding2Badge,
+              colors: colors,
+            ),
             const SizedBox(height: 12),
-            _onBoardingTextContent(context: context, appColors: appColors),
+            Padding(
+              padding: EdgeInsetsDirectional.symmetric(horizontal: 24.w),
+              child: Column(
+                children: [
+                  Text(
+                    l10n.onboarding2Title,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: colors.textPrimary,
+                      fontSize: 28.sp,
+                      fontWeight: FontWeight.w700,
+                      height: 1.2,
+                      letterSpacing: -0.5,
+                      decoration: TextDecoration.none,
+                    ),
+                  ),
+                  SizedBox(height: 10.h),
+                  Text(
+                    l10n.onboarding2Subtitle,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: colors.textSecondary,
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w400,
+                      height: 1.4,
+                      decoration: TextDecoration.none,
+                    ),
+                  ),
+                ],
+              ),
+            ),
             const SizedBox(height: 16),
             OnboardingIndicator(
               currentPage: currentPage,
@@ -76,7 +128,7 @@ class OnBoardingTwo extends StatelessWidget {
               padding: EdgeInsetsDirectional.symmetric(horizontal: 24.w),
               child: Row(
                 children: [
-                  _backButtomButton(appColors: appColors, onPressed: onBack),
+                  _BackButton(colors: colors, onPressed: onBack),
                   SizedBox(width: 16.w),
                   Expanded(
                     child: OnboardingNextButton(
@@ -94,183 +146,93 @@ class OnBoardingTwo extends StatelessWidget {
   }
 }
 
-Widget _topBar({
-  required BuildContext context,
-  required AppThemeColors appColors,
-  VoidCallback? onSkip,
-  VoidCallback? onBack,
-}) {
-  return Padding(
-    padding: EdgeInsetsDirectional.symmetric(horizontal: 24.w),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        _circularIconButton(
-          icon: Icons.arrow_back_rounded,
-          appColors: appColors,
-          onPressed: onBack,
+class _VideoBadge extends StatelessWidget {
+  const _VideoBadge({
+    required this.label,
+    required this.colors,
+  });
+
+  final String label;
+  final AppThemeColors colors;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: EdgeInsetsDirectional.symmetric(horizontal: 24.w),
+      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerHighest.withValues(alpha: 0.6),
+        borderRadius: BorderRadius.circular(50.r),
+        border: Border.all(
+          color: colors.primaryGold.withValues(alpha: 0.3),
         ),
-        Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: onSkip,
-            borderRadius: BorderRadius.circular(4),
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-              child: Text(
-                context.currentLocalizations.skip,
-                style: TextStyle(
-                  color: appColors.textSecondary,
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.w600,
-                  decoration: TextDecoration.none,
-                ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.circle, size: 8.sp, color: colors.primaryGold),
+          SizedBox(width: 8.w),
+          Flexible(
+            child: Text(
+              label,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: colors.primaryGold,
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 1.2,
+                decoration: TextDecoration.none,
               ),
             ),
           ),
-        ),
-      ],
-    ),
-  );
-}
-
-Widget _circularIconButton({
-  required IconData icon,
-  required AppThemeColors appColors,
-  VoidCallback? onPressed,
-}) {
-  return Container(
-    width: 44.w,
-    height: 44.h,
-    decoration: BoxDecoration(
-      shape: BoxShape.circle,
-      border: Border.all(
-        color: appColors.outline.withValues(alpha: 0.3),
-        width: 1,
+        ],
       ),
-      color: appColors.surfaceContainerHighest.withValues(alpha: 0.5),
-    ),
-    child: Material(
-      color: Colors.transparent,
-      shape: const CircleBorder(),
-      child: InkWell(
-        onTap: onPressed,
-        customBorder: const CircleBorder(),
-        child: Center(
-          child: Icon(
-            icon,
-            color: appColors.textPrimary,
-            size: 20.sp,
-          ),
-        ),
-      ),
-    ),
-  );
+    );
+  }
 }
 
-Widget _badge({required BuildContext context, required AppThemeColors appColors}) {
-  return Container(
-    padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
-    decoration: BoxDecoration(
-      color: appColors.surfaceContainerHighest.withValues(alpha: 0.6),
-      borderRadius: BorderRadius.circular(50.r),
-      border: Border.all(
-        color: appColors.primaryGold.withValues(alpha: 0.3),
-        width: 1,
-      ),
-    ),
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(
-          Icons.circle,
-          size: 8.sp,
-          color: appColors.primaryGold,
-        ),
-        SizedBox(width: 8.w),
-        Text(
-          context.currentLocalizations.onboarding2Badge,
-          style: TextStyle(
-            color: appColors.primaryGold,
-            fontSize: 12.sp,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 1.2,
-            decoration: TextDecoration.none,
-          ),
-        ),
-      ],
-    ),
-  );
-}
+class _BackButton extends StatelessWidget {
+  const _BackButton({
+    required this.colors,
+    this.onPressed,
+    this.circular = false,
+  });
 
-Widget _onBoardingTextContent({
-  required BuildContext context,
-  required AppThemeColors appColors,
-}) {
-  return Padding(
-    padding: EdgeInsetsDirectional.symmetric(horizontal: 24.w),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Text(
-          context.currentLocalizations.onboarding2Title,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: appColors.textPrimary,
-            fontSize: 28.sp,
-            fontWeight: FontWeight.w700,
-            height: 1.2,
-            letterSpacing: -0.5,
-            decoration: TextDecoration.none,
-          ),
-        ),
-        SizedBox(height: 10.h),
-        Text(
-          context.currentLocalizations.onboarding2Subtitle,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: appColors.textSecondary,
-            fontSize: 13.sp,
-            fontWeight: FontWeight.w400,
-            height: 1.4,
-            decoration: TextDecoration.none,
-          ),
-        ),
-      ],
-    ),
-  );
-}
+  final AppThemeColors colors;
+  final VoidCallback? onPressed;
+  final bool circular;
 
-Widget _backButtomButton({
-  required AppThemeColors appColors,
-  VoidCallback? onPressed,
-}) {
-  return Container(
-    width: 56.w,
-    height: 56.h,
-    decoration: BoxDecoration(
-      shape: BoxShape.rectangle,
+  @override
+  Widget build(BuildContext context) {
+    final size = circular ? 44.r : 56.r;
+    final side = BorderSide(
+      color: colors.outline.withValues(alpha: 0.3),
+    );
+
+    final OutlinedBorder shape = circular
+        ? CircleBorder(side: side)
+        : RoundedRectangleBorder(
+      side: side,
       borderRadius: BorderRadius.circular(16.r),
-      border: Border.all(
-        color: appColors.outline.withValues(alpha: 0.3),
-        width: 1,
-      ),
-      color: appColors.surfaceContainerHighest.withValues(alpha: 0.5),
-    ),
-    child: Material(
-      color: Colors.transparent,
-      shape: const RoundedRectangleBorder(),
-      child: InkWell(
-        onTap: onPressed,
-        customBorder: const RoundedRectangleBorder(),
-        child: Center(
-          child: Icon(
-            Icons.arrow_back_rounded,
-            color: appColors.textPrimary,
-            size: 24.sp,
+    );
+
+    return SizedBox.square(
+      dimension: size,
+      child: Material(
+        color: colors.surfaceContainerHighest.withValues(alpha: 0.5),
+        shape: shape,
+        clipBehavior: Clip.antiAlias,
+        child: IconButton(
+          onPressed: onPressed,
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          padding: EdgeInsets.zero,
+          icon: Icon(
+            context.isRtl ? Icons.arrow_forward_rounded : Icons.arrow_back_rounded,
+            size: circular ? 20.sp : 24.sp,
           ),
+          color: colors.textPrimary,
         ),
       ),
-    ),
-  );
+    );
+  }
 }

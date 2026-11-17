@@ -95,24 +95,10 @@ class MainTopBar extends StatelessWidget {
           // The cascade (..add) sends loadProfile and passes the same Bloc to the
           // provider. If this code runs inside build(), the event is sent again on
           // each rebuild. Move it to initState() if it should run once per mount.
-          // BlocProvider.value(
-          //   value: serviceLocator<ProfileBloc>()
-          //     ..add(const ProfileEvent.loadProfile()),
-          //   child: BlocBuilder<ProfileBloc, ProfileState>(
-          //     builder: (context, state) {
-          //       return _buildProfileAvatarButton(
-          //         appColors: appColors,
-          //         photoPath: state.userPhotoPath,
-          //         onTap: onProfilePressed,
-          //       );
-          //     },
-          //   ),
-          // ),
-
           BlocProvider.value(
             value: serviceLocator<ProfileBloc>()
               ..add(const ProfileEvent.loadProfile()),
-            child: BlocBuilder<ProfileBloc,ProfileState>(
+            child: BlocBuilder<ProfileBloc, ProfileState>(
               builder: (context, state) {
                 return _buildProfileAvatarButton(
                   appColors: appColors,
@@ -121,7 +107,7 @@ class MainTopBar extends StatelessWidget {
                 );
               },
             ),
-          )
+          ),
         ],
       ),
     );
