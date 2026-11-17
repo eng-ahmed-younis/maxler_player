@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 
-class HomeAcousticTestCard extends StatelessWidget {
-  final VoidCallback? onRunTestPressed;
-
-  const HomeAcousticTestCard({
-    super.key,
-    this.onRunTestPressed,
-  });
+class SoundCheckCard extends StatelessWidget {
+  const SoundCheckCard({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -30,8 +28,8 @@ class HomeAcousticTestCard extends StatelessWidget {
         child: Column(
           children: [
             Container(
-              width: 48.r,
-              height: 48.r,
+              width: 50.r,
+              height: 50.r,
               decoration: BoxDecoration(
                 color: appColors.surfaceContainer,
                 shape: BoxShape.circle,
@@ -54,7 +52,7 @@ class HomeAcousticTestCard extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: appColors.textPrimary,
-                fontSize: 18.sp,
+                fontSize: 20.sp,
                 fontWeight: FontWeight.w700,
                 letterSpacing: -0.3,
               ),
@@ -65,17 +63,17 @@ class HomeAcousticTestCard extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: appColors.textSecondary,
-                fontSize: 12.sp,
+                fontSize: 14.sp,
                 height: 1.4,
                 fontWeight: FontWeight.w400,
               ),
             ),
             SizedBox(height: 18.h),
             Container(
-              height: 44.h,
+              height: 48.h,
               decoration: BoxDecoration(
                 color: appColors.surfaceContainer,
-                borderRadius: BorderRadius.circular(22.r),
+                borderRadius: BorderRadius.circular(20.r),
                 border: Border.all(
                   color: appColors.primaryGold.withValues(alpha: 0.5),
                   width: 1,
@@ -85,7 +83,23 @@ class HomeAcousticTestCard extends StatelessWidget {
                 color: Colors.transparent,
                 borderRadius: BorderRadius.circular(22.r),
                 child: InkWell(
-                  onTap: onRunTestPressed,
+                  onTap: () {
+                    const testToneTrack = LocalAudioTrack(
+                      id: 999,
+                      title: '1kHz Acoustic Frequency Test Tone',
+                      artist: 'Maxler Acoustic Engine',
+                      album: 'Acoustic DAC Test',
+                      durationMs: 4000,
+                      path: '',
+                      fileSize: 352844,
+                      fileFormat: 'wav',
+                      bitrate: 1411000,
+                      sampleRate: 44100,
+                    );
+                    context.read<HomeBloc>().add(
+                          const HomeEvent.playTrack(track: testToneTrack),
+                        );
+                  },
                   borderRadius: BorderRadius.circular(22.r),
                   child: Padding(
                     padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -94,7 +108,7 @@ class HomeAcousticTestCard extends StatelessWidget {
                         context.currentLocalizations.runNoiseTest,
                         style: TextStyle(
                           color: appColors.primaryGold,
-                          fontSize: 13.sp,
+                          fontSize: 14.sp,
                           fontWeight: FontWeight.w700,
                         ),
                       ),

@@ -186,30 +186,12 @@ class _HomeScreenState extends State<HomeScreen>
               ),
               SizedBox(height: 16.h),
 
-              // 6. Maxler Craftsmanship Principles Card
-              const HomeCraftsmanshipPrinciplesCard(),
-              SizedBox(height: 16.h),
+              // // 6. Maxler Craftsmanship Principles Card
+              // const HomeCraftsmanshipPrinciplesCard(),
+              // SizedBox(height: 16.h),
 
               // 7. Acoustic Tone Generator Test Card
-              HomeAcousticTestCard(
-                onRunTestPressed: () {
-                  const testToneTrack = LocalAudioTrack(
-                    id: 999,
-                    title: '1kHz Acoustic Frequency Test Tone',
-                    artist: 'Maxler Acoustic Engine',
-                    album: 'Acoustic DAC Test',
-                    durationMs: 4000,
-                    path: '',
-                    fileSize: 352844,
-                    fileFormat: 'wav',
-                    bitrate: 1411000,
-                    sampleRate: 44100,
-                  );
-                  context.read<HomeBloc>().add(
-                        const HomeEvent.playTrack(track: testToneTrack),
-                      );
-                },
-              ),
+              const SoundCheckCard(),
               SizedBox(height: 24.h),
             ],
           ),
