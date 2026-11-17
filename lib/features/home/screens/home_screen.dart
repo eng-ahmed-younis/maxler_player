@@ -176,19 +176,8 @@ class _HomeScreenState extends State<HomeScreen>
                   }
                 },
               ),
-              SizedBox(height: 16.h),
 
-              // 5. Media Categories Section
-              HomeMediaCategoriesSection(
-                onCategoryActionTap: (category) {
-                  // Category action tap
-                },
-              ),
               SizedBox(height: 16.h),
-
-              // // 6. Maxler Craftsmanship Principles Card
-              // const HomeCraftsmanshipPrinciplesCard(),
-              // SizedBox(height: 16.h),
 
               // 7. Acoustic Tone Generator Test Card
               const SoundCheckCard(),

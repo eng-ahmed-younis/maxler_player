@@ -21,7 +21,7 @@ class MainBottomNavBar extends StatelessWidget {
 
     final navItems = [
       NavItem(label: context.currentLocalizations.navHome, icon: Icons.home_filled),
-      NavItem(label: context.currentLocalizations.navMusic, icon: Icons.graphic_eq_rounded),
+      NavItem(label: context.currentLocalizations.navMusic, icon: Icons.music_note_rounded),
       NavItem(label: context.currentLocalizations.navVideos, icon: Icons.slideshow_rounded),
       NavItem(label: context.currentLocalizations.navPlaylists, icon: Icons.queue_music_rounded),
       NavItem(label: context.currentLocalizations.navSettings, icon: Icons.tune_rounded),

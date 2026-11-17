@@ -96,7 +96,7 @@ class MusicSortLayoutBar extends StatelessWidget {
                 GestureDetector(
                   onTap: onToggleGrid,
                   child: Container(
-                    padding: EdgeInsets.all(6.r),
+                    padding: EdgeInsets.all(10.r),
                     decoration: BoxDecoration(
                       color: isGridView
                           ? appColors.primaryGold.withValues(alpha: 0.2)

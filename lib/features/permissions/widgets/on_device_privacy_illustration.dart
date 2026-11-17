@@ -19,7 +19,7 @@ class OnDevicePrivacyIllustration extends StatelessWidget {
         fit: BoxFit.contain,
         child: Container(
           width: 380,
-          height: 250,
+          height: 240,
           // any child is overflow widget crops it in rounder corner
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
@@ -93,7 +93,7 @@ class OnDevicePrivacyIllustration extends StatelessWidget {
                       label: l10n.oneHundredPercentLocal,
                       colors: colors,
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 12),
                     _PrivacyPill(
                       icon: Icons.cloud_off_outlined,
                       label: l10n.onboarding3Feature2Title,
@@ -213,6 +213,9 @@ class _MediaCircle extends StatelessWidget {
     );
   }
 }
+
+
+
 
 class _PrivacyPill extends StatelessWidget {
   const _PrivacyPill({

@@ -2,7 +2,6 @@ export 'home_scanning_banner.dart';
 
 // First-Run / Unindexed Media Sections
 export 'first_run/sound_check.dart';
-export 'first_run/home_craftsmanship_principles_card.dart';
 export 'first_run/home_first_run_welcome_section.dart';
 export 'first_run/home_media_categories_section.dart';
 export 'first_run/home_vault_locations_section.dart';
