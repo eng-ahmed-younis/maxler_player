@@ -52,7 +52,9 @@ class SplashBloc extends Bloc<SplashEvent, SplashState> {
     CheckBoardStateEvent event,
     Emitter<SplashState> emit,
   ) async {
+    // Check if onboarding has been completed first time is false
     final isCompleted = await _storageService.getHasCompletedOnboarding();
+
     if (isCompleted) {
       final isGranted =
           await _storageService.getBool(LocalStorageKeys.permissionsKey) ??
@@ -75,6 +77,7 @@ class SplashBloc extends Bloc<SplashEvent, SplashState> {
         );
       }
     } else {
+      //  First time -> Navigate to OnboardingScreen (Page 1)
       emit(
         state.copyWith(
           effectId: DateTime.now().millisecondsSinceEpoch,

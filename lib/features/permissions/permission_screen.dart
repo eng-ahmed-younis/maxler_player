@@ -12,6 +12,7 @@ import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/permissions/bloc/permission_bloc.dart';
+import 'package:maxler_player/features/permissions/widgets/on_device_privacy_illustration.dart';
 
 import '../../core/utils/app_side_effect.dart';
 
@@ -111,6 +112,7 @@ class PermissionScreen extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Container(
                 padding: EdgeInsets.all(6.r),
@@ -122,10 +124,11 @@ class PermissionScreen extends StatelessWidget {
                   ),
                   color: appColors.primaryGold.withValues(alpha: 0.1),
                 ),
-                child: Icon(
-                  Icons.shield_rounded,
+                child: Image.asset(
+                  AppAssets.appIconTransparent,
+                  width: 32.w,
+                  height: 32.w,
                   color: appColors.primaryGold,
-                  size: 30.sp,
                 ),
               ),
               SizedBox(width: 12.w),
@@ -187,14 +190,8 @@ class PermissionScreen extends StatelessWidget {
 
   Widget _buildBannerImage() {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-      child: ClipRRect(
-        child: Image.asset(
-          AppAssets.permissionBanner,
-          width: double.infinity,
-          fit: BoxFit.fill,
-        ),
-      ),
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+      child: const OnDevicePrivacyIllustration(),
     );
   }
 

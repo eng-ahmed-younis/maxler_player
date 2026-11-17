@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
-
-const _gold = Color(0xFFFFD84F);
-const _white = Color(0xFFF5F5F5);
-const _muted = Color(0xFFCCD4DF);
-const _border = Color(0xFF484B4F);
+import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 
 class VideoPlayerIllustration extends StatelessWidget {
   const VideoPlayerIllustration({super.key});
@@ -12,32 +9,46 @@ class VideoPlayerIllustration extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.currentLocalizations;
+    final colors = context.appColors;
 
+    // Excludes decorative artwork from accessibility semantics tree so TalkBack/VoiceOver focuses on primary text & controls.
     return ExcludeSemantics(
       child: FittedBox(
         fit: BoxFit.contain,
         child: Container(
           width: 380,
           padding: const EdgeInsets.fromLTRB(13, 17, 13, 18),
-          decoration: _panel(radius: 15),
+          decoration: _panel(radius: 15, colors: colors),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const _PlayerPreview(),
+              _PlayerPreview(colors: colors),
               const SizedBox(height: 13),
               Row(
                 children: [
                   Expanded(
-                    child: _FormatTile(title: '4K HDR', subtitle: l10n.ultraHd),
+                    child: _FormatTile(
+                      title: '4K HDR',
+                      subtitle: l10n.ultraHd,
+                      colors: colors,
+                    ),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: _FormatTile(title: 'MKV', subtitle: l10n.multiTrack),
+                    child: _FormatTile(
+                      title: 'MKV',
+                      subtitle: l10n.multiTrack,
+                      colors: colors,
+                    ),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: _FormatTile(title: 'MP4', subtitle: l10n.universalFormat),
+                    child: _FormatTile(
+                      title: 'MP4',
+                      subtitle: l10n.universalFormat,
+                      colors: colors,
+                    ),
                   ),
                 ],
               ),
@@ -50,7 +61,9 @@ class VideoPlayerIllustration extends StatelessWidget {
 }
 
 class _PlayerPreview extends StatelessWidget {
-  const _PlayerPreview();
+  const _PlayerPreview({required this.colors});
+
+  final AppThemeColors colors;
 
   @override
   Widget build(BuildContext context) {
@@ -60,16 +73,16 @@ class _PlayerPreview extends StatelessWidget {
       height: 220,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(9),
-        border: Border.all(color: _border),
-        gradient: const RadialGradient(
-          center: Alignment(-0.65, 0.12),
+        border: Border.all(color: colors.outline.withValues(alpha: 0.3)),
+        gradient: RadialGradient(
+          center: const Alignment(-0.65, 0.12),
           radius: 0.92,
           colors: [
-            Color(0xFF6C551D),
-            Color(0xFF332A13),
-            Color(0xFF080909),
+            colors.primaryGoldDark,
+            colors.surfaceContainerLow,
+            colors.surfaceContainerLowest,
           ],
-          stops: [0, 0.40, 1],
+          stops: const [0, 0.40, 1],
         ),
       ),
       child: Stack(
@@ -80,35 +93,36 @@ class _PlayerPreview extends StatelessWidget {
             end: 6,
             child: Row(
               children: [
-                const _PlayerBadge('4K HDR', highlighted: true),
+                _PlayerBadge('4K HDR', highlighted: true, colors: colors),
                 const SizedBox(width: 6),
-                const _PlayerBadge('60 FPS'),
+                _PlayerBadge('60 FPS', colors: colors),
                 const Spacer(),
                 _PlayerBadge(
                   l10n.hardwareAccel,
                   highlighted: true,
                   showDot: true,
+                  colors: colors,
                 ),
               ],
             ),
           ),
-          const PositionedDirectional(
+          PositionedDirectional(
             top: 70,
             start: 0,
             end: 0,
-            child: Center(child: _PlaySymbol()),
+            child: Center(child: _PlaySymbol(colors: colors)),
           ),
-          const PositionedDirectional(
+          PositionedDirectional(
             top: 146,
             start: 0,
             end: 0,
-            child: Center(child: _ScenePreview()),
+            child: Center(child: _ScenePreview(colors: colors)),
           ),
-          const PositionedDirectional(
+          PositionedDirectional(
             start: 11,
             end: 11,
             bottom: 10,
-            child: _Timeline(),
+            child: _Timeline(colors: colors),
           ),
         ],
       ),
@@ -117,7 +131,9 @@ class _PlayerPreview extends StatelessWidget {
 }
 
 class _PlaySymbol extends StatelessWidget {
-  const _PlaySymbol();
+  const _PlaySymbol({required this.colors});
+
+  final AppThemeColors colors;
 
   @override
   Widget build(BuildContext context) {
@@ -126,14 +142,18 @@ class _PlaySymbol extends StatelessWidget {
       height: 70,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(color: const Color(0xFFFFED95)),
-        gradient: const LinearGradient(
+        border: Border.all(color: colors.primaryGold),
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFFFFE776), Color(0xFFE6AB23)],
+          colors: [colors.primaryGold, colors.goldAccent],
         ),
-        boxShadow: const [
-          BoxShadow(color: Color(0x88FFD84F), blurRadius: 23, spreadRadius: 2),
+        boxShadow: [
+          BoxShadow(
+            color: colors.primaryGold.withValues(alpha: 0.45),
+            blurRadius: 23,
+            spreadRadius: 2,
+          ),
         ],
       ),
       child: const Center(
@@ -146,11 +166,13 @@ class _PlaySymbol extends StatelessWidget {
 class _PlayerBadge extends StatelessWidget {
   const _PlayerBadge(
     this.label, {
+    required this.colors,
     this.highlighted = false,
     this.showDot = false,
   });
 
   final String label;
+  final AppThemeColors colors;
   final bool highlighted;
   final bool showDot;
 
@@ -160,21 +182,25 @@ class _PlayerBadge extends StatelessWidget {
       height: 28,
       padding: const EdgeInsets.symmetric(horizontal: 9),
       decoration: BoxDecoration(
-        color: showDot ? const Color(0xFF262014) : const Color(0xFF090909),
+        color: colors.surfaceContainerLow,
         borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: highlighted ? _gold : _border),
+        border: Border.all(
+          color: highlighted
+              ? colors.primaryGold
+              : colors.outline.withValues(alpha: 0.25),
+        ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (showDot) ...[
-            const Icon(Icons.circle, size: 9, color: _gold),
+            Icon(Icons.circle, size: 9, color: colors.primaryGold),
             const SizedBox(width: 6),
           ],
           _ArtworkLabel(
             label,
             size: showDot ? 12 : 14,
-            color: highlighted ? _gold : _muted,
+            color: highlighted ? colors.primaryGold : colors.textSecondary,
             weight: FontWeight.w700,
           ),
         ],
@@ -184,7 +210,9 @@ class _PlayerBadge extends StatelessWidget {
 }
 
 class _ScenePreview extends StatelessWidget {
-  const _ScenePreview();
+  const _ScenePreview({required this.colors});
+
+  final AppThemeColors colors;
 
   @override
   Widget build(BuildContext context) {
@@ -193,26 +221,26 @@ class _ScenePreview extends StatelessWidget {
     return Container(
       height: 30,
       padding: const EdgeInsets.symmetric(horizontal: 6),
-      decoration: _panel(radius: 7),
+      decoration: _panel(radius: 7, colors: colors),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 3),
             decoration: BoxDecoration(
-              color: const Color(0xFF101112),
+              color: colors.surfaceContainerLowest,
               borderRadius: BorderRadius.circular(4),
-              border: Border.all(color: _border),
+              border: Border.all(color: colors.outline.withValues(alpha: 0.3)),
             ),
-            child: const _ArtworkLabel(
+            child: _ArtworkLabel(
               '01:24',
               size: 10,
-              color: _gold,
+              color: colors.primaryGold,
               weight: FontWeight.w700,
             ),
           ),
           const SizedBox(width: 8),
-          _ArtworkLabel(l10n.scenePreview, size: 11, color: _muted),
+          _ArtworkLabel(l10n.scenePreview, size: 11, color: colors.textSecondary),
           const SizedBox(width: 3),
         ],
       ),
@@ -221,7 +249,9 @@ class _ScenePreview extends StatelessWidget {
 }
 
 class _Timeline extends StatelessWidget {
-  const _Timeline();
+  const _Timeline({required this.colors});
+
+  final AppThemeColors colors;
 
   @override
   Widget build(BuildContext context) {
@@ -247,9 +277,9 @@ class _Timeline extends StatelessWidget {
                     height: 6,
                     child: DecoratedBox(
                       decoration: BoxDecoration(
-                        color: const Color(0xFF37393C),
+                        color: colors.surfaceContainerHighest,
                         borderRadius: BorderRadius.circular(4),
-                        border: Border.all(color: _border),
+                        border: Border.all(color: colors.outline.withValues(alpha: 0.3)),
                       ),
                     ),
                   ),
@@ -260,10 +290,13 @@ class _Timeline extends StatelessWidget {
                     height: 6,
                     child: DecoratedBox(
                       decoration: BoxDecoration(
-                        color: _gold,
+                        color: colors.primaryGold,
                         borderRadius: BorderRadius.circular(4),
-                        boxShadow: const [
-                          BoxShadow(color: Color(0x66FFD84F), blurRadius: 7),
+                        boxShadow: [
+                          BoxShadow(
+                            color: colors.primaryGold.withValues(alpha: 0.4),
+                            blurRadius: 7,
+                          ),
                         ],
                       ),
                     ),
@@ -273,12 +306,15 @@ class _Timeline extends StatelessWidget {
                     top: 0,
                     width: thumbSize,
                     height: thumbSize,
-                    child: const DecoratedBox(
+                    child: DecoratedBox(
                       decoration: BoxDecoration(
-                        color: _gold,
+                        color: colors.primaryGold,
                         shape: BoxShape.circle,
                         boxShadow: [
-                          BoxShadow(color: Color(0x88FFD84F), blurRadius: 6),
+                          BoxShadow(
+                            color: colors.primaryGold.withValues(alpha: 0.5),
+                            blurRadius: 6,
+                          ),
                         ],
                       ),
                     ),
@@ -289,11 +325,11 @@ class _Timeline extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 6),
-        const Row(
+        Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            _ArtworkLabel('01:24:10', size: 12, color: _muted),
-            _ArtworkLabel('02:18:45', size: 12, color: _muted),
+            _ArtworkLabel('01:24:10', size: 12, color: colors.textSecondary),
+            _ArtworkLabel('02:18:45', size: 12, color: colors.textSecondary),
           ],
         ),
       ],
@@ -302,22 +338,27 @@ class _Timeline extends StatelessWidget {
 }
 
 class _FormatTile extends StatelessWidget {
-  const _FormatTile({required this.title, required this.subtitle});
+  const _FormatTile({
+    required this.title,
+    required this.subtitle,
+    required this.colors,
+  });
 
   final String title;
   final String subtitle;
+  final AppThemeColors colors;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       height: 62,
-      decoration: _panel(radius: 9),
+      decoration: _panel(radius: 9, colors: colors),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          _ArtworkLabel(title, size: 16, weight: FontWeight.w800),
+          _ArtworkLabel(title, size: 16, weight: FontWeight.w800, color: colors.textPrimary),
           const SizedBox(height: 5),
-          _ArtworkLabel(subtitle, size: 13, color: _muted),
+          _ArtworkLabel(subtitle, size: 13, color: colors.textSecondary),
         ],
       ),
     );
@@ -328,13 +369,13 @@ class _ArtworkLabel extends StatelessWidget {
   const _ArtworkLabel(
     this.label, {
     required this.size,
-    this.color = _white,
+    this.color,
     this.weight = FontWeight.w500,
   });
 
   final String label;
   final double size;
-  final Color color;
+  final Color? color;
   final FontWeight weight;
 
   @override
@@ -344,7 +385,7 @@ class _ArtworkLabel extends StatelessWidget {
       maxLines: 1,
       textScaler: TextScaler.noScaling,
       style: TextStyle(
-        color: color,
+        color: color ?? Colors.white,
         fontSize: size,
         fontWeight: weight,
         height: 1.1,
@@ -354,14 +395,20 @@ class _ArtworkLabel extends StatelessWidget {
   }
 }
 
-BoxDecoration _panel({required double radius}) {
+BoxDecoration _panel({
+  required double radius,
+  required AppThemeColors colors,
+}) {
   return BoxDecoration(
     borderRadius: BorderRadius.circular(radius),
-    border: Border.all(color: _border),
-    gradient: const LinearGradient(
+    border: Border.all(color: colors.outline.withValues(alpha: 0.25)),
+    gradient: LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
-      colors: [Color(0xFF242628), Color(0xFF141516)],
+      colors: [
+        colors.surfaceContainerLow,
+        colors.surfaceContainerLowest,
+      ],
     ),
   );
 }

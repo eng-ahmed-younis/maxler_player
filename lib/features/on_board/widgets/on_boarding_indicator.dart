@@ -1,4 +1,5 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 
 class OnboardingIndicator extends StatelessWidget {
   final int currentPage;
@@ -12,6 +13,8 @@ class OnboardingIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: List.generate(pageCount, (index) {
@@ -24,7 +27,7 @@ class OnboardingIndicator extends StatelessWidget {
           width: isActive ? 24 : 8,
           height: 8,
           decoration: BoxDecoration(
-            color: isActive ? const Color(0xFFD4AF37) : const Color(0xFF4A4A4A),
+            color: isActive ? colors.primaryGold : colors.indicatorInactive,
             borderRadius: BorderRadius.circular(50),
           ),
         );
