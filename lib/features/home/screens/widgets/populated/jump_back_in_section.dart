@@ -4,6 +4,8 @@ import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/widgets/animated_equalizer_bars.dart';
+import 'package:maxler_player/core/widgets/bouncy_pressable.dart';
 
 class JumpBackInSection extends StatelessWidget {
   final List<LocalAudioTrack> tracks;
@@ -47,9 +49,16 @@ class JumpBackInSection extends StatelessWidget {
                       fontWeight: FontWeight.w700,
                     ),
                   ),
+                  SizedBox(width: 8.w),
+                  AnimatedEqualizerBars(
+                    isPlaying: true,
+                    color: appColors.primaryGold,
+                    height: 14.h,
+                    barCount: 4,
+                  ),
                 ],
               ),
-              GestureDetector(
+              BouncyPressable(
                 onTap: onSeeAllTap,
                 child: Text(
                   context.currentLocalizations.seeAll,
@@ -73,7 +82,10 @@ class JumpBackInSection extends StatelessWidget {
             separatorBuilder: (context, index) => SizedBox(width: 14.w),
             itemBuilder: (context, index) {
               final track = tracks[index];
-              return _buildRealAudioCard(context, appColors, track);
+              return BouncyPressable(
+                onTap: () => onTrackTap?.call(track),
+                child: _buildRealAudioCard(context, appColors, track),
+              );
             },
           ),
         ),

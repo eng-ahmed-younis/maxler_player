@@ -3,7 +3,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/widgets/animated_equalizer_bars.dart';
+import 'package:maxler_player/core/widgets/bouncy_pressable.dart';
 import 'package:maxler_player/core/widgets/marquee_text.dart';
+import 'package:maxler_player/core/widgets/pulsing_glow_container.dart';
 
 class HomeGreetingHeader extends StatelessWidget {
   final int tracksCount;
@@ -69,22 +72,30 @@ class HomeGreetingHeader extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: _buildPrimaryActionButton(
-                  appColors: appColors,
-                  icon: Icons.shuffle_rounded,
-                  label: context.currentLocalizations.shuffleMusic,
-                  onTap: onShufflePressed,
+                child: PulsingGlowContainer(
+                  glowColor: appColors.primaryGold,
+                  borderRadius: BorderRadius.circular(14.r),
+                  child: BouncyPressable(
+                    onTap: onShufflePressed,
+                    child: _buildPrimaryActionButton(
+                      appColors: appColors,
+                      icon: Icons.shuffle_rounded,
+                      label: context.currentLocalizations.shuffleMusic,
+                    ),
+                  ),
                 ),
               ),
               SizedBox(width: 12.w),
               Expanded(
-                child: _buildSecondaryActionButton(
-                  context: context,
-                  appColors: appColors,
-                  icon: Icons.sync_rounded,
-                  label: context.currentLocalizations.rescanStorage,
-                  isScanning: isScanning,
-                  onTap: onRescanPressed,
+                child: BouncyPressable(
+                  onTap: isScanning ? null : onRescanPressed,
+                  child: _buildSecondaryActionButton(
+                    context: context,
+                    appColors: appColors,
+                    icon: Icons.sync_rounded,
+                    label: context.currentLocalizations.rescanStorage,
+                    isScanning: isScanning,
+                  ),
                 ),
               ),
             ],
@@ -112,6 +123,13 @@ class HomeGreetingHeader extends StatelessWidget {
             fontWeight: FontWeight.w800,
             letterSpacing: 1.1,
           ),
+        ),
+        SizedBox(width: 8.w),
+        AnimatedEqualizerBars(
+          isPlaying: true,
+          color: appColors.primaryGold,
+          height: 12.h,
+          barCount: 3,
         ),
       ],
     );
@@ -160,7 +178,6 @@ class HomeGreetingHeader extends StatelessWidget {
     required AppThemeColors appColors,
     required IconData icon,
     required String label,
-    VoidCallback? onTap,
   }) {
     return Container(
       height: 50.h,
@@ -175,31 +192,25 @@ class HomeGreetingHeader extends StatelessWidget {
           ),
         ],
       ),
-      child: Material(
-        color: Colors.transparent,
-        borderRadius: BorderRadius.circular(14.r),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(14.r),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                icon,
+      child: Center(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              icon,
+              color: appColors.onPrimary,
+              size: 22.sp,
+            ),
+            SizedBox(width: 8.w),
+            Text(
+              label,
+              style: TextStyle(
                 color: appColors.onPrimary,
-                size: 22.sp,
+                fontSize: 15.sp,
+                fontWeight: FontWeight.w700,
               ),
-              SizedBox(width: 8.w),
-              Text(
-                label,
-                style: TextStyle(
-                  color: appColors.onPrimary,
-                  fontSize: 15.sp,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -211,7 +222,6 @@ class HomeGreetingHeader extends StatelessWidget {
     required IconData icon,
     required String label,
     required bool isScanning,
-    VoidCallback? onTap,
   }) {
     return Container(
       height: 50.h,
@@ -225,32 +235,26 @@ class HomeGreetingHeader extends StatelessWidget {
           width: 1,
         ),
       ),
-      child: Material(
-        color: Colors.transparent,
-        borderRadius: BorderRadius.circular(14.r),
-        child: InkWell(
-          onTap: isScanning ? null : onTap,
-          borderRadius: BorderRadius.circular(14.r),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              _RotatingIcon(
-                icon: icon,
+      child: Center(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            _RotatingIcon(
+              icon: icon,
+              color: isScanning ? appColors.primaryGold : appColors.textPrimary,
+              size: 22.sp,
+              isRotating: isScanning,
+            ),
+            SizedBox(width: 8.w),
+            Text(
+              label,
+              style: TextStyle(
                 color: isScanning ? appColors.primaryGold : appColors.textPrimary,
-                size: 22.sp,
-                isRotating: isScanning,
+                fontSize: 15.sp,
+                fontWeight: FontWeight.w600,
               ),
-              SizedBox(width: 8.w),
-              Text(
-                label,
-                style: TextStyle(
-                  color: isScanning ? appColors.primaryGold : appColors.textPrimary,
-                  fontSize: 15.sp,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

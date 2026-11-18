@@ -7,6 +7,7 @@ import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/utils/app_side_effect.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/widgets/fade_slide_in.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/home/screens/widgets/widgets.dart';
 import 'package:maxler_player/features/videos/video_player_screen.dart';
@@ -102,85 +103,100 @@ class _HomeScreenState extends State<HomeScreen>
               ),
 
               // 1. Greeting & Quick Action Header (Real counts & actions)
-              HomeGreetingHeader(
-                tracksCount: state.audioCount,
-                videosCount: state.videoCount,
-                isScanning: state.isScanning,
-                onShufflePressed: () {
-                  if (state.audioTracks.isNotEmpty) {
-                    final shuffled = List<LocalAudioTrack>.from(state.audioTracks)..shuffle();
-                    context.read<HomeBloc>().add(HomeEvent.playTrack(
-                          track: shuffled.first,
-                        ));
-                    ScaffoldMessenger.of(context).clearSnackBars();
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Shuffling music library...'),
-                        duration: Duration(seconds: 2),
-                      ),
-                    );
-                  } else {
+              FadeSlideIn(
+                delay: const Duration(milliseconds: 50),
+                child: HomeGreetingHeader(
+                  tracksCount: state.audioCount,
+                  videosCount: state.videoCount,
+                  isScanning: state.isScanning,
+                  onShufflePressed: () {
+                    if (state.audioTracks.isNotEmpty) {
+                      final shuffled = List<LocalAudioTrack>.from(state.audioTracks)..shuffle();
+                      context.read<HomeBloc>().add(HomeEvent.playTrack(
+                            track: shuffled.first,
+                          ));
+                      ScaffoldMessenger.of(context).clearSnackBars();
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Shuffling music library...'),
+                          duration: Duration(seconds: 2),
+                        ),
+                      );
+                    } else {
+                      context
+                          .read<HomeBloc>()
+                          .add(const HomeEvent.scanDeviceStorage());
+                    }
+                  },
+                  onRescanPressed: () {
                     context
                         .read<HomeBloc>()
                         .add(const HomeEvent.scanDeviceStorage());
-                  }
-                },
-                onRescanPressed: () {
-                  context
-                      .read<HomeBloc>()
-                      .add(const HomeEvent.scanDeviceStorage());
-                },
+                  },
+                ),
               ),
               SizedBox(height: 12.h),
 
               // 2. Continue Watching (Recent Videos)
               if (recentVideos.isNotEmpty) ...[
-                ContinueWatchingSection(
-                  videos: recentVideos,
-                  onVideoTap: (video) {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (context) => VideoPlayerScreen(videoFile: video),
-                      ),
-                    );
-                  },
+                FadeSlideIn(
+                  delay: const Duration(milliseconds: 100),
+                  child: ContinueWatchingSection(
+                    videos: recentVideos,
+                    onVideoTap: (video) {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (context) => VideoPlayerScreen(videoFile: video),
+                        ),
+                      );
+                    },
+                  ),
                 ),
                 SizedBox(height: 20.h),
               ],
 
               // 3. Jump Back In (Recent Audio Tracks)
               if (recentAudios.isNotEmpty) ...[
-                JumpBackInSection(
-                  tracks: recentAudios,
-                  onTrackTap: (track) {
-                    context
-                        .read<HomeBloc>()
-                        .add(HomeEvent.playTrack(track: track));
-                  },
-                  onSeeAllTap: () async {
-                    await context.push(AppRoutes.history);
-                    if (context.mounted) {
-                      context.read<HomeBloc>().add(const HomeEvent.loadHomeMedia());
-                    }
-                  },
+                FadeSlideIn(
+                  delay: const Duration(milliseconds: 150),
+                  child: JumpBackInSection(
+                    tracks: recentAudios,
+                    onTrackTap: (track) {
+                      context
+                          .read<HomeBloc>()
+                          .add(HomeEvent.playTrack(track: track));
+                    },
+                    onSeeAllTap: () async {
+                      await context.push(AppRoutes.history);
+                      if (context.mounted) {
+                        context.read<HomeBloc>().add(const HomeEvent.loadHomeMedia());
+                      }
+                    },
+                  ),
                 ),
                 SizedBox(height: 20.h),
               ],
 
               // 4. Storage Vault Locations Grid
-              HomeVaultLocationsSection(
-                onVaultTap: (vault) {
-                  if (vault.title.toLowerCase().contains('favorite') ||
-                      vault.title.contains('المفضلة')) {
-                    context.push(AppRoutes.favorites);
-                  }
-                },
+              FadeSlideIn(
+                delay: const Duration(milliseconds: 200),
+                child: HomeVaultLocationsSection(
+                  onVaultTap: (vault) {
+                    if (vault.title.toLowerCase().contains('favorite') ||
+                        vault.title.contains('المفضلة')) {
+                      context.push(AppRoutes.favorites);
+                    }
+                  },
+                ),
               ),
 
               SizedBox(height: 16.h),
 
               // 7. Acoustic Tone Generator Test Card
-              const SoundCheckCard(),
+              const FadeSlideIn(
+                delay: Duration(milliseconds: 250),
+                child: SoundCheckCard(),
+              ),
               SizedBox(height: 24.h),
             ],
           ),

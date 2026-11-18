@@ -4,6 +4,7 @@ import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/widgets/bouncy_pressable.dart';
 
 class VaultLocationData {
   final String title;
@@ -98,7 +99,10 @@ class HomeVaultLocationsSection extends StatelessWidget {
             ),
             itemBuilder: (context, index) {
               final vault = items[index];
-              return _buildVaultCard(context, appColors, vault, isRtl);
+              return BouncyPressable(
+                onTap: () => onVaultTap?.call(vault),
+                child: _buildVaultCard(context, appColors, vault, isRtl),
+              );
             },
           ),
         ],
