@@ -26,6 +26,7 @@ class MusicFilterChips extends StatelessWidget {
 
     return SizedBox(
       height: 44.h,
+      // because list view make horizontal scroll it needs specific height
       child: ListView.separated(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         scrollDirection: Axis.horizontal,
