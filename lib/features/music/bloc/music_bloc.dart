@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:just_audio/just_audio.dart';
@@ -37,14 +38,15 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
   }
 
   void _listenToPlayerState() {
-    _playerStateSubscription =
-        _audioPlayerService.playerStateStream.listen((playerState) {
-      final isPlaying = playerState.playing &&
+    _playerStateSubscription = _audioPlayerService.playerStateStream.listen((
+      playerState,
+    ) {
+      final isPlaying =
+          playerState.playing &&
           playerState.processingState != ProcessingState.completed;
       add(MusicEvent.audioPlaybackStateChanged(isPlaying: isPlaying));
     });
-    _volumeSubscription =
-        _audioPlayerService.volumeStream.listen((volume) {
+    _volumeSubscription = _audioPlayerService.volumeStream.listen((volume) {
       add(MusicEvent.setVolume(volume: volume));
     });
   }
@@ -66,18 +68,21 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
         sortType: state.currentSortType,
         sortOrder: state.currentSortOrder,
       );
-      emit(state.copyWith(
-        status: MusicStatus.success,
-        audioTracks: tracks,
-        filteredTracks: tracks,
-        audioCount: tracks.length,
-        activePlayingTrack: state.activePlayingTrack ?? (tracks.isNotEmpty ? tracks.first : null),
-      ));
+      emit(
+        state.copyWith(
+          status: MusicStatus.success,
+          audioTracks: tracks,
+          filteredTracks: tracks,
+          audioCount: tracks.length,
+          activePlayingTrack:
+              state.activePlayingTrack ??
+              (tracks.isNotEmpty ? tracks.first : null),
+        ),
+      );
     } catch (e) {
-      emit(state.copyWith(
-        status: MusicStatus.error,
-        errorMessage: e.toString(),
-      ));
+      emit(
+        state.copyWith(status: MusicStatus.error, errorMessage: e.toString()),
+      );
     }
   }
 
@@ -86,7 +91,12 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
     Emitter<MusicState> emit,
   ) async {
     emit(state.copyWith(selectedFilterIndex: event.filterIndex));
-    _applySearchAndFilter(state.searchQuery, event.filterIndex, state.audioTracks, emit);
+    _applySearchAndFilter(
+      state.searchQuery,
+      event.filterIndex,
+      state.audioTracks,
+      emit,
+    );
   }
 
   Future<void> _onSearchMusic(
@@ -104,7 +114,12 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
         emit(state.copyWith(audioTracks: baseTracks));
       } catch (_) {}
     }
-    _applySearchAndFilter(event.query, state.selectedFilterIndex, baseTracks, emit);
+    _applySearchAndFilter(
+      event.query,
+      state.selectedFilterIndex,
+      baseTracks,
+      emit,
+    );
   }
 
   void _applySearchAndFilter(
@@ -116,52 +131,59 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
     var result = allTracks;
     if (query.isNotEmpty) {
       final q = query.toLowerCase();
-      result = result.where((t) =>
-          t.title.toLowerCase().contains(q) ||
-          t.artist.toLowerCase().contains(q) ||
-          t.album.toLowerCase().contains(q)).toList();
+      result = result
+          .where(
+            (t) =>
+                t.title.toLowerCase().contains(q) ||
+                t.artist.toLowerCase().contains(q) ||
+                t.album.toLowerCase().contains(q),
+          )
+          .toList();
     }
 
-    if (filterIndex == 1) {
-      // Albums
-      result = List.from(result)..sort((a, b) => a.album.compareTo(b.album));
-    } else if (filterIndex == 2) {
-      // Artists
-      result = List.from(result)..sort((a, b) => a.artist.compareTo(b.artist));
-    } else if (filterIndex == 3) {
-      // Folders
-      result = List.from(result)..sort((a, b) => a.path.compareTo(b.path));
-    }
+    result = switch (filterIndex) {
+      1 => List.from(result)..sort((a, b) => a.album.toLowerCase().compareTo(b.album.toLowerCase())),
+      2 => List.from(result)..sort((a, b) => a.artist.toLowerCase().compareTo(b.artist.toLowerCase())),
+      3 => List.from(result)..sort((a, b) => a.path.toLowerCase().compareTo(b.path.toLowerCase())),
+      _ => result,
+    };
 
-    emit(state.copyWith(filteredTracks: result));
+    emit(
+      state.copyWith(
+        filteredTracks: result,
+        selectedFilterIndex: filterIndex,
+      ),
+    );
   }
 
   Future<void> _onSortAudioMedia(
     SortAudioMediaEvent event,
     Emitter<MusicState> emit,
   ) async {
-    emit(state.copyWith(
-      currentSortType: event.sortType,
-      currentSortOrder: event.sortOrder,
-    ));
+    emit(
+      state.copyWith(
+        currentSortType: event.sortType,
+        currentSortOrder: event.sortOrder,
+      ),
+    );
     try {
       final sorted = await _getAudioTracksUseCase.execute(
         sortType: event.sortType,
         sortOrder: event.sortOrder,
       );
-      emit(state.copyWith(
-        audioTracks: sorted,
-      ));
-      _applySearchAndFilter(state.searchQuery, state.selectedFilterIndex, sorted, emit);
+      emit(state.copyWith(audioTracks: sorted));
+      _applySearchAndFilter(
+        state.searchQuery,
+        state.selectedFilterIndex,
+        sorted,
+        emit,
+      );
     } catch (e) {
       // handle error
     }
   }
 
-  void _onToggleGridView(
-    ToggleGridViewEvent event,
-    Emitter<MusicState> emit,
-  ) {
+  void _onToggleGridView(ToggleGridViewEvent event, Emitter<MusicState> emit) {
     emit(state.copyWith(isGridView: !state.isGridView));
   }
 
@@ -171,10 +193,9 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
   ) async {
     try {
       await _audioPlayerService.playTrack(event.track);
-      emit(state.copyWith(
-        activePlayingTrack: event.track,
-        isAudioPlaying: true,
-      ));
+      emit(
+        state.copyWith(activePlayingTrack: event.track, isAudioPlaying: true),
+      );
       try {
         await _recordPlayUseCase.execute(songId: event.track.id.toString());
       } catch (_) {}
@@ -205,10 +226,7 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
     emit(state.copyWith(isAudioPlaying: event.isPlaying));
   }
 
-  void _onSetVolume(
-    SetVolumeEvent event,
-    Emitter<MusicState> emit,
-  ) {
+  void _onSetVolume(SetVolumeEvent event, Emitter<MusicState> emit) {
     emit(state.copyWith(volume: event.volume));
   }
 }

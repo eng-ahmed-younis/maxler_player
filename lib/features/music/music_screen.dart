@@ -21,7 +21,6 @@ class MusicScreen extends StatefulWidget {
 
 class _MusicScreenState extends State<MusicScreen>
     with AutomaticKeepAliveClientMixin {
-  int _selectedFilterIndex = 0;
   final TextEditingController _searchController = TextEditingController();
 
   @override
@@ -44,16 +43,7 @@ class _MusicScreenState extends State<MusicScreen>
     return BlocBuilder<MusicBloc, MusicState>(
       builder: (context, state) {
         final musicBloc = context.read<MusicBloc>();
-        var tracks = state.filteredTracks;
-
-        // Apply local category filter (All Songs, Albums, Artists, Folders)
-        if (_selectedFilterIndex == 1) {
-          tracks = List.from(tracks)..sort((a, b) => a.album.compareTo(b.album));
-        } else if (_selectedFilterIndex == 2) {
-          tracks = List.from(tracks)..sort((a, b) => a.artist.compareTo(b.artist));
-        } else if (_selectedFilterIndex == 3) {
-          tracks = List.from(tracks)..sort((a, b) => a.path.compareTo(b.path));
-        }
+        final tracks = state.filteredTracks;
 
         /// Why CustomScrollView instead of SingleChildScrollView?
         ///
@@ -73,25 +63,26 @@ class _MusicScreenState extends State<MusicScreen>
           slivers: [
             SliverToBoxAdapter(child: SizedBox(height: 30.h)),
             SliverToBoxAdapter(
-              child: MusicHeaderSection(audioCount: state.audioCount),
+              child: MusicHeaderSection(
+                audioCount: state.audioCount,
+                albumCount: state.audioTracks.map((t) => t.album).toSet().length,
+              ),
             ),
             SliverToBoxAdapter(child: SizedBox(height: 16.h)),
             SliverToBoxAdapter(
               child: MusicSearchBar(
                 controller: _searchController,
-                onChanged: (query) {
-                  musicBloc.add(MusicEvent.searchMusic(query: query));
+                onChanged: (searchQuery) {
+                  musicBloc.add(MusicEvent.searchMusic(query: searchQuery));
                 },
               ),
             ),
             SliverToBoxAdapter(child: SizedBox(height: 16.h)),
             SliverToBoxAdapter(
               child: MusicFilterChips(
-                selectedIndex: _selectedFilterIndex,
+                selectedIndex: state.selectedFilterIndex,
                 onSelected: (index) {
-                  setState(() {
-                    _selectedFilterIndex = index;
-                  });
+                  musicBloc.add(MusicEvent.filterMusic(filterIndex: index));
                 },
               ),
             ),

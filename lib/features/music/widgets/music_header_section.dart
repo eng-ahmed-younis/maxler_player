@@ -5,15 +5,18 @@ import 'package:maxler_player/core/utils/extention/theme_context_extension.dart'
 
 class MusicHeaderSection extends StatelessWidget {
   final int audioCount;
+  final int? albumCount;
 
   const MusicHeaderSection({
     super.key,
     required this.audioCount,
+    this.albumCount,
   });
 
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
+    final displayAlbumCount = albumCount ?? 0;
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -43,7 +46,10 @@ class MusicHeaderSection extends StatelessWidget {
               ),
             ),
             child: Text(
-              context.currentLocalizations.tracksAndAlbumsCount(audioCount.toString(), '142'),
+              context.currentLocalizations.tracksAndAlbumsCount(
+                audioCount.toString(),
+                displayAlbumCount.toString(),
+              ),
               style: TextStyle(
                 color: appColors.primaryGold,
                 fontSize: 14.sp,
