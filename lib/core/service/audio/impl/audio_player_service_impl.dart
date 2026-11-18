@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:async';
+import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:audio_session/audio_session.dart';
@@ -63,12 +64,14 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
         await _player.setUrl(track.path);
       } else {
         final file = File(track.path);
+        // Play local file from device storage
         if (await file.exists()) {
           await _player.setFilePath(track.path);
         } else {
+          // Track not found on disk: Play fallback URL
           await _player.setAudioSource(
             AudioSource.uri(
-              Uri.parse('asset:///assets/audio/acoustic_demo.mp3'),
+              Uri.parse('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'),
               tag: track.title,
             ),
           );
@@ -76,15 +79,7 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
       }
       await _player.play();
     } catch (e) {
-      try {
-        await _player.setAudioSource(
-          AudioSource.uri(
-            Uri.parse('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'),
-            tag: track.title,
-          ),
-        );
-        await _player.play();
-      } catch (_) {}
+      debugPrint('Error playing track: $e');
     }
   }
 

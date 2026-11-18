@@ -373,7 +373,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get searchTracksHint =>
-      'البحث في الأغاني، الفنانين، الألبومات، FLAC...';
+      'البحث في الأغاني المحلية، الفنانين، الألبومات، ملفات FLAC و DSD عالية الدقة والمقاطع الصوتية المفهرسة...';
 
   @override
   String get searchVideosHint => 'البحث في الفيديوهات، الأفلام، المقاطع...';

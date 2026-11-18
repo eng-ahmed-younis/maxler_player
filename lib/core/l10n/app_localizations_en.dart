@@ -373,7 +373,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get selectTrack => 'Select Track';
 
   @override
-  String get searchTracksHint => 'Search songs, artists, albums, FLAC, DSD...';
+  String get searchTracksHint =>
+      'Search local songs, artists, albums, high-resolution FLAC, DSD, WAV audio files and losslessly indexed tracks...';
 
   @override
   String get searchVideosHint => 'Search movies, videos, clips, 4K...';

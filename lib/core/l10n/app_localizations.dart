@@ -755,7 +755,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchTracksHint.
   ///
   /// In en, this message translates to:
-  /// **'Search songs, artists, albums, FLAC, DSD...'**
+  /// **'Search local songs, artists, albums, high-resolution FLAC, DSD, WAV audio files and losslessly indexed tracks...'**
   String get searchTracksHint;
 
   /// No description provided for @searchVideosHint.

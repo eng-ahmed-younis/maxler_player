@@ -159,7 +159,7 @@
   "playerReady": "Player Ready",
   "selectTrackOrScan": "Select a track or scan storage",
   "selectTrack": "Select Track",
-  "searchTracksHint": "Search songs, artists, albums, FLAC, DSD...",
+  "searchTracksHint": "Search local songs, artists, albums, high-resolution FLAC, DSD, WAV audio files and losslessly indexed tracks...",
   "searchVideosHint": "Search movies, videos, clips, 4K...",
   "noVideosFound": "No videos found matching your search",
   "filterAllFiles": "All Files",

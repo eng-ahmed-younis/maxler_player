@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 
+
 class MusicFilterChips extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onSelected;
