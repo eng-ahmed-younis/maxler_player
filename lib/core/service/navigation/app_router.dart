@@ -25,14 +25,23 @@ import 'package:maxler_player/features/hi_res/hi_res_screen.dart';
 import 'package:maxler_player/features/videos/video_player_screen.dart';
 import 'package:maxler_player/features/about/about_screen.dart';
 import 'package:maxler_player/features/more/more_screen.dart';
+import 'package:maxler_player/features/splash/splash_screen.dart';
+import 'package:maxler_player/features/splash/bloc/splash_bloc.dart';
 
 import '../../../features/radio/fm_radio_screen.dart';
 import 'app_routes.dart';
 
-GoRouter createAppRouter(String initialLocation) {
+GoRouter createAppRouter() {
   return GoRouter(
-    initialLocation: initialLocation,
+    initialLocation: AppRoutes.splash,
     routes: [
+      GoRoute(
+        path: AppRoutes.splash,
+        builder: (context, state) => BlocProvider(
+          create: (context) => serviceLocator<SplashBloc>(),
+          child: const SplashScreen(),
+        ),
+      ),
       GoRoute(
         path: AppRoutes.onboarding,
         builder: (context, state) => BlocProvider(

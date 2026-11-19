@@ -19,10 +19,6 @@ Future<void> main() async {
 
   setupServiceLocator();
 
-  final startupManager = serviceLocator<AppStartupManager>();
-  final initialRoute = await startupManager.determineInitialRoute();
-  serviceLocator.registerSingleton<GoRouter>(createAppRouter(initialRoute));
-
   final audioHandler = await AudioService.init(
     builder: () => AudioPlayerHandler(serviceLocator<AudioPlayer>()),
     config: const AudioServiceConfig(
