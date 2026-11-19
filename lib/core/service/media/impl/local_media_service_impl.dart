@@ -4,6 +4,7 @@ import 'package:get_thumbnail_video/index.dart';
 import 'package:get_thumbnail_video/video_thumbnail.dart';
 import 'package:injectable/injectable.dart';
 import 'package:on_audio_query/on_audio_query.dart';
+import 'package:permission_handler/permission_handler.dart' as ph;
 import 'package:photo_manager/photo_manager.dart';
 import 'package:maxler_player/core/constants/sort/audio_sort_order.dart';
 import 'package:maxler_player/core/constants/sort/audio_sort_type.dart';
@@ -226,7 +227,7 @@ class LocalMediaServiceImpl implements LocalMediaService {
 
     final list = tracksMap.values.toList();
     if (list.isEmpty) {
-      return _getDemoAudioTracks();
+      return [];
     }
 
     final sortedList = await compute(_sortAudioTracksInIsolate, (
@@ -249,8 +250,11 @@ class LocalMediaServiceImpl implements LocalMediaService {
 
     // 1. Query via PhotoManager with native frame extraction
     try {
+      await ph.Permission.videos.request();
+      await ph.Permission.storage.request();
+
       final state = await PhotoManager.requestPermissionExtend();
-      if (state.hasAccess) {
+      if (state.hasAccess || state == PermissionState.authorized || state == PermissionState.limited) {
         final albumList = await PhotoManager.getAssetPathList(
           type: RequestType.video,
           hasAll: true,
@@ -260,7 +264,7 @@ class LocalMediaServiceImpl implements LocalMediaService {
           final recentAlbum = albumList.first;
           final videoAssets = await recentAlbum.getAssetListPaged(
             page: 0,
-            size: 100,
+            size: 200,
           );
 
           int coverIndex = 0;
@@ -268,15 +272,8 @@ class LocalMediaServiceImpl implements LocalMediaService {
             final file = await asset.file;
             final path = file?.path;
             if (path != null && path.isNotEmpty) {
-              if (!path.startsWith('http://') &&
-                  !path.startsWith('https://') &&
-                  !File(path).existsSync()) {
-                continue;
-              }
-
               final titleName = asset.title ?? 'Video_${asset.id}.mp4';
 
-              // Extract native video thumbnail bytes directly from asset or file
               Uint8List? thumbBytes = await asset.thumbnailDataWithOption(
                 const ThumbnailOption(size: ThumbnailSize(600, 400)),
               );
@@ -319,40 +316,41 @@ class LocalMediaServiceImpl implements LocalMediaService {
         final scanFutures = searchPaths.map((basePath) async {
           final dir = Directory(basePath);
           if (await dir.exists()) {
-            final entities = await dir.list(recursive: false).toList();
-            for (final entity in entities) {
-              if (entity is File) {
-                final path = entity.path.toLowerCase();
-                if (path.endsWith('.mp4') ||
-                    path.endsWith('.mkv') ||
-                    path.endsWith('.avi') ||
-                    path.endsWith('.mov') ||
-                    path.endsWith('.webm') ||
-                    path.endsWith('.3gp')) {
-                  if (!videosMap.containsKey(entity.path)) {
-                    final name = entity.uri.pathSegments.last;
-                    final realThumbBytes =
-                        await _generateRealVideoThumbnail(entity.path);
-                    final wallpaperUrl =
-                        _coverWallpapers[coverIndex % _coverWallpapers.length];
-                    coverIndex++;
+            try {
+              await for (final entity in dir.list(recursive: true, followLinks: false)) {
+                if (entity is File) {
+                  final path = entity.path.toLowerCase();
+                  if (path.endsWith('.mp4') ||
+                      path.endsWith('.mkv') ||
+                      path.endsWith('.avi') ||
+                      path.endsWith('.mov') ||
+                      path.endsWith('.webm') ||
+                      path.endsWith('.3gp')) {
+                    if (!videosMap.containsKey(entity.path)) {
+                      final name = entity.uri.pathSegments.last;
+                      final realThumbBytes =
+                          await _generateRealVideoThumbnail(entity.path);
+                      final wallpaperUrl =
+                          _coverWallpapers[coverIndex % _coverWallpapers.length];
+                      coverIndex++;
 
-                    videosMap[entity.path] = LocalVideoFile(
-                      id: entity.path.hashCode.toString(),
-                      title: name,
-                      durationMs: 300000,
-                      path: entity.path,
-                      fileSize: await entity.length(),
-                      resolution: '1080p',
-                      mimeType: 'video/${name.split('.').last}',
-                      tags: ['Local', name.split('.').last.toUpperCase()],
-                      thumbnailBytes: realThumbBytes,
-                      thumbnailUrl: wallpaperUrl,
-                    );
+                      videosMap[entity.path] = LocalVideoFile(
+                        id: entity.path.hashCode.toString(),
+                        title: name,
+                        durationMs: 300000,
+                        path: entity.path,
+                        fileSize: await entity.length(),
+                        resolution: '1080p',
+                        mimeType: 'video/${name.split('.').last}',
+                        tags: ['Local', name.split('.').last.toUpperCase()],
+                        thumbnailBytes: realThumbBytes,
+                        thumbnailUrl: wallpaperUrl,
+                      );
+                    }
                   }
                 }
               }
-            }
+            } catch (_) {}
           }
         });
 
@@ -362,7 +360,7 @@ class LocalMediaServiceImpl implements LocalMediaService {
 
     final list = videosMap.values.toList();
     if (list.isEmpty) {
-      return _getDemoVideoFiles();
+      return [];
     }
 
     _cachedVideoFiles = list;

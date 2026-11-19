@@ -138,7 +138,6 @@ Maxler Player provides professional-grade audio and video codec support, ensurin
 - **Continue Watching Video Carousel (`ContinueWatchingSection`):** A horizontal scrolling carousel of recently watched video files showing thumbnail previews, resolution badges (`4K HDR`, `1080p`), duration, file size, and tap-to-play.
 - **Jump Back In Audio Carousel (`JumpBackInSection`):** A horizontal scrolling carousel of recently played audio tracks featuring format badges (`FLAC`, `WAV`, `MP3`), instant playback on tap, and a **"See All"** link opening full playback history.
 - **Storage Vault Locations (`HomeVaultLocationsSection`):** On-device secure storage cards representing filtered media collections such as Favorites, Lossless Master Vault, and Cinema Vault.
-- **Media Categories:** Quick category shortcut cards for browsing albums, artists, folders, and video directories in a single tap.
 - **Craftsmanship Principles Card:** A luxury design card highlighting Maxler's core engineering commitments: Bit-perfect DSP rendering, 100% offline privacy, and zero telemetry.
 - **Acoustic Tone Generator Test Card (`HomeAcousticTestCard`):** An interactive audiophile test card featuring a **"Run Frequency Test"** button that outputs a clean reference 1kHz sine wave to test device DAC hardware and speaker frequency response.
 
