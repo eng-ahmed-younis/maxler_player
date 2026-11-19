@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="assets/images/app_icon.png" alt="Maxler Player Logo" width="128" height="128" />
+  <img src="assets/images/app_icon_transparent.png" alt="Maxler Player Logo" width="128" height="128" />
 
   # MAXLER PLAYER
 
