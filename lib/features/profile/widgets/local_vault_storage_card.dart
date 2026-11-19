@@ -27,7 +27,7 @@ class LocalVaultStorageCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
-    final l10n = context.l10n;
+    final l10n = context.currentLocalizations;
     final percent = totalSpaceGb > 0 ? (usedSpaceGb / totalSpaceGb) * 100 : 0.0;
     final freeGb = totalSpaceGb - usedSpaceGb > 0 ? totalSpaceGb - usedSpaceGb : 0.0;
 

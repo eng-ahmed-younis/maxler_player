@@ -63,22 +63,22 @@ class OnBoardingThird extends StatelessWidget {
               _featureCard(
                 appColors: appColors,
                 icon: Icons.tv_rounded,
-                title: context.l10n.onboarding3Feature1Title,
-                subtitle: context.l10n.onboarding3Feature1Subtitle,
+                title: context.currentLocalizations.onboarding3Feature1Title,
+                subtitle: context.currentLocalizations.onboarding3Feature1Subtitle,
               ),
               SizedBox(height: 12.h),
               _featureCard(
                 appColors: appColors,
                 icon: Icons.cloud_off_rounded,
-                title: context.l10n.onboarding3Feature2Title,
-                subtitle: context.l10n.onboarding3Feature2Subtitle,
+                title: context.currentLocalizations.onboarding3Feature2Title,
+                subtitle: context.currentLocalizations.onboarding3Feature2Subtitle,
               ),
               SizedBox(height: 12.h),
               _featureCard(
                 appColors: appColors,
                 icon: Icons.security_rounded,
-                title: context.l10n.onboarding3Feature3Title,
-                subtitle: context.l10n.onboarding3Feature3Subtitle,
+                title: context.currentLocalizations.onboarding3Feature3Title,
+                subtitle: context.currentLocalizations.onboarding3Feature3Subtitle,
               ),
               SizedBox(height: 24.h),
               OnboardingIndicator(
@@ -87,7 +87,7 @@ class OnBoardingThird extends StatelessWidget {
               ),
               SizedBox(height: 22.h),
               OnboardingNextButton(
-                text: context.l10n.getStarted,
+                text: context.currentLocalizations.getStarted,
                 onPressed: onNext ?? () {},
               ),
               SizedBox(height: 24.h),
@@ -135,10 +135,10 @@ Widget _topBar({
             ),
             SizedBox(width: 8.w),
             Text(
-              context.l10n.onboarding3Step,
+              context.currentLocalizations.onboarding3Step,
               style: TextStyle(
                 color: appColors.textPrimary,
-                fontSize: 12.sp,
+                fontSize: 16.sp,
                 fontWeight: FontWeight.w600,
                 letterSpacing: 1.4,
                 decoration: TextDecoration.none,
@@ -166,6 +166,7 @@ Widget _topBar({
               fontSize: 14.sp,
               fontWeight: FontWeight.w600,
               decoration: TextDecoration.none,
+              letterSpacing: 1.4,
             ),
           ),
         ),
@@ -265,7 +266,7 @@ Widget _titleAndSubtitle({
   return Column(
     children: [
       Text(
-        context.l10n.onboarding3Title,
+        context.currentLocalizations.onboarding3Title,
         textAlign: TextAlign.center,
         style: TextStyle(
           color: appColors.textPrimary,
@@ -280,7 +281,7 @@ Widget _titleAndSubtitle({
       Padding(
         padding: EdgeInsetsDirectional.symmetric(horizontal: 18.w),
         child: Text(
-          context.l10n.onboarding3Subtitle,
+          context.currentLocalizations.onboarding3Subtitle,
           textAlign: TextAlign.center,
           style: TextStyle(
             color: appColors.textSecondary,

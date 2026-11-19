@@ -21,7 +21,6 @@ class MusicScreen extends StatefulWidget {
 
 class _MusicScreenState extends State<MusicScreen>
     with AutomaticKeepAliveClientMixin {
-  int _selectedFilterIndex = 0;
   final TextEditingController _searchController = TextEditingController();
 
   @override
@@ -44,42 +43,52 @@ class _MusicScreenState extends State<MusicScreen>
     return BlocBuilder<MusicBloc, MusicState>(
       builder: (context, state) {
         final musicBloc = context.read<MusicBloc>();
-        var tracks = state.filteredTracks;
+        final tracks = state.filteredTracks;
 
-        // Apply local category filter (All Songs, Albums, Artists, Folders)
-        if (_selectedFilterIndex == 1) {
-          tracks = List.from(tracks)..sort((a, b) => a.album.compareTo(b.album));
-        } else if (_selectedFilterIndex == 2) {
-          tracks = List.from(tracks)..sort((a, b) => a.artist.compareTo(b.artist));
-        } else if (_selectedFilterIndex == 3) {
-          tracks = List.from(tracks)..sort((a, b) => a.path.compareTo(b.path));
-        }
-
-        return SingleChildScrollView(
+        /// Why CustomScrollView instead of SingleChildScrollView?
+        ///
+        /// SingleChildScrollView + Column builds all children eagerly,
+        /// which can cause performance issues with large lists.
+        ///
+        /// CustomScrollView allows multiple slivers to share one scroll:
+        /// - SliverToBoxAdapter: Displays regular widgets (Header, Search, Filters).
+        /// - SliverList: Lazily builds visible list items as needed.
+        /// - SliverGrid: Lazily builds grid items as needed.
+        /// - SliverPadding: Adds spacing around a sliver.
+        ///
+        /// This improves performance for large music libraries and supports
+        /// switching between List and Grid layouts in the same scroll view.
+        return CustomScrollView(
           physics: const BouncingScrollPhysics(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: 16.h),
-              MusicHeaderSection(audioCount: state.audioCount),
-              SizedBox(height: 16.h),
-              MusicSearchBar(
+          slivers: [
+            SliverToBoxAdapter(child: SizedBox(height: 30.h)),
+            SliverToBoxAdapter(
+              child: MusicHeaderSection(
+                audioCount: state.audioCount,
+                albumCount: state.audioTracks.map((t) => t.album).toSet().length,
+              ),
+            ),
+            SliverToBoxAdapter(child: SizedBox(height: 16.h)),
+            SliverToBoxAdapter(
+              child: MusicSearchBar(
                 controller: _searchController,
-                onChanged: (query) {
-                  musicBloc.add(MusicEvent.searchMusic(query: query));
+                onChanged: (searchQuery) {
+                  musicBloc.add(MusicEvent.searchMusic(query: searchQuery));
                 },
               ),
-              SizedBox(height: 16.h),
-              MusicFilterChips(
-                selectedIndex: _selectedFilterIndex,
+            ),
+            SliverToBoxAdapter(child: SizedBox(height: 16.h)),
+            SliverToBoxAdapter(
+              child: MusicFilterChips(
+                selectedIndex: state.selectedFilterIndex,
                 onSelected: (index) {
-                  setState(() {
-                    _selectedFilterIndex = index;
-                  });
+                  musicBloc.add(MusicEvent.filterMusic(filterIndex: index));
                 },
               ),
-              SizedBox(height: 16.h),
-              MusicSortLayoutBar(
+            ),
+            SliverToBoxAdapter(child: SizedBox(height: 16.h)),
+            SliverToBoxAdapter(
+              child: MusicSortLayoutBar(
                 sortType: state.currentSortType,
                 sortOrder: state.currentSortOrder,
                 isGridView: state.isGridView,
@@ -107,63 +116,69 @@ class _MusicScreenState extends State<MusicScreen>
                   }
                 },
               ),
-              SizedBox(height: 12.h),
-              if (tracks.isEmpty)
-                MusicEmptyState(appColors: appColors)
-              else
-                state.isGridView
-                    ? GridView.builder(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        padding: EdgeInsets.symmetric(horizontal: 16.w),
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          crossAxisSpacing: 12.w,
-                          mainAxisSpacing: 12.h,
-                          childAspectRatio: 0.8,
+            ),
+            SliverToBoxAdapter(child: SizedBox(height: 12.h)),
+            if (tracks.isEmpty)
+              SliverToBoxAdapter(child: MusicEmptyState(appColors: appColors))
+            else if (state.isGridView)
+              SliverPadding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                sliver: SliverGrid(
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 12.w,
+                    mainAxisSpacing: 12.h,
+                    childAspectRatio: 0.8,
+                  ),
+                  delegate: SliverChildBuilderDelegate(
+                    (context, index) {
+                      final track = tracks[index];
+                      final isActive = activeTrack?.id == track.id;
+                      return MusicGridTrackCard(
+                        appColors: appColors,
+                        track: track,
+                        isActive: isActive,
+                        isPlaying: isActive && isAudioPlaying,
+                        onTap: () {
+                          musicBloc.add(MusicEvent.playTrack(track: track));
+                          context.read<HomeBloc>().add(HomeEvent.playTrack(track: track));
+                          widget.onPlayTrack?.call();
+                        },
+                      );
+                    },
+                    childCount: tracks.length,
+                  ),
+                ),
+              )
+            else
+              SliverPadding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                sliver: SliverList(
+                  delegate: SliverChildBuilderDelegate(
+                    (context, index) {
+                      final track = tracks[index];
+                      final isActive = activeTrack?.id == track.id;
+                      return Padding(
+                        padding: EdgeInsets.only(bottom: 10.h),
+                        child: MusicTrackCard(
+                          appColors: appColors,
+                          track: track,
+                          isActive: isActive,
+                          isPlaying: isActive && isAudioPlaying,
+                          onTap: () {
+                            musicBloc.add(MusicEvent.playTrack(track: track));
+                            context.read<HomeBloc>().add(HomeEvent.playTrack(track: track));
+                            widget.onPlayTrack?.call();
+                          },
                         ),
-                        itemCount: tracks.length,
-                        itemBuilder: (context, index) {
-                          final track = tracks[index];
-                          final isActive = activeTrack?.id == track.id;
-                          return MusicGridTrackCard(
-                            appColors: appColors,
-                            track: track,
-                            isActive: isActive,
-                            isPlaying: isActive && isAudioPlaying,
-                            onTap: () {
-                              musicBloc.add(MusicEvent.playTrack(track: track));
-                              context.read<HomeBloc>().add(HomeEvent.playTrack(track: track));
-                              widget.onPlayTrack?.call();
-                            },
-                          );
-                        },
-                      )
-                    : ListView.separated(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        padding: EdgeInsets.symmetric(horizontal: 16.w),
-                        itemCount: tracks.length,
-                        separatorBuilder: (context, index) => SizedBox(height: 10.h),
-                        itemBuilder: (context, index) {
-                          final track = tracks[index];
-                          final isActive = activeTrack?.id == track.id;
-                          return MusicTrackCard(
-                            appColors: appColors,
-                            track: track,
-                            isActive: isActive,
-                            isPlaying: isActive && isAudioPlaying,
-                            onTap: () {
-                              musicBloc.add(MusicEvent.playTrack(track: track));
-                              context.read<HomeBloc>().add(HomeEvent.playTrack(track: track));
-                              widget.onPlayTrack?.call();
-                            },
-                          );
-                        },
-                      ),
-              SizedBox(height: 24.h),
-            ],
-          ),
+                      );
+                    },
+                    childCount: tracks.length,
+                  ),
+                ),
+              ),
+            SliverToBoxAdapter(child: SizedBox(height: 24.h)),
+          ],
         );
       },
     );

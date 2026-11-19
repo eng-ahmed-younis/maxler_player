@@ -755,7 +755,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchTracksHint.
   ///
   /// In en, this message translates to:
-  /// **'Search songs, artists, albums, FLAC, DSD...'**
+  /// **'Search local songs, artists, albums, high-resolution FLAC, DSD, WAV audio files and losslessly indexed tracks...'**
   String get searchTracksHint;
 
   /// No description provided for @searchVideosHint.
@@ -2143,6 +2143,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Theme mode changed to {mode}'**
   String themeModeChangedMsg(Object mode);
+
+  /// No description provided for @offlineMusicBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'100% OFFLINE MUSIC'**
+  String get offlineMusicBanner;
+
+  /// No description provided for @bitPerfectPlayback.
+  ///
+  /// In en, this message translates to:
+  /// **'Bit-perfect playback'**
+  String get bitPerfectPlayback;
+
+  /// No description provided for @deviceStorageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Device Storage'**
+  String get deviceStorageLabel;
+
+  /// No description provided for @losslessMaster.
+  ///
+  /// In en, this message translates to:
+  /// **'LOSSLESS\nMASTER'**
+  String get losslessMaster;
+
+  /// No description provided for @hardwareAccel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardware Accel'**
+  String get hardwareAccel;
+
+  /// No description provided for @scenePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Scene Preview'**
+  String get scenePreview;
+
+  /// No description provided for @ultraHd.
+  ///
+  /// In en, this message translates to:
+  /// **'Ultra HD'**
+  String get ultraHd;
+
+  /// No description provided for @multiTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Multi-Track'**
+  String get multiTrack;
+
+  /// No description provided for @universalFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Universal'**
+  String get universalFormat;
+
+  /// No description provided for @brandNameMain.
+  ///
+  /// In en, this message translates to:
+  /// **'MAXLER'**
+  String get brandNameMain;
+
+  /// No description provided for @brandNameSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Player'**
+  String get brandNameSub;
+
+  /// No description provided for @moreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get moreTitle;
+
+  /// No description provided for @customUtilitiesAndModules.
+  ///
+  /// In en, this message translates to:
+  /// **'CUSTOM UTILITIES & MODULES'**
+  String get customUtilitiesAndModules;
+
+  /// No description provided for @slotReservedForFutureModules.
+  ///
+  /// In en, this message translates to:
+  /// **'Slot reserved for future modules'**
+  String get slotReservedForFutureModules;
+
+  /// No description provided for @fmRadioTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'FM Radio'**
+  String get fmRadioTitle;
+
+  /// No description provided for @fmRadioSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Internet & Local FM Stations'**
+  String get fmRadioSubtitle;
+
+  /// No description provided for @searchRadioStationsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search radio stations...'**
+  String get searchRadioStationsHint;
+
+  /// No description provided for @noStationsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No radio stations found'**
+  String get noStationsFound;
+
+  /// No description provided for @liveRadio.
+  ///
+  /// In en, this message translates to:
+  /// **'LIVE RADIO'**
+  String get liveRadio;
+
+  /// No description provided for @liveBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'LIVE'**
+  String get liveBadge;
+
+  /// No description provided for @stationQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Holy Quran Radio'**
+  String get stationQuran;
+
+  /// No description provided for @stationMixFm.
+  ///
+  /// In en, this message translates to:
+  /// **'Mix FM'**
+  String get stationMixFm;
+
+  /// No description provided for @stationRadioHits.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio Hits'**
+  String get stationRadioHits;
+
+  /// No description provided for @stationRadioMasr.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio Masr'**
+  String get stationRadioMasr;
+
+  /// No description provided for @stationMiddleEast.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle East Radio'**
+  String get stationMiddleEast;
+
+  /// No description provided for @stationRadio9090.
+  ///
+  /// In en, this message translates to:
+  /// **'El Radio 9090'**
+  String get stationRadio9090;
+
+  /// No description provided for @stationCulture.
+  ///
+  /// In en, this message translates to:
+  /// **'Cultural Program Radio'**
+  String get stationCulture;
+
+  /// No description provided for @stationNrj.
+  ///
+  /// In en, this message translates to:
+  /// **'NRJ Egypt'**
+  String get stationNrj;
+
+  /// No description provided for @stationMegaFm.
+  ///
+  /// In en, this message translates to:
+  /// **'Mega FM'**
+  String get stationMegaFm;
+
+  /// No description provided for @stationOnSport.
+  ///
+  /// In en, this message translates to:
+  /// **'ON Sport FM'**
+  String get stationOnSport;
+
+  /// No description provided for @stationShaabyFm.
+  ///
+  /// In en, this message translates to:
+  /// **'Shaaby FM'**
+  String get stationShaabyFm;
+
+  /// No description provided for @stationRadioCairo.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio Cairo FM'**
+  String get stationRadioCairo;
+
+  /// No description provided for @stationMusicProg.
+  ///
+  /// In en, this message translates to:
+  /// **'Music Program Radio'**
+  String get stationMusicProg;
+
+  /// No description provided for @stationNogoumFm.
+  ///
+  /// In en, this message translates to:
+  /// **'Nogoum FM'**
+  String get stationNogoumFm;
+
+  /// No description provided for @stationGreaterCairo.
+  ///
+  /// In en, this message translates to:
+  /// **'Greater Cairo Radio'**
+  String get stationGreaterCairo;
+
+  /// No description provided for @stationNileFm.
+  ///
+  /// In en, this message translates to:
+  /// **'Nile FM'**
+  String get stationNileFm;
+
+  /// No description provided for @stationNaghamFm.
+  ///
+  /// In en, this message translates to:
+  /// **'Nagham FM'**
+  String get stationNaghamFm;
+
+  /// No description provided for @stationAghani.
+  ///
+  /// In en, this message translates to:
+  /// **'Aghani Radio'**
+  String get stationAghani;
+
+  /// No description provided for @stationVoiceOfArabs.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice of the Arabs Radio'**
+  String get stationVoiceOfArabs;
+
+  /// No description provided for @stationGeneralProg.
+  ///
+  /// In en, this message translates to:
+  /// **'General Program Radio'**
+  String get stationGeneralProg;
+
+  /// No description provided for @stationYouthSports.
+  ///
+  /// In en, this message translates to:
+  /// **'Youth & Sports Radio'**
+  String get stationYouthSports;
 }
 
 class _AppLocalizationsDelegate

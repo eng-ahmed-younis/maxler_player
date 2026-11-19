@@ -32,7 +32,7 @@ class CustomPlaylistsSection extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              context.l10n.customPlaylistsHeader(playlists.length.toString()),
+              context.currentLocalizations.customPlaylistsHeader(playlists.length.toString()),
               style: TextStyle(
                 color: appColors.textSecondary,
                 fontSize: 11.sp,
@@ -43,7 +43,7 @@ class CustomPlaylistsSection extends StatelessWidget {
             GestureDetector(
               onTap: onBatchEditTap,
               child: Text(
-                context.l10n.batchEdit,
+                context.currentLocalizations.batchEdit,
                 style: TextStyle(
                   color: appColors.primaryGold,
                   fontSize: 12.sp,

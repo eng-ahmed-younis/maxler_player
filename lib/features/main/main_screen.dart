@@ -1,20 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:maxler_player/core/helpers/nav_title_helper.dart';
 import 'package:maxler_player/core/service/navigation/app_routes.dart';
 import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/home/screens/home_screen.dart';
-import 'package:maxler_player/features/main/widgets/main_bottom_nav_bar.dart';
+import 'package:maxler_player/features/main/widgets/bottom_bar/main_bottom_nav_bar.dart';
 import 'package:maxler_player/features/main/widgets/main_mini_player.dart';
-import 'package:maxler_player/features/main/widgets/main_top_bar.dart';
+import 'package:maxler_player/features/main/widgets/top_bar/main_top_bar.dart';
 import 'package:maxler_player/features/music/music_screen.dart';
 import 'package:maxler_player/features/playlists/playlists_screen.dart';
 import 'package:maxler_player/features/settings/settings_screen.dart';
 import 'package:maxler_player/features/videos/videos_screen.dart';
-import 'package:go_router/go_router.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -25,23 +26,6 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   int _selectedNavIndex = 0;
-
-  String _getTopBarTitle(BuildContext context) {
-    switch (_selectedNavIndex) {
-      case 0:
-        return context.l10n.homeTitle;
-      case 1:
-        return context.l10n.navMusic;
-      case 2:
-        return context.l10n.navVideos;
-      case 3:
-        return context.l10n.navPlaylists;
-      case 4:
-        return context.l10n.navSettings;
-      default:
-        return context.l10n.homeTitle;
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -60,11 +44,14 @@ class _MainScreenState extends State<MainScreen> {
               children: [
                 // Top Bar container managing dynamic header title across all tabs
                 MainTopBar(
-                  title: _getTopBarTitle(context),
+                  title: NavTitleHelper.getTitleForIndex(
+                    localizations: context.currentLocalizations,
+                    index: _selectedNavIndex,
+                  ),
                   onProfilePressed: () {
                     context.push(AppRoutes.profile);
                   },
-                  onQuickActionsPressed: () {
+                  onMorePressed: () {
                     context.push(AppRoutes.more);
                   },
                 ),

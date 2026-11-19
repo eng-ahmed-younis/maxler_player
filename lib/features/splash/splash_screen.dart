@@ -3,12 +3,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:maxler_player/core/constants/app_assets.dart';
-import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
 import 'package:maxler_player/core/utils/app_side_effect.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
-import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/splash/bloc/splash_bloc.dart';
 import 'package:maxler_player/features/splash/bloc/splash_event.dart';
 import 'package:maxler_player/features/splash/bloc/splash_state.dart';
@@ -22,6 +20,8 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
+// We mix in SingleTickerProviderStateMixin to enable this State object to provide a single Ticker (vsync).
+// The Ticker notifies the AnimationController on every frame update, allowing it to calculate smooth animation values based on elapsed time.
 class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
 
@@ -29,14 +29,14 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   void initState() {
     super.initState();
 
-    // Pre-warm local media scanning in background while splash animation plays
-    serviceLocator<HomeBloc>().add(const LoadHomeMediaEvent());
+    // Trigger non-blocking prefetch of media data via SplashBloc
+    context.read<SplashBloc>().add(const SplashEvent.preFetchData());
 
     _controller =
         AnimationController(vsync: this, duration: const Duration(seconds: 1))
           ..forward().then((_) {
             if (mounted) {
-              context.read<SplashBloc>().add(const CheckBoardStateEvent());
+              context.read<SplashBloc>().add(const SplashEvent.checkBoardState());
             }
           });
   }

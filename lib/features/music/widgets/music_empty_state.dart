@@ -17,7 +17,7 @@ class MusicEmptyState extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
       child: Center(
         child: Text(
-          context.l10n.selectTrackOrScan,
+          context.currentLocalizations.selectTrackOrScan,
           style: TextStyle(
             color: appColors.textSecondary,
             fontSize: 14.sp,

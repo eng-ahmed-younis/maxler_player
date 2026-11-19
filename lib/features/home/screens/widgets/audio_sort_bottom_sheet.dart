@@ -6,7 +6,9 @@ import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 
 class AudioSortBottomSheetResult {
+  // hold one of two types [Date Added, Title, Artist, Album, Duration, File Size]
   final AudioSortType sortType;
+  // can hole one of two types [Ascending, Descending]
   final AudioSortOrder sortOrder;
 
   const AudioSortBottomSheetResult({
@@ -30,6 +32,8 @@ class AudioSortBottomSheet extends StatefulWidget {
     required AudioSortType currentSortType,
     required AudioSortOrder currentSortOrder,
   }) {
+    // this bottom sheet return one of two data null? if user dismiss and not select any thing
+    // or AudioSortBottomSheetResult
     return showModalBottomSheet<AudioSortBottomSheetResult>(
       context: context,
       backgroundColor: Colors.transparent,
@@ -113,7 +117,7 @@ class _AudioSortBottomSheetState extends State<AudioSortBottomSheet> {
                       ),
                       SizedBox(width: 8.w),
                       Text(
-                        context.l10n.sortAudioLibrary,
+                        context.currentLocalizations.sortAudioLibrary,
                         style: TextStyle(
                           color: appColors.textPrimary,
                           fontSize: 18.sp,
@@ -136,7 +140,7 @@ class _AudioSortBottomSheetState extends State<AudioSortBottomSheet> {
 
               // Section 1: Sort Order (Ascending / Descending)
               Text(
-                context.l10n.sortOrder,
+                context.currentLocalizations.sortOrder,
                 style: TextStyle(
                   color: appColors.primaryGold,
                   fontSize: 11.sp,
@@ -190,7 +194,7 @@ class _AudioSortBottomSheetState extends State<AudioSortBottomSheet> {
                               ),
                               SizedBox(width: 6.w),
                               Text(
-                                order.getLocalizedName(context.l10n),
+                                order.getLocalizedName(context.currentLocalizations),
                                 style: TextStyle(
                                   color: isSelected
                                       ? appColors.primaryGold
@@ -213,7 +217,7 @@ class _AudioSortBottomSheetState extends State<AudioSortBottomSheet> {
 
               // Section 2: Sort Criteria (AudioSortType)
               Text(
-                context.l10n.sortCriteria,
+                context.currentLocalizations.sortCriteria,
                 style: TextStyle(
                   color: appColors.primaryGold,
                   fontSize: 11.sp,
@@ -254,7 +258,7 @@ class _AudioSortBottomSheetState extends State<AudioSortBottomSheet> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          type.getLocalizedName(context.l10n),
+                          type.getLocalizedName(context.currentLocalizations),
                           style: TextStyle(
                             color: isSelected
                                 ? appColors.textPrimary
@@ -326,7 +330,7 @@ class _AudioSortBottomSheetState extends State<AudioSortBottomSheet> {
                     borderRadius: BorderRadius.circular(26.r),
                     child: Center(
                       child: Text(
-                        context.l10n.applySort,
+                        context.currentLocalizations.applySort,
                         style: TextStyle(
                           color: Colors.black,
                           fontSize: 15.sp,

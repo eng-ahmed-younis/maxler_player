@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/constants/app_assets.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 
@@ -90,8 +91,8 @@ class _AboutHeaderSectionState extends State<AboutHeaderSection>
                 color: appColors.primaryGold.withValues(alpha: 0.7),
                 width: 2,
               ),
-              image: const DecorationImage(
-                image: AssetImage('assets/images/app_icon.png'),
+              image: DecorationImage(
+                image: AssetImage(AppAssets.appIcon),
                 fit: BoxFit.cover,
               ),
             ),
@@ -174,7 +175,7 @@ class _AboutHeaderSectionState extends State<AboutHeaderSection>
                 ),
               ),
               child: Text(
-                '${context.l10n.versionInfo(widget.version)} (${widget.buildNumber})',
+                '${context.currentLocalizations.versionInfo(widget.version)} (${widget.buildNumber})',
                 style: TextStyle(
                   color: appColors.textSecondary,
                   fontSize: 13.sp,

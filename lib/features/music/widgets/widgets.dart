@@ -1,10 +1,12 @@
 // Music Header & Search
 export 'music_header_section.dart';
-export 'music_search_bar.dart';
+export 'search/music_search_bar.dart';
 
 // Music Filtering & Sorting
-export 'music_filter_chips.dart';
-export 'music_sort_layout_bar.dart';
+export 'clips/music_filter_chips.dart';
+export 'sort/music_sort_button.dart';
+export 'sort/music_sort_layout_bar.dart';
+export 'sort/music_view_mode_button.dart';
 
 // Music Track Items & Empty State
 export 'music_track_card.dart';

@@ -18,7 +18,7 @@ class AboutSocialLinks extends StatelessWidget {
     return Column(
       children: [
         Text(
-          context.l10n.followUs.toUpperCase(),
+          context.currentLocalizations.followUs.toUpperCase(),
           style: TextStyle(
             color: appColors.textSecondary,
             fontSize: 12.sp,

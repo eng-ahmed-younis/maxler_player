@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
@@ -20,10 +21,41 @@ class VideoSearchBar extends StatefulWidget {
 }
 
 class _VideoSearchBarState extends State<VideoSearchBar> {
+  late final ValueNotifier<bool> _hasTextNotifier;
+  Timer? _debounce;
+
+  @override
+  void initState() {
+    super.initState();
+    _hasTextNotifier = ValueNotifier<bool>(widget.controller.text.isNotEmpty);
+    widget.controller.addListener(_onTextChanged);
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    widget.controller.removeListener(_onTextChanged);
+    _hasTextNotifier.dispose();
+    super.dispose();
+  }
+
+  void _onTextChanged() {
+    final hasText = widget.controller.text.isNotEmpty;
+    if (_hasTextNotifier.value != hasText) {
+      _hasTextNotifier.value = hasText;
+    }
+  }
+
+  void _handleChanged(String text) {
+    if (_debounce?.isActive ?? false) _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 250), () {
+      widget.onChanged(text);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
-    final hasText = widget.controller.text.isNotEmpty;
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -50,10 +82,7 @@ class _VideoSearchBarState extends State<VideoSearchBar> {
             Expanded(
               child: TextField(
                 controller: widget.controller,
-                onChanged: (text) {
-                  setState(() {});
-                  widget.onChanged(text);
-                },
+                onChanged: _handleChanged,
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 14.sp,
@@ -67,7 +96,7 @@ class _VideoSearchBarState extends State<VideoSearchBar> {
                   errorBorder: InputBorder.none,
                   focusedErrorBorder: InputBorder.none,
                   filled: false,
-                  hintText: context.l10n.searchVideosHint,
+                  hintText: context.currentLocalizations.searchVideosHint,
                   hintStyle: TextStyle(
                     color: appColors.textSecondary.withValues(alpha: 0.6),
                     fontSize: 14.sp,
@@ -78,29 +107,33 @@ class _VideoSearchBarState extends State<VideoSearchBar> {
                 ),
               ),
             ),
-            if (hasText)
-              GestureDetector(
-                onTap: () {
-                  widget.controller.clear();
-                  setState(() {});
-                  widget.onChanged('');
-                  widget.onClear?.call();
-                },
-                child: Padding(
-                  padding: EdgeInsets.only(left: 8.w),
-                  child: Icon(
-                    Icons.close_rounded,
-                    color: appColors.textSecondary,
-                    size: 20.sp,
-                  ),
-                ),
-              )
-            else
-              Icon(
-                Icons.movie_filter_outlined,
-                color: appColors.primaryGold.withValues(alpha: 0.6),
-                size: 20.sp,
-              ),
+            ValueListenableBuilder<bool>(
+              valueListenable: _hasTextNotifier,
+              builder: (context, hasText, child) {
+                if (hasText) {
+                  return GestureDetector(
+                    onTap: () {
+                      widget.controller.clear();
+                      widget.onChanged('');
+                      widget.onClear?.call();
+                    },
+                    child: Padding(
+                      padding: EdgeInsets.only(left: 8.w),
+                      child: Icon(
+                        Icons.close_rounded,
+                        color: appColors.textSecondary,
+                        size: 20.sp,
+                      ),
+                    ),
+                  );
+                }
+                return Icon(
+                  Icons.movie_filter_outlined,
+                  color: appColors.primaryGold.withValues(alpha: 0.6),
+                  size: 20.sp,
+                );
+              },
+            ),
           ],
         ),
       ),

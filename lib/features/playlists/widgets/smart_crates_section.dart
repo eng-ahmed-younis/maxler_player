@@ -32,7 +32,7 @@ class SmartCratesSection extends StatelessWidget {
                 ),
                 SizedBox(width: 6.w),
                 Text(
-                  context.l10n.smartCrates,
+                  context.currentLocalizations.smartCrates,
                   style: TextStyle(
                     color: appColors.textPrimary,
                     fontSize: 18.sp,
@@ -43,7 +43,7 @@ class SmartCratesSection extends StatelessWidget {
               ],
             ),
             Text(
-              context.l10n.onDeviceUpper,
+              context.currentLocalizations.onDeviceUpper,
               style: TextStyle(
                 color: appColors.textSecondary,
                 fontSize: 10.sp,
@@ -64,8 +64,8 @@ class SmartCratesSection extends StatelessWidget {
                   child: _buildSmartCrateCard(
                     appColors: appColors,
                     icon: Icons.favorite_rounded,
-                    title: context.l10n.favorites,
-                    subtitle: context.l10n.favoritesCountSpec('128'),
+                    title: context.currentLocalizations.favorites,
+                    subtitle: context.currentLocalizations.favoritesCountSpec('128'),
                     topRightWidget: Icon(
                       Icons.play_circle_outline_rounded,
                       color: appColors.textSecondary,
@@ -79,8 +79,8 @@ class SmartCratesSection extends StatelessWidget {
                   child: _buildSmartCrateCard(
                     appColors: appColors,
                     icon: Icons.bolt_rounded,
-                    title: context.l10n.recentlyAdded,
-                    subtitle: context.l10n.recentlyAddedCountSpec('45'),
+                    title: context.currentLocalizations.recentlyAdded,
+                    subtitle: context.currentLocalizations.recentlyAddedCountSpec('45'),
                     topRightWidget: Icon(
                       Icons.play_circle_outline_rounded,
                       color: appColors.textSecondary,
@@ -98,8 +98,8 @@ class SmartCratesSection extends StatelessWidget {
                   child: _buildSmartCrateCard(
                     appColors: appColors,
                     icon: Icons.local_fire_department_rounded,
-                    title: context.l10n.mostPlayed,
-                    subtitle: context.l10n.mostPlayedCountSpec('64'),
+                    title: context.currentLocalizations.mostPlayed,
+                    subtitle: context.currentLocalizations.mostPlayedCountSpec('64'),
                     topRightWidget: Icon(
                       Icons.play_circle_outline_rounded,
                       color: appColors.textSecondary,
@@ -113,8 +113,8 @@ class SmartCratesSection extends StatelessWidget {
                   child: _buildSmartCrateCard(
                     appColors: appColors,
                     icon: Icons.graphic_eq_rounded,
-                    title: context.l10n.hiResLossless,
-                    subtitle: context.l10n.hiResLosslessCountSpec('88'),
+                    title: context.currentLocalizations.hiResLossless,
+                    subtitle: context.currentLocalizations.hiResLosslessCountSpec('88'),
                     topRightWidget: Container(
                       padding: EdgeInsets.symmetric(
                         horizontal: 6.w,

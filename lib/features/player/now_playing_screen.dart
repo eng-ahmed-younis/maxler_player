@@ -165,7 +165,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                                 title: title,
                                 artist: artist,
                                 album: album,
-                                badgeText: context.l10n.losslessBadge,
+                                badgeText: context.currentLocalizations.losslessBadge,
                                 isFavorite: _isFavorite,
                                 onFavoriteToggle: () async {
                                   if (activeTrack != null) {
@@ -297,7 +297,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
 
                               // Quick Action Pills
                               NowPlayingQuickPills(
-                                eqPreset: context.l10n.eqPreset,
+                                eqPreset: context.currentLocalizations.eqPreset,
                                 sleepTimerText: _sleepTimerText,
                                 onEqPressed: () {
                                   NowPlayingEqSheet.show(context);
@@ -396,7 +396,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                context.l10n.nowPlayingTitle,
+                context.currentLocalizations.nowPlayingTitle,
                 style: TextStyle(
                   color: appColors.primaryGold,
                   fontSize: 11.sp,
@@ -406,7 +406,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
               ),
               SizedBox(height: 2.h),
               Text(
-                context.l10n.playingFrom('Recently'),
+                context.currentLocalizations.playingFrom('Recently'),
                 style: TextStyle(
                   color: appColors.textSecondary,
                   fontSize: 12.sp,

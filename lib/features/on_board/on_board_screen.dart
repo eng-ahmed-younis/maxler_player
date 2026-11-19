@@ -20,6 +20,8 @@ class OnboardingScreen extends StatefulWidget {
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
+  // i make filed init not use initState() because it not need any data or args
+  // from widget it use default value
   final PageController _pageController = PageController();
 
   void _nextPage() {

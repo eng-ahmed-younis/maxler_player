@@ -44,7 +44,7 @@ class AboutQrCard extends StatelessWidget {
               ),
               SizedBox(width: 8.w),
               Text(
-                context.l10n.scanToDownload,
+                context.currentLocalizations.scanToDownload,
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 15.sp,
@@ -144,7 +144,7 @@ class AboutQrCard extends StatelessWidget {
                   ),
                   icon: Icon(Icons.share_rounded, size: 18.sp),
                   label: Text(
-                    context.l10n.shareMaxlerPlayer,
+                    context.currentLocalizations.shareMaxlerPlayer,
                     style: TextStyle(
                       fontSize: 13.sp,
                       fontWeight: FontWeight.bold,

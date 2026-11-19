@@ -1,30 +1,72 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:maxler_player/app/maxler_app.dart';
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+import 'package:maxler_player/app/app_startup_manager.dart';
+import 'package:maxler_player/core/service/storage/storage_service.dart';
 
+class FakeStorageService implements StorageService {
+  bool onboardingCompleted;
+  bool permissionGranted;
 
+  FakeStorageService({this.onboardingCompleted = false, this.permissionGranted = false});
+
+  @override
+  Future<bool> getHasCompletedOnboarding() async => onboardingCompleted;
+
+  @override
+  Future<bool?> getBool(String key) async => permissionGranted;
+
+  @override
+  Future<void> clear() async {}
+
+  @override
+  Future<int?> getInt(String key) async => null;
+
+  @override
+  Future<String?> getLanguageCode() async => null;
+
+  @override
+  Future<String?> getString(String key) async => null;
+
+  @override
+  Future<String> getThemeMode() async => 'system';
+
+  @override
+  Future<void> remove(String key) async {}
+
+  @override
+  Future<void> setBool(String key, bool value) async {}
+
+  @override
+  Future<void> setHasCompletedOnboarding(bool value) async {}
+
+  @override
+  Future<void> setInt(String key, int value) async {}
+
+  @override
+  Future<void> setLanguageCode(String languageCode) async {}
+
+  @override
+  Future<void> setString(String key, String value) async {}
+
+  @override
+  Future<void> setThemeMode(String mode) async {}
+}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MaxlerApplication());
+  test('AppStartupManager routes to onboarding when not completed', () async {
+    final storage = FakeStorageService(onboardingCompleted: false);
+    final manager = AppStartupManager(storage);
+    expect(await manager.determineInitialRoute(), '/onboarding');
+  });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  test('AppStartupManager routes to permissions when onboarded but permissions not granted', () async {
+    final storage = FakeStorageService(onboardingCompleted: true, permissionGranted: false);
+    final manager = AppStartupManager(storage);
+    expect(await manager.determineInitialRoute(), '/permissions');
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('AppStartupManager routes to home when onboarded and permissions granted', () async {
+    final storage = FakeStorageService(onboardingCompleted: true, permissionGranted: true);
+    final manager = AppStartupManager(storage);
+    expect(await manager.determineInitialRoute(), '/home');
   });
 }

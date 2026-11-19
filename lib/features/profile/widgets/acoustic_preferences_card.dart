@@ -9,7 +9,7 @@ class AcousticPreferencesCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
-    final l10n = context.l10n;
+    final l10n = context.currentLocalizations;
 
     return Container(
       width: double.infinity,

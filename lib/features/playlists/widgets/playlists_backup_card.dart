@@ -52,7 +52,7 @@ class PlaylistsBackupCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  context.l10n.localMetadataBackup,
+                  context.currentLocalizations.localMetadataBackup,
                   style: TextStyle(
                     color: appColors.textPrimary,
                     fontSize: 13.sp,
@@ -61,7 +61,7 @@ class PlaylistsBackupCard extends StatelessWidget {
                 ),
                 SizedBox(height: 2.h),
                 Text(
-                  context.l10n.localMetadataBackupDesc,
+                  context.currentLocalizations.localMetadataBackupDesc,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(

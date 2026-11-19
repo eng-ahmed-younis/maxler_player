@@ -19,14 +19,16 @@ import 'package:maxler_player/features/profile/profile_screen.dart';
 import 'package:maxler_player/features/history/history_screen.dart';
 import 'package:maxler_player/features/favorites/favorites_screen.dart';
 import 'package:maxler_player/features/most_played/most_played_screen.dart';
+import 'package:maxler_player/features/radio/bloc/fm_radio_bloc.dart';
 import 'package:maxler_player/features/recently_added/recently_added_screen.dart';
 import 'package:maxler_player/features/hi_res/hi_res_screen.dart';
-import 'package:maxler_player/features/splash/bloc/splash_bloc.dart';
-import 'package:maxler_player/features/splash/splash_screen.dart';
 import 'package:maxler_player/features/videos/video_player_screen.dart';
 import 'package:maxler_player/features/about/about_screen.dart';
 import 'package:maxler_player/features/more/more_screen.dart';
+import 'package:maxler_player/features/splash/splash_screen.dart';
+import 'package:maxler_player/features/splash/bloc/splash_bloc.dart';
 
+import '../../../features/radio/fm_radio_screen.dart';
 import 'app_routes.dart';
 
 GoRouter createAppRouter() {
@@ -63,15 +65,18 @@ GoRouter createAppRouter() {
           return MultiBlocProvider(
             providers: [
               BlocProvider.value(
-                value: serviceLocator<HomeBloc>()..add(const LoadHomeMediaEvent()),
+                value: serviceLocator<HomeBloc>()
+                  ..add(const LoadHomeMediaEvent()),
               ),
               BlocProvider(
                 create: (context) =>
-                    serviceLocator<PlaylistsBloc>()..add(const LoadPlaylistsEvent()),
+                    serviceLocator<PlaylistsBloc>()
+                      ..add(const LoadPlaylistsEvent()),
               ),
               BlocProvider(
                 create: (context) =>
-                    serviceLocator<MusicBloc>()..add(const MusicEvent.loadMusic()),
+                    serviceLocator<MusicBloc>()
+                      ..add(const MusicEvent.loadMusic()),
               ),
             ],
             child: child,
@@ -127,6 +132,13 @@ GoRouter createAppRouter() {
               final playlist = state.extra as CustomPlaylistItemData;
               return PlaylistDetailScreen(playlist: playlist);
             },
+          ),
+          GoRoute(
+            path: AppRoutes.fmRadio,
+            builder: (context, state) => BlocProvider<FmRadioBloc>(
+              create: (context) => serviceLocator<FmRadioBloc>(),
+              child: const FmRadioScreen(),
+            ),
           ),
         ],
       ),

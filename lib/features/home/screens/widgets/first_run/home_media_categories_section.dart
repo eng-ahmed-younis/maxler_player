@@ -36,35 +36,35 @@ class HomeMediaCategoriesSection extends StatelessWidget {
 
     final categories = [
       MediaCategoryItemData(
-        title: context.l10n.musicAudioTracks,
+        title: context.currentLocalizations.musicAudioTracks,
         primaryBadges: ['FLAC', 'DSD'],
         secondaryBadges: ['MP3'],
-        description: context.l10n.musicAudioDesc,
-        actionLabel: context.l10n.indexAudio,
+        description: context.currentLocalizations.musicAudioDesc,
+        actionLabel: context.currentLocalizations.indexAudio,
         icon: Icons.headphones_rounded,
       ),
       MediaCategoryItemData(
-        title: context.l10n.moviesVideoDeck,
+        title: context.currentLocalizations.moviesVideoDeck,
         primaryBadges: ['HDR10', 'MKV'],
         secondaryBadges: ['MP4'],
-        description: context.l10n.moviesVideoDesc,
-        actionLabel: context.l10n.browseVideos,
+        description: context.currentLocalizations.moviesVideoDesc,
+        actionLabel: context.currentLocalizations.browseVideos,
         icon: Icons.movie_creation_outlined,
       ),
       MediaCategoryItemData(
-        title: context.l10n.playlistsQueue,
+        title: context.currentLocalizations.playlistsQueue,
         primaryBadges: ['M3U', 'M3U8'],
         secondaryBadges: [],
-        description: context.l10n.playlistsQueueDesc,
-        actionLabel: context.l10n.importM3u,
+        description: context.currentLocalizations.playlistsQueueDesc,
+        actionLabel: context.currentLocalizations.importM3u,
         icon: Icons.queue_music_rounded,
       ),
       MediaCategoryItemData(
-        title: context.l10n.voiceNotesSpokenWord,
+        title: context.currentLocalizations.voiceNotesSpokenWord,
         primaryBadges: ['M4B', 'OPUS'],
         secondaryBadges: [],
-        description: context.l10n.voiceNotesDesc,
-        actionLabel: context.l10n.exploreAction,
+        description: context.currentLocalizations.voiceNotesDesc,
+        actionLabel: context.currentLocalizations.exploreAction,
         icon: Icons.mic_none_rounded,
       ),
     ];
@@ -78,7 +78,7 @@ class HomeMediaCategoriesSection extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                context.l10n.mediaCategories,
+                context.currentLocalizations.mediaCategories,
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 18.sp,
@@ -87,7 +87,7 @@ class HomeMediaCategoriesSection extends StatelessWidget {
                 ),
               ),
               Text(
-                context.l10n.readyForIndexing,
+                context.currentLocalizations.readyForIndexing,
                 style: TextStyle(
                   color: appColors.textSecondary,
                   fontSize: 12.sp,

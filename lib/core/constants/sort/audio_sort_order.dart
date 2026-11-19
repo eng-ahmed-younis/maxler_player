@@ -6,16 +6,16 @@ enum AudioSortOrder {
 }
 
 extension AudioSortOrderExtension on AudioSortOrder {
-  String getLocalizedName(AppLocalizations l10n) {
+  String getLocalizedName(AppLocalizations localizations) {
     switch (this) {
       case AudioSortOrder.ascending:
-        return l10n.sortAscending;
+        return localizations.sortAscending;
       case AudioSortOrder.descending:
-        return l10n.sortDescending;
+        return localizations.sortDescending;
     }
   }
 
-  @Deprecated('Use getLocalizedName(l10n) instead')
+  @Deprecated('Use getLocalizedName(localizations) instead')
   String get displayName {
     switch (this) {
       case AudioSortOrder.ascending:

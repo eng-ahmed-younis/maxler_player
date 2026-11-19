@@ -1,0 +1,4 @@
+enum MusicViewMode {
+  grid,
+  list;
+}

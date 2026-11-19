@@ -25,7 +25,7 @@ class HistoryScreen extends StatelessWidget {
       child: BlocBuilder<HistoryBloc, HistoryState>(
         builder: (context, state) {
           final appColors = context.appColors;
-          final l10n = context.l10n;
+          final l10n = context.currentLocalizations;
 
           return DefaultTabController(
             length: 2,

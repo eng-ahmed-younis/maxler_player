@@ -15,6 +15,8 @@ final class OnBoardState {
   final OnBoardNavigation navigation;
   final int effectId;
 
+  // used with Immutability Once a state instance is created, you cannot change its values directly
+  // To change a value, you must create a new state instance
   OnBoardState copyWith({
     int? currentPage,
     AppSideEffect? effect,
