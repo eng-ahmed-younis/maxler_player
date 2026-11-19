@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:maxler_player/core/constants/sort/audio_sort_order.dart';
 import 'package:maxler_player/core/constants/sort/audio_sort_type.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
@@ -77,6 +78,8 @@ class MusicState {
     );
   }
 
+
+  // Compare state values to prevent BLoC from emitting duplicate states.
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -87,27 +90,33 @@ class MusicState {
           currentSortType == other.currentSortType &&
           currentSortOrder == other.currentSortOrder &&
           isGridView == other.isGridView &&
+          listEquals(audioTracks, other.audioTracks) &&
+          listEquals(filteredTracks, other.filteredTracks) &&
           audioCount == other.audioCount &&
           activePlayingTrack == other.activePlayingTrack &&
           isAudioPlaying == other.isAudioPlaying &&
           volume == other.volume &&
           searchQuery == other.searchQuery &&
+          errorMessage == other.errorMessage &&
           effect == other.effect &&
           effectId == other.effectId;
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
         status,
         selectedFilterIndex,
         currentSortType,
         currentSortOrder,
         isGridView,
+        Object.hashAll(audioTracks),
+        Object.hashAll(filteredTracks),
         audioCount,
         activePlayingTrack,
         isAudioPlaying,
         volume,
         searchQuery,
+        errorMessage,
         effect,
         effectId,
-      );
+      ]);
 }

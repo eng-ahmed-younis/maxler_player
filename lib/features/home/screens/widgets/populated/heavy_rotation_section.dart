@@ -52,7 +52,7 @@ class HeavyRotationSection extends StatelessWidget {
                   ),
                   SizedBox(width: 8.w),
                   Text(
-                    context.l10n.heavyRotation,
+                    context.currentLocalizations.heavyRotation,
                     style: TextStyle(
                       color: appColors.textPrimary,
                       fontSize: 20.sp,
@@ -62,7 +62,7 @@ class HeavyRotationSection extends StatelessWidget {
                 ],
               ),
               Text(
-                context.l10n.thisMonth,
+                context.currentLocalizations.thisMonth,
                 style: TextStyle(
                   color: appColors.primaryGold,
                   fontSize: 14.sp,
@@ -156,7 +156,7 @@ class HeavyRotationSection extends StatelessWidget {
             ),
             SizedBox(height: 2.h),
             Text(
-              context.l10n.songsCount(artist.songsCount.toString()),
+              context.currentLocalizations.songsCount(artist.songsCount.toString()),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,

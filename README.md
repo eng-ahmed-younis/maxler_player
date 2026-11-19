@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="assets/images/app_icon.png" alt="Maxler Player Logo" width="128" height="128" />
+  <img src="assets/images/app_icon_transparent.png" alt="Maxler Player Logo" width="128" height="128" />
 
   # MAXLER PLAYER
 
@@ -50,6 +50,15 @@ Featuring a dark luxury surface aesthetic highlighted by refined gold accents (`
 ### 🎬 **Ultra-Smooth Video Engine (`video_player`)**
 - **Zero-Lag Hardware Decoding:** Smooth playback for 4K HDR, 1080p, MKV, MP4, AVI, MOV, WEBM, and 3GP video files.
 - **Fullscreen Video Player ([`VideoPlayerScreen`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/videos/video_player_screen.dart)):** Fullscreen landscape/portrait video viewer with touch overlay controls, progress scrubber, and resolution badges.
+
+### 📻 **FM & Internet Radio Engine ([`FmRadioScreen`](file:///D:/Android/Projects/maxler_player/lib/features/radio/fm_radio_screen.dart))**
+- **Live Radio Tuner & Streamer:** Built with **`FmRadioBloc`** and **`RadioStation`** domain models to stream local and internet FM/AM radio channels.
+- **Gold-Accented Tuner Card:** Interactive live radio status badge, frequency labels (in MHz), and station search/filtering.
+- **Dedicated Navigation Bar ([`RadioAppBar`](file:///D:/Android/Projects/maxler_player/lib/features/radio/widgets/radio_app_bar.dart)):** Reusable header with native Flutter auto-directional RTL icon mirroring.
+
+### 🧩 **Custom Utilities & Extension Hub ([`MoreScreen`](file:///D:/Android/Projects/maxler_player/lib/features/more/more_screen.dart))**
+- **Modules & Utilities Center:** Centralized hub for accessing extra audio features and custom player extensions.
+- **Dynamic Configuration ([`MoreOptions`](file:///D:/Android/Projects/maxler_player/lib/core/constants/more/more_options.dart)):** Powered by `MoreItem` models and `MoreItemCard` widgets, fully localized with status badges.
 
 ### 📚 **Smart Crates & Custom Playlists Hub (`PlaylistsScreen` & `PlaylistDetailScreen`)**
 - **Smart Crates:** Automated smart categories for **Favorites** (Lossless Vault), **Recently Added**, **Most Played** (Heavy Rotation), and **Hi-Res Lossless** (24-bit / 96kHz+).
@@ -101,6 +110,8 @@ Maxler Player provides professional-grade audio and video codec support, ensurin
 | **14. Settings Screen** (`SettingsScreen`) | **As a power user**, I want to configure DSP audio engine settings (Bit-perfect, gapless playback, replay gain), language (English / Arabic RTL), and OLED pure black theme mode. |
 | **15. Profile Screen** (`ProfileScreen`) | **As a local user**, I want to manage my avatar, edit my local user alias, inspect local vault storage usage, and toggle hardware signal chain options. |
 | **16. About Screen** (`AboutScreen`) | **As a supporter**, I want to view version metadata, check for updates, scan the QR code to share the app, and visit official developer links. |
+| **17. More Screen** (`MoreScreen`) | **As a user**, I want a dedicated modules hub to explore custom player utilities, extension tools, and feature cards in a unified view. |
+| **18. FM Radio Screen** (`FmRadioScreen`) | **As a radio enthusiast**, I want to browse and play live internet and local FM radio stations with real-time frequency indicators and status badges. |
 
 ---
 
@@ -205,6 +216,15 @@ Maxler Player provides professional-grade audio and video codec support, ensurin
 - **QR Code Download Card:** High-contrast QR code for sharing the app install link, with **Share App** and **Copy Link** buttons.
 - **Community & Support Quick Actions:** Links for App Store rating, issue reporting, privacy policy, and official website.
 - **Social Links:** Circular icon buttons for Web, Facebook, Instagram, and X/Twitter.
+
+### 17. **More Screen (`MoreScreen`)**
+- **Custom Utilities Section Title:** Localized section header (`l10n.customUtilitiesAndModules`).
+- **Dynamic Module Cards (`MoreItemCard`):** List of option cards driven by `MoreOptions` models with gold-accent borders, emblem icons, titles, subtitles, and badges (`LIVE`).
+
+### 18. **FM Radio Screen (`FmRadioScreen`)**
+- **Custom Radio AppBar (`RadioAppBar`):** Localized title (`l10n.fmRadioTitle`), back button with fallback navigation, and auto-directional RTL icon mirroring.
+- **Header Tuner Card:** Live radio indicator badge (`LIVE RADIO`), frequency mode badge (`FM / AM`), and station subtitle summary.
+- **Stations List & Empty State:** Shows available radio station cards with frequency labels in MHz (`station.frequencyLabel + ' MHz'`), or displays `l10n.noStationsFound` when no stations are available.
 
 ---
 

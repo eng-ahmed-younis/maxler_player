@@ -129,7 +129,7 @@ class VideoOptionsSheet extends StatelessWidget {
                 size: 22.sp,
               ),
               title: Text(
-                context.l10n.playVideo,
+                context.currentLocalizations.playVideo,
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 14.sp,
@@ -161,7 +161,7 @@ class VideoOptionsSheet extends StatelessWidget {
                 size: 22.sp,
               ),
               title: Text(
-                context.l10n.shareVideo,
+                context.currentLocalizations.shareVideo,
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 14.sp,
@@ -180,7 +180,7 @@ class VideoOptionsSheet extends StatelessWidget {
                 size: 22.sp,
               ),
               title: Text(
-                context.l10n.renameVideo,
+                context.currentLocalizations.renameVideo,
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 14.sp,
@@ -199,7 +199,7 @@ class VideoOptionsSheet extends StatelessWidget {
                 size: 22.sp,
               ),
               title: Text(
-                context.l10n.deleteVideo,
+                context.currentLocalizations.deleteVideo,
                 style: TextStyle(
                   color: Colors.redAccent,
                   fontSize: 14.sp,
@@ -244,14 +244,14 @@ class VideoOptionsSheet extends StatelessWidget {
         return AlertDialog(
           backgroundColor: appColors.surfaceContainerLow,
           title: Text(
-            context.l10n.renameVideo,
+            context.currentLocalizations.renameVideo,
             style: TextStyle(color: appColors.textPrimary),
           ),
           content: TextField(
             controller: controller,
             style: TextStyle(color: appColors.textPrimary),
             decoration: InputDecoration(
-              hintText: context.l10n.enterNewName,
+              hintText: context.currentLocalizations.enterNewName,
               hintStyle: TextStyle(color: appColors.textSecondary),
               enabledBorder: UnderlineInputBorder(
                 borderSide: BorderSide(color: appColors.outline),
@@ -266,7 +266,7 @@ class VideoOptionsSheet extends StatelessWidget {
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
               child: Text(
-                context.l10n.cancel,
+                context.currentLocalizations.cancel,
                 style: TextStyle(color: appColors.textSecondary),
               ),
             ),
@@ -281,7 +281,7 @@ class VideoOptionsSheet extends StatelessWidget {
                 Navigator.pop(dialogContext);
               },
               child: Text(
-                context.l10n.rename,
+                context.currentLocalizations.rename,
                 style: TextStyle(color: appColors.primaryGold),
               ),
             ),
@@ -301,7 +301,7 @@ class VideoOptionsSheet extends StatelessWidget {
         return AlertDialog(
           backgroundColor: appColors.surfaceContainerLow,
           title: Text(
-            context.l10n.deleteVideo,
+            context.currentLocalizations.deleteVideo,
             style: TextStyle(color: appColors.textPrimary),
           ),
           content: Text(
@@ -314,7 +314,7 @@ class VideoOptionsSheet extends StatelessWidget {
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
               child: Text(
-                context.l10n.cancel,
+                context.currentLocalizations.cancel,
                 style: TextStyle(color: appColors.textSecondary),
               ),
             ),
@@ -326,7 +326,7 @@ class VideoOptionsSheet extends StatelessWidget {
                 Navigator.pop(dialogContext);
               },
               child: Text(
-                context.l10n.delete,
+                context.currentLocalizations.delete,
                 style: const TextStyle(
                   color: Colors.redAccent,
                   fontWeight: FontWeight.bold,

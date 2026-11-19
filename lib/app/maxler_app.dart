@@ -16,25 +16,29 @@ final class MaxlerApplication extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => serviceLocator<AppCubit>(),
+      // Listen to AppCubit state changes and rebuild UI when state updates.
       child: BlocBuilder<AppCubit, AppState>(
-        builder: (context, state) {
+        builder: (context, state) { // providing context and the latest AppState.
           return ScreenUtilInit(
             designSize: const Size(412, 892),
+            // Enable minimum text adaptation based on screen density.
             minTextAdapt: true,
+            // Enable split screen mode support for multi-window environments.
             splitScreenMode: true,
             builder: (context, child) {
               return MaterialApp.router(
+                // Set application title visible in system app switchers.
                 title: 'Maxler Player',
                 debugShowCheckedModeBanner: false,
+                // Apply the active locale specified in the application state.
                 locale: state.locale,
-                // theme
+                // Apply dark theme, enabling OLED black mode based on app state.
                 darkTheme: AppThemes.dark(state.oledBlackMode),
                 theme: AppThemes.light,
                 themeMode: state.themeMode,
-                // navigator
                 routerConfig: serviceLocator<GoRouter>(),
-                // localization
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
+                // list of supported locales available in the application.
                 supportedLocales: AppLocalizations.supportedLocales,
                 builder: (context, child) => child ?? const SizedBox.shrink(),
               );

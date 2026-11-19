@@ -14,6 +14,7 @@ class OnBoardBloc extends Bloc<OnBoardEvent, OnBoardState> {
   final StorageService _storageService;
   final PermissionManager _permissionManager;
 
+  // forwarding constructor
   OnBoardBloc(this._storageService, this._permissionManager) : super(const OnBoardState()) {
     on<PageChangedEvent>(_onPageChanged);
     on<CompleteOnboardingEvent>(_onCompleteOnboarding);

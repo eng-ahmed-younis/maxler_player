@@ -114,7 +114,7 @@ class _CreatePlaylistBottomSheetState extends State<CreatePlaylistBottomSheet> {
                     ),
                     SizedBox(width: 12.w),
                     Text(
-                      context.l10n.newPlaylist,
+                      context.currentLocalizations.newPlaylist,
                       style: TextStyle(
                         color: appColors.textPrimary,
                         fontSize: 18.sp,

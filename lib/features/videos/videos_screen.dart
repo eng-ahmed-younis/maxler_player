@@ -46,10 +46,10 @@ class _VideosScreenState extends State<VideosScreen>
         final filteredVideos = _searchQuery.isEmpty
             ? allVideos
             : allVideos.where((v) {
-                final query = _searchQuery.toLowerCase().trim();
-                final terms = query.split(RegExp(r'\s+'));
-                final combined = '${v.title} ${v.path} ${v.tags.join(' ')}'.toLowerCase();
-                return combined.contains(query) || terms.any((term) => combined.contains(term));
+                final query = _searchQuery.toLowerCase();
+                return v.title.toLowerCase().contains(query) ||
+                    v.path.toLowerCase().contains(query) ||
+                    v.tags.any((tag) => tag.toLowerCase().contains(query));
               }).toList();
 
         return SingleChildScrollView(
@@ -66,7 +66,7 @@ class _VideosScreenState extends State<VideosScreen>
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      context.l10n.moviesAndShows,
+                      context.currentLocalizations.moviesAndShows,
                       style: TextStyle(
                         color: appColors.textPrimary,
                         fontSize: 18.sp,
@@ -74,7 +74,7 @@ class _VideosScreenState extends State<VideosScreen>
                       ),
                     ),
                     Text(
-                      context.l10n.filesCount(
+                      context.currentLocalizations.filesCount(
                         filteredVideos.isNotEmpty
                             ? filteredVideos.length.toString()
                             : (_searchQuery.isEmpty
@@ -118,27 +118,14 @@ class _VideosScreenState extends State<VideosScreen>
               if (allVideos.isEmpty)
                 Padding(
                   padding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 36.h),
+                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
                   child: Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.video_library_outlined,
-                          color: appColors.primaryGold.withValues(alpha: 0.5),
-                          size: 48.sp,
-                        ),
-                        SizedBox(height: 12.h),
-                        Text(
-                          context.l10n.selectTrackOrScan,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: appColors.textSecondary,
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ],
+                    child: Text(
+                      context.currentLocalizations.selectTrackOrScan,
+                      style: TextStyle(
+                        color: appColors.textSecondary,
+                        fontSize: 14.sp,
+                      ),
                     ),
                   ),
                 )
@@ -157,7 +144,7 @@ class _VideosScreenState extends State<VideosScreen>
                         ),
                         SizedBox(height: 12.h),
                         Text(
-                          context.l10n.noVideosFound,
+                          context.currentLocalizations.noVideosFound,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: appColors.textSecondary,

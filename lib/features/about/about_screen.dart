@@ -43,7 +43,7 @@ class AboutScreen extends StatelessWidget {
                   onPressed: () => context.pop(),
                 ),
                 title: Text(
-                  context.l10n.aboutMaxlerPlayer,
+                  context.currentLocalizations.aboutMaxlerPlayer,
                   style: TextStyle(
                     color: appColors.textPrimary,
                     fontSize: 20.sp,

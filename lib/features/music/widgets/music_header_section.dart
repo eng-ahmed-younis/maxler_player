@@ -5,24 +5,28 @@ import 'package:maxler_player/core/utils/extention/theme_context_extension.dart'
 
 class MusicHeaderSection extends StatelessWidget {
   final int audioCount;
+  final int? albumCount;
 
   const MusicHeaderSection({
     super.key,
     required this.audioCount,
+    this.albumCount,
   });
 
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
+    final displayAlbumCount = albumCount ?? 0;
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Row(
+        // Aligns text children along their alphabetic text baseline so different font sizes align at the bottom of the letters.
         crossAxisAlignment: CrossAxisAlignment.baseline,
         textBaseline: TextBaseline.alphabetic,
         children: [
           Text(
-            context.l10n.musicLibrary,
+            context.currentLocalizations.musicLibrary,
             style: TextStyle(
               color: appColors.textPrimary,
               fontSize: 26.sp,
@@ -32,20 +36,23 @@ class MusicHeaderSection extends StatelessWidget {
           ),
           const Spacer(),
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
             decoration: BoxDecoration(
               color: appColors.primaryGold.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(20.r),
+              borderRadius: BorderRadius.circular(10.r),
               border: Border.all(
                 color: appColors.primaryGold.withValues(alpha: 0.4),
                 width: 1,
               ),
             ),
             child: Text(
-              context.l10n.tracksAndAlbumsCount(audioCount.toString(), '142'),
+              context.currentLocalizations.tracksAndAlbumsCount(
+                audioCount.toString(),
+                displayAlbumCount.toString(),
+              ),
               style: TextStyle(
                 color: appColors.primaryGold,
-                fontSize: 11.sp,
+                fontSize: 14.sp,
                 fontWeight: FontWeight.w600,
               ),
             ),

@@ -67,7 +67,7 @@ class NowPlayingTrackInfo extends StatelessWidget {
                         ),
                       ),
                       child: Text(
-                        badgeText.isNotEmpty ? badgeText : context.l10n.losslessBadge,
+                        badgeText.isNotEmpty ? badgeText : context.currentLocalizations.losslessBadge,
                         style: TextStyle(
                           color: appColors.primaryGold,
                           fontSize: 10.sp,

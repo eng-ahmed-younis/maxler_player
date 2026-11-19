@@ -13,7 +13,7 @@ class AboutSpecsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
+    final l10n = context.currentLocalizations;
     final specs = [
       _SpecItem(
         icon: Icons.graphic_eq_rounded,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:maxler_player/core/widgets/bouncy_pressable.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/service/media/model/local_video_file.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
@@ -40,7 +41,7 @@ class ContinueWatchingSection extends StatelessWidget {
                   ),
                   SizedBox(width: 8.w),
                   Text(
-                    context.l10n.continueWatching,
+                    context.currentLocalizations.continueWatching,
                     style: TextStyle(
                       color: appColors.textPrimary,
                       fontSize: 20.sp,
@@ -50,7 +51,7 @@ class ContinueWatchingSection extends StatelessWidget {
                 ],
               ),
               Text(
-                context.l10n.inProgress(videos.length.toString()),
+                context.currentLocalizations.inProgress(videos.length.toString()),
                 style: TextStyle(
                   color: appColors.primaryGold,
                   fontSize: 14.sp,
@@ -70,7 +71,20 @@ class ContinueWatchingSection extends StatelessWidget {
             separatorBuilder: (context, index) => SizedBox(width: 16.w),
             itemBuilder: (context, index) {
               final video = videos[index];
-              return _buildRealVideoCard(context, appColors, video);
+              return BouncyPressable(
+                onTap: () {
+                  if (onVideoTap != null) {
+                    onVideoTap!(video);
+                  } else {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => VideoPlayerScreen(videoFile: video),
+                      ),
+                    );
+                  }
+                },
+                child: _buildRealVideoCard(context, appColors, video),
+              );
             },
           ),
         ),

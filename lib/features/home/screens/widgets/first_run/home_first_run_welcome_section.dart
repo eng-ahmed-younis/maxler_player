@@ -26,7 +26,7 @@ class HomeFirstRunWelcomeSection extends StatelessWidget {
           _buildOfflineSanctuaryBadge(appColors, context),
           SizedBox(height: 10.h),
           Text(
-            context.l10n.welcomeToMaxler,
+            context.currentLocalizations.welcomeToMaxler,
             style: TextStyle(
               color: appColors.textPrimary,
               fontSize: 32.sp,
@@ -36,7 +36,7 @@ class HomeFirstRunWelcomeSection extends StatelessWidget {
           ),
           SizedBox(height: 8.h),
           Text(
-            context.l10n.welcomeSubtitle,
+            context.currentLocalizations.welcomeSubtitle,
             style: TextStyle(
               color: appColors.textSecondary,
               fontSize: 13.sp,
@@ -48,20 +48,20 @@ class HomeFirstRunWelcomeSection extends StatelessWidget {
           _buildPrimaryGoldButton(
             appColors: appColors,
             icon: Icons.sync_rounded,
-            label: context.l10n.scanDeviceStorage,
+            label: context.currentLocalizations.scanDeviceStorage,
             onTap: onScanStoragePressed,
           ),
           SizedBox(height: 12.h),
           _buildSecondaryDarkButton(
             appColors: appColors,
             icon: Icons.folder_open_rounded,
-            label: context.l10n.selectSpecificFolders,
+            label: context.currentLocalizations.selectSpecificFolders,
             onTap: onSelectFoldersPressed,
           ),
           SizedBox(height: 12.h),
           Center(
             child: Text(
-              context.l10n.scanStorageNote,
+              context.currentLocalizations.scanStorageNote,
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: appColors.textSecondary.withValues(alpha: 0.7),
@@ -99,7 +99,7 @@ class HomeFirstRunWelcomeSection extends StatelessWidget {
         ),
         SizedBox(width: 8.w),
         Text(
-          context.l10n.offlineSanctuary,
+          context.currentLocalizations.offlineSanctuary,
           style: TextStyle(
             color: appColors.primaryGold,
             fontSize: 12.sp,

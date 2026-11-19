@@ -10,7 +10,7 @@ class AboutFeaturesCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
+    final l10n = context.currentLocalizations;
     return Container(
       padding: EdgeInsets.all(28.w),
       decoration: BoxDecoration(

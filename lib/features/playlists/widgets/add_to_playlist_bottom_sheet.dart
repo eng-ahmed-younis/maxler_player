@@ -159,7 +159,7 @@ class _AddToPlaylistBottomSheetState extends State<AddToPlaylistBottomSheet> {
                       ),
                       SizedBox(width: 10.w),
                       Text(
-                        context.l10n.addToPlaylist,
+                        context.currentLocalizations.addToPlaylist,
                         style: TextStyle(
                           color: appColors.textPrimary,
                           fontSize: 18.sp,
@@ -181,7 +181,7 @@ class _AddToPlaylistBottomSheetState extends State<AddToPlaylistBottomSheet> {
                     },
                     icon: Icon(Icons.add_rounded, color: appColors.primaryGold, size: 18.sp),
                     label: Text(
-                      context.l10n.newPlaylist,
+                      context.currentLocalizations.newPlaylist,
                       style: TextStyle(
                         color: appColors.primaryGold,
                         fontSize: 12.sp,

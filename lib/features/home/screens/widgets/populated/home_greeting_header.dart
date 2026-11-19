@@ -1,14 +1,14 @@
-import 'dart:async';
-import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/widgets/animated_equalizer_bars.dart';
+import 'package:maxler_player/core/widgets/bouncy_pressable.dart';
 import 'package:maxler_player/core/widgets/marquee_text.dart';
+import 'package:maxler_player/core/widgets/pulsing_glow_container.dart';
 
-class HomeGreetingHeader extends StatefulWidget {
+class HomeGreetingHeader extends StatelessWidget {
   final int tracksCount;
   final int videosCount;
   final bool isScanning;
@@ -24,83 +24,43 @@ class HomeGreetingHeader extends StatefulWidget {
     this.onRescanPressed,
   });
 
-  @override
-  State<HomeGreetingHeader> createState() => _HomeGreetingHeaderState();
-}
-
-class _HomeGreetingHeaderState extends State<HomeGreetingHeader> {
-  Timer? _timer;
-  late String _currentTime;
-
-  @override
-  void initState() {
-    super.initState();
-    _currentTime = _formatCurrentTime();
-    _timer = Timer.periodic(const Duration(seconds: 30), (_) {
-      if (mounted) {
-        setState(() {
-          _currentTime = _formatCurrentTime();
-        });
-      }
-    });
-  }
-
-  String _formatCurrentTime() {
-    return DateFormat('hh:mm a').format(DateTime.now());
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
-
   String _getGreetingMessage(BuildContext context) {
     final hour = DateTime.now().hour;
     if (hour >= 5 && hour < 12) {
-      return context.l10n.goodMorning;
+      return context.currentLocalizations.goodMorning;
     } else if (hour >= 12 && hour < 17) {
-      return context.l10n.goodAfternoon;
+      return context.currentLocalizations.goodAfternoon;
     } else {
-      return context.l10n.goodEvening;
+      return context.currentLocalizations.goodEvening;
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
-    final greeting = _getGreetingMessage(context);
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              _buildOnDeviceBadge(appColors, context),
-              _buildLiveTimeBadge(appColors, _currentTime),
-            ],
-          ),
-          SizedBox(height: 12.h),
+          _buildOnDeviceBadge(appColors, context),
+          SizedBox(height: 8.h),
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
-                child: _FantasticGreetingEffect(
-                  child: SizedBox(
-                    height: 42.h,
-                    child: MarqueeText(
-                      text: greeting,
-                      isPlaying: true,
-                      style: TextStyle(
-                        color: appColors.textPrimary,
-                        fontSize: 32.sp,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -0.5,
-                      ),
+                child: SizedBox(
+                  height: 42.h,
+                  child: MarqueeText(
+                    text: _getGreetingMessage(context),
+                    isPlaying: true,
+                    style: TextStyle(
+                      color: appColors.textPrimary,
+                      fontSize: 32.sp,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -0.5,
                     ),
                   ),
                 ),
@@ -112,22 +72,30 @@ class _HomeGreetingHeaderState extends State<HomeGreetingHeader> {
           Row(
             children: [
               Expanded(
-                child: _buildPrimaryActionButton(
-                  appColors: appColors,
-                  icon: Icons.shuffle_rounded,
-                  label: context.l10n.shuffleMusic,
-                  onTap: widget.onShufflePressed,
+                child: PulsingGlowContainer(
+                  glowColor: appColors.primaryGold,
+                  borderRadius: BorderRadius.circular(14.r),
+                  child: BouncyPressable(
+                    onTap: onShufflePressed,
+                    child: _buildPrimaryActionButton(
+                      appColors: appColors,
+                      icon: Icons.shuffle_rounded,
+                      label: context.currentLocalizations.shuffleMusic,
+                    ),
+                  ),
                 ),
               ),
               SizedBox(width: 12.w),
               Expanded(
-                child: _buildSecondaryActionButton(
-                  context: context,
-                  appColors: appColors,
-                  icon: Icons.sync_rounded,
-                  label: context.l10n.rescanStorage,
-                  isScanning: widget.isScanning,
-                  onTap: widget.onRescanPressed,
+                child: BouncyPressable(
+                  onTap: isScanning ? null : onRescanPressed,
+                  child: _buildSecondaryActionButton(
+                    context: context,
+                    appColors: appColors,
+                    icon: Icons.sync_rounded,
+                    label: context.currentLocalizations.rescanStorage,
+                    isScanning: isScanning,
+                  ),
                 ),
               ),
             ],
@@ -148,7 +116,7 @@ class _HomeGreetingHeaderState extends State<HomeGreetingHeader> {
         ),
         SizedBox(width: 6.w),
         Text(
-          context.l10n.onDeviceBadge,
+          context.currentLocalizations.onDeviceBadge,
           style: TextStyle(
             color: appColors.primaryGold,
             fontSize: 13.sp,
@@ -156,46 +124,20 @@ class _HomeGreetingHeaderState extends State<HomeGreetingHeader> {
             letterSpacing: 1.1,
           ),
         ),
-      ],
-    );
-  }
-
-  Widget _buildLiveTimeBadge(AppThemeColors appColors, String timeStr) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
-      decoration: BoxDecoration(
-        color: appColors.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(
-          color: appColors.primaryGold.withValues(alpha: 0.3),
-          width: 1,
+        SizedBox(width: 8.w),
+        AnimatedEqualizerBars(
+          isPlaying: true,
+          color: appColors.primaryGold,
+          height: 12.h,
+          barCount: 3,
         ),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            Icons.access_time_rounded,
-            color: appColors.primaryGold,
-            size: 13.sp,
-          ),
-          SizedBox(width: 4.w),
-          Text(
-            timeStr,
-            style: TextStyle(
-              color: appColors.primaryGold,
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ],
-      ),
+      ],
     );
   }
 
   Widget _buildStatsPill(AppThemeColors appColors, BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
       decoration: BoxDecoration(
         color: appColors.surfaceContainerLow,
         borderRadius: BorderRadius.circular(50.r),
@@ -215,16 +157,16 @@ class _HomeGreetingHeaderState extends State<HomeGreetingHeader> {
               shape: BoxShape.circle,
             ),
           ),
-          SizedBox(width: 4.w),
+          SizedBox(width: 8.w),
           Text(
-            context.l10n.tracksAndVideosCount(
-              _formatNumber(widget.tracksCount),
-              _formatNumber(widget.videosCount),
+            context.currentLocalizations.tracksAndVideosCount(
+              _formatNumber(tracksCount),
+              _formatNumber(videosCount),
             ),
             style: TextStyle(
               color: appColors.textPrimary,
-              fontSize: 11.sp,
-              fontWeight: FontWeight.w500,
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w600,
             ),
           ),
         ],
@@ -236,7 +178,6 @@ class _HomeGreetingHeaderState extends State<HomeGreetingHeader> {
     required AppThemeColors appColors,
     required IconData icon,
     required String label,
-    VoidCallback? onTap,
   }) {
     return Container(
       height: 50.h,
@@ -251,31 +192,25 @@ class _HomeGreetingHeaderState extends State<HomeGreetingHeader> {
           ),
         ],
       ),
-      child: Material(
-        color: Colors.transparent,
-        borderRadius: BorderRadius.circular(14.r),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(14.r),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                icon,
+      child: Center(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              icon,
+              color: appColors.onPrimary,
+              size: 22.sp,
+            ),
+            SizedBox(width: 8.w),
+            Text(
+              label,
+              style: TextStyle(
                 color: appColors.onPrimary,
-                size: 22.sp,
+                fontSize: 15.sp,
+                fontWeight: FontWeight.w700,
               ),
-              SizedBox(width: 8.w),
-              Text(
-                label,
-                style: TextStyle(
-                  color: appColors.onPrimary,
-                  fontSize: 15.sp,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -287,7 +222,6 @@ class _HomeGreetingHeaderState extends State<HomeGreetingHeader> {
     required IconData icon,
     required String label,
     required bool isScanning,
-    VoidCallback? onTap,
   }) {
     return Container(
       height: 50.h,
@@ -301,32 +235,26 @@ class _HomeGreetingHeaderState extends State<HomeGreetingHeader> {
           width: 1,
         ),
       ),
-      child: Material(
-        color: Colors.transparent,
-        borderRadius: BorderRadius.circular(14.r),
-        child: InkWell(
-          onTap: isScanning ? null : onTap,
-          borderRadius: BorderRadius.circular(14.r),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              _RotatingIcon(
-                icon: icon,
+      child: Center(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            _RotatingIcon(
+              icon: icon,
+              color: isScanning ? appColors.primaryGold : appColors.textPrimary,
+              size: 22.sp,
+              isRotating: isScanning,
+            ),
+            SizedBox(width: 8.w),
+            Text(
+              label,
+              style: TextStyle(
                 color: isScanning ? appColors.primaryGold : appColors.textPrimary,
-                size: 22.sp,
-                isRotating: isScanning,
+                fontSize: 15.sp,
+                fontWeight: FontWeight.w600,
               ),
-              SizedBox(width: 8.w),
-              Text(
-                label,
-                style: TextStyle(
-                  color: isScanning ? appColors.primaryGold : appColors.textPrimary,
-                  fontSize: 15.sp,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -336,121 +264,6 @@ class _HomeGreetingHeaderState extends State<HomeGreetingHeader> {
     return number.toString().replaceAllMapped(
       RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
       (Match m) => '${m[1]},',
-    );
-  }
-}
-
-class _FantasticGreetingEffect extends StatefulWidget {
-  final Widget child;
-  const _FantasticGreetingEffect({required this.child});
-
-  @override
-  State<_FantasticGreetingEffect> createState() => _FantasticGreetingEffectState();
-}
-
-class _FantasticGreetingEffectState extends State<_FantasticGreetingEffect>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      duration: const Duration(seconds: 5),
-      vsync: this,
-    )..repeat();
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, child) {
-        final t = _controller.value * 2 * math.pi;
-
-        return Stack(
-          clipBehavior: Clip.none,
-          children: [
-            // Glowing pulsing radial aura behind greeting
-            Positioned.fill(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16.r),
-                  gradient: RadialGradient(
-                    colors: [
-                      const Color(0xFFD4AF37).withValues(alpha: 0.15 + 0.1 * math.sin(t)),
-                      const Color(0xFFD4AF37).withValues(alpha: 0.0),
-                    ],
-                    radius: 0.85,
-                  ),
-                ),
-              ),
-            ),
-            widget.child,
-            // Floating rotating star/sparkle 1
-            Positioned(
-              top: -12 + 10 * math.sin(t),
-              right: 15 + 16 * math.cos(t),
-              child: Transform.rotate(
-                angle: t,
-                child: Opacity(
-                  opacity: 0.5 + 0.5 * math.sin(t).abs(),
-                  child: Icon(
-                    Icons.auto_awesome_rounded,
-                    color: const Color(0xFFD4AF37),
-                    size: 14 + 6 * math.sin(t).abs(),
-                  ),
-                ),
-              ),
-            ),
-            // Floating rotating sparkle 2
-            Positioned(
-              bottom: -10 + 10 * math.cos(t),
-              left: 25 + 18 * math.sin(t),
-              child: Transform.rotate(
-                angle: -t,
-                child: Opacity(
-                  opacity: 0.4 + 0.6 * math.cos(t).abs(),
-                  child: Icon(
-                    Icons.star_rounded,
-                    color: const Color(0xFFE5C158),
-                    size: 12 + 5 * math.cos(t).abs(),
-                  ),
-                ),
-              ),
-            ),
-            // Glowing light orb drifting across
-            Positioned(
-              top: 5 + 14 * math.sin(t * 1.5),
-              right: 90 + 30 * math.cos(t * 0.8),
-              child: Opacity(
-                opacity: 0.35 + 0.55 * math.sin(t * 2).abs(),
-                child: Container(
-                  width: 7,
-                  height: 7,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFD4AF37),
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0xFFD4AF37).withValues(alpha: 0.9),
-                        blurRadius: 10,
-                        spreadRadius: 3,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ],
-        );
-      },
     );
   }
 }
@@ -474,7 +287,7 @@ class _RotatingIcon extends StatefulWidget {
 
 class _RotatingIconState extends State<_RotatingIcon>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
+  late AnimationController _controller;
 
   @override
   void initState() {

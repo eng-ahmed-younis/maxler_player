@@ -7,6 +7,7 @@ import 'package:maxler_player/core/widgets/animated_equalizer_bars.dart';
 import 'package:maxler_player/core/widgets/marquee_text.dart';
 import 'package:maxler_player/features/music/widgets/music_track_options_sheet.dart';
 
+
 class MusicTrackCard extends StatelessWidget {
   final AppThemeColors appColors;
   final LocalAudioTrack track;
@@ -27,26 +28,28 @@ class MusicTrackCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
-      decoration: BoxDecoration(
-        color: isActive
-            ? appColors.primaryGold.withValues(alpha: isPlaying ? 0.12 : 0.08)
-            : appColors.surfaceContainerLow,
+    return Material(
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(14.r),
+      child: InkWell(
+        onTap: onTap,
         borderRadius: BorderRadius.circular(14.r),
-        border: Border.all(
-          color: isActive
-              ? appColors.primaryGold.withValues(alpha: isPlaying ? 0.5 : 0.3)
-              : appColors.outline.withValues(alpha: 0.1),
-          width: isActive && isPlaying ? 1.5 : 1,
-        ),
-      ),
-      child: Material(
-        color: Colors.transparent,
-        borderRadius: BorderRadius.circular(14.r),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(14.r),
+        splashColor: appColors.primaryGold.withValues(alpha: 0.18),
+        highlightColor: appColors.primaryGold.withValues(alpha: 0.08),
+        child: Ink(
+          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+          decoration: BoxDecoration(
+            color: isActive
+                ? appColors.primaryGold.withValues(alpha: isPlaying ? 0.12 : 0.08)
+                : appColors.surfaceContainerLow,
+            borderRadius: BorderRadius.circular(14.r),
+            border: Border.all(
+              color: isActive
+                  ? appColors.primaryGold.withValues(alpha: isPlaying ? 0.5 : 0.3)
+                  : appColors.outline.withValues(alpha: 0.1),
+              width: isActive && isPlaying ? 1.5 : 1,
+            ),
+          ),
           child: Row(
             children: [
               SizedBox(

@@ -11,14 +11,15 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
 import 'package:get_it/get_it.dart' as _i174;
+import 'package:go_router/go_router.dart' as _i583;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:just_audio/just_audio.dart' as _i501;
 import 'package:on_audio_query/on_audio_query.dart' as _i859;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
-import '../../../app/app_startup_manager.dart' as _i181;
 import '../../../app/cubit/app_cubit.dart' as _i491;
 import '../../../features/about/bloc/about_bloc.dart' as _i247;
+import '../../../features/radio/bloc/fm_radio_bloc.dart' as _i899;
 import '../../../features/favorites/bloc/favorites_bloc.dart' as _i449;
 import '../../../features/hi_res/bloc/hi_res_bloc.dart' as _i981;
 import '../../../features/history/bloc/history_bloc.dart' as _i785;
@@ -43,11 +44,11 @@ import '../../../features/most_played/bloc/most_played_bloc.dart' as _i318;
 import '../../../features/music/bloc/music_bloc.dart' as _i248;
 import '../../../features/on_board/bloc/on_board_bloc.dart' as _i547;
 import '../../../features/permissions/bloc/permission_bloc.dart' as _i775;
-import '../../../features/player/bloc/now_playing_bloc.dart' as _i1046;
 import '../../../features/playlists/bloc/playlists_bloc.dart' as _i760;
 import '../../../features/profile/bloc/profile_bloc.dart' as _i128;
 import '../../../features/recently_added/bloc/recently_added_bloc.dart'
     as _i609;
+import '../../../features/splash/bloc/splash_bloc.dart' as _i875;
 import '../../database/api/database_repository.dart' as _i458;
 import '../../database/app_database.dart' as _i234;
 import '../../database/impl/database_repository_impl.dart' as _i988;
@@ -64,9 +65,7 @@ import '../permission/api/permission_manager.dart' as _i781;
 import '../permission/impl/permission_manager_impl.dart' as _i165;
 import '../storage/local_storage_service.dart' as _i744;
 import '../storage/storage_service.dart' as _i865;
-import 'modules/audio_module.dart' as _i948;
-import 'modules/database_module.dart' as _i664;
-import 'modules/storage_module.dart' as _i148;
+import 'app_module.dart' as _i291;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -75,16 +74,16 @@ extension GetItInjectableX on _i174.GetIt {
     _i526.EnvironmentFilter? environmentFilter,
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
-    final audioModule = _$AudioModule();
-    final databaseModule = _$DatabaseModule();
-    final storageModule = _$StorageModule();
+    final appModule = _$AppModule();
     gh.factory<_i247.AboutBloc>(() => _i247.AboutBloc());
-    gh.lazySingleton<_i501.AudioPlayer>(() => audioModule.audioPlayer);
-    gh.lazySingleton<_i859.OnAudioQuery>(() => audioModule.onAudioQuery);
-    gh.lazySingleton<_i234.AppDatabase>(() => databaseModule.appDatabase);
+    gh.factory<_i899.FmRadioBloc>(() => _i899.FmRadioBloc());
+    gh.lazySingleton<_i583.GoRouter>(() => appModule.router);
     gh.lazySingleton<_i460.SharedPreferencesAsync>(
-      () => storageModule.sharedPreferencesAsync,
+      () => appModule.sharedPreferencesAsync,
     );
+    gh.lazySingleton<_i859.OnAudioQuery>(() => appModule.onAudioQuery);
+    gh.lazySingleton<_i501.AudioPlayer>(() => appModule.audioPlayer);
+    gh.lazySingleton<_i234.AppDatabase>(() => appModule.appDatabase);
     gh.lazySingleton<_i458.DatabaseRepository>(
       () => _i988.DatabaseRepositoryImpl(gh<_i234.AppDatabase>()),
     );
@@ -128,9 +127,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i781.PermissionManager>(),
       ),
     );
-    gh.lazySingleton<_i181.AppStartupManager>(
-      () => _i181.AppStartupManager(gh<_i865.StorageService>()),
-    );
     gh.lazySingleton<_i491.AppCubit>(
       () => _i491.AppCubit(gh<_i865.StorageService>()),
     );
@@ -141,13 +137,6 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i775.PermissionBloc(
         gh<_i781.PermissionManager>(),
         gh<_i865.StorageService>(),
-      ),
-    );
-    gh.factory<_i1046.NowPlayingBloc>(
-      () => _i1046.NowPlayingBloc(
-        gh<_i339.IsFavoriteUseCase>(),
-        gh<_i626.ToggleFavoriteUseCase>(),
-        gh<_i771.AudioPlayerService>(),
       ),
     );
     gh.lazySingleton<_i1023.HomeRepository>(
@@ -173,6 +162,14 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i685.GetVideoFilesUseCase>(
       () => _i685.GetVideoFilesUseCase(gh<_i1023.HomeRepository>()),
+    );
+    gh.factory<_i875.SplashBloc>(
+      () => _i875.SplashBloc(
+        gh<_i865.StorageService>(),
+        gh<_i257.GetAudioTracksUseCase>(),
+        gh<_i685.GetVideoFilesUseCase>(),
+        gh<_i153.GetRecentMediaUseCase>(),
+      ),
     );
     gh.lazySingleton<_i635.SearchMediaUseCase>(
       () => _i635.SearchMediaUseCase(gh<_i1023.HomeRepository>()),
@@ -223,8 +220,4 @@ extension GetItInjectableX on _i174.GetIt {
   }
 }
 
-class _$AudioModule extends _i948.AudioModule {}
-
-class _$DatabaseModule extends _i664.DatabaseModule {}
-
-class _$StorageModule extends _i148.StorageModule {}
+class _$AppModule extends _i291.AppModule {}

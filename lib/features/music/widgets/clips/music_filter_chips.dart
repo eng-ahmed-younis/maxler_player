@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 
+
 class MusicFilterChips extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onSelected;
@@ -17,14 +18,15 @@ class MusicFilterChips extends StatelessWidget {
   Widget build(BuildContext context) {
     final appColors = context.appColors;
     final filters = [
-      context.l10n.allSongs,
-      context.l10n.albums,
-      context.l10n.artists,
-      context.l10n.filterFolders,
+      context.currentLocalizations.allSongs,
+      context.currentLocalizations.albums,
+      context.currentLocalizations.artists,
+      context.currentLocalizations.filterFolders,
     ];
 
     return SizedBox(
       height: 44.h,
+      // because list view make horizontal scroll it needs specific height
       child: ListView.separated(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         scrollDirection: Axis.horizontal,

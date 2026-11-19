@@ -32,45 +32,45 @@ class NowPlayingOptionsSheet extends StatelessWidget {
     final options = [
       _OptionItem(
         icon: Icons.playlist_add_rounded,
-        label: context.l10n.addToPlaylist,
+        label: context.currentLocalizations.addToPlaylist,
         onTap: () {
           Navigator.pop(context);
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(context.l10n.addedToPlaylist)),
+            SnackBar(content: Text(context.currentLocalizations.addedToPlaylist)),
           );
         },
       ),
       _OptionItem(
         icon: Icons.person_outline_rounded,
-        label: context.l10n.viewArtist(artist),
+        label: context.currentLocalizations.viewArtist(artist),
         onTap: () {
           Navigator.pop(context);
         },
       ),
       _OptionItem(
         icon: Icons.album_outlined,
-        label: context.l10n.viewAlbum,
+        label: context.currentLocalizations.viewAlbum,
         onTap: () {
           Navigator.pop(context);
         },
       ),
       _OptionItem(
         icon: Icons.info_outline_rounded,
-        label: '${context.l10n.audioFormatSpecs} (FLAC 96kHz/24-Bit)',
+        label: '${context.currentLocalizations.audioFormatSpecs} (FLAC 96kHz/24-Bit)',
         onTap: () {
           Navigator.pop(context);
         },
       ),
       _OptionItem(
         icon: Icons.share_outlined,
-        label: context.l10n.shareTrack,
+        label: context.currentLocalizations.shareTrack,
         onTap: () {
           Navigator.pop(context);
         },
       ),
       _OptionItem(
         icon: Icons.delete_outline_rounded,
-        label: context.l10n.deleteFromDeviceStorage,
+        label: context.currentLocalizations.deleteFromDeviceStorage,
         isDestructive: true,
         onTap: () {
           Navigator.pop(context);

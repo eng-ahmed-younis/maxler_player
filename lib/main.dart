@@ -10,8 +10,10 @@ import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/navigation/app_router.dart';
 
 Future<void> main() async {
+  // Ensure Flutter's binding is ready before calling platform APIs.
   WidgetsFlutterBinding.ensureInitialized();
 
+  // Flutter API for configuring the operating system’s user interface around your app.control how the system UI looks and behaves.
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 

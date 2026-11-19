@@ -1,7 +1,9 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/constants/app_assets.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
@@ -13,55 +15,39 @@ import 'package:maxler_player/features/profile/bloc/profile_state.dart';
 class MainTopBar extends StatelessWidget {
   final String? title;
   final VoidCallback? onProfilePressed;
-  final VoidCallback? onQuickActionsPressed;
+  final VoidCallback? onMorePressed;
 
   const MainTopBar({
     super.key,
     this.title,
     this.onProfilePressed,
-    this.onQuickActionsPressed,
+    this.onMorePressed,
   });
 
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
-    final displayTitle = title ?? context.l10n.homeTitle;
+    final displayTitle = title ?? context.currentLocalizations.homeTitle;
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 14.h),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           _buildAppLogoEmblem(appColors),
-          SizedBox(width: 12.w),
+          SizedBox(width: 14.w),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  context.l10n.maxlerBrandSubtitle,
-                  style: TextStyle(
-                    color: appColors.primaryGold,
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.8,
-                  ),
-                ),
-                SizedBox(height: 2.h),
-                Text(
-                  displayTitle,
-                  style: TextStyle(
-                    color: appColors.textPrimary,
-                    fontSize: 24.sp,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: -0.5,
-                  ),
-                ),
-              ],
+            child: Text(
+              displayTitle,
+              style: TextStyle(
+                color: appColors.textPrimary,
+                fontSize: 26.sp,
+                fontWeight: FontWeight.w700,
+                letterSpacing: -0.5,
+              ),
             ),
           ),
-          if (onQuickActionsPressed != null) ...[
+          if (onMorePressed != null) ...[
             Container(
               width: 42.r,
               height: 42.r,
@@ -84,7 +70,7 @@ class MainTopBar extends StatelessWidget {
                 shape: const CircleBorder(),
                 clipBehavior: Clip.antiAlias,
                 child: InkWell(
-                  onTap: onQuickActionsPressed,
+                  onTap: onMorePressed,
                   child: Center(
                     child: Icon(
                       Icons.widgets_rounded,
@@ -97,8 +83,21 @@ class MainTopBar extends StatelessWidget {
             ),
             SizedBox(width: 16.w),
           ],
+          // Use BlocProvider.value when reusing an existing ProfileBloc, such as a
+          // shared singleton from the service locator. This provider makes the Bloc
+          // available to BlocBuilder but does not own it or call close().
+          // The original owner is responsible for closing it when it is no longer needed.
+          //
+          // Use BlocProvider(create: ...) instead when this subtree needs its own
+          // ProfileBloc, such as a fresh instance from a service-locator factory.
+          // In that case, the provider owns the Bloc and closes it when removed.
+          //
+          // The cascade (..add) sends loadProfile and passes the same Bloc to the
+          // provider. If this code runs inside build(), the event is sent again on
+          // each rebuild. Move it to initState() if it should run once per mount.
           BlocProvider.value(
-            value: serviceLocator<ProfileBloc>()..add(const ProfileEvent.loadProfile()),
+            value: serviceLocator<ProfileBloc>()
+              ..add(const ProfileEvent.loadProfile()),
             child: BlocBuilder<ProfileBloc, ProfileState>(
               builder: (context, state) {
                 return _buildProfileAvatarButton(
@@ -116,11 +115,12 @@ class MainTopBar extends StatelessWidget {
 
   Widget _buildAppLogoEmblem(AppThemeColors appColors) {
     return Container(
-      width: 44.r,
-      height: 44.r,
+      width: 48.r,
+      height: 48.r,
       decoration: BoxDecoration(
         color: appColors.surfaceContainerLow,
-        shape: BoxShape.circle,
+        shape: BoxShape.rectangle,
+        borderRadius: BorderRadius.circular(12.r),
         border: Border.all(
           color: appColors.primaryGold.withValues(alpha: 0.35),
           width: 1.5,
@@ -134,11 +134,7 @@ class MainTopBar extends StatelessWidget {
         ],
       ),
       child: Center(
-        child: Icon(
-          Icons.graphic_eq_rounded,
-          color: appColors.primaryGold,
-          size: 22.sp,
-        ),
+        child: Image.asset(AppAssets.appIcon, width: 36.r, height: 36.r),
       ),
     );
   }
@@ -177,9 +173,7 @@ class MainTopBar extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: onTap,
-            child: Center(
-              child: _buildAvatarIconOrImage(appColors, photoPath),
-            ),
+            child: Center(child: _buildAvatarIconOrImage(appColors, photoPath)),
           ),
         ),
       ),
@@ -209,11 +203,7 @@ class MainTopBar extends StatelessWidget {
           default:
             iconData = Icons.headphones_rounded;
         }
-        return Icon(
-          iconData,
-          color: appColors.primaryGold,
-          size: 20.sp,
-        );
+        return Icon(iconData, color: appColors.primaryGold, size: 20.sp);
       }
 
       final file = File(photoPath);
