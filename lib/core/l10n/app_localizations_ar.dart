@@ -1157,4 +1157,95 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get brandNameSub => 'مشغل';
+
+  @override
+  String get moreTitle => 'المزيد';
+
+  @override
+  String get customUtilitiesAndModules => 'أدوات وموديولات مخصصة';
+
+  @override
+  String get slotReservedForFutureModules =>
+      'مساحة مخصصة لإضافة الموديولات القادمة';
+
+  @override
+  String get fmRadioTitle => 'راديو FM';
+
+  @override
+  String get fmRadioSubtitle => 'محطات الراديو المحلية وعبر الإنترنت';
+
+  @override
+  String get searchRadioStationsHint => 'البحث في محطات الراديو...';
+
+  @override
+  String get noStationsFound => 'لم يتم العثور على محطات راديو';
+
+  @override
+  String get liveRadio => 'راديو مباشر';
+
+  @override
+  String get liveBadge => 'مباشر';
+
+  @override
+  String get stationQuran => 'إذاعة القرآن الكريم';
+
+  @override
+  String get stationMixFm => 'ميكس إف إم';
+
+  @override
+  String get stationRadioHits => 'راديو هيتس';
+
+  @override
+  String get stationRadioMasr => 'راديو مصر';
+
+  @override
+  String get stationMiddleEast => 'إذاعة الشرق الأوسط';
+
+  @override
+  String get stationRadio9090 => 'الراديو 9090';
+
+  @override
+  String get stationCulture => 'إذاعة البرنامج الثقافي';
+
+  @override
+  String get stationNrj => 'NRJ مصر';
+
+  @override
+  String get stationMegaFm => 'ميجا إف إم';
+
+  @override
+  String get stationOnSport => 'أون سبورت إف إم';
+
+  @override
+  String get stationShaabyFm => 'شعبي إف إم';
+
+  @override
+  String get stationRadioCairo => 'راديو القاهرة إف إم';
+
+  @override
+  String get stationMusicProg => 'إذاعة البرنامج الموسيقي';
+
+  @override
+  String get stationNogoumFm => 'نجوم إف إم';
+
+  @override
+  String get stationGreaterCairo => 'إذاعة القاهرة الكبرى';
+
+  @override
+  String get stationNileFm => 'نايل إف إم';
+
+  @override
+  String get stationNaghamFm => 'نغم إف إم';
+
+  @override
+  String get stationAghani => 'إذاعة الأغاني';
+
+  @override
+  String get stationVoiceOfArabs => 'إذاعة صوت العرب';
+
+  @override
+  String get stationGeneralProg => 'إذاعة البرنامج العام';
+
+  @override
+  String get stationYouthSports => 'إذاعة الشباب والرياضة';
 }

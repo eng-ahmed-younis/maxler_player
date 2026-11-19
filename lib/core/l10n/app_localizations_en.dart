@@ -1164,4 +1164,94 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get brandNameSub => 'Player';
+
+  @override
+  String get moreTitle => 'More';
+
+  @override
+  String get customUtilitiesAndModules => 'CUSTOM UTILITIES & MODULES';
+
+  @override
+  String get slotReservedForFutureModules => 'Slot reserved for future modules';
+
+  @override
+  String get fmRadioTitle => 'FM Radio';
+
+  @override
+  String get fmRadioSubtitle => 'Internet & Local FM Stations';
+
+  @override
+  String get searchRadioStationsHint => 'Search radio stations...';
+
+  @override
+  String get noStationsFound => 'No radio stations found';
+
+  @override
+  String get liveRadio => 'LIVE RADIO';
+
+  @override
+  String get liveBadge => 'LIVE';
+
+  @override
+  String get stationQuran => 'Holy Quran Radio';
+
+  @override
+  String get stationMixFm => 'Mix FM';
+
+  @override
+  String get stationRadioHits => 'Radio Hits';
+
+  @override
+  String get stationRadioMasr => 'Radio Masr';
+
+  @override
+  String get stationMiddleEast => 'Middle East Radio';
+
+  @override
+  String get stationRadio9090 => 'El Radio 9090';
+
+  @override
+  String get stationCulture => 'Cultural Program Radio';
+
+  @override
+  String get stationNrj => 'NRJ Egypt';
+
+  @override
+  String get stationMegaFm => 'Mega FM';
+
+  @override
+  String get stationOnSport => 'ON Sport FM';
+
+  @override
+  String get stationShaabyFm => 'Shaaby FM';
+
+  @override
+  String get stationRadioCairo => 'Radio Cairo FM';
+
+  @override
+  String get stationMusicProg => 'Music Program Radio';
+
+  @override
+  String get stationNogoumFm => 'Nogoum FM';
+
+  @override
+  String get stationGreaterCairo => 'Greater Cairo Radio';
+
+  @override
+  String get stationNileFm => 'Nile FM';
+
+  @override
+  String get stationNaghamFm => 'Nagham FM';
+
+  @override
+  String get stationAghani => 'Aghani Radio';
+
+  @override
+  String get stationVoiceOfArabs => 'Voice of the Arabs Radio';
+
+  @override
+  String get stationGeneralProg => 'General Program Radio';
+
+  @override
+  String get stationYouthSports => 'Youth & Sports Radio';
 }

@@ -19,6 +19,7 @@ import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
 import '../../../app/cubit/app_cubit.dart' as _i491;
 import '../../../features/about/bloc/about_bloc.dart' as _i247;
+import '../../../features/radio/bloc/fm_radio_bloc.dart' as _i899;
 import '../../../features/favorites/bloc/favorites_bloc.dart' as _i449;
 import '../../../features/hi_res/bloc/hi_res_bloc.dart' as _i981;
 import '../../../features/history/bloc/history_bloc.dart' as _i785;
@@ -75,6 +76,7 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final appModule = _$AppModule();
     gh.factory<_i247.AboutBloc>(() => _i247.AboutBloc());
+    gh.factory<_i899.FmRadioBloc>(() => _i899.FmRadioBloc());
     gh.lazySingleton<_i583.GoRouter>(() => appModule.router);
     gh.lazySingleton<_i460.SharedPreferencesAsync>(
       () => appModule.sharedPreferencesAsync,

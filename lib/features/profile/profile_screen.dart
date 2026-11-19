@@ -136,7 +136,7 @@ class ProfileScreen extends StatelessWidget {
               elevation: 0,
               leading: IconButton(
                 icon: Icon(
-                  isRtl ? Icons.arrow_forward_rounded : Icons.arrow_back_rounded,
+                  Icons.arrow_back_rounded,
                   color: appColors.textPrimary,
                 ),
                 onPressed: () => context.pop(),

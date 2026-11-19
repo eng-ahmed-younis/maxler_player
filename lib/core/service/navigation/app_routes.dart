@@ -15,4 +15,6 @@ abstract final class AppRoutes {
   static const about = '/about';
   static const player = '/player';
   static const videoPlayer = '/videoPlayer';
+  static const fmRadio = '/fmRadio';
+
 }
