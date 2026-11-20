@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import 'package:maxler_player/core/constants/more/fm_radio_presets.dart';
+import 'package:maxler_player/core/constants/fm/fm_radio_presets.dart';
 import 'package:maxler_player/core/ui_models/radio/radio_playback_status.dart';
 import 'package:maxler_player/core/ui_models/radio/radio_station.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
