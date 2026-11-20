@@ -1,22 +1,22 @@
-/**
- * Step 1: Understand What We Are Testing
- * In a clean architecture Flutter app, we test business logic components separately from the UI:
- * - Use Cases: Handle specific business actions (like fetching audio tracks).
- * - BLoCs / Cubits: Handle screen state changes and user interactions.
- *
- * We follow the AAA (Arrange, Act, Assert) pattern in every test.
- */
+/// Step 1: Understand What We Are Testing
+/// In a clean architecture Flutter app, we test business logic components separately from the UI:
+/// - Use Cases: Handle specific business actions (like fetching audio tracks).
+/// - BLoCs / Cubits: Handle screen state changes and user interactions.
+///
+/// We follow the AAA (Arrange, Act, Assert) pattern and BDD (Behavior-Driven Development)
+/// naming convention (`given... when... then...`) in every test.
+library;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:maxler_player/core/constants/sort/audio_sort_order.dart';
 import 'package:maxler_player/core/constants/sort/audio_sort_type.dart';
-import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
-import 'package:maxler_player/features/home/domain/repository/home_repository.dart';
 import 'package:maxler_player/features/home/domain/usecase/get_audio_tracks_use_case.dart';
-
-class MockHomeRepository extends Mock implements HomeRepository {}
+import '../../../../helpers/mocks.dart';
+import '../../../../helpers/fake_media_data.dart';
 
 void main() {
+  // we need to inject dependencies [HomeRepository] into the use case
   late MockHomeRepository mockHomeRepository;
   late GetAudioTracksUseCase getAudioTracksUseCase;
 
@@ -27,39 +27,20 @@ void main() {
     getAudioTracksUseCase = GetAudioTracksUseCase(mockHomeRepository);
   });
 
+  // group many of related tests
   group('GetAudioTracksUseCase', () {
-    test(
-        'execute returns list of audio tracks from repository with AAA pattern', () async {
+    // Test following BDD naming convention: given [context] when [action] then [result]
+    test('given valid sort parameters when execute is called then returns list of audio tracks', () async {
       // 1. ARRANGE
-      final List<LocalAudioTrack> mockTracks = [
-        const LocalAudioTrack(
-          id: 1,
-          title: 'Song A',
-          artist: 'Artist A',
-          album: 'Album A',
-          durationMs: 180000,
-          path: '/path/song1.mp3',
-          fileSize: 1024,
-          fileFormat: 'mp3',
-        ),
-        const LocalAudioTrack(
-          id: 2,
-          title: 'Song B',
-          artist: 'Artist B',
-          album: 'Album B',
-          durationMs: 200000,
-          path: '/path/song2.mp3',
-          fileSize:2048,
-          fileFormat: 'mp3',
-        )
-      ];
+      final mockTracks = FakeMediaData.mockAudioTracks;
 
       // Define the behavior of a mock
-      when(() =>
-          mockHomeRepository.getAudioTracks(
-            sortType: AudioSortType.title,
-            sortOrder: AudioSortOrder.ascending,
-          )).thenAnswer((_) async => mockTracks);
+      when(
+        () => mockHomeRepository.getAudioTracks(
+          sortType: AudioSortType.title,
+          sortOrder: AudioSortOrder.ascending,
+        ),
+      ).thenAnswer((_) async => mockTracks);
       //	Provide a response when called
 
       // 2. ACT
@@ -72,28 +53,18 @@ void main() {
       expect(result, equals(mockTracks));
 
       // Check number of times a method was called
-      verify(() =>
-          mockHomeRepository.getAudioTracks(
-            sortType: AudioSortType.title,
-            sortOrder: AudioSortOrder.ascending,
-          )).called(1);
+      verify(
+        () => mockHomeRepository.getAudioTracks(
+          sortType: AudioSortType.title,
+          sortOrder: AudioSortOrder.ascending,
+        ),
+      ).called(1);
     });
 
-    test(
-        'byArtist returns filtered audio tracks from repository with AAA pattern', () async {
+    // Test following BDD naming convention: given [context] when [action] then [result]
+    test('given existing artist when byArtist is called then returns filtered audio tracks', () async {
       // 1. ARRANGE
-      final List<LocalAudioTrack> mockArtistTracks = [
-        const LocalAudioTrack(
-          id: 2,
-          title: 'Song B',
-          artist: 'Target Artist',
-          album: 'Album B',
-          durationMs: 200000,
-          path: '/path/song2.mp3',
-          fileSize: 2048,
-          fileFormat: 'mp3',
-        ),
-      ];
+      final mockArtistTracks = [FakeMediaData.mockAudioTracks.first];
 
       when(() => mockHomeRepository.getAudioTracksByArtist('Target Artist'))
           .thenAnswer((_) async => mockArtistTracks);
@@ -106,5 +77,5 @@ void main() {
       verify(() => mockHomeRepository.getAudioTracksByArtist('Target Artist'))
           .called(1);
     });
-  });
+  }); //  end of group
 }
