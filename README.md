@@ -226,6 +226,34 @@ Maxler Player provides professional-grade audio and video codec support, ensurin
 - **Header Tuner Card:** Live radio indicator badge (`LIVE RADIO`), frequency mode badge (`FM / AM`), and station subtitle summary.
 - **Stations List & Empty State:** Shows available radio station cards with frequency labels in MHz (`station.frequencyLabel + ' MHz'`), or displays `l10n.noStationsFound` when no stations are available.
 
+#### 📻 Live Preset FM/AM Radio Stations Manifest
+
+Maxler Player includes 21 built-in live streaming FM/AM radio station presets ([`FmRadioPresets`](file:///D:/Android/Projects/maxler_player/lib/core/constants/fm/fm_radio_presets.dart)):
+
+| Station ID | Frequency | Station Name | Category | Stream Protocol |
+| :--- | :--- | :--- | :--- | :--- |
+| `quran_radio` | **98.2 MHz** | Holy Quran Radio (إذاعة القرآن الكريم) | Religious | MP3 Live Stream |
+| `mix_fm` | **87.8 MHz** | Mix FM (ميكس إف إم) | Music | Zeno.fm Audio Stream |
+| `radio_hits` | **88.2 MHz** | Radio Hits (راديو هيتس) | Music | Live Cast Stream |
+| `radio_masr` | **88.7 MHz** | Radio Masr (راديو مصر) | News | Radiomasr Live Stream |
+| `middle_east` | **89.5 MHz** | Middle East Radio (إذاعة الشرق الأوسط) | Culture | Radiomasr Live Stream |
+| `radio_9090` | **90.9 MHz** | Radio 9090 (راديو 9090) | Entertainment | Mobtada 9090 Stream |
+| `culture` | **91.5 MHz** | Cultural Program (البرنامج الثقافي) | Culture | MegaFM Audio Stream |
+| `nrj` | **92.1 MHz** | NRJ Egypt (إن أرجي مصر) | Music | NRJ Live Stream |
+| `mega_fm` | **92.7 MHz** | Mega FM (ميجا إف إم) | Music | MegaFM Audio Stream |
+| `on_sport` | **93.7 MHz** | ON Sport FM (أون سبورت إف إم) | Sports | OnSport FM Stream |
+| `shaaby_fm` | **95.0 MHz** | Shaaby FM (شعبي إف إم) | Music | Radio95 Cast Stream |
+| `radio_cairo` | **95.4 MHz** | Radio Cairo (إذاعة القاهرة الكبرى) | General | RadioHits Cast Stream |
+| `music_programme` | **98.8 MHz** | Musical Program (البرنامج الموسيقي) | Music | NRP Stream |
+| `nogoum_fm` | **100.6 MHz** | Nogoum FM (نجوم إف إم) | Entertainment | NRP Stream |
+| `greater_cairo` | **102.2 MHz** | Greater Cairo Radio (إذاعة القاهرة) | News | Radiomasr Live Stream |
+| `nile_fm` | **104.2 MHz** | Nile FM (نايل إف إم) | Music | NRP Stream |
+| `nagham_fm` | **105.3 MHz** | Nagham FM (نغم إف إم) | Music | Radioca Cast Stream |
+| `aghani` | **105.8 MHz** | Songs Radio (إذاعة الأغاني) | Music | RadioHits Cast Stream |
+| `voice_of_arabs` | **106.3 MHz** | Voice of the Arabs (صوت العرب) | Culture | Radiomasr Live Stream |
+| `general_programme` | **107.4 MHz** | General Program (البرنامج العام) | General | Radiomasr Live Stream |
+| `youth_sports` | **108.0 MHz** | Youth & Sports (الشباب والرياضة) | Sports | OnSport FM Stream |
+
 ---
 
 ## 🏛️ Comprehensive Architecture & Design Patterns
@@ -369,11 +397,43 @@ flowchart TD
 | Package | Version | Purpose / Description |
 | :--- | :--- | :--- |
 | **`flutter_test`** | SDK | Flutter unit and widget testing framework |
+| **`bloc_test`** | `^10.0.0` | Declarative BLoC and Cubit unit testing package |
+| **`mocktail`** | `^1.0.4` | Null-safe runtime mocking library without code generation |
 | **`flutter_lints`** | `^6.0.0` | Recommended static analysis and lint rules |
 | **`flutter_launcher_icons`** | `^0.14.4` | Automated app icon generation tool |
 | **`injectable_generator`** | `^3.1.3` | Code generator for dependency injection |
 | **`build_runner`** | `^2.16.1` | Unified code generation runner |
 | **`drift_dev`** | `^2.18.0` | Drift database compiler and schema generator |
+
+---
+
+## 🧪 Automated Testing Architecture
+
+Maxler Player enforces a robust, maintainable unit testing suite covering business logic (**Use Cases**) and state management (**BLoCs**).
+
+### 1. **Testing Philosophy & Patterns**
+- **AAA Pattern (Arrange-Act-Assert):** Every test is clearly structured into three distinct steps:
+  1. **Arrange:** Set up test inputs, mock behaviors, and initial state.
+  2. **Act:** Execute the target method or dispatch a BLoC event.
+  3. **Assert:** Verify emitted states (`expect`), returned outputs, and mock interactions (`verify`).
+- **BDD (Behavior-Driven Development) Naming:** All test cases follow the explicit `given [context] when [action] then [expected result]` format for maximum readability and CI/CD log clarity.
+
+### 2. **Mocking & Shared Test Helpers**
+- **Zero-Code-Gen Mocks ([`mocks.dart`](file:///D:/Android/Projects/maxler_player/test/helpers/mocks.dart)):** Built with `mocktail` (`class MockHomeRepository extends Mock implements HomeRepository {}`), eliminating `build_runner` code generation wait times.
+- **Centralized Test Fixtures ([`fake_media_data.dart`](file:///D:/Android/Projects/maxler_player/test/helpers/fake_media_data.dart)):** Provides reusable, immutable fake data (`FakeMediaData.mockAudioTracks`, `FakeMediaData.mockVideoFiles`) across feature test suites.
+
+### 3. **Test Suite Coverage**
+- 🎧 **Music BLoC Tests ([`music_bloc_test.dart`](file:///D:/Android/Projects/maxler_player/test/features/music/bloc/music_bloc_test.dart)):** Verifies event handling (`LoadMusicEvent`, `ToggleGridViewEvent`) and multi-state emission sequences (`loading` -> `success`).
+- 🎯 **Domain Use Case Tests:**
+  - [`get_audio_tracks_use_case_test.dart`](file:///D:/Android/Projects/maxler_player/test/features/home/domain/usecase/get_audio_tracks_use_case_test.dart): Verifies sorting and artist filtering delegation.
+  - [`search_media_use_case_test.dart`](file:///D:/Android/Projects/maxler_player/test/features/home/domain/usecase/search_media_use_case_test.dart): Tests concurrent media search (`Future.wait`) and dynamic argument capture (`invocation.positionalArguments`).
+  - [`record_play_use_case_test.dart`](file:///D:/Android/Projects/maxler_player/test/features/music/usecase/record_play_use_case_test.dart): Verifies database playback history recording.
+
+### 4. **Running Unit Tests**
+Execute all unit tests from the command line:
+```bash
+flutter test
+```
 
 ---
 

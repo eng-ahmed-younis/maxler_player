@@ -362,6 +362,12 @@ abstract class AppLocalizations {
   /// **'Vault Scan Complete • Recalled {tracks} tracks & {videos} videos'**
   String rescanSuccessMessage(String tracks, String videos);
 
+  /// No description provided for @vaultSyncComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Vault Sync Complete'**
+  String get vaultSyncComplete;
+
   /// No description provided for @continueWatching.
   ///
   /// In en, this message translates to:

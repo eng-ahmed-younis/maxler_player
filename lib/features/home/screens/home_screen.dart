@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -34,38 +35,68 @@ class _HomeScreenState extends State<HomeScreen>
           current.effect == AppSideEffect.showMessage,
       listener: (context, state) {
         final appColors = context.appColors;
-        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+        HapticFeedback.lightImpact();
+        ScaffoldMessenger.of(context).clearSnackBars();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             backgroundColor: appColors.surfaceContainerLow,
             behavior: SnackBarBehavior.floating,
+            margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+            elevation: 10,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14.r),
+              borderRadius: BorderRadius.circular(16.r),
               side: BorderSide(
-                color: appColors.primaryGold.withValues(alpha: 0.4),
-                width: 1,
+                color: appColors.primaryGold.withValues(alpha: 0.5),
+                width: 1.2,
               ),
             ),
-            duration: const Duration(seconds: 3),
+            duration: const Duration(seconds: 4),
             content: Row(
               children: [
-                Icon(
-                  Icons.check_circle_rounded,
-                  color: appColors.primaryGold,
-                  size: 20.sp,
+                Container(
+                  padding: EdgeInsets.all(8.r),
+                  decoration: BoxDecoration(
+                    color: appColors.primaryGold.withValues(alpha: 0.15),
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: appColors.primaryGold.withValues(alpha: 0.4),
+                      width: 1,
+                    ),
+                  ),
+                  child: Icon(
+                    Icons.verified_rounded,
+                    color: appColors.primaryGold,
+                    size: 20.sp,
+                  ),
                 ),
-                SizedBox(width: 10.w),
+                SizedBox(width: 12.w),
                 Expanded(
-                  child: Text(
-                    context.currentLocalizations.rescanSuccessMessage(
-                      state.audioCount.toString(),
-                      state.videoCount.toString(),
-                    ),
-                    style: TextStyle(
-                      color: appColors.textPrimary,
-                      fontSize: 13.sp,
-                      fontWeight: FontWeight.w600,
-                    ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        context.currentLocalizations.vaultSyncComplete,
+                        style: TextStyle(
+                          color: appColors.textPrimary,
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      SizedBox(height: 2.h),
+                      Text(
+                        context.currentLocalizations.rescanSuccessMessage(
+                          state.audioCount.toString(),
+                          state.videoCount.toString(),
+                        ),
+                        style: TextStyle(
+                          color: appColors.textSecondary,
+                          fontSize: 11.5.sp,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -129,6 +160,7 @@ class _HomeScreenState extends State<HomeScreen>
                     }
                   },
                   onRescanPressed: () {
+                    HapticFeedback.selectionClick();
                     context
                         .read<HomeBloc>()
                         .add(const HomeEvent.scanDeviceStorage());

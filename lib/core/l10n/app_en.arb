@@ -62,6 +62,7 @@
       "videos": {"type": "String"}
     }
   },
+  "vaultSyncComplete": "Vault Sync Complete",
   "continueWatching": "Continue Watching",
   "inProgress": "{count} in progress",
   "@inProgress": {

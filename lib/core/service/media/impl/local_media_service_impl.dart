@@ -91,6 +91,7 @@ class LocalMediaServiceImpl implements LocalMediaService {
     required AudioSortType sortType,
     required AudioSortOrder sortOrder,
   }) async {
+    // Request deduplication: Return ongoing Future if a query operation is already running to avoid redundant MediaStore calls.
     if (_ongoingQuerySongsFuture != null) {
       return _ongoingQuerySongsFuture!;
     }
@@ -122,11 +123,43 @@ class LocalMediaServiceImpl implements LocalMediaService {
     }
   }
 
+
+
+
+
+
+
+
+
+
+
   @override
   Future<List<LocalAudioTrack>> getAudioTracks({
     AudioSortType sortType = DefaultValues.defaultAudioSortType,
     AudioSortOrder sortOrder = DefaultValues.defaultAudioSortOrder,
   }) async {
+    // 1. Return from cache if available
+    final cached = await _getCachedAudioTracks(sortType, sortOrder);
+    if (cached != null) return cached;
+
+    final tracksMap = <String, LocalAudioTrack>{};
+
+    // 2. Query via OnAudioQuery (MediaStore)
+    await _fetchTracksFromMediaStore(tracksMap, sortType, sortOrder);
+
+    // 3. Fallback: Direct filesystem directory scan offloaded to a background Isolate
+    if (tracksMap.isEmpty) {
+      await _fetchTracksFromFileSystem(tracksMap);
+    }
+
+    // 4. Sort in isolate, cache, and return
+    return _sortAndCacheAudioTracks(tracksMap.values.toList(), sortType, sortOrder);
+  }
+
+  Future<List<LocalAudioTrack>?> _getCachedAudioTracks(
+    AudioSortType sortType,
+    AudioSortOrder sortOrder,
+  ) async {
     if (_cachedAudioTracks != null && _cachedAudioTracks!.isNotEmpty) {
       return compute(_sortAudioTracksInIsolate, (
         tracks: _cachedAudioTracks!,
@@ -134,10 +167,14 @@ class LocalMediaServiceImpl implements LocalMediaService {
         sortOrder: sortOrder,
       ));
     }
+    return null;
+  }
 
-    final tracksMap = <String, LocalAudioTrack>{};
-
-    // 1. Query via OnAudioQuery
+  Future<void> _fetchTracksFromMediaStore(
+    Map<String, LocalAudioTrack> tracksMap,
+    AudioSortType sortType,
+    AudioSortOrder sortOrder,
+  ) async {
     try {
       final songs = await _querySongsSafely(
         sortType: sortType,
@@ -165,70 +202,37 @@ class LocalMediaServiceImpl implements LocalMediaService {
         }
       }
     } catch (_) {}
+  }
 
-    // 2. Direct filesystem directory scan (recursive search through audio folders)
-    if (tracksMap.isEmpty) {
-      try {
-        final searchPaths = [
-          '/storage/emulated/0/Music',
-          '/storage/emulated/0/Download',
-          '/storage/emulated/0/Downloads',
-          '/storage/emulated/0/Podcasts',
-          '/storage/emulated/0/Audio',
-          '/storage/emulated/0/DCIM',
-        ];
+  Future<void> _fetchTracksFromFileSystem(
+    Map<String, LocalAudioTrack> tracksMap,
+  ) async {
+    try {
+      final searchPaths = const [
+        '/storage/emulated/0/Music',
+        '/storage/emulated/0/Download',
+        '/storage/emulated/0/Downloads',
+        '/storage/emulated/0/Podcasts',
+        '/storage/emulated/0/Audio',
+        '/storage/emulated/0/DCIM',
+      ];
 
-        final scanFutures = searchPaths.map((basePath) async {
-          final dir = Directory(basePath);
-          if (await dir.exists()) {
-            try {
-              await for (final entity in dir.list(recursive: true, followLinks: false)) {
-                if (entity is File) {
-                  final path = entity.path.toLowerCase();
-                  if (path.endsWith('.flac') ||
-                      path.endsWith('.mp3') ||
-                      path.endsWith('.wav') ||
-                      path.endsWith('.aac') ||
-                      path.endsWith('.m4a') ||
-                      path.endsWith('.ogg') ||
-                      path.endsWith('.opus') ||
-                      path.endsWith('.dsd')) {
-                    if (!tracksMap.containsKey(entity.path)) {
-                      final name = entity.uri.pathSegments.last;
-                      final title = name.contains('.')
-                          ? name.substring(0, name.lastIndexOf('.')).replaceAll('_', ' ')
-                          : name;
+      final scannedTracks =
+          await compute(_scanFileSystemAudioInIsolate, searchPaths);
+      for (final track in scannedTracks) {
+        if (!tracksMap.containsKey(track.path)) {
+          tracksMap[track.path] = track;
+        }
+      }
+    } catch (_) {}
+  }
 
-                      tracksMap[entity.path] = LocalAudioTrack(
-                        id: entity.path.hashCode,
-                        title: title.isNotEmpty ? title : 'Local Track',
-                        artist: 'Local Storage',
-                        album: entity.parent.uri.pathSegments.isNotEmpty
-                            ? entity.parent.uri.pathSegments
-                                .where((s) => s.isNotEmpty)
-                                .last
-                            : 'Local Storage',
-                        durationMs: 180000,
-                        path: entity.path,
-                        fileSize: await entity.length(),
-                        fileFormat: name.split('.').last,
-                      );
-                    }
-                  }
-                }
-              }
-            } catch (_) {}
-          }
-        });
-
-        await Future.wait(scanFutures);
-      } catch (_) {}
-    }
-
-    final list = tracksMap.values.toList();
-    if (list.isEmpty) {
-      return [];
-    }
+  Future<List<LocalAudioTrack>> _sortAndCacheAudioTracks(
+    List<LocalAudioTrack> list,
+    AudioSortType sortType,
+    AudioSortOrder sortOrder,
+  ) async {
+    if (list.isEmpty) return [];
 
     final sortedList = await compute(_sortAudioTracksInIsolate, (
       tracks: list,
@@ -242,19 +246,42 @@ class LocalMediaServiceImpl implements LocalMediaService {
 
   @override
   Future<List<LocalVideoFile>> getVideoFiles() async {
-    if (_cachedVideoFiles != null && _cachedVideoFiles!.isNotEmpty) {
-      return _cachedVideoFiles!;
-    }
+    // 1. Return from cache if available
+    final cached = _getCachedVideoFiles();
+    if (cached != null) return cached;
 
     final videosMap = <String, LocalVideoFile>{};
 
-    // 1. Query via PhotoManager with native frame extraction
+    // 2. Query via PhotoManager with native frame extraction
+    await _fetchVideosFromPhotoManager(videosMap);
+
+    // 3. Fallback: Direct directory scan offloaded to a background Isolate
+    if (videosMap.isEmpty) {
+      await _fetchVideosFromFileSystem(videosMap);
+    }
+
+    // 4. Cache and return
+    return _cacheVideoFiles(videosMap.values.toList());
+  }
+
+  List<LocalVideoFile>? _getCachedVideoFiles() {
+    if (_cachedVideoFiles != null && _cachedVideoFiles!.isNotEmpty) {
+      return _cachedVideoFiles!;
+    }
+    return null;
+  }
+
+  Future<void> _fetchVideosFromPhotoManager(
+    Map<String, LocalVideoFile> videosMap,
+  ) async {
     try {
       await ph.Permission.videos.request();
       await ph.Permission.storage.request();
 
       final state = await PhotoManager.requestPermissionExtend();
-      if (state.hasAccess || state == PermissionState.authorized || state == PermissionState.limited) {
+      if (state.hasAccess ||
+          state == PermissionState.authorized ||
+          state == PermissionState.limited) {
         final albumList = await PhotoManager.getAssetPathList(
           type: RequestType.video,
           hasAll: true,
@@ -300,69 +327,32 @@ class LocalMediaServiceImpl implements LocalMediaService {
         }
       }
     } catch (_) {}
+  }
 
-    // 2. Direct directory scan with native video thumbnail frame generation
-    if (videosMap.isEmpty) {
-      try {
-        final searchPaths = [
-          '/storage/emulated/0/Download',
-          '/storage/emulated/0/Downloads',
-          '/storage/emulated/0/Movies',
-          '/storage/emulated/0/DCIM',
-          '/storage/emulated/0/Videos',
-        ];
+  Future<void> _fetchVideosFromFileSystem(
+    Map<String, LocalVideoFile> videosMap,
+  ) async {
+    try {
+      final searchPaths = const [
+        '/storage/emulated/0/Download',
+        '/storage/emulated/0/Downloads',
+        '/storage/emulated/0/Movies',
+        '/storage/emulated/0/DCIM',
+        '/storage/emulated/0/Videos',
+      ];
 
-        int coverIndex = 0;
-        final scanFutures = searchPaths.map((basePath) async {
-          final dir = Directory(basePath);
-          if (await dir.exists()) {
-            try {
-              await for (final entity in dir.list(recursive: true, followLinks: false)) {
-                if (entity is File) {
-                  final path = entity.path.toLowerCase();
-                  if (path.endsWith('.mp4') ||
-                      path.endsWith('.mkv') ||
-                      path.endsWith('.avi') ||
-                      path.endsWith('.mov') ||
-                      path.endsWith('.webm') ||
-                      path.endsWith('.3gp')) {
-                    if (!videosMap.containsKey(entity.path)) {
-                      final name = entity.uri.pathSegments.last;
-                      final realThumbBytes =
-                          await _generateRealVideoThumbnail(entity.path);
-                      final wallpaperUrl =
-                          _coverWallpapers[coverIndex % _coverWallpapers.length];
-                      coverIndex++;
+      final scannedVideos =
+          await compute(_scanFileSystemVideoInIsolate, searchPaths);
+      for (final video in scannedVideos) {
+        if (!videosMap.containsKey(video.path)) {
+          videosMap[video.path] = video;
+        }
+      }
+    } catch (_) {}
+  }
 
-                      videosMap[entity.path] = LocalVideoFile(
-                        id: entity.path.hashCode.toString(),
-                        title: name,
-                        durationMs: 300000,
-                        path: entity.path,
-                        fileSize: await entity.length(),
-                        resolution: '1080p',
-                        mimeType: 'video/${name.split('.').last}',
-                        tags: ['Local', name.split('.').last.toUpperCase()],
-                        thumbnailBytes: realThumbBytes,
-                        thumbnailUrl: wallpaperUrl,
-                      );
-                    }
-                  }
-                }
-              }
-            } catch (_) {}
-          }
-        });
-
-        await Future.wait(scanFutures);
-      } catch (_) {}
-    }
-
-    final list = videosMap.values.toList();
-    if (list.isEmpty) {
-      return [];
-    }
-
+  List<LocalVideoFile> _cacheVideoFiles(List<LocalVideoFile> list) {
+    if (list.isEmpty) return [];
     _cachedVideoFiles = list;
     return list;
   }
@@ -370,42 +360,29 @@ class LocalMediaServiceImpl implements LocalMediaService {
   @override
   Future<List<LocalAudioTrack>> getAudioTracksByArtist(String artist) async {
     final all = _cachedAudioTracks ?? await getAudioTracks();
-    return all.where((track) {
-      return track.artist.toLowerCase().contains(artist.toLowerCase());
-    }).toList();
+    if (artist.trim().isEmpty) return all;
+    return compute(_filterAudioByArtistInIsolate, (tracks: all, artist: artist));
   }
 
   @override
   Future<List<LocalAudioTrack>> getAudioTracksByAlbum(String album) async {
     final all = _cachedAudioTracks ?? await getAudioTracks();
-    return all.where((track) {
-      return track.album.toLowerCase().contains(album.toLowerCase());
-    }).toList();
+    if (album.trim().isEmpty) return all;
+    return compute(_filterAudioByAlbumInIsolate, (tracks: all, album: album));
   }
 
   @override
   Future<List<LocalAudioTrack>> searchAudio(String query) async {
     final all = _cachedAudioTracks ?? await getAudioTracks();
     if (query.trim().isEmpty) return all;
-    final lowercaseQuery = query.toLowerCase();
-    return all.where((track) {
-      return track.title.toLowerCase().contains(lowercaseQuery) ||
-          track.artist.toLowerCase().contains(lowercaseQuery) ||
-          track.album.toLowerCase().contains(lowercaseQuery) ||
-          track.fileFormat.toLowerCase().contains(lowercaseQuery);
-    }).toList();
+    return compute(_searchAudioInIsolate, (tracks: all, query: query));
   }
 
   @override
   Future<List<LocalVideoFile>> searchVideo(String query) async {
     final all = _cachedVideoFiles ?? await getVideoFiles();
     if (query.trim().isEmpty) return all;
-    final lowercaseQuery = query.toLowerCase();
-    return all.where((video) {
-      return video.title.toLowerCase().contains(lowercaseQuery) ||
-          video.path.toLowerCase().contains(lowercaseQuery) ||
-          video.mimeType.toLowerCase().contains(lowercaseQuery);
-    }).toList();
+    return compute(_searchVideoInIsolate, (videos: all, query: query));
   }
 
   @override
@@ -665,4 +642,141 @@ List<LocalAudioTrack> _sortAudioTracksInIsolate(({
     return params.sortOrder == AudioSortOrder.ascending ? cmp : -cmp;
   });
   return list;
+}
+
+/// Helper function to scan audio files on disk off the main thread in a background Isolate
+Future<List<LocalAudioTrack>> _scanFileSystemAudioInIsolate(List<String> searchPaths) async {
+  final tracks = <LocalAudioTrack>[];
+  final validExtensions = {'.flac', '.mp3', '.wav', '.aac', '.m4a', '.ogg', '.opus', '.dsd'};
+
+  for (final basePath in searchPaths) {
+    final dir = Directory(basePath);
+    if (await dir.exists()) {
+      try {
+        await for (final entity in dir.list(recursive: true, followLinks: false)) {
+          if (entity is File) {
+            final path = entity.path;
+            final lowerPath = path.toLowerCase();
+            if (validExtensions.any((ext) => lowerPath.endsWith(ext))) {
+              final name = entity.uri.pathSegments.last;
+              final title = name.contains('.')
+                  ? name.substring(0, name.lastIndexOf('.')).replaceAll('_', ' ')
+                  : name;
+
+              final length = await entity.length();
+              final parentSegments = entity.parent.uri.pathSegments.where((s) => s.isNotEmpty);
+              final albumName = parentSegments.isNotEmpty ? parentSegments.last : 'Local Storage';
+
+              tracks.add(
+                LocalAudioTrack(
+                  id: path.hashCode,
+                  title: title.isNotEmpty ? title : 'Local Track',
+                  artist: 'Local Storage',
+                  album: albumName,
+                  durationMs: 180000,
+                  path: path,
+                  fileSize: length,
+                  fileFormat: name.split('.').last,
+                ),
+              );
+            }
+          }
+        }
+      } catch (_) {}
+    }
+  }
+
+  return tracks;
+}
+
+/// Helper function to scan video files on disk off the main thread in a background Isolate
+Future<List<LocalVideoFile>> _scanFileSystemVideoInIsolate(List<String> searchPaths) async {
+  final videos = <LocalVideoFile>[];
+  final validExtensions = {'.mp4', '.mkv', '.avi', '.mov', '.webm', '.3gp'};
+
+  int coverIndex = 0;
+  for (final basePath in searchPaths) {
+    final dir = Directory(basePath);
+    if (await dir.exists()) {
+      try {
+        await for (final entity in dir.list(recursive: true, followLinks: false)) {
+          if (entity is File) {
+            final path = entity.path;
+            final lowerPath = path.toLowerCase();
+            if (validExtensions.any((ext) => lowerPath.endsWith(ext))) {
+              final name = entity.uri.pathSegments.last;
+              final length = await entity.length();
+              final wallpaperUrl = LocalMediaServiceImpl._coverWallpapers[coverIndex % LocalMediaServiceImpl._coverWallpapers.length];
+              coverIndex++;
+
+              videos.add(
+                LocalVideoFile(
+                  id: path.hashCode.toString(),
+                  title: name,
+                  durationMs: 300000,
+                  path: path,
+                  fileSize: length,
+                  resolution: '1080p',
+                  mimeType: 'video/${name.split('.').last}',
+                  tags: ['Local', name.split('.').last.toUpperCase()],
+                  thumbnailUrl: wallpaperUrl,
+                ),
+              );
+            }
+          }
+        }
+      } catch (_) {}
+    }
+  }
+
+  return videos;
+}
+
+/// Helper function to filter audio tracks by artist in a background Isolate
+List<LocalAudioTrack> _filterAudioByArtistInIsolate(({
+  List<LocalAudioTrack> tracks,
+  String artist,
+}) params) {
+  final lowerArtist = params.artist.toLowerCase();
+  return params.tracks.where((track) {
+    return track.artist.toLowerCase().contains(lowerArtist);
+  }).toList();
+}
+
+/// Helper function to filter audio tracks by album in a background Isolate
+List<LocalAudioTrack> _filterAudioByAlbumInIsolate(({
+  List<LocalAudioTrack> tracks,
+  String album,
+}) params) {
+  final lowerAlbum = params.album.toLowerCase();
+  return params.tracks.where((track) {
+    return track.album.toLowerCase().contains(lowerAlbum);
+  }).toList();
+}
+
+/// Helper function to filter audio tracks by query in a background Isolate
+List<LocalAudioTrack> _searchAudioInIsolate(({
+  List<LocalAudioTrack> tracks,
+  String query,
+}) params) {
+  final lowercaseQuery = params.query.toLowerCase();
+  return params.tracks.where((track) {
+    return track.title.toLowerCase().contains(lowercaseQuery) ||
+        track.artist.toLowerCase().contains(lowercaseQuery) ||
+        track.album.toLowerCase().contains(lowercaseQuery) ||
+        track.fileFormat.toLowerCase().contains(lowercaseQuery);
+  }).toList();
+}
+
+/// Helper function to filter video files by query in a background Isolate
+List<LocalVideoFile> _searchVideoInIsolate(({
+  List<LocalVideoFile> videos,
+  String query,
+}) params) {
+  final lowercaseQuery = params.query.toLowerCase();
+  return params.videos.where((video) {
+    return video.title.toLowerCase().contains(lowercaseQuery) ||
+        video.path.toLowerCase().contains(lowercaseQuery) ||
+        video.mimeType.toLowerCase().contains(lowercaseQuery);
+  }).toList();
 }
