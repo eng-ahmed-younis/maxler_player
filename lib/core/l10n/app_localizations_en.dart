@@ -157,6 +157,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get vaultSyncComplete => 'Vault Sync Complete';
+
+  @override
   String get continueWatching => 'Continue Watching';
 
   @override

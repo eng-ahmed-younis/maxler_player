@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:just_audio/just_audio.dart';
@@ -91,7 +92,7 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
     Emitter<MusicState> emit,
   ) async {
     emit(state.copyWith(selectedFilterIndex: event.filterIndex));
-    _applySearchAndFilter(
+    await _applySearchAndFilter(
       state.searchQuery,
       event.filterIndex,
       state.audioTracks,
@@ -114,7 +115,7 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
         emit(state.copyWith(audioTracks: baseTracks));
       } catch (_) {}
     }
-    _applySearchAndFilter(
+    await _applySearchAndFilter(
       event.query,
       state.selectedFilterIndex,
       baseTracks,
@@ -122,31 +123,17 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
     );
   }
 
-  void _applySearchAndFilter(
+  Future<void> _applySearchAndFilter(
     String query,
     int filterIndex,
     List<LocalAudioTrack> allTracks,
     Emitter<MusicState> emit,
-  ) {
-    var result = allTracks;
-    if (query.isNotEmpty) {
-      final q = query.toLowerCase();
-      result = result
-          .where(
-            (t) =>
-                t.title.toLowerCase().contains(q) ||
-                t.artist.toLowerCase().contains(q) ||
-                t.album.toLowerCase().contains(q),
-          )
-          .toList();
-    }
-
-    result = switch (filterIndex) {
-      1 => List.from(result)..sort((a, b) => a.album.toLowerCase().compareTo(b.album.toLowerCase())),
-      2 => List.from(result)..sort((a, b) => a.artist.toLowerCase().compareTo(b.artist.toLowerCase())),
-      3 => List.from(result)..sort((a, b) => a.path.toLowerCase().compareTo(b.path.toLowerCase())),
-      _ => result,
-    };
+  ) async {
+    final result = await compute(_filterAndSortAudioTracksInIsolate, (
+      tracks: allTracks,
+      query: query,
+      filterIndex: filterIndex,
+    ));
 
     emit(
       state.copyWith(
@@ -172,7 +159,7 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
         sortOrder: event.sortOrder,
       );
       emit(state.copyWith(audioTracks: sorted));
-      _applySearchAndFilter(
+      await _applySearchAndFilter(
         state.searchQuery,
         state.selectedFilterIndex,
         sorted,
@@ -229,4 +216,31 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
   void _onSetVolume(SetVolumeEvent event, Emitter<MusicState> emit) {
     emit(state.copyWith(volume: event.volume));
   }
+}
+
+/// Helper function to filter and sort audio tracks off the main thread in a background Isolate
+List<LocalAudioTrack> _filterAndSortAudioTracksInIsolate(({
+  List<LocalAudioTrack> tracks,
+  String query,
+  int filterIndex,
+}) params) {
+  var result = params.tracks;
+  if (params.query.isNotEmpty) {
+    final q = params.query.toLowerCase();
+    result = result
+        .where(
+          (t) =>
+              t.title.toLowerCase().contains(q) ||
+              t.artist.toLowerCase().contains(q) ||
+              t.album.toLowerCase().contains(q),
+        )
+        .toList();
+  }
+
+  return switch (params.filterIndex) {
+    1 => List.from(result)..sort((a, b) => a.album.toLowerCase().compareTo(b.album.toLowerCase())),
+    2 => List.from(result)..sort((a, b) => a.artist.toLowerCase().compareTo(b.artist.toLowerCase())),
+    3 => List.from(result)..sort((a, b) => a.path.toLowerCase().compareTo(b.path.toLowerCase())),
+    _ => result,
+  };
 }

@@ -157,6 +157,9 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get vaultSyncComplete => 'اكتمل تزامن التخزين';
+
+  @override
   String get continueWatching => 'متابعة المشاهدة';
 
   @override

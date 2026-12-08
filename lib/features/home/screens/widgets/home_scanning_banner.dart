@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 
 class HomeScanningBanner extends StatefulWidget {
   final AppThemeColors appColors;
@@ -98,10 +99,10 @@ class _HomeScanningBannerState extends State<HomeScanningBanner>
                         Row(
                           children: [
                             Text(
-                              'Scanning Device Media...',
+                              context.currentLocalizations.scanningDeviceStorageMsg,
                               style: TextStyle(
                                 color: appColors.textPrimary,
-                                fontSize: 14.sp,
+                                fontSize: 13.5.sp,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -118,7 +119,7 @@ class _HomeScanningBannerState extends State<HomeScanningBanner>
                         ),
                         SizedBox(height: 3.h),
                         Text(
-                          'Indexing local FLAC, DSD, audio tracks & 4K video files',
+                          context.currentLocalizations.scanStorageNote,
                           style: TextStyle(
                             color: appColors.textSecondary,
                             fontSize: 11.sp,
