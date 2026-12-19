@@ -1254,4 +1254,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stationYouthSports => 'Youth & Sports Radio';
+
+  @override
+  String get onlineMusicTitle => 'Online Music';
+
+  @override
+  String get onlineMusicSubtitle => 'Discover & listen to online music';
+
+  @override
+  String get onlineBadge => 'ONLINE';
 }

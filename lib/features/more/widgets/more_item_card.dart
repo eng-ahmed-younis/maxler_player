@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/ui_models/more/more_item.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/widgets/animated_equalizer_bars.dart';
 
 class MoreItemCard extends StatelessWidget {
   final MoreItem item;
@@ -44,7 +45,7 @@ class MoreItemCard extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                // Emblem Icon Container
+                // Emblem Icon Container (Leading)
                 Container(
                   width: 52.r,
                   height: 52.r,
@@ -60,54 +61,24 @@ class MoreItemCard extends StatelessWidget {
                     child: Icon(
                       item.icon,
                       color: appColors.primaryGold,
-                      size: 28.sp,
+                      size: 26.sp,
                     ),
                   ),
                 ),
                 SizedBox(width: 14.w),
 
-                // Title, Subtitle & Badge
+                // Title & Subtitle Column (Body)
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              item.title,
-                              style: TextStyle(
-                                color: appColors.textPrimary,
-                                fontSize: 18.sp,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                          ),
-                          if (item.badgeText != null) ...[
-                            Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 8.w,
-                                vertical: 3.h,
-                              ),
-                              decoration: BoxDecoration(
-                                color: appColors.primaryGold.withValues(alpha: 0.15),
-                                borderRadius: BorderRadius.circular(6.r),
-                                border: Border.all(
-                                  color: appColors.primaryGold.withValues(alpha: 0.3),
-                                  width: 0.8,
-                                ),
-                              ),
-                              child: Text(
-                                item.badgeText!,
-                                style: TextStyle(
-                                  color: appColors.primaryGold,
-                                  fontSize: 13.sp,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ],
+                      Text(
+                        item.title,
+                        style: TextStyle(
+                          color: appColors.textPrimary,
+                          fontSize: 18.sp,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
                       if (item.subtitle != null) ...[
                         SizedBox(height: 4.h),
@@ -125,16 +96,131 @@ class MoreItemCard extends StatelessWidget {
                 ),
                 SizedBox(width: 10.w),
 
+                // Animated Badge Container if available (Trailing)
+                if (item.badgeText != null) ...[
+                  _MoreItemAnimatedBadge(
+                    badgeText: item.badgeText!,
+                    color: appColors.primaryGold,
+                  ),
+                  SizedBox(width: 8.w),
+                ],
+
                 // Directional Chevron Icon
                 Icon(
-                  Icons.arrow_forward_ios_rounded,
+                  Icons.chevron_right_rounded,
                   color: appColors.textSecondary,
-                  size: 16.sp,
+                  size: 20.sp,
                 ),
               ],
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _MoreItemAnimatedBadge extends StatefulWidget {
+  final String badgeText;
+  final Color color;
+
+  const _MoreItemAnimatedBadge({
+    required this.badgeText,
+    required this.color,
+  });
+
+  @override
+  State<_MoreItemAnimatedBadge> createState() => _MoreItemAnimatedBadgeState();
+}
+
+class _MoreItemAnimatedBadgeState extends State<_MoreItemAnimatedBadge>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1000),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final textUpper = widget.badgeText.toUpperCase();
+    final isLive = textUpper.contains('LIVE') || widget.badgeText.contains('مباشر');
+
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: 10.w,
+        vertical: 5.h,
+      ),
+      decoration: BoxDecoration(
+        color: widget.color.withValues(alpha: 0.15),
+        borderRadius: BorderRadius.circular(12.r),
+        border: Border.all(
+          color: widget.color.withValues(alpha: 0.4),
+          width: 1.0,
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (isLive) ...[
+            // Animated Live Audio Equalizer Bars for Radio
+            AnimatedEqualizerBars(
+              isPlaying: true,
+              color: widget.color,
+              height: 11.h,
+              barCount: 3,
+              barWidth: 2.2,
+              spacing: 1.5,
+            ),
+            SizedBox(width: 5.w),
+          ] else ...[
+            // Pulsing Glow Signal Dot for Online Music
+            FadeTransition(
+              opacity: Tween<double>(begin: 0.3, end: 1.0).animate(
+                CurvedAnimation(
+                  parent: _controller,
+                  curve: Curves.easeInOut,
+                ),
+              ),
+              child: Container(
+                width: 7.r,
+                height: 7.r,
+                decoration: BoxDecoration(
+                  color: widget.color,
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: widget.color.withValues(alpha: 0.6),
+                      blurRadius: 6,
+                      spreadRadius: 1,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            SizedBox(width: 5.w),
+          ],
+          Text(
+            widget.badgeText,
+            style: TextStyle(
+              color: widget.color,
+              fontSize: 11.sp,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.5,
+            ),
+          ),
+        ],
       ),
     );
   }

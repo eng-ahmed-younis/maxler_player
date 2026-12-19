@@ -500,5 +500,8 @@
   "stationAghani": "Aghani Radio",
   "stationVoiceOfArabs": "Voice of the Arabs Radio",
   "stationGeneralProg": "General Program Radio",
-  "stationYouthSports": "Youth & Sports Radio"
+  "stationYouthSports": "Youth & Sports Radio",
+  "onlineMusicTitle": "Online Music",
+  "onlineMusicSubtitle": "Discover & listen to online music",
+  "onlineBadge": "ONLINE"
 }

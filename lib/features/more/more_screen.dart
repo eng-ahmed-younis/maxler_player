@@ -10,21 +10,26 @@ import 'package:maxler_player/features/more/widgets/more_item_card.dart';
 class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
 
+  void _handleBackNavigation(BuildContext context) {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go(AppRoutes.home);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
     final l10n = context.currentLocalizations;
-    final items = MoreOptions.getItems(l10n);
+    final moreItemsGroup = MoreOptions.getItems(l10n);
 
+    // it auto reflect on back gesture and system back but in Appbar need call same behavior
     return PopScope(
       canPop: true,
       onPopInvokedWithResult: (didPop, result) {
         if (!didPop) {
-          if (context.canPop()) {
-            context.pop();
-          } else {
-            context.go(AppRoutes.home);
-          }
+          _handleBackNavigation(context);
         }
       },
       child: Scaffold(
@@ -39,13 +44,7 @@ class MoreScreen extends StatelessWidget {
               color: appColors.textPrimary,
               size: 22.sp,
             ),
-            onPressed: () {
-              if (context.canPop()) {
-                context.pop();
-              } else {
-                context.go(AppRoutes.home);
-              }
-            },
+            onPressed: () => _handleBackNavigation(context),
           ),
           title: Text(
             l10n.moreTitle,
@@ -71,7 +70,7 @@ class MoreScreen extends StatelessWidget {
                     l10n.customUtilitiesAndModules,
                     style: TextStyle(
                       color: appColors.primaryGold,
-                      fontSize: 12.sp,
+                      fontSize: 16.sp,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 1.2,
                     ),
@@ -83,10 +82,10 @@ class MoreScreen extends StatelessWidget {
                 ListView.separated(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  itemCount: items.length,
+                  itemCount: moreItemsGroup.length,
                   separatorBuilder: (context, index) => SizedBox(height: 12.h),
                   itemBuilder: (context, index) {
-                    final item = items[index];
+                    final item = moreItemsGroup[index];
                     return MoreItemCard(
                       item: item,
                       onTap: () => context.push(item.route),

@@ -1248,4 +1248,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get stationYouthSports => 'إذاعة الشباب والرياضة';
+
+  @override
+  String get onlineMusicTitle => 'الموسيقى عبر الإنترنت';
+
+  @override
+  String get onlineMusicSubtitle => 'اكتشف واستمع إلى الموسيقى عبر الإنترنت';
+
+  @override
+  String get onlineBadge => 'أونلاين';
 }

@@ -2389,6 +2389,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Youth & Sports Radio'**
   String get stationYouthSports;
+
+  /// No description provided for @onlineMusicTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Online Music'**
+  String get onlineMusicTitle;
+
+  /// No description provided for @onlineMusicSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover & listen to online music'**
+  String get onlineMusicSubtitle;
+
+  /// No description provided for @onlineBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'ONLINE'**
+  String get onlineBadge;
 }
 
 class _AppLocalizationsDelegate

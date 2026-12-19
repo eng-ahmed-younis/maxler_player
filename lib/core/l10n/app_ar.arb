@@ -500,5 +500,8 @@
   "stationAghani": "إذاعة الأغاني",
   "stationVoiceOfArabs": "إذاعة صوت العرب",
   "stationGeneralProg": "إذاعة البرنامج العام",
-  "stationYouthSports": "إذاعة الشباب والرياضة"
+  "stationYouthSports": "إذاعة الشباب والرياضة",
+  "onlineMusicTitle": "الموسيقى عبر الإنترنت",
+  "onlineMusicSubtitle": "اكتشف واستمع إلى الموسيقى عبر الإنترنت",
+  "onlineBadge": "أونلاين"
 }
