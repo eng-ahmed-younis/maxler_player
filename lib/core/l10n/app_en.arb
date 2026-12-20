@@ -614,5 +614,12 @@
       "title": {"type": "String"}
     }
   },
-  "unableToStreamAudio": "Unable to stream audio track at the moment."
+  "unableToStreamAudio": "Unable to stream audio track at the moment.",
+  "shufflingMusicLibraryMsg": "Shuffling music library...",
+  "playbackHistory": "Playback History",
+  "recentlyPlayedTracks": "Recently played tracks",
+  "yourFavorites": "Your favorites",
+  "scanCompleteTitle": "Scan Complete",
+  "scanningDeviceMediaTitle": "Scanning Device Media...",
+  "scanningDeviceMediaSubtitle": "Indexing local FLAC, DSD, audio tracks & 4K video files"
 }

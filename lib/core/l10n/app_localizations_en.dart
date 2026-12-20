@@ -1560,4 +1560,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get unableToStreamAudio =>
       'Unable to stream audio track at the moment.';
+
+  @override
+  String get shufflingMusicLibraryMsg => 'Shuffling music library...';
+
+  @override
+  String get playbackHistory => 'Playback History';
+
+  @override
+  String get recentlyPlayedTracks => 'Recently played tracks';
+
+  @override
+  String get yourFavorites => 'Your favorites';
+
+  @override
+  String get scanCompleteTitle => 'Scan Complete';
+
+  @override
+  String get scanningDeviceMediaTitle => 'Scanning Device Media...';
+
+  @override
+  String get scanningDeviceMediaSubtitle =>
+      'Indexing local FLAC, DSD, audio tracks & 4K video files';
 }

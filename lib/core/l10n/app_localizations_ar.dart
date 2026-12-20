@@ -1554,4 +1554,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get unableToStreamAudio => 'تعذّر بث المقطع الصوتي حالياً.';
+
+  @override
+  String get shufflingMusicLibraryMsg =>
+      'جاري تبديل وتشغيل المكتبة الموسيقية...';
+
+  @override
+  String get playbackHistory => 'سجل التشغيل';
+
+  @override
+  String get recentlyPlayedTracks => 'المقاطع المشغلة مؤخراً';
+
+  @override
+  String get yourFavorites => 'المفضلة الخاصة بك';
+
+  @override
+  String get scanCompleteTitle => 'اكتمل مسح الجهاز';
+
+  @override
+  String get scanningDeviceMediaTitle => 'جاري مسح وسائط الجهاز...';
+
+  @override
+  String get scanningDeviceMediaSubtitle =>
+      'فهرسة ملفات FLAC، DSD، الصوتيات ومقاطع الفيديو محلياً';
 }

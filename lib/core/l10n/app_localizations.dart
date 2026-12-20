@@ -2983,6 +2983,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unable to stream audio track at the moment.'**
   String get unableToStreamAudio;
+
+  /// No description provided for @shufflingMusicLibraryMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuffling music library...'**
+  String get shufflingMusicLibraryMsg;
+
+  /// No description provided for @playbackHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback History'**
+  String get playbackHistory;
+
+  /// No description provided for @recentlyPlayedTracks.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently played tracks'**
+  String get recentlyPlayedTracks;
+
+  /// No description provided for @yourFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Your favorites'**
+  String get yourFavorites;
+
+  /// No description provided for @scanCompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Complete'**
+  String get scanCompleteTitle;
+
+  /// No description provided for @scanningDeviceMediaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning Device Media...'**
+  String get scanningDeviceMediaTitle;
+
+  /// No description provided for @scanningDeviceMediaSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Indexing local FLAC, DSD, audio tracks & 4K video files'**
+  String get scanningDeviceMediaSubtitle;
 }
 
 class _AppLocalizationsDelegate

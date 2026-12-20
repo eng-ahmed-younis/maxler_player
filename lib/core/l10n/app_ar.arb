@@ -614,5 +614,12 @@
       "title": {"type": "String"}
     }
   },
-  "unableToStreamAudio": "تعذّر بث المقطع الصوتي حالياً."
+  "unableToStreamAudio": "تعذّر بث المقطع الصوتي حالياً.",
+  "shufflingMusicLibraryMsg": "جاري تبديل وتشغيل المكتبة الموسيقية...",
+  "playbackHistory": "سجل التشغيل",
+  "recentlyPlayedTracks": "المقاطع المشغلة مؤخراً",
+  "yourFavorites": "المفضلة الخاصة بك",
+  "scanCompleteTitle": "اكتمل مسح الجهاز",
+  "scanningDeviceMediaTitle": "جاري مسح وسائط الجهاز...",
+  "scanningDeviceMediaSubtitle": "فهرسة ملفات FLAC، DSD، الصوتيات ومقاطع الفيديو محلياً"
 }

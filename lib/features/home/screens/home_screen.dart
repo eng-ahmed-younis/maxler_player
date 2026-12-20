@@ -37,35 +37,64 @@ class _HomeScreenState extends State<HomeScreen>
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            backgroundColor: appColors.surfaceContainerLow,
+            backgroundColor: appColors.surfaceContainerHigh,
             behavior: SnackBarBehavior.floating,
+            elevation: 8,
+            margin: EdgeInsets.all(16.r),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14.r),
+              borderRadius: BorderRadius.circular(18.r),
               side: BorderSide(
-                color: appColors.primaryGold.withValues(alpha: 0.4),
-                width: 1,
+                color: appColors.primaryGold.withValues(alpha: 0.6),
+                width: 1.5,
               ),
             ),
             duration: const Duration(seconds: 3),
             content: Row(
               children: [
-                Icon(
-                  Icons.check_circle_rounded,
-                  color: appColors.primaryGold,
-                  size: 20.sp,
+                Container(
+                  width: 38.r,
+                  height: 38.r,
+                  decoration: BoxDecoration(
+                    color: appColors.primaryGold.withValues(alpha: 0.15),
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: appColors.primaryGold.withValues(alpha: 0.4),
+                      width: 1,
+                    ),
+                  ),
+                  child: Icon(
+                    Icons.check_circle_rounded,
+                    color: appColors.primaryGold,
+                    size: 22.sp,
+                  ),
                 ),
-                SizedBox(width: 10.w),
+                SizedBox(width: 14.w),
                 Expanded(
-                  child: Text(
-                    context.currentLocalizations.rescanSuccessMessage(
-                      state.audioCount.toString(),
-                      state.videoCount.toString(),
-                    ),
-                    style: TextStyle(
-                      color: appColors.textPrimary,
-                      fontSize: 13.sp,
-                      fontWeight: FontWeight.w600,
-                    ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        context.currentLocalizations.scanCompleteTitle,
+                        style: TextStyle(
+                          color: appColors.primaryGold,
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      SizedBox(height: 2.h),
+                      Text(
+                        context.currentLocalizations.rescanSuccessMessage(
+                          state.audioCount.toString(),
+                          state.videoCount.toString(),
+                        ),
+                        style: TextStyle(
+                          color: appColors.textPrimary,
+                          fontSize: 13.5.sp,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -117,9 +146,9 @@ class _HomeScreenState extends State<HomeScreen>
                           ));
                       ScaffoldMessenger.of(context).clearSnackBars();
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Shuffling music library...'),
-                          duration: Duration(seconds: 2),
+                        SnackBar(
+                          content: Text(context.currentLocalizations.shufflingMusicLibraryMsg),
+                          duration: const Duration(seconds: 2),
                         ),
                       );
                     } else {
@@ -181,10 +210,38 @@ class _HomeScreenState extends State<HomeScreen>
               FadeSlideIn(
                 delay: const Duration(milliseconds: 200),
                 child: HomeVaultLocationsSection(
+                  customVaults: [
+                    VaultLocationData(
+                      title: context.currentLocalizations.internalStorage,
+                      subtitle: context.currentLocalizations.tracksCount(state.audioCount.toString()),
+                      icon: Icons.phone_android_rounded,
+                    ),
+                    VaultLocationData(
+                      title: context.currentLocalizations.downloadsFolder,
+                      subtitle: context.currentLocalizations.filesCount(state.videoCount.toString()),
+                      icon: Icons.folder_special_rounded,
+                    ),
+                    VaultLocationData(
+                      title: context.currentLocalizations.playbackHistory,
+                      subtitle: context.currentLocalizations.recentlyPlayedTracks,
+                      icon: Icons.history_rounded,
+                    ),
+                    VaultLocationData(
+                      title: context.currentLocalizations.favorites,
+                      subtitle: context.currentLocalizations.yourFavorites,
+                      icon: Icons.favorite_border_rounded,
+                    ),
+                  ],
                   onVaultTap: (vault) {
-                    if (vault.title.toLowerCase().contains('favorite') ||
-                        vault.title.contains('المفضلة')) {
+                    final titleLower = vault.title.toLowerCase();
+                    if (titleLower.contains('favorite') || vault.title.contains('المفضلة')) {
                       context.push(AppRoutes.favorites);
+                    } else if (titleLower.contains('سجل') || titleLower.contains('history')) {
+                      context.push(AppRoutes.history);
+                    } else if (vault.icon == Icons.folder_special_rounded) {
+                      context.push(AppRoutes.recentlyAdded);
+                    } else {
+                      context.read<HomeBloc>().add(const HomeEvent.scanDeviceStorage());
                     }
                   },
                 ),
