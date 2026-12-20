@@ -44,6 +44,15 @@ abstract class AudioPlayerService {
   /// Sets audio volume (0.0 to 1.0)
   Future<void> setVolume(double volume);
 
+  /// Stream of current playback speed (e.g. 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0)
+  Stream<double> get speedStream;
+
+  /// Current playback speed (default 1.0)
+  double get speed;
+
+  /// Sets audio playback speed (e.g. 0.5x, 0.75x, 1.0x, 1.25x, 1.5x, 1.75x, 2.0x, 2.5x, 3.0x)
+  Future<void> setSpeed(double speed);
+
   /// Sets a sleep timer to pause playback after duration or end of track
   void setSleepTimer(Duration? duration, {bool endOfTrack = false});
 

@@ -25,6 +25,9 @@ import 'package:maxler_player/features/hi_res/hi_res_screen.dart';
 import 'package:maxler_player/features/videos/video_player_screen.dart';
 import 'package:maxler_player/features/about/about_screen.dart';
 import 'package:maxler_player/features/more/more_screen.dart';
+import 'package:maxler_player/features/online_media_streaming/online_audio/presentation/bloc/online_music_bloc.dart';
+import 'package:maxler_player/features/online_media_streaming/online_audio/presentation/bloc/online_music_event.dart';
+import 'package:maxler_player/features/online_media_streaming/online_audio/presentation/online_music_screen.dart';
 import 'package:maxler_player/features/splash/splash_screen.dart';
 import 'package:maxler_player/features/splash/bloc/splash_bloc.dart';
 
@@ -138,6 +141,15 @@ GoRouter createAppRouter() {
             builder: (context, state) => BlocProvider<FmRadioBloc>(
               create: (context) => serviceLocator<FmRadioBloc>(),
               child: const FmRadioScreen(),
+            ),
+          ),
+          GoRoute(
+            path: AppRoutes.onlineMusic,
+            builder: (context, state) => BlocProvider<OnlineMusicBloc>(
+              create: (context) => serviceLocator<OnlineMusicBloc>()
+                ..add(const FetchTrendingArtists())
+                ..add(const FetchOnlineTracks()),
+              child: const OnlineMusicScreen(),
             ),
           ),
         ],

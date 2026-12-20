@@ -5,6 +5,7 @@ import 'package:maxler_player/core/constants/more/more_options.dart';
 import 'package:maxler_player/core/service/navigation/app_routes.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/widgets/app_back_button.dart';
 import 'package:maxler_player/features/more/widgets/more_item_card.dart';
 
 class MoreScreen extends StatelessWidget {
@@ -24,7 +25,6 @@ class MoreScreen extends StatelessWidget {
     final l10n = context.currentLocalizations;
     final moreItemsGroup = MoreOptions.getItems(l10n);
 
-    // it auto reflect on back gesture and system back but in Appbar need call same behavior
     return PopScope(
       canPop: true,
       onPopInvokedWithResult: (didPop, result) {
@@ -38,12 +38,7 @@ class MoreScreen extends StatelessWidget {
           backgroundColor: appColors.background,
           elevation: 0,
           scrolledUnderElevation: 0,
-          leading: IconButton(
-            icon: Icon(
-              Icons.arrow_back_rounded,
-              color: appColors.textPrimary,
-              size: 22.sp,
-            ),
+          leading: AppBackButton(
             onPressed: () => _handleBackNavigation(context),
           ),
           title: Text(
@@ -67,11 +62,11 @@ class MoreScreen extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 4.w),
                   child: Text(
-                    l10n.customUtilitiesAndModules,
+                    l10n.customUtilitiesAndModules.toUpperCase(),
                     style: TextStyle(
-                      color: appColors.primaryGold,
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w800,
+                      color: appColors.textSecondary,
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w700,
                       letterSpacing: 1.2,
                     ),
                   ),

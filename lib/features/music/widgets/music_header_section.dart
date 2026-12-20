@@ -38,10 +38,10 @@ class MusicHeaderSection extends StatelessWidget {
           Container(
             padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
             decoration: BoxDecoration(
-              color: appColors.primaryGold.withValues(alpha: 0.15),
+              color: appColors.surfaceContainer,
               borderRadius: BorderRadius.circular(10.r),
               border: Border.all(
-                color: appColors.primaryGold.withValues(alpha: 0.4),
+                color: appColors.outline.withValues(alpha: 0.2),
                 width: 1,
               ),
             ),
@@ -51,8 +51,8 @@ class MusicHeaderSection extends StatelessWidget {
                 displayAlbumCount.toString(),
               ),
               style: TextStyle(
-                color: appColors.primaryGold,
-                fontSize: 14.sp,
+                color: appColors.textPrimary,
+                fontSize: 13.sp,
                 fontWeight: FontWeight.w600,
               ),
             ),

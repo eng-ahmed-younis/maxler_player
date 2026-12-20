@@ -10,6 +10,13 @@ class AudioPlayerHandler extends BaseAudioHandler with SeekHandler {
   }
 
   void _init() {
+    // Broadcast duration updates
+    _player.durationStream.listen((duration) {
+      if (duration != null && mediaItem.value != null) {
+        mediaItem.add(mediaItem.value!.copyWith(duration: duration));
+      }
+    });
+
     // Broadcast position updates
     _player.positionStream.listen((position) {
       final oldState = playbackState.value;
@@ -33,17 +40,17 @@ class AudioPlayerHandler extends BaseAudioHandler with SeekHandler {
 
       playbackState.add(playbackState.value.copyWith(
         controls: [
-          MediaControl.rewind,
+          MediaControl.skipToPrevious,
           if (playing) MediaControl.pause else MediaControl.play,
           MediaControl.stop,
-          MediaControl.fastForward,
+          MediaControl.skipToNext,
         ],
         systemActions: const {
           MediaAction.seek,
           MediaAction.seekForward,
           MediaAction.seekBackward,
         },
-        androidCompactActionIndices: const [1, 2],
+        androidCompactActionIndices: const [0, 1, 3],
         playing: playing,
         processingState: _mapProcessingState(processingState),
         updatePosition: _player.position,
@@ -69,13 +76,20 @@ class AudioPlayerHandler extends BaseAudioHandler with SeekHandler {
   }
 
   Future<void> updateTrack(LocalAudioTrack track) async {
+    Uri? artUri;
+    if (track.albumArtUri != null && track.albumArtUri!.isNotEmpty) {
+      try {
+        artUri = Uri.parse(track.albumArtUri!);
+      } catch (_) {}
+    }
+
     mediaItem.add(MediaItem(
       id: track.id.toString(),
       album: track.album,
       title: track.title,
       artist: track.artist,
       duration: Duration(milliseconds: track.durationMs),
-      artUri: track.albumArtUri != null ? Uri.parse(track.albumArtUri!) : null,
+      artUri: artUri,
     ));
   }
 

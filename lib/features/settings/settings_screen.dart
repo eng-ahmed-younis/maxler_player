@@ -30,7 +30,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(message),
+        content: Text(
+          message,
+          style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w600),
+        ),
+        behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 2),
       ),
     );
@@ -44,7 +48,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+      padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 16.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -53,8 +57,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             l10n.navSettings,
             style: TextStyle(
               color: appColors.textPrimary,
-              fontSize: 24.sp,
-              fontWeight: FontWeight.w800,
+              fontSize: 28.sp,
+              fontWeight: FontWeight.w900,
+              letterSpacing: -0.5,
             ),
           ),
           SizedBox(height: 6.h),
@@ -62,10 +67,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
             l10n.settingsSubtitle,
             style: TextStyle(
               color: appColors.textSecondary,
-              fontSize: 12.sp,
+              fontSize: 14.sp,
+              fontWeight: FontWeight.w500,
             ),
           ),
-          SizedBox(height: 20.h),
+          SizedBox(height: 24.h),
 
           // Section 1: Audio Engine & DSP
           _buildSectionHeader(
@@ -74,7 +80,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             title: l10n.audioEngineAndDsp,
             icon: Icons.graphic_eq_rounded,
           ),
-          SizedBox(height: 10.h),
+          SizedBox(height: 12.h),
           _buildSettingsCard(
             appColors: appColors,
             child: Column(
@@ -85,9 +91,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   title: l10n.precisionGraphicEq,
                   subtitle: l10n.precisionGraphicEqDesc,
                   trailing: Icon(
-                    isRtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
-                    color: appColors.textSecondary,
-                    size: 20.sp,
+                    isRtl
+                        ? Icons.chevron_left_rounded
+                        : Icons.chevron_right_rounded,
+                    color: appColors.primaryGold,
+                    size: 24.sp,
                   ),
                   onTap: () {
                     NowPlayingEqSheet.show(context);
@@ -105,7 +113,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       setState(() {
                         _bitPerfectEnabled = val;
                       });
-                      _showSnackBar(val ? l10n.bitPerfectEnabledMsg : l10n.bitPerfectDisabledMsg);
+                      _showSnackBar(val
+                          ? l10n.bitPerfectEnabledMsg
+                          : l10n.bitPerfectDisabledMsg);
                     },
                     activeThumbColor: appColors.primaryGold,
                   ),
@@ -122,7 +132,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       setState(() {
                         _gaplessPlayback = val;
                       });
-                      _showSnackBar(val ? l10n.gaplessEnabledMsg : l10n.gaplessDisabledMsg);
+                      _showSnackBar(val
+                          ? l10n.gaplessEnabledMsg
+                          : l10n.gaplessDisabledMsg);
                     },
                     activeThumbColor: appColors.primaryGold,
                   ),
@@ -139,7 +151,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       setState(() {
                         _replayGain = val;
                       });
-                      _showSnackBar(val ? l10n.replayGainEnabledMsg : l10n.replayGainDisabledMsg);
+                      _showSnackBar(val
+                          ? l10n.replayGainEnabledMsg
+                          : l10n.replayGainDisabledMsg);
                     },
                     activeThumbColor: appColors.primaryGold,
                   ),
@@ -147,7 +161,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ],
             ),
           ),
-          SizedBox(height: 24.h),
+          SizedBox(height: 28.h),
 
           // Section 2: Storage & Media Vault
           _buildSectionHeader(
@@ -156,7 +170,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             title: l10n.storageAndMediaVault,
             icon: Icons.storage_rounded,
           ),
-          SizedBox(height: 10.h),
+          SizedBox(height: 12.h),
           _buildSettingsCard(
             appColors: appColors,
             child: Column(
@@ -167,13 +181,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   title: l10n.rescanStorage,
                   subtitle: l10n.permissionFeature2Subtitle,
                   trailing: Icon(
-                    isRtl ? Icons.arrow_back_ios_rounded : Icons.arrow_forward_ios_rounded,
-                    color: appColors.textSecondary,
-                    size: 16.sp,
+                    isRtl
+                        ? Icons.arrow_back_ios_rounded
+                        : Icons.arrow_forward_ios_rounded,
+                    color: appColors.primaryGold,
+                    size: 18.sp,
                   ),
                   onTap: () {
                     if (serviceLocator.isRegistered<HomeBloc>()) {
-                      serviceLocator<HomeBloc>().add(const ScanDeviceStorageEvent());
+                      serviceLocator<HomeBloc>()
+                          .add(const ScanDeviceStorageEvent());
                     }
                     _showSnackBar(l10n.scanningDeviceStorageMsg);
                   },
@@ -187,7 +204,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   trailing: Icon(
                     Icons.delete_sweep_rounded,
                     color: appColors.primaryGold,
-                    size: 20.sp,
+                    size: 24.sp,
                   ),
                   onTap: () {
                     _showSnackBar(l10n.tempCacheClearedMsg);
@@ -196,7 +213,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ],
             ),
           ),
-          SizedBox(height: 24.h),
+          SizedBox(height: 28.h),
 
           // Section 3: Appearance & Localization
           _buildSectionHeader(
@@ -205,7 +222,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             title: l10n.appearanceAndLanguage,
             icon: Icons.language_rounded,
           ),
-          SizedBox(height: 10.h),
+          SizedBox(height: 12.h),
           BlocBuilder<AppCubit, AppState>(
             builder: (context, state) {
               return _buildSettingsCard(
@@ -226,20 +243,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         icon: Icon(
                           Icons.arrow_drop_down_rounded,
                           color: appColors.primaryGold,
+                          size: 26.sp,
                         ),
                         items: [
                           DropdownMenuItem(
                             value: AppLanguage.english,
                             child: Text(
                               'English',
-                              style: TextStyle(color: appColors.textPrimary),
+                              style: TextStyle(
+                                color: appColors.textPrimary,
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
                           DropdownMenuItem(
                             value: AppLanguage.arabic,
                             child: Text(
                               'العربية',
-                              style: TextStyle(color: appColors.textPrimary),
+                              style: TextStyle(
+                                color: appColors.textPrimary,
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
                         ],
@@ -267,34 +293,48 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         icon: Icon(
                           Icons.arrow_drop_down_rounded,
                           color: appColors.primaryGold,
+                          size: 26.sp,
                         ),
                         items: [
                           DropdownMenuItem(
                             value: ThemeMode.system,
                             child: Text(
                               l10n.themeSystem,
-                              style: TextStyle(color: appColors.textPrimary),
+                              style: TextStyle(
+                                color: appColors.textPrimary,
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
                           DropdownMenuItem(
                             value: ThemeMode.light,
                             child: Text(
                               l10n.themeLight,
-                              style: TextStyle(color: appColors.textPrimary),
+                              style: TextStyle(
+                                color: appColors.textPrimary,
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
                           DropdownMenuItem(
                             value: ThemeMode.dark,
                             child: Text(
                               l10n.themeDark,
-                              style: TextStyle(color: appColors.textPrimary),
+                              style: TextStyle(
+                                color: appColors.textPrimary,
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
                         ],
                         onChanged: (newMode) {
                           if (newMode != null) {
                             context.read<AppCubit>().setThemeMode(newMode);
-                            _showSnackBar(l10n.themeModeChangedMsg(newMode.name));
+                            _showSnackBar(
+                                l10n.themeModeChangedMsg(newMode.name));
                           }
                         },
                       ),
@@ -309,7 +349,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         value: state.oledBlackMode,
                         onChanged: (val) {
                           context.read<AppCubit>().setOledBlack(val);
-                          _showSnackBar(val ? l10n.oledActiveMsg : l10n.standardDarkActiveMsg);
+                          _showSnackBar(val
+                              ? l10n.oledActiveMsg
+                              : l10n.standardDarkActiveMsg);
                         },
                         activeThumbColor: appColors.primaryGold,
                       ),
@@ -319,7 +361,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               );
             },
           ),
-          SizedBox(height: 24.h),
+          SizedBox(height: 28.h),
 
           // Section 4: Privacy & System Guarantees
           _buildSectionHeader(
@@ -328,7 +370,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             title: l10n.privacyAndSystemGuarantees,
             icon: Icons.security_rounded,
           ),
-          SizedBox(height: 10.h),
+          SizedBox(height: 12.h),
           _buildSettingsCard(
             appColors: appColors,
             child: Column(
@@ -341,7 +383,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   trailing: Icon(
                     Icons.check_circle_rounded,
                     color: appColors.primaryGold,
-                    size: 20.sp,
+                    size: 24.sp,
                   ),
                 ),
                 _buildDivider(appColors),
@@ -351,9 +393,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   title: l10n.aboutMaxlerPlayer,
                   subtitle: l10n.aboutMaxlerPlayerDesc,
                   trailing: Icon(
-                    isRtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
-                    color: appColors.textSecondary,
-                    size: 20.sp,
+                    isRtl
+                        ? Icons.chevron_left_rounded
+                        : Icons.chevron_right_rounded,
+                    color: appColors.primaryGold,
+                    size: 24.sp,
                   ),
                   onTap: () {
                     context.push(AppRoutes.about);
@@ -362,7 +406,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ],
             ),
           ),
-          SizedBox(height: 36.h),
+          SizedBox(height: 40.h),
         ],
       ),
     );
@@ -379,15 +423,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
         Icon(
           icon,
           color: appColors.primaryGold,
-          size: 16.sp,
+          size: 18.sp,
         ),
         SizedBox(width: 8.w),
         Text(
           title,
           style: TextStyle(
             color: appColors.primaryGold,
-            fontSize: 13.sp,
-            fontWeight: FontWeight.w700,
+            fontSize: 15.sp,
+            fontWeight: FontWeight.w800,
+            letterSpacing: 0.3,
           ),
         ),
       ],
@@ -401,11 +446,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return Container(
       decoration: BoxDecoration(
         color: appColors.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(18.r),
+        borderRadius: BorderRadius.circular(22.r),
         border: Border.all(
-          color: appColors.outline.withValues(alpha: 0.12),
-          width: 1,
+          color: appColors.primaryGold.withValues(alpha: 0.25),
+          width: 1.2,
         ),
+        boxShadow: [
+          BoxShadow(
+            color: appColors.primaryGold.withValues(alpha: 0.05),
+            blurRadius: 16,
+            spreadRadius: 1,
+          ),
+        ],
       ),
       child: child,
     );
@@ -423,29 +475,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(18.r),
+        borderRadius: BorderRadius.circular(22.r),
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+          padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 16.h),
           child: Row(
             children: [
               Container(
-                width: 38.r,
-                height: 38.r,
+                width: 44.r,
+                height: 44.r,
                 decoration: BoxDecoration(
                   color: appColors.surfaceContainer,
-                  borderRadius: BorderRadius.circular(12.r),
+                  borderRadius: BorderRadius.circular(14.r),
                   border: Border.all(
-                    color: appColors.primaryGold.withValues(alpha: 0.25),
+                    color: appColors.primaryGold.withValues(alpha: 0.3),
                     width: 1,
                   ),
                 ),
                 child: Icon(
                   icon,
                   color: appColors.primaryGold,
-                  size: 20.sp,
+                  size: 22.sp,
                 ),
               ),
-              SizedBox(width: 14.w),
+              SizedBox(width: 16.w),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -454,23 +506,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       title,
                       style: TextStyle(
                         color: appColors.textPrimary,
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
-                    SizedBox(height: 2.h),
+                    SizedBox(height: 3.h),
                     Text(
                       subtitle,
                       style: TextStyle(
                         color: appColors.textSecondary,
-                        fontSize: 11.5.sp,
-                        fontWeight: FontWeight.w400,
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                   ],
                 ),
               ),
-              SizedBox(width: 8.w),
+              SizedBox(width: 10.w),
               trailing,
             ],
           ),
@@ -483,9 +535,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return Divider(
       height: 1,
       thickness: 1,
-      color: appColors.outline.withValues(alpha: 0.08),
-      indent: 16.w,
-      endIndent: 16.w,
+      color: appColors.outline.withValues(alpha: 0.12),
+      indent: 18.w,
+      endIndent: 18.w,
     );
   }
 }

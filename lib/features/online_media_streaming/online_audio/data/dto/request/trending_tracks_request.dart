@@ -6,6 +6,7 @@ class TrendingTracksRequest {
   final TrendingTime time;
   final String? genre;
   final String? userId;
+  final String? countryCode;
 
   const TrendingTracksRequest({
     this.limit = 10,
@@ -13,6 +14,7 @@ class TrendingTracksRequest {
     this.time = TrendingTime.week,
     this.genre,
     this.userId,
+    this.countryCode,
   });
 
   Map<String, dynamic> toJson() {
@@ -22,6 +24,7 @@ class TrendingTracksRequest {
       'time': time.name,
       if (genre != null) 'genre': genre,
       if (userId != null) 'user_id': userId,
+      if (countryCode != null) 'country_code': countryCode,
     };
   }
 }

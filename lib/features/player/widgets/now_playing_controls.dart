@@ -37,10 +37,14 @@ class NowPlayingControls extends StatelessWidget {
           // Shuffle
           IconButton(
             onPressed: onShuffleToggle,
-            icon: Icon(
-              Icons.shuffle_rounded,
-              color: isShuffle ? appColors.primaryGold : appColors.textSecondary,
-              size: 22.sp,
+            icon: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 250),
+              child: Icon(
+                Icons.shuffle_rounded,
+                key: ValueKey(isShuffle),
+                color: isShuffle ? appColors.primaryGold : appColors.textSecondary,
+                size: 22.sp,
+              ),
             ),
           ),
 
@@ -54,10 +58,11 @@ class NowPlayingControls extends StatelessWidget {
             ),
           ),
 
-          // Center Main Play / Pause Button
+          // Center Main Play / Pause Button with Smooth Animated Morphing
           GestureDetector(
             onTap: onPlayPausePressed,
-            child: Container(
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 300),
               width: 64.r,
               height: 64.r,
               decoration: BoxDecoration(
@@ -65,17 +70,30 @@ class NowPlayingControls extends StatelessWidget {
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: appColors.primaryGold.withValues(alpha: 0.35),
-                    blurRadius: 18,
-                    spreadRadius: 2,
+                    color: appColors.primaryGold.withValues(alpha: isPlaying ? 0.45 : 0.25),
+                    blurRadius: isPlaying ? 22 : 12,
+                    spreadRadius: isPlaying ? 3 : 1,
                   ),
                 ],
               ),
               child: Center(
-                child: Icon(
-                  isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                  color: appColors.onPrimary,
-                  size: 34.sp,
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 250),
+                  transitionBuilder: (child, animation) {
+                    return ScaleTransition(
+                      scale: animation,
+                      child: FadeTransition(
+                        opacity: animation,
+                        child: child,
+                      ),
+                    );
+                  },
+                  child: Icon(
+                    isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                    key: ValueKey(isPlaying),
+                    color: appColors.onPrimary,
+                    size: 34.sp,
+                  ),
                 ),
               ),
             ),
@@ -94,10 +112,14 @@ class NowPlayingControls extends StatelessWidget {
           // Repeat Mode
           IconButton(
             onPressed: onRepeatToggle,
-            icon: Icon(
-              Icons.repeat_rounded,
-              color: isRepeat ? appColors.primaryGold : appColors.textSecondary,
-              size: 22.sp,
+            icon: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 250),
+              child: Icon(
+                Icons.repeat_rounded,
+                key: ValueKey(isRepeat),
+                color: isRepeat ? appColors.primaryGold : appColors.textSecondary,
+                size: 22.sp,
+              ),
             ),
           ),
         ],

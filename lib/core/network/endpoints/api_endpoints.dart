@@ -8,6 +8,8 @@ abstract final class ApiEndpoints {
 
   // Artists
   static const String topArtists = '/users/top';
+  static const String trendingUsers = '/users/trending';
+  static const String searchUsers = '/users/search';
 
   static String artistTracks(String artistId) => '/users/$artistId/tracks';
 

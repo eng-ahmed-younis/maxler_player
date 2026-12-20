@@ -2407,6 +2407,582 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'ONLINE'**
   String get onlineBadge;
+
+  /// No description provided for @genreAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get genreAll;
+
+  /// No description provided for @genreMahraganat.
+  ///
+  /// In en, this message translates to:
+  /// **'Mahraganat & Shaabi'**
+  String get genreMahraganat;
+
+  /// No description provided for @genreArabicPop.
+  ///
+  /// In en, this message translates to:
+  /// **'Egyptian Pop'**
+  String get genreArabicPop;
+
+  /// No description provided for @genreTarab.
+  ///
+  /// In en, this message translates to:
+  /// **'Tarab & Classics'**
+  String get genreTarab;
+
+  /// No description provided for @genreRap.
+  ///
+  /// In en, this message translates to:
+  /// **'Egyptian Rap'**
+  String get genreRap;
+
+  /// No description provided for @genreUnderground.
+  ///
+  /// In en, this message translates to:
+  /// **'Indie & Underground'**
+  String get genreUnderground;
+
+  /// No description provided for @genreSufi.
+  ///
+  /// In en, this message translates to:
+  /// **'Sufi & Inshad'**
+  String get genreSufi;
+
+  /// No description provided for @genreNubian.
+  ///
+  /// In en, this message translates to:
+  /// **'Nubian & Folk'**
+  String get genreNubian;
+
+  /// No description provided for @genrePop.
+  ///
+  /// In en, this message translates to:
+  /// **'Pop'**
+  String get genrePop;
+
+  /// No description provided for @genreElectronic.
+  ///
+  /// In en, this message translates to:
+  /// **'Electronic'**
+  String get genreElectronic;
+
+  /// No description provided for @genreRock.
+  ///
+  /// In en, this message translates to:
+  /// **'Rock'**
+  String get genreRock;
+
+  /// No description provided for @genreMetal.
+  ///
+  /// In en, this message translates to:
+  /// **'Metal'**
+  String get genreMetal;
+
+  /// No description provided for @genreAlternative.
+  ///
+  /// In en, this message translates to:
+  /// **'Alternative'**
+  String get genreAlternative;
+
+  /// No description provided for @genreExperimental.
+  ///
+  /// In en, this message translates to:
+  /// **'Experimental'**
+  String get genreExperimental;
+
+  /// No description provided for @genrePunk.
+  ///
+  /// In en, this message translates to:
+  /// **'Punk'**
+  String get genrePunk;
+
+  /// No description provided for @genreFolk.
+  ///
+  /// In en, this message translates to:
+  /// **'Folk'**
+  String get genreFolk;
+
+  /// No description provided for @genreAmbient.
+  ///
+  /// In en, this message translates to:
+  /// **'Ambient'**
+  String get genreAmbient;
+
+  /// No description provided for @genreSoundtrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Soundtrack'**
+  String get genreSoundtrack;
+
+  /// No description provided for @genreWorld.
+  ///
+  /// In en, this message translates to:
+  /// **'World Music'**
+  String get genreWorld;
+
+  /// No description provided for @genreJazz.
+  ///
+  /// In en, this message translates to:
+  /// **'Jazz'**
+  String get genreJazz;
+
+  /// No description provided for @genreAcoustic.
+  ///
+  /// In en, this message translates to:
+  /// **'Acoustic'**
+  String get genreAcoustic;
+
+  /// No description provided for @genreFunk.
+  ///
+  /// In en, this message translates to:
+  /// **'Funk'**
+  String get genreFunk;
+
+  /// No description provided for @genreRb.
+  ///
+  /// In en, this message translates to:
+  /// **'R&B / Soul'**
+  String get genreRb;
+
+  /// No description provided for @genreDevotional.
+  ///
+  /// In en, this message translates to:
+  /// **'Devotional'**
+  String get genreDevotional;
+
+  /// No description provided for @genreClassical.
+  ///
+  /// In en, this message translates to:
+  /// **'Classical'**
+  String get genreClassical;
+
+  /// No description provided for @genreReggae.
+  ///
+  /// In en, this message translates to:
+  /// **'Reggae'**
+  String get genreReggae;
+
+  /// No description provided for @genrePodcasts.
+  ///
+  /// In en, this message translates to:
+  /// **'Podcasts'**
+  String get genrePodcasts;
+
+  /// No description provided for @genreCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get genreCountry;
+
+  /// No description provided for @genreSpokenWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Spoken Word'**
+  String get genreSpokenWord;
+
+  /// No description provided for @genreComedy.
+  ///
+  /// In en, this message translates to:
+  /// **'Comedy'**
+  String get genreComedy;
+
+  /// No description provided for @genreBlues.
+  ///
+  /// In en, this message translates to:
+  /// **'Blues'**
+  String get genreBlues;
+
+  /// No description provided for @genreKids.
+  ///
+  /// In en, this message translates to:
+  /// **'Kids'**
+  String get genreKids;
+
+  /// No description provided for @genreAudiobooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Audiobooks'**
+  String get genreAudiobooks;
+
+  /// No description provided for @genreLatin.
+  ///
+  /// In en, this message translates to:
+  /// **'Latin'**
+  String get genreLatin;
+
+  /// No description provided for @genreLoFi.
+  ///
+  /// In en, this message translates to:
+  /// **'Lo-Fi'**
+  String get genreLoFi;
+
+  /// No description provided for @genreHyperpop.
+  ///
+  /// In en, this message translates to:
+  /// **'Hyperpop'**
+  String get genreHyperpop;
+
+  /// No description provided for @genreDancehall.
+  ///
+  /// In en, this message translates to:
+  /// **'Dancehall'**
+  String get genreDancehall;
+
+  /// No description provided for @genreTechno.
+  ///
+  /// In en, this message translates to:
+  /// **'Techno'**
+  String get genreTechno;
+
+  /// No description provided for @genreTrap.
+  ///
+  /// In en, this message translates to:
+  /// **'Trap'**
+  String get genreTrap;
+
+  /// No description provided for @genreHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'House'**
+  String get genreHouse;
+
+  /// No description provided for @genreTechHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Tech House'**
+  String get genreTechHouse;
+
+  /// No description provided for @genreDeepHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep House'**
+  String get genreDeepHouse;
+
+  /// No description provided for @genreDisco.
+  ///
+  /// In en, this message translates to:
+  /// **'Disco'**
+  String get genreDisco;
+
+  /// No description provided for @genreElectro.
+  ///
+  /// In en, this message translates to:
+  /// **'Electro'**
+  String get genreElectro;
+
+  /// No description provided for @genreJungle.
+  ///
+  /// In en, this message translates to:
+  /// **'Jungle'**
+  String get genreJungle;
+
+  /// No description provided for @genreProgressiveHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Progressive House'**
+  String get genreProgressiveHouse;
+
+  /// No description provided for @genreHardstyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardstyle'**
+  String get genreHardstyle;
+
+  /// No description provided for @genreGlitchHop.
+  ///
+  /// In en, this message translates to:
+  /// **'Glitch Hop'**
+  String get genreGlitchHop;
+
+  /// No description provided for @genreTrance.
+  ///
+  /// In en, this message translates to:
+  /// **'Trance'**
+  String get genreTrance;
+
+  /// No description provided for @genreFutureBass.
+  ///
+  /// In en, this message translates to:
+  /// **'Future Bass'**
+  String get genreFutureBass;
+
+  /// No description provided for @genreFutureHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Future House'**
+  String get genreFutureHouse;
+
+  /// No description provided for @genreTropicalHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Tropical House'**
+  String get genreTropicalHouse;
+
+  /// No description provided for @genreDowntempo.
+  ///
+  /// In en, this message translates to:
+  /// **'Downtempo'**
+  String get genreDowntempo;
+
+  /// No description provided for @genreDrumAndBass.
+  ///
+  /// In en, this message translates to:
+  /// **'Drum & Bass'**
+  String get genreDrumAndBass;
+
+  /// No description provided for @genreDubstep.
+  ///
+  /// In en, this message translates to:
+  /// **'Dubstep'**
+  String get genreDubstep;
+
+  /// No description provided for @genreJerseyClub.
+  ///
+  /// In en, this message translates to:
+  /// **'Jersey Club'**
+  String get genreJerseyClub;
+
+  /// No description provided for @genreVaporwave.
+  ///
+  /// In en, this message translates to:
+  /// **'Vaporwave'**
+  String get genreVaporwave;
+
+  /// No description provided for @genreMoombahton.
+  ///
+  /// In en, this message translates to:
+  /// **'Moombahton'**
+  String get genreMoombahton;
+
+  /// No description provided for @searchOnlineMusicHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search songs, artists, albums, or any vibe on your mind...'**
+  String get searchOnlineMusicHint;
+
+  /// No description provided for @playbackSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback Speed'**
+  String get playbackSpeed;
+
+  /// No description provided for @speedNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal (1.0x)'**
+  String get speedNormal;
+
+  /// No description provided for @speedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{speed}x'**
+  String speedLabel(String speed);
+
+  /// No description provided for @connectionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your internet connection'**
+  String get connectionError;
+
+  /// No description provided for @timeoutError.
+  ///
+  /// In en, this message translates to:
+  /// **'Request timed out. Please try again'**
+  String get timeoutError;
+
+  /// No description provided for @unauthorizedError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please log in again'**
+  String get unauthorizedError;
+
+  /// No description provided for @serverError.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error. Please try again later'**
+  String get serverError;
+
+  /// No description provided for @invalidDataError.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid response data'**
+  String get invalidDataError;
+
+  /// No description provided for @unknownError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get unknownError;
+
+  /// No description provided for @soundSystemAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio System Alert'**
+  String get soundSystemAlert;
+
+  /// No description provided for @retryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retryAction;
+
+  /// No description provided for @dismissAction.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get dismissAction;
+
+  /// No description provided for @onlineAudioTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Online Audio Streaming'**
+  String get onlineAudioTitle;
+
+  /// No description provided for @onlineAudioRequiredMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Online audio streaming requires an internet connection. Please check your network and try again.'**
+  String get onlineAudioRequiredMessage;
+
+  /// No description provided for @offlineNoInternetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No Internet Connection'**
+  String get offlineNoInternetTitle;
+
+  /// No description provided for @pasteAudioUrlTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Play Direct Audio URL'**
+  String get pasteAudioUrlTitle;
+
+  /// No description provided for @pasteAudioUrlHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste audio URL here (MP3, AAC, Stream...)'**
+  String get pasteAudioUrlHint;
+
+  /// No description provided for @pasteFromClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste from Clipboard'**
+  String get pasteFromClipboard;
+
+  /// No description provided for @playUrlAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Play Stream'**
+  String get playUrlAction;
+
+  /// No description provided for @latestOnlineSongs.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest Online Songs'**
+  String get latestOnlineSongs;
+
+  /// No description provided for @discoverNewMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover new local & global music'**
+  String get discoverNewMusic;
+
+  /// No description provided for @onlineHighlights.
+  ///
+  /// In en, this message translates to:
+  /// **'Online • Highlights'**
+  String get onlineHighlights;
+
+  /// No description provided for @onlineFeaturedArtist.
+  ///
+  /// In en, this message translates to:
+  /// **'Online • Featured Artist'**
+  String get onlineFeaturedArtist;
+
+  /// No description provided for @trendingTracksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trending Songs'**
+  String get trendingTracksTitle;
+
+  /// No description provided for @allTrendingTracks.
+  ///
+  /// In en, this message translates to:
+  /// **'All Trending Songs'**
+  String get allTrendingTracks;
+
+  /// No description provided for @popularArtistsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Top Artists'**
+  String get popularArtistsTitle;
+
+  /// No description provided for @followersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'followers'**
+  String get followersCount;
+
+  /// No description provided for @listenAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get listenAction;
+
+  /// No description provided for @discoverAudioTracks.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover Audio Tracks'**
+  String get discoverAudioTracks;
+
+  /// No description provided for @noTracksAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No tracks available right now'**
+  String get noTracksAvailable;
+
+  /// No description provided for @noTracksHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search or select another genre of online music.'**
+  String get noTracksHint;
+
+  /// No description provided for @playTrackAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Play Audio Track'**
+  String get playTrackAction;
+
+  /// No description provided for @addToFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Favorites'**
+  String get addToFavorites;
+
+  /// No description provided for @removeFromFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from Favorites'**
+  String get removeFromFavorites;
+
+  /// No description provided for @addedToFavoritesMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Added \"{title}\" to favorites'**
+  String addedToFavoritesMsg(String title);
+
+  /// No description provided for @removedFromFavoritesMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed \"{title}\" from favorites'**
+  String removedFromFavoritesMsg(String title);
+
+  /// No description provided for @unableToStreamAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to stream audio track at the moment.'**
+  String get unableToStreamAudio;
 }
 
 class _AppLocalizationsDelegate

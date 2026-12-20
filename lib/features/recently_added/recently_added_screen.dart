@@ -9,6 +9,7 @@ import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/widgets/app_back_button.dart';
 import 'package:maxler_player/features/home/domain/usecase/get_audio_tracks_use_case.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/music/widgets/music_track_card.dart';
@@ -44,16 +45,7 @@ class RecentlyAddedScreen extends StatelessWidget {
               backgroundColor: appColors.background,
               elevation: 0,
               scrolledUnderElevation: 0,
-              leading: IconButton(
-                icon: Icon(
-                  Directionality.of(context) == TextDirection.rtl
-                      ? Icons.arrow_forward_ios_rounded
-                      : Icons.arrow_back_ios_new_rounded,
-                  color: appColors.textPrimary,
-                  size: 20.sp,
-                ),
-                onPressed: () => context.pop(),
-              ),
+              leading: const AppBackButton(),
               title: Text(
                 l10n.recentlyAdded,
                 style: TextStyle(
@@ -71,16 +63,16 @@ class RecentlyAddedScreen extends StatelessWidget {
                       child: Container(
                         padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                         decoration: BoxDecoration(
-                          color: appColors.primaryGold.withValues(alpha: 0.15),
+                          color: appColors.surfaceContainer,
                           borderRadius: BorderRadius.circular(12.r),
                           border: Border.all(
-                            color: appColors.primaryGold.withValues(alpha: 0.3),
+                            color: appColors.outline.withValues(alpha: 0.2),
                           ),
                         ),
                         child: Text(
                           l10n.tracksCount(state.recentTracks.length.toString()),
                           style: TextStyle(
-                            color: appColors.primaryGold,
+                            color: appColors.textPrimary,
                             fontSize: 11.sp,
                             fontWeight: FontWeight.w700,
                           ),
@@ -120,7 +112,7 @@ class RecentlyAddedScreen extends StatelessWidget {
                               ),
                               prefixIcon: Icon(
                                 Icons.search_rounded,
-                                color: appColors.primaryGold,
+                                color: appColors.textSecondary,
                                 size: 20.sp,
                               ),
                               filled: true,

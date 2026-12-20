@@ -1257,4 +1257,301 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onlineBadge => 'أونلاين';
+
+  @override
+  String get genreAll => 'كل المزيكا';
+
+  @override
+  String get genreMahraganat => 'مهرجانات وشعبي مصري';
+
+  @override
+  String get genreArabicPop => 'بوب مصري حديث';
+
+  @override
+  String get genreTarab => 'طرب أصيل وجميل';
+
+  @override
+  String get genreRap => 'راب مصري وسين';
+
+  @override
+  String get genreUnderground => 'أندرغراوند ومستقلة';
+
+  @override
+  String get genreSufi => 'حضرة وتواشيح وذكر';
+
+  @override
+  String get genreNubian => 'فلكلور نوبي وصعيدي';
+
+  @override
+  String get genrePop => 'بوب عالمي';
+
+  @override
+  String get genreElectronic => 'إلكترونيكا ومزيكا إلكترونية';
+
+  @override
+  String get genreRock => 'روك وميتال';
+
+  @override
+  String get genreMetal => 'هارد ميتال';
+
+  @override
+  String get genreAlternative => 'موسيقى بديلة';
+
+  @override
+  String get genreExperimental => 'مزيكا تجريبية';
+
+  @override
+  String get genrePunk => 'بانك روك';
+
+  @override
+  String get genreFolk => 'تراث وفلكلور';
+
+  @override
+  String get genreAmbient => 'مزيكا هادئة ومحيطية';
+
+  @override
+  String get genreSoundtrack => 'موسيقى أفلام ومسلسلات';
+
+  @override
+  String get genreWorld => 'مزيكا عالمية';
+
+  @override
+  String get genreJazz => 'جاز وبلوز';
+
+  @override
+  String get genreAcoustic => 'أكوستيك وجيتار';
+
+  @override
+  String get genreFunk => 'فانك وديسكو';
+
+  @override
+  String get genreRb => 'آر أند بي (R&B)';
+
+  @override
+  String get genreDevotional => 'أغاني وأناشيد دينية';
+
+  @override
+  String get genreClassical => 'موسيقى كلاسيكية';
+
+  @override
+  String get genreReggae => 'ريغي وكراتيبين';
+
+  @override
+  String get genrePodcasts => 'بودكاست وبرامج';
+
+  @override
+  String get genreCountry => 'كانتري وفلكلور ريفي';
+
+  @override
+  String get genreSpokenWord => 'شعر وكلمة منطوقة';
+
+  @override
+  String get genreComedy => 'مونولوج ومسرحيات كوميدية';
+
+  @override
+  String get genreBlues => 'بلوز وجاز عتيق';
+
+  @override
+  String get genreKids => 'أغاني أطفال زمان';
+
+  @override
+  String get genreAudiobooks => 'كتب صوتية وروايات';
+
+  @override
+  String get genreLatin => 'موسيقى لاتينية';
+
+  @override
+  String get genreLoFi => 'لو-فاي للمذاكرة والرواق';
+
+  @override
+  String get genreHyperpop => 'هايبوب حديث';
+
+  @override
+  String get genreDancehall => 'دانس هول حماسي';
+
+  @override
+  String get genreTechno => 'تكنو ودي جي';
+
+  @override
+  String get genreTrap => 'تراب وسين راب';
+
+  @override
+  String get genreHouse => 'هاوس دبيس';
+
+  @override
+  String get genreTechHouse => 'تيك هاوس سهرانين';
+
+  @override
+  String get genreDeepHouse => 'ديب هاوس رائق';
+
+  @override
+  String get genreDisco => 'ديسكو السبعينات والثمانينات';
+
+  @override
+  String get genreElectro => 'إلكترو دانس';
+
+  @override
+  String get genreJungle => 'جانجل ودرم أند بيس';
+
+  @override
+  String get genreProgressiveHouse => 'بروجريسيف هاوس';
+
+  @override
+  String get genreHardstyle => 'هارد ستايل حماسي';
+
+  @override
+  String get genreGlitchHop => 'جليتش هوب';
+
+  @override
+  String get genreTrance => 'ترانس إلكتروني';
+
+  @override
+  String get genreFutureBass => 'فيوتشر بيس';
+
+  @override
+  String get genreFutureHouse => 'فيوتشر هاوس';
+
+  @override
+  String get genreTropicalHouse => 'تروبيكال هاوس صيفي';
+
+  @override
+  String get genreDowntempo => 'داون تيمبو هادئ';
+
+  @override
+  String get genreDrumAndBass => 'درام أند بيس';
+
+  @override
+  String get genreDubstep => 'دبستيب قوي';
+
+  @override
+  String get genreJerseyClub => 'جيرسي كلوب';
+
+  @override
+  String get genreVaporwave => 'فابور ويف ريترو';
+
+  @override
+  String get genreMoombahton => 'مومباتون لاتيني';
+
+  @override
+  String get searchOnlineMusicHint =>
+      'دور على أغنيتك، الفنان، أو الألبوم اللي في بالك دلوقتي...';
+
+  @override
+  String get playbackSpeed => 'سرعة التشغيل';
+
+  @override
+  String get speedNormal => 'عادية (1.0x)';
+
+  @override
+  String speedLabel(String speed) {
+    return '${speed}x';
+  }
+
+  @override
+  String get connectionError => 'تأكد من اتصالك بالإنترنت يا بطل.';
+
+  @override
+  String get timeoutError => 'انتهت مهلة الاتصال، جرب تاني بعد شوية.';
+
+  @override
+  String get unauthorizedError => 'مطلوب تسجيل الدخول مرة تاني.';
+
+  @override
+  String get serverError => 'حصل مشكلة في السيرفر، جرب كمان شوية.';
+
+  @override
+  String get invalidDataError => 'البيانات اللي راجعة من السيرفر مش مظبوطة.';
+
+  @override
+  String get unknownError => 'حصل خطأ غير متوقع، جرب تاني.';
+
+  @override
+  String get soundSystemAlert => 'تنبيه النظام الصوتي';
+
+  @override
+  String get retryAction => 'إعادة المحاولة';
+
+  @override
+  String get dismissAction => 'حسناً';
+
+  @override
+  String get onlineAudioTitle => 'التشغيل الصوتي أونلاين';
+
+  @override
+  String get onlineAudioRequiredMessage =>
+      'عشان تسمع المزيكا أونلاين لازم يكون فيه إنترنت. اتأكد من الاتصال وجرب تاني يا بطل.';
+
+  @override
+  String get offlineNoInternetTitle => 'لا يوجد اتصال بالإنترنت';
+
+  @override
+  String get pasteAudioUrlTitle => 'تشغيل رابط صوتي مباشر';
+
+  @override
+  String get pasteAudioUrlHint =>
+      'أدخل أو الصق رابط الصوت هنا (MP3, AAC, Stream...)';
+
+  @override
+  String get pasteFromClipboard => 'لصق من الحافظة';
+
+  @override
+  String get playUrlAction => 'تشغيل الرابط';
+
+  @override
+  String get latestOnlineSongs => 'أحدث الأغاني أونلاين';
+
+  @override
+  String get discoverNewMusic => 'اكتشف جديد الموسيقى العالمية والمحلية';
+
+  @override
+  String get onlineHighlights => 'أونلاين • مختارات';
+
+  @override
+  String get onlineFeaturedArtist => 'أونلاين • الفنان المميز';
+
+  @override
+  String get trendingTracksTitle => 'الأغاني الرائجة';
+
+  @override
+  String get allTrendingTracks => 'جميع الأغاني الرائجة';
+
+  @override
+  String get popularArtistsTitle => 'أبرز الفنانين';
+
+  @override
+  String get followersCount => 'متابع';
+
+  @override
+  String get listenAction => 'استماع';
+
+  @override
+  String get discoverAudioTracks => 'اكتشف المقاطع الصوتية';
+
+  @override
+  String get noTracksAvailable => 'لا توجد أغاني متاحة حالياً';
+
+  @override
+  String get noTracksHint => 'دور أو اختار نوع تاني من المزيكا أونلاين.';
+
+  @override
+  String get playTrackAction => 'تشغيل المقطع الصوتي';
+
+  @override
+  String get addToFavorites => 'إضافة إلى المفضلة';
+
+  @override
+  String get removeFromFavorites => 'إزالة من المفضلة';
+
+  @override
+  String addedToFavoritesMsg(String title) {
+    return 'تمت إضافة \"$title\" للمفضلة';
+  }
+
+  @override
+  String removedFromFavoritesMsg(String title) {
+    return 'تمت إزالة \"$title\" من المفضلة';
+  }
+
+  @override
+  String get unableToStreamAudio => 'تعذّر بث المقطع الصوتي حالياً.';
 }

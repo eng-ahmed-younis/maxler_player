@@ -22,6 +22,7 @@ import 'package:maxler_player/features/player/widgets/now_playing_lyrics_sheet.d
 import 'package:maxler_player/features/player/widgets/now_playing_options_sheet.dart';
 import 'package:maxler_player/features/player/widgets/now_playing_progress_bar.dart';
 import 'package:maxler_player/features/player/widgets/now_playing_quick_pills.dart';
+import 'package:maxler_player/features/player/widgets/now_playing_speed_sheet.dart';
 import 'package:maxler_player/features/player/widgets/now_playing_queue_sheet.dart';
 import 'package:maxler_player/features/player/widgets/now_playing_timer_sheet.dart';
 import 'package:maxler_player/features/player/widgets/now_playing_track_info.dart';
@@ -296,48 +297,61 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                               SizedBox(height: 12.h),
 
                               // Quick Action Pills
-                              NowPlayingQuickPills(
-                                eqPreset: context.currentLocalizations.eqPreset,
-                                sleepTimerText: _sleepTimerText,
-                                onEqPressed: () {
-                                  NowPlayingEqSheet.show(context);
-                                },
-                                onTimerPressed: () {
-                                  NowPlayingTimerSheet.show(
-                                    context,
-                                    onTimerSelected: (timer) {
-                                      setState(() {
-                                        _sleepTimerText = timer;
-                                      });
-                                      final audioService = serviceLocator<AudioPlayerService>();
-                                      if (timer == 'Off') {
-                                        audioService.setSleepTimer(null);
-                                        _showSnackBar('Sleep Timer turned off');
-                                      } else if (timer == '15 min') {
-                                        audioService.setSleepTimer(const Duration(minutes: 15));
-                                        _showSnackBar('Sleep Timer set to 15 minutes');
-                                      } else if (timer == '30 min') {
-                                        audioService.setSleepTimer(const Duration(minutes: 30));
-                                        _showSnackBar('Sleep Timer set to 30 minutes');
-                                      } else if (timer == '45 min') {
-                                        audioService.setSleepTimer(const Duration(minutes: 45));
-                                        _showSnackBar('Sleep Timer set to 45 minutes');
-                                      } else if (timer == '60 min') {
-                                        audioService.setSleepTimer(const Duration(minutes: 60));
-                                        _showSnackBar('Sleep Timer set to 60 minutes');
-                                      } else if (timer == 'End of Current Track') {
-                                        audioService.setSleepTimer(null, endOfTrack: true);
-                                        _showSnackBar('Sleep Timer set to end of current track');
-                                      }
+                              StreamBuilder<double>(
+                                stream: audioPlayerService.speedStream,
+                                initialData: audioPlayerService.speed,
+                                builder: (context, speedSnapshot) {
+                                  final currentSpeed = speedSnapshot.data ?? 1.0;
+                                  final speedText = '${currentSpeed.toStringAsFixed(currentSpeed.truncateToDouble() == currentSpeed ? 1 : 2)}x';
+
+                                  return NowPlayingQuickPills(
+                                    speedText: speedText,
+                                    eqPreset: context.currentLocalizations.eqPreset,
+                                    sleepTimerText: _sleepTimerText,
+                                    onSpeedPressed: () {
+                                      NowPlayingSpeedSheet.show(context);
                                     },
-                                  );
-                                },
-                                onLyricsPressed: () {
-                                  NowPlayingLyricsSheet.show(
-                                    context,
-                                    track: activeTrack,
-                                    title: title,
-                                    artist: artist,
+                                    onEqPressed: () {
+                                      NowPlayingEqSheet.show(context);
+                                    },
+                                    onTimerPressed: () {
+                                      NowPlayingTimerSheet.show(
+                                        context,
+                                        onTimerSelected: (timer) {
+                                          setState(() {
+                                            _sleepTimerText = timer;
+                                          });
+                                          final audioService = serviceLocator<AudioPlayerService>();
+                                          if (timer == 'Off') {
+                                            audioService.setSleepTimer(null);
+                                            _showSnackBar('Sleep Timer turned off');
+                                          } else if (timer == '15 min') {
+                                            audioService.setSleepTimer(const Duration(minutes: 15));
+                                            _showSnackBar('Sleep Timer set to 15 minutes');
+                                          } else if (timer == '30 min') {
+                                            audioService.setSleepTimer(const Duration(minutes: 30));
+                                            _showSnackBar('Sleep Timer set to 30 minutes');
+                                          } else if (timer == '45 min') {
+                                            audioService.setSleepTimer(const Duration(minutes: 45));
+                                            _showSnackBar('Sleep Timer set to 45 minutes');
+                                          } else if (timer == '60 min') {
+                                            audioService.setSleepTimer(const Duration(minutes: 60));
+                                            _showSnackBar('Sleep Timer set to 60 minutes');
+                                          } else if (timer == 'End of Current Track') {
+                                            audioService.setSleepTimer(null, endOfTrack: true);
+                                            _showSnackBar('Sleep Timer set to end of current track');
+                                          }
+                                        },
+                                      );
+                                    },
+                                    onLyricsPressed: () {
+                                      NowPlayingLyricsSheet.show(
+                                        context,
+                                        track: activeTrack,
+                                        title: title,
+                                        artist: artist,
+                                      );
+                                    },
                                   );
                                 },
                               ),

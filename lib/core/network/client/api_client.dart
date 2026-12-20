@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
+import 'package:maxler_player/core/network/error/network_error.dart';
 
 /// A singleton intermediary wrapper class around [Dio].
 ///
@@ -53,12 +54,18 @@ class ApiClient {
     Options? options,
     CancelToken? cancelToken,
   }) async {
-    return await _dio.get<T>(
-      path,
-      queryParameters: queryParameters,
-      options: options,
-      cancelToken: cancelToken,
-    );
+    try {
+      return await _dio.get<T>(
+        path,
+        queryParameters: queryParameters,
+        options: options,
+        cancelToken: cancelToken,
+      );
+    } on DioException catch (e) {
+      throw NetworkError.fromDioException(e);
+    } catch (e) {
+      throw NetworkError.fromException(e);
+    }
   }
 
   /// Performs an asynchronous HTTP POST request.
@@ -76,13 +83,19 @@ class ApiClient {
     Options? options,
     CancelToken? cancelToken,
   }) async {
-    return await _dio.post<T>(
-      path,
-      data: data,
-      queryParameters: queryParameters,
-      options: options,
-      cancelToken: cancelToken,
-    );
+    try {
+      return await _dio.post<T>(
+        path,
+        data: data,
+        queryParameters: queryParameters,
+        options: options,
+        cancelToken: cancelToken,
+      );
+    } on DioException catch (e) {
+      throw NetworkError.fromDioException(e);
+    } catch (e) {
+      throw NetworkError.fromException(e);
+    }
   }
 
   /// Performs an asynchronous HTTP PUT request.
@@ -100,13 +113,19 @@ class ApiClient {
     Options? options,
     CancelToken? cancelToken,
   }) async {
-    return await _dio.put<T>(
-      path,
-      data: data,
-      queryParameters: queryParameters,
-      options: options,
-      cancelToken: cancelToken,
-    );
+    try {
+      return await _dio.put<T>(
+        path,
+        data: data,
+        queryParameters: queryParameters,
+        options: options,
+        cancelToken: cancelToken,
+      );
+    } on DioException catch (e) {
+      throw NetworkError.fromDioException(e);
+    } catch (e) {
+      throw NetworkError.fromException(e);
+    }
   }
 
   /// Performs an asynchronous HTTP DELETE request.
@@ -124,12 +143,18 @@ class ApiClient {
     Options? options,
     CancelToken? cancelToken,
   }) async {
-    return await _dio.delete<T>(
-      path,
-      data: data,
-      queryParameters: queryParameters,
-      options: options,
-      cancelToken: cancelToken,
-    );
+    try {
+      return await _dio.delete<T>(
+        path,
+        data: data,
+        queryParameters: queryParameters,
+        options: options,
+        cancelToken: cancelToken,
+      );
+    } on DioException catch (e) {
+      throw NetworkError.fromDioException(e);
+    } catch (e) {
+      throw NetworkError.fromException(e);
+    }
   }
 }

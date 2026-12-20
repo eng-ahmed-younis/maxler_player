@@ -59,17 +59,17 @@ class NowPlayingTrackInfo extends StatelessWidget {
                     Container(
                       padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
                       decoration: BoxDecoration(
-                        color: appColors.primaryGold.withValues(alpha: 0.15),
+                        color: appColors.surfaceContainerHighest,
                         borderRadius: BorderRadius.circular(20.r),
                         border: Border.all(
-                          color: appColors.primaryGold.withValues(alpha: 0.5),
+                          color: appColors.outline.withValues(alpha: 0.2),
                           width: 1,
                         ),
                       ),
                       child: Text(
                         badgeText.isNotEmpty ? badgeText : context.currentLocalizations.losslessBadge,
                         style: TextStyle(
-                          color: appColors.primaryGold,
+                          color: appColors.textSecondary,
                           fontSize: 10.sp,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0.8,

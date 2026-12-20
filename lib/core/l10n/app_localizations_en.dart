@@ -1263,4 +1263,301 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onlineBadge => 'ONLINE';
+
+  @override
+  String get genreAll => 'All';
+
+  @override
+  String get genreMahraganat => 'Mahraganat & Shaabi';
+
+  @override
+  String get genreArabicPop => 'Egyptian Pop';
+
+  @override
+  String get genreTarab => 'Tarab & Classics';
+
+  @override
+  String get genreRap => 'Egyptian Rap';
+
+  @override
+  String get genreUnderground => 'Indie & Underground';
+
+  @override
+  String get genreSufi => 'Sufi & Inshad';
+
+  @override
+  String get genreNubian => 'Nubian & Folk';
+
+  @override
+  String get genrePop => 'Pop';
+
+  @override
+  String get genreElectronic => 'Electronic';
+
+  @override
+  String get genreRock => 'Rock';
+
+  @override
+  String get genreMetal => 'Metal';
+
+  @override
+  String get genreAlternative => 'Alternative';
+
+  @override
+  String get genreExperimental => 'Experimental';
+
+  @override
+  String get genrePunk => 'Punk';
+
+  @override
+  String get genreFolk => 'Folk';
+
+  @override
+  String get genreAmbient => 'Ambient';
+
+  @override
+  String get genreSoundtrack => 'Soundtrack';
+
+  @override
+  String get genreWorld => 'World Music';
+
+  @override
+  String get genreJazz => 'Jazz';
+
+  @override
+  String get genreAcoustic => 'Acoustic';
+
+  @override
+  String get genreFunk => 'Funk';
+
+  @override
+  String get genreRb => 'R&B / Soul';
+
+  @override
+  String get genreDevotional => 'Devotional';
+
+  @override
+  String get genreClassical => 'Classical';
+
+  @override
+  String get genreReggae => 'Reggae';
+
+  @override
+  String get genrePodcasts => 'Podcasts';
+
+  @override
+  String get genreCountry => 'Country';
+
+  @override
+  String get genreSpokenWord => 'Spoken Word';
+
+  @override
+  String get genreComedy => 'Comedy';
+
+  @override
+  String get genreBlues => 'Blues';
+
+  @override
+  String get genreKids => 'Kids';
+
+  @override
+  String get genreAudiobooks => 'Audiobooks';
+
+  @override
+  String get genreLatin => 'Latin';
+
+  @override
+  String get genreLoFi => 'Lo-Fi';
+
+  @override
+  String get genreHyperpop => 'Hyperpop';
+
+  @override
+  String get genreDancehall => 'Dancehall';
+
+  @override
+  String get genreTechno => 'Techno';
+
+  @override
+  String get genreTrap => 'Trap';
+
+  @override
+  String get genreHouse => 'House';
+
+  @override
+  String get genreTechHouse => 'Tech House';
+
+  @override
+  String get genreDeepHouse => 'Deep House';
+
+  @override
+  String get genreDisco => 'Disco';
+
+  @override
+  String get genreElectro => 'Electro';
+
+  @override
+  String get genreJungle => 'Jungle';
+
+  @override
+  String get genreProgressiveHouse => 'Progressive House';
+
+  @override
+  String get genreHardstyle => 'Hardstyle';
+
+  @override
+  String get genreGlitchHop => 'Glitch Hop';
+
+  @override
+  String get genreTrance => 'Trance';
+
+  @override
+  String get genreFutureBass => 'Future Bass';
+
+  @override
+  String get genreFutureHouse => 'Future House';
+
+  @override
+  String get genreTropicalHouse => 'Tropical House';
+
+  @override
+  String get genreDowntempo => 'Downtempo';
+
+  @override
+  String get genreDrumAndBass => 'Drum & Bass';
+
+  @override
+  String get genreDubstep => 'Dubstep';
+
+  @override
+  String get genreJerseyClub => 'Jersey Club';
+
+  @override
+  String get genreVaporwave => 'Vaporwave';
+
+  @override
+  String get genreMoombahton => 'Moombahton';
+
+  @override
+  String get searchOnlineMusicHint =>
+      'Search songs, artists, albums, or any vibe on your mind...';
+
+  @override
+  String get playbackSpeed => 'Playback Speed';
+
+  @override
+  String get speedNormal => 'Normal (1.0x)';
+
+  @override
+  String speedLabel(String speed) {
+    return '${speed}x';
+  }
+
+  @override
+  String get connectionError => 'Check your internet connection';
+
+  @override
+  String get timeoutError => 'Request timed out. Please try again';
+
+  @override
+  String get unauthorizedError => 'Please log in again';
+
+  @override
+  String get serverError => 'Server error. Please try again later';
+
+  @override
+  String get invalidDataError => 'Invalid response data';
+
+  @override
+  String get unknownError => 'Something went wrong';
+
+  @override
+  String get soundSystemAlert => 'Audio System Alert';
+
+  @override
+  String get retryAction => 'Retry';
+
+  @override
+  String get dismissAction => 'OK';
+
+  @override
+  String get onlineAudioTitle => 'Online Audio Streaming';
+
+  @override
+  String get onlineAudioRequiredMessage =>
+      'Online audio streaming requires an internet connection. Please check your network and try again.';
+
+  @override
+  String get offlineNoInternetTitle => 'No Internet Connection';
+
+  @override
+  String get pasteAudioUrlTitle => 'Play Direct Audio URL';
+
+  @override
+  String get pasteAudioUrlHint => 'Paste audio URL here (MP3, AAC, Stream...)';
+
+  @override
+  String get pasteFromClipboard => 'Paste from Clipboard';
+
+  @override
+  String get playUrlAction => 'Play Stream';
+
+  @override
+  String get latestOnlineSongs => 'Latest Online Songs';
+
+  @override
+  String get discoverNewMusic => 'Discover new local & global music';
+
+  @override
+  String get onlineHighlights => 'Online • Highlights';
+
+  @override
+  String get onlineFeaturedArtist => 'Online • Featured Artist';
+
+  @override
+  String get trendingTracksTitle => 'Trending Songs';
+
+  @override
+  String get allTrendingTracks => 'All Trending Songs';
+
+  @override
+  String get popularArtistsTitle => 'Top Artists';
+
+  @override
+  String get followersCount => 'followers';
+
+  @override
+  String get listenAction => 'Listen';
+
+  @override
+  String get discoverAudioTracks => 'Discover Audio Tracks';
+
+  @override
+  String get noTracksAvailable => 'No tracks available right now';
+
+  @override
+  String get noTracksHint => 'Search or select another genre of online music.';
+
+  @override
+  String get playTrackAction => 'Play Audio Track';
+
+  @override
+  String get addToFavorites => 'Add to Favorites';
+
+  @override
+  String get removeFromFavorites => 'Remove from Favorites';
+
+  @override
+  String addedToFavoritesMsg(String title) {
+    return 'Added \"$title\" to favorites';
+  }
+
+  @override
+  String removedFromFavoritesMsg(String title) {
+    return 'Removed \"$title\" from favorites';
+  }
+
+  @override
+  String get unableToStreamAudio =>
+      'Unable to stream audio track at the moment.';
 }

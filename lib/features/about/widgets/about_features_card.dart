@@ -17,8 +17,8 @@ class AboutFeaturesCard extends StatelessWidget {
         color: appColors.surfaceContainerLow,
         borderRadius: BorderRadius.circular(28.r),
         border: Border.all(
-          color: appColors.primaryGold.withValues(alpha: 0.25),
-          width: 1.2,
+          color: appColors.outline.withValues(alpha: 0.15),
+          width: 1,
         ),
       ),
       child: Column(
@@ -29,10 +29,10 @@ class AboutFeaturesCard extends StatelessWidget {
               Container(
                 padding: EdgeInsets.all(10.r),
                 decoration: BoxDecoration(
-                  color: appColors.primaryGold.withValues(alpha: 0.15),
+                  color: appColors.surfaceContainer,
                   borderRadius: BorderRadius.circular(12.r),
                 ),
-                child: Icon(Icons.auto_awesome_rounded, color: appColors.primaryGold, size: 22.sp),
+                child: Icon(Icons.auto_awesome_rounded, color: appColors.textPrimary, size: 22.sp),
               ),
               SizedBox(width: 14.w),
               Expanded(
@@ -82,7 +82,7 @@ class AboutFeaturesCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(12.r),
             border: Border.all(color: appColors.outline.withValues(alpha: 0.15)),
           ),
-          child: Icon(icon, color: appColors.primaryGold, size: 20.sp),
+          child: Icon(icon, color: appColors.textSecondary, size: 20.sp),
         ),
         SizedBox(width: 16.w),
         Expanded(

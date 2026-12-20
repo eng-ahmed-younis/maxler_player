@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/widgets/app_back_button.dart';
 import 'package:maxler_player/features/about/bloc/about_bloc.dart';
 import 'package:maxler_player/features/about/bloc/about_event.dart';
 import 'package:maxler_player/features/about/bloc/about_state.dart';
@@ -32,16 +32,7 @@ class AboutScreen extends StatelessWidget {
                 backgroundColor: appColors.background,
                 elevation: 0,
                 scrolledUnderElevation: 0,
-                leading: IconButton(
-                  icon: Icon(
-                    Directionality.of(context) == TextDirection.rtl
-                        ? Icons.arrow_forward_ios_rounded
-                        : Icons.arrow_back_ios_new_rounded,
-                    color: appColors.textPrimary,
-                    size: 20.sp,
-                  ),
-                  onPressed: () => context.pop(),
-                ),
+                leading: const AppBackButton(),
                 title: Text(
                   context.currentLocalizations.aboutMaxlerPlayer,
                   style: TextStyle(

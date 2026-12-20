@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/ui_models/more/more_item.dart';
+import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/core/widgets/animated_equalizer_bars.dart';
 
@@ -17,22 +18,16 @@ class MoreItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
+    final isRtl = context.isRtl;
 
     return Container(
       decoration: BoxDecoration(
         color: appColors.surfaceContainerLow,
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(
-          color: appColors.primaryGold.withValues(alpha: 0.35),
-          width: 1.2,
+          color: appColors.outline.withValues(alpha: 0.15),
+          width: 1,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: appColors.primaryGold.withValues(alpha: 0.1),
-            blurRadius: 16,
-            spreadRadius: 1,
-          ),
-        ],
       ),
       child: Material(
         color: Colors.transparent,
@@ -47,21 +42,21 @@ class MoreItemCard extends StatelessWidget {
               children: [
                 // Emblem Icon Container (Leading)
                 Container(
-                  width: 52.r,
-                  height: 52.r,
+                  width: 48.r,
+                  height: 48.r,
                   decoration: BoxDecoration(
                     color: appColors.surfaceContainer,
                     borderRadius: BorderRadius.circular(14.r),
                     border: Border.all(
-                      color: appColors.primaryGold.withValues(alpha: 0.4),
-                      width: 1.2,
+                      color: appColors.outline.withValues(alpha: 0.15),
+                      width: 1,
                     ),
                   ),
                   child: Center(
                     child: Icon(
                       item.icon,
-                      color: appColors.primaryGold,
-                      size: 26.sp,
+                      color: appColors.textPrimary,
+                      size: 24.sp,
                     ),
                   ),
                 ),
@@ -76,8 +71,8 @@ class MoreItemCard extends StatelessWidget {
                         item.title,
                         style: TextStyle(
                           color: appColors.textPrimary,
-                          fontSize: 18.sp,
-                          fontWeight: FontWeight.w800,
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                       if (item.subtitle != null) ...[
@@ -105,11 +100,14 @@ class MoreItemCard extends StatelessWidget {
                   SizedBox(width: 8.w),
                 ],
 
-                // Directional Chevron Icon
-                Icon(
-                  Icons.chevron_right_rounded,
-                  color: appColors.textSecondary,
-                  size: 20.sp,
+                // Directional Chevron Icon (Wrapped in LTR Directionality to prevent double-mirroring)
+                Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: Icon(
+                    isRtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
+                    color: appColors.textSecondary.withValues(alpha: 0.6),
+                    size: 22.sp,
+                  ),
                 ),
               ],
             ),
@@ -174,7 +172,6 @@ class _MoreItemAnimatedBadgeState extends State<_MoreItemAnimatedBadge>
         mainAxisSize: MainAxisSize.min,
         children: [
           if (isLive) ...[
-            // Animated Live Audio Equalizer Bars for Radio
             AnimatedEqualizerBars(
               isPlaying: true,
               color: widget.color,
@@ -185,7 +182,6 @@ class _MoreItemAnimatedBadgeState extends State<_MoreItemAnimatedBadge>
             ),
             SizedBox(width: 5.w),
           ] else ...[
-            // Pulsing Glow Signal Dot for Online Music
             FadeTransition(
               opacity: Tween<double>(begin: 0.3, end: 1.0).animate(
                 CurvedAnimation(

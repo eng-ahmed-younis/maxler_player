@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
-import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/core/widgets/bouncy_pressable.dart';
 
@@ -31,7 +30,6 @@ class HomeVaultLocationsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
-    final isRtl = context.isRtl;
 
     final defaultVaults = [
       VaultLocationData(
@@ -47,12 +45,12 @@ class HomeVaultLocationsSection extends StatelessWidget {
       VaultLocationData(
         title: context.currentLocalizations.downloadsFolder,
         subtitle: context.currentLocalizations.downloadsFolderDesc,
-        icon: Icons.file_download_outlined,
+        icon: Icons.folder_special_rounded,
       ),
       VaultLocationData(
         title: context.currentLocalizations.audiobooksPodcasts,
         subtitle: context.currentLocalizations.audiobooksPodcastsDesc,
-        icon: Icons.menu_book_rounded,
+        icon: Icons.graphic_eq_rounded,
       ),
     ];
 
@@ -75,13 +73,22 @@ class HomeVaultLocationsSection extends StatelessWidget {
                   letterSpacing: -0.3,
                 ),
               ),
-              Text(
-                context.currentLocalizations.mountedCount(items.length.toString()),
-                style: TextStyle(
-                  color: appColors.primaryGold,
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.5,
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+                decoration: BoxDecoration(
+                  color: appColors.surfaceContainer,
+                  borderRadius: BorderRadius.circular(10.r),
+                  border: Border.all(
+                    color: appColors.outline.withValues(alpha: 0.15),
+                  ),
+                ),
+                child: Text(
+                  context.currentLocalizations.mountedCount(items.length.toString()),
+                  style: TextStyle(
+                    color: appColors.textSecondary,
+                    fontSize: 11.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ],
@@ -93,7 +100,7 @@ class HomeVaultLocationsSection extends StatelessWidget {
             itemCount: items.length,
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
-              mainAxisExtent: 106.h,
+              mainAxisExtent: 112.h,
               crossAxisSpacing: 12.w,
               mainAxisSpacing: 12.h,
             ),
@@ -101,7 +108,7 @@ class HomeVaultLocationsSection extends StatelessWidget {
               final vault = items[index];
               return BouncyPressable(
                 onTap: () => onVaultTap?.call(vault),
-                child: _buildVaultCard(context, appColors, vault, isRtl),
+                child: _buildVaultCard(context, appColors, vault),
               );
             },
           ),
@@ -114,12 +121,11 @@ class HomeVaultLocationsSection extends StatelessWidget {
     BuildContext context,
     AppThemeColors appColors,
     VaultLocationData item,
-    bool isRtl,
   ) {
     return Container(
       decoration: BoxDecoration(
         color: appColors.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(18.r),
         border: Border.all(
           color: appColors.outline.withValues(alpha: 0.12),
           width: 1,
@@ -127,43 +133,75 @@ class HomeVaultLocationsSection extends StatelessWidget {
       ),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(18.r),
         child: InkWell(
           onTap: () => onVaultTap?.call(item),
-          borderRadius: BorderRadius.circular(16.r),
+          borderRadius: BorderRadius.circular(18.r),
           child: Padding(
-            padding: EdgeInsets.all(12.r),
+            padding: EdgeInsets.all(14.r),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
+                // Top Row: Vault Icon Container & Green Active Status Indicator Dot
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Container(
-                      width: 32.r,
-                      height: 32.r,
+                      width: 36.r,
+                      height: 36.r,
                       decoration: BoxDecoration(
                         color: appColors.surfaceContainer,
-                        borderRadius: BorderRadius.circular(8.r),
+                        borderRadius: BorderRadius.circular(10.r),
                         border: Border.all(
-                          color: appColors.primaryGold.withValues(alpha: 0.25),
+                          color: appColors.outline.withValues(alpha: 0.15),
                           width: 1,
                         ),
                       ),
-                      child: Icon(
-                        item.icon,
-                        color: appColors.primaryGold,
-                        size: 18.sp,
+                      child: Center(
+                        child: Icon(
+                          item.icon,
+                          color: appColors.textPrimary,
+                          size: 19.sp,
+                        ),
                       ),
                     ),
-                    Icon(
-                      isRtl ? Icons.arrow_back_rounded : Icons.arrow_forward_rounded,
-                      color: appColors.textSecondary.withValues(alpha: 0.7),
-                      size: 18.sp,
+
+                    // Active Storage Status Indicator Badge
+                    Container(
+                      padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 3.h),
+                      decoration: BoxDecoration(
+                        color: appColors.surfaceContainerHighest,
+                        borderRadius: BorderRadius.circular(20.r),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 6.r,
+                            height: 6.r,
+                            decoration: BoxDecoration(
+                              color: appColors.success,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          SizedBox(width: 4.w),
+                          Text(
+                            'READY',
+                            style: TextStyle(
+                              color: appColors.textSecondary,
+                              fontSize: 9.sp,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 0.5,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
+
+                // Bottom Titles
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -173,7 +211,7 @@ class HomeVaultLocationsSection extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: appColors.textPrimary,
-                        fontSize: 13.sp,
+                        fontSize: 13.5.sp,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -185,7 +223,7 @@ class HomeVaultLocationsSection extends StatelessWidget {
                       style: TextStyle(
                         color: appColors.textSecondary,
                         fontSize: 11.sp,
-                        fontWeight: FontWeight.w400,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                   ],

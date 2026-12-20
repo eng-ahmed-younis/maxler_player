@@ -40,17 +40,10 @@ class ProfileHeaderCard extends StatelessWidget {
                 padding: EdgeInsets.all(3.r),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  gradient: LinearGradient(
-                    colors: [appColors.primaryGold, appColors.primaryGold.withValues(alpha: 0.3)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
+                  border: Border.all(
+                    color: appColors.outline.withValues(alpha: 0.25),
+                    width: 2,
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: appColors.primaryGold.withValues(alpha: 0.25),
-                      blurRadius: 16,
-                    ),
-                  ],
                 ),
                 child: CircleAvatar(
                   radius: 46.r,
@@ -114,9 +107,9 @@ class ProfileHeaderCard extends StatelessWidget {
         Text(
           l10n.profileUserSubtitle,
           style: TextStyle(
-            color: appColors.primaryGold,
+            color: appColors.textSecondary,
             fontSize: 12.sp,
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.w500,
           ),
         ),
         SizedBox(height: 16.h),
@@ -128,11 +121,11 @@ class ProfileHeaderCard extends StatelessWidget {
                 onPressed: onEditAliasPressed,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: appColors.surfaceContainerLow,
-                  foregroundColor: appColors.primaryGold,
+                  foregroundColor: appColors.textPrimary,
                   padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12.r),
-                    side: BorderSide(color: appColors.primaryGold.withValues(alpha: 0.3)),
+                    side: BorderSide(color: appColors.outline.withValues(alpha: 0.15)),
                   ),
                   elevation: 0,
                 ),
@@ -186,7 +179,7 @@ class ProfileHeaderCard extends StatelessWidget {
           default:
             iconData = Icons.headphones_rounded;
         }
-        return Icon(iconData, size: 44.sp, color: appColors.primaryGold);
+        return Icon(iconData, size: 44.sp, color: appColors.textPrimary);
       }
 
       final file = File(userPhotoPath!);
@@ -204,7 +197,7 @@ class ProfileHeaderCard extends StatelessWidget {
     return Icon(
       Icons.headphones_rounded,
       size: 44.sp,
-      color: appColors.primaryGold,
+      color: appColors.textPrimary,
     );
   }
 }

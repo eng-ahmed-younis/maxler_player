@@ -25,9 +25,9 @@ class AboutQuickActions extends StatelessWidget {
           child: Text(
             'COMMUNITY & SUPPORT',
             style: TextStyle(
-              color: appColors.primaryGold,
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w800,
+              color: appColors.textSecondary,
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w700,
               letterSpacing: 1.4,
             ),
           ),
@@ -39,7 +39,7 @@ class AboutQuickActions extends StatelessWidget {
             borderRadius: BorderRadius.circular(24.r),
             border: Border.all(
               color: appColors.outline.withValues(alpha: 0.15),
-              width: 1.2,
+              width: 1,
             ),
           ),
           child: Column(
@@ -108,13 +108,13 @@ class AboutQuickActions extends StatelessWidget {
                 color: appColors.surfaceContainer,
                 borderRadius: BorderRadius.circular(14.r),
                 border: Border.all(
-                  color: appColors.primaryGold.withValues(alpha: 0.3),
-                  width: 1.2,
+                  color: appColors.outline.withValues(alpha: 0.15),
+                  width: 1,
                 ),
               ),
               child: Icon(
                 icon,
-                color: appColors.primaryGold,
+                color: appColors.textPrimary,
                 size: 22.sp,
               ),
             ),

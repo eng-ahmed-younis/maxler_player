@@ -44,6 +44,28 @@ import '../../../features/home/screens/bloc/home_bloc.dart' as _i528;
 import '../../../features/most_played/bloc/most_played_bloc.dart' as _i318;
 import '../../../features/music/bloc/music_bloc.dart' as _i248;
 import '../../../features/on_board/bloc/on_board_bloc.dart' as _i547;
+import '../../../features/online_media_streaming/online_audio/data/datasource/remote/api/online_audio_remote_datasource.dart'
+    as _i164;
+import '../../../features/online_media_streaming/online_audio/data/datasource/remote/impl/online_audio_remote_datasource_impl.dart'
+    as _i991;
+import '../../../features/online_media_streaming/online_audio/data/repository/online_audio_repository_impl.dart'
+    as _i522;
+import '../../../features/online_media_streaming/online_audio/domain/repository/online_audio_repository.dart'
+    as _i549;
+import '../../../features/online_media_streaming/online_audio/domain/usecase/get_feeling_lucky_tracks_use_case.dart'
+    as _i262;
+import '../../../features/online_media_streaming/online_audio/domain/usecase/get_latest_tracks_use_case.dart'
+    as _i892;
+import '../../../features/online_media_streaming/online_audio/domain/usecase/get_recommended_tracks_use_case.dart'
+    as _i996;
+import '../../../features/online_media_streaming/online_audio/domain/usecase/get_trending_artists_use_case.dart'
+    as _i999;
+import '../../../features/online_media_streaming/online_audio/domain/usecase/get_trending_tracks_use_case.dart'
+    as _i695;
+import '../../../features/online_media_streaming/online_audio/domain/usecase/search_online_tracks_use_case.dart'
+    as _i8;
+import '../../../features/online_media_streaming/online_audio/presentation/bloc/online_music_bloc.dart'
+    as _i462;
 import '../../../features/permissions/bloc/permission_bloc.dart' as _i775;
 import '../../../features/player/bloc/now_playing_bloc.dart' as _i1046;
 import '../../../features/playlists/bloc/playlists_bloc.dart' as _i760;
@@ -60,7 +82,8 @@ import '../../database/usecase/get_all_playlists_use_case.dart' as _i424;
 import '../../database/usecase/is_favorite_use_case.dart' as _i339;
 import '../../database/usecase/record_play_use_case.dart' as _i535;
 import '../../database/usecase/toggle_favorite_use_case.dart' as _i626;
-import '../../network/api_client.dart' as _i972;
+import '../../network/client/api_client.dart' as _i12;
+import '../../network/network.dart' as _i602;
 import '../audio/api/audio_player_service.dart' as _i771;
 import '../audio/impl/audio_player_service_impl.dart' as _i714;
 import '../media/api/local_media_service.dart' as _i956;
@@ -113,7 +136,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => networkModule.audiusDio,
       instanceName: 'audius',
     );
-    gh.lazySingleton<_i972.ApiClient>(() => _i972.ApiClient(gh<_i361.Dio>()));
+    gh.lazySingleton<_i12.ApiClient>(() => _i12.ApiClient(gh<_i361.Dio>()));
     gh.lazySingleton<_i771.AudioPlayerService>(
       () => _i714.AudioPlayerServiceImpl(gh<_i501.AudioPlayer>()),
     );
@@ -151,6 +174,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i491.AppCubit>(
       () => _i491.AppCubit(gh<_i865.StorageService>()),
     );
+    gh.lazySingleton<_i164.OnlineAudioRemoteDataSource>(
+      () => _i991.OnlineAudioRemoteDataSourceImpl(gh<_i602.ApiClient>()),
+    );
+    gh.lazySingleton<_i549.OnlineAudioRepository>(
+      () => _i522.OnlineAudioRepositoryImpl(
+        gh<_i164.OnlineAudioRemoteDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i846.HomeLocalDataSource>(
       () => _i846.HomeLocalDataSourceImpl(gh<_i956.LocalMediaService>()),
     );
@@ -175,6 +206,26 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1023.HomeRepository>(),
         gh<_i458.DatabaseRepository>(),
       ),
+    );
+    gh.lazySingleton<_i262.GetFeelingLuckyTracksUseCase>(
+      () =>
+          _i262.GetFeelingLuckyTracksUseCase(gh<_i549.OnlineAudioRepository>()),
+    );
+    gh.lazySingleton<_i892.GetLatestTracksUseCase>(
+      () => _i892.GetLatestTracksUseCase(gh<_i549.OnlineAudioRepository>()),
+    );
+    gh.lazySingleton<_i996.GetRecommendedTracksUseCase>(
+      () =>
+          _i996.GetRecommendedTracksUseCase(gh<_i549.OnlineAudioRepository>()),
+    );
+    gh.lazySingleton<_i999.GetTrendingArtistsUseCase>(
+      () => _i999.GetTrendingArtistsUseCase(gh<_i549.OnlineAudioRepository>()),
+    );
+    gh.lazySingleton<_i695.GetTrendingTracksUseCase>(
+      () => _i695.GetTrendingTracksUseCase(gh<_i549.OnlineAudioRepository>()),
+    );
+    gh.lazySingleton<_i8.SearchOnlineTracksUseCase>(
+      () => _i8.SearchOnlineTracksUseCase(gh<_i549.OnlineAudioRepository>()),
     );
     gh.factory<_i785.HistoryBloc>(
       () => _i785.HistoryBloc(
@@ -211,6 +262,14 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i318.MostPlayedBloc(
         gh<_i458.DatabaseRepository>(),
         gh<_i257.GetAudioTracksUseCase>(),
+      ),
+    );
+    gh.factory<_i462.OnlineMusicBloc>(
+      () => _i462.OnlineMusicBloc(
+        gh<_i695.GetTrendingTracksUseCase>(),
+        gh<_i999.GetTrendingArtistsUseCase>(),
+        gh<_i8.SearchOnlineTracksUseCase>(),
+        gh<_i771.AudioPlayerService>(),
       ),
     );
     gh.lazySingleton<_i528.HomeBloc>(

@@ -6,6 +6,8 @@ import 'package:just_audio/just_audio.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/service/audio/api/audio_player_service.dart';
+import 'package:maxler_player/core/service/audio/impl/audio_player_handler.dart';
+import 'package:maxler_player/core/service/di/service_locator.dart';
 
 @LazySingleton(as: AudioPlayerService)
 class AudioPlayerServiceImpl implements AudioPlayerService {
@@ -60,26 +62,35 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
 
     _currentTrack = track;
     try {
-      if (track.path.startsWith('http://') || track.path.startsWith('https://')) {
-        await _player.setUrl(track.path);
+      if (serviceLocator.isRegistered<AudioPlayerHandler>()) {
+        final handler = serviceLocator<AudioPlayerHandler>();
+        await handler.updateTrack(track);
+      }
+    } catch (_) {}
+
+    try {
+      await _player.stop();
+      await _player.setVolume(1.0);
+
+      String url = track.path;
+
+      if (url.startsWith('http://') || url.startsWith('https://')) {
+        if (url.contains('api.audius.co') && !url.contains('app_name=')) {
+          url = '$url?app_name=MaxlerPlayer';
+        }
+        await _player.setUrl(url);
       } else {
         final file = File(track.path);
-        // Play local file from device storage
         if (await file.exists()) {
           await _player.setFilePath(track.path);
         } else {
-          // Track not found on disk: Play fallback URL
-          await _player.setAudioSource(
-            AudioSource.uri(
-              Uri.parse('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'),
-              tag: track.title,
-            ),
-          );
+          await _player.setUrl(track.path);
         }
       }
+
       await _player.play();
     } catch (e) {
-      debugPrint('Error playing track: $e');
+      debugPrint('Error playing custom stream URL: $e');
     }
   }
 
@@ -99,6 +110,8 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
 
   @override
   Future<void> stop() async {
+    await _player.pause();
+    await _player.seek(Duration.zero);
     await _player.stop();
   }
 
@@ -120,6 +133,18 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   Future<void> setVolume(double volume) async {
     final clamped = volume.clamp(0.0, 1.0);
     await _player.setVolume(clamped);
+  }
+
+  @override
+  double get speed => _player.speed;
+
+  @override
+  Stream<double> get speedStream => _player.speedStream;
+
+  @override
+  Future<void> setSpeed(double speed) async {
+    final clamped = speed.clamp(0.25, 4.0);
+    await _player.setSpeed(clamped);
   }
 
   @override

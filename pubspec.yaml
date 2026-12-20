@@ -69,9 +69,7 @@ dependencies:
   dio: ^5.8.0+1
   talker_dio_logger: ^5.3.0
   talker_flutter: ^5.3.0
-
-
-  
+  connectivity_plus: ^7.3.2
 dev_dependencies:
   flutter_test:
     sdk: flutter
