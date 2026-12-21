@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:audio_session/audio_session.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/service/audio/api/audio_player_service.dart';
 import 'package:maxler_player/core/service/audio/impl/audio_player_handler.dart';
@@ -24,7 +25,18 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   bool _isGaplessPlaybackEnabled = true;
   bool _isReplayGainEnabled = false;
 
-  AudioPlayerServiceImpl(this._player);
+  AudioPlayerServiceImpl(this._player) {
+    _loadStoredPreferences();
+  }
+
+  Future<void> _loadStoredPreferences() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      _isBitPerfectEnabled = prefs.getBool('dsp_bit_perfect') ?? true;
+      _isGaplessPlaybackEnabled = prefs.getBool('dsp_gapless') ?? true;
+      _isReplayGainEnabled = prefs.getBool('dsp_replay_gain') ?? false;
+    } catch (_) {}
+  }
 
   Future<void> _ensureAudioSessionConfigured() async {
     if (_isSessionConfigured) return;
@@ -70,7 +82,7 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
 
     try {
       await _player.stop();
-      await _player.setVolume(1.0);
+      // Keep user's current volume level when changing songs (do NOT force 100% reset)
 
       String url = track.path;
 
@@ -201,11 +213,28 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   }
 
   @override
+  bool get isShuffleModeEnabled => _player.shuffleModeEnabled;
+
+  @override
+  Future<void> setShuffleModeEnabled(bool enabled) async {
+    await _player.setShuffleModeEnabled(enabled);
+  }
+
+  @override
+  LoopMode get loopMode => _player.loopMode;
+
+  @override
+  Future<void> setLoopMode(LoopMode loopMode) async {
+    await _player.setLoopMode(loopMode);
+  }
+
+  @override
   bool get isBitPerfectEnabled => _isBitPerfectEnabled;
 
   @override
   void setBitPerfectEnabled(bool enabled) {
     _isBitPerfectEnabled = enabled;
+    SharedPreferences.getInstance().then((prefs) => prefs.setBool('dsp_bit_perfect', enabled));
   }
 
   @override
@@ -214,6 +243,7 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   @override
   void setGaplessPlaybackEnabled(bool enabled) {
     _isGaplessPlaybackEnabled = enabled;
+    SharedPreferences.getInstance().then((prefs) => prefs.setBool('dsp_gapless', enabled));
   }
 
   @override
@@ -222,5 +252,6 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   @override
   void setReplayGainEnabled(bool enabled) {
     _isReplayGainEnabled = enabled;
+    SharedPreferences.getInstance().then((prefs) => prefs.setBool('dsp_replay_gain', enabled));
   }
 }

@@ -11,7 +11,7 @@ import 'package:maxler_player/features/permissions/permission_screen.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_bloc.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_event.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_state.dart';
-import 'package:maxler_player/features/playlists/playlist_detail_screen.dart';
+import 'package:maxler_player/features/playlist_details/playlist_details_screen.dart';
 import 'package:maxler_player/features/music/bloc/music_bloc.dart';
 import 'package:maxler_player/features/music/bloc/music_event.dart';
 import 'package:maxler_player/features/player/now_playing_screen.dart';
@@ -133,7 +133,7 @@ GoRouter createAppRouter() {
             path: AppRoutes.playlistDetail,
             builder: (context, state) {
               final playlist = state.extra as CustomPlaylistItemData;
-              return PlaylistDetailScreen(playlist: playlist);
+              return PlaylistDetailsScreen(playlist: playlist);
             },
           ),
           GoRoute(

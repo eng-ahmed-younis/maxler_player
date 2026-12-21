@@ -44,6 +44,14 @@ abstract class AudioPlayerService {
   /// Sets audio volume (0.0 to 1.0)
   Future<void> setVolume(double volume);
 
+  /// Shuffle mode setting and stream
+  bool get isShuffleModeEnabled;
+  Future<void> setShuffleModeEnabled(bool enabled);
+
+  /// Loop mode setting and stream
+  LoopMode get loopMode;
+  Future<void> setLoopMode(LoopMode loopMode);
+
   /// Stream of current playback speed (e.g. 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0)
   Stream<double> get speedStream;
 

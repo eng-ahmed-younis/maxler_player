@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:just_audio/just_audio.dart';
 import 'package:on_audio_query/on_audio_query.dart';
 import 'package:maxler_player/core/database/usecase/is_favorite_use_case.dart';
 import 'package:maxler_player/core/database/usecase/toggle_favorite_use_case.dart';
@@ -281,6 +282,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                                   setState(() {
                                     _isShuffle = !_isShuffle;
                                   });
+                                  audioPlayerService.setShuffleModeEnabled(_isShuffle);
                                   _showSnackBar(
                                     _isShuffle ? 'Shuffle On' : 'Shuffle Off',
                                   );
@@ -289,8 +291,9 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                                   setState(() {
                                     _isRepeat = !_isRepeat;
                                   });
+                                  audioPlayerService.setLoopMode(_isRepeat ? LoopMode.one : LoopMode.off);
                                   _showSnackBar(
-                                    _isRepeat ? 'Repeat All' : 'Repeat Off',
+                                    _isRepeat ? 'Repeat Track On' : 'Repeat Off',
                                   );
                                 },
                               ),

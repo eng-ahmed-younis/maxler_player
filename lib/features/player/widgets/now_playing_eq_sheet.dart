@@ -32,11 +32,16 @@ class _NowPlayingEqSheetState extends State<NowPlayingEqSheet> {
   ];
 
   final Map<String, double> _bandValues = {
-    '60Hz': 0.7,
-    '230Hz': 0.5,
-    '910Hz': 0.3,
-    '3.6kHz': 0.4,
-    '14kHz': 0.6,
+    '31Hz': 0.5,
+    '63Hz': 0.7,
+    '125Hz': 0.6,
+    '250Hz': 0.5,
+    '500Hz': 0.4,
+    '1kHz': 0.5,
+    '2kHz': 0.6,
+    '4kHz': 0.5,
+    '8kHz': 0.6,
+    '16kHz': 0.7,
   };
 
   @override
@@ -148,62 +153,68 @@ class _NowPlayingEqSheetState extends State<NowPlayingEqSheet> {
           ),
           SizedBox(height: 24.h),
 
-          // Vertical Equalizer Bands Sliders
+          // Vertical Equalizer Bands Sliders (10 Bands)
           Opacity(
             opacity: _isEqEnabled ? 1.0 : 0.4,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: _bandValues.entries.map((entry) {
-                return Column(
-                  children: [
-                    Text(
-                      '${(entry.value * 12 - 6).toStringAsFixed(1)}dB',
-                      style: TextStyle(
-                        color: appColors.primaryGold,
-                        fontSize: 10.sp,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    SizedBox(height: 8.h),
-                    SizedBox(
-                      height: 120.h,
-                      child: RotatedBox(
-                        quarterTurns: 3,
-                        child: SliderTheme(
-                          data: SliderThemeData(
-                            trackHeight: 4.h,
-                            activeTrackColor: appColors.primaryGold,
-                            inactiveTrackColor: appColors.surfaceContainerHigh,
-                            thumbColor: appColors.primaryGold,
-                            thumbShape:
-                                RoundSliderThumbShape(enabledThumbRadius: 6.r),
-                          ),
-                          child: Slider(
-                            value: entry.value,
-                            onChanged: _isEqEnabled
-                                ? (val) {
-                                    setState(() {
-                                      _bandValues[entry.key] = val;
-                                      _selectedPreset = 'Custom';
-                                    });
-                                  }
-                                : null,
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              physics: const BouncingScrollPhysics(),
+              child: Row(
+                children: _bandValues.entries.map((entry) {
+                  return Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 6.w),
+                    child: Column(
+                      children: [
+                        Text(
+                          '${(entry.value * 12 - 6).toStringAsFixed(1)}dB',
+                          style: TextStyle(
+                            color: appColors.primaryGold,
+                            fontSize: 10.sp,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
-                      ),
+                        SizedBox(height: 8.h),
+                        SizedBox(
+                          height: 120.h,
+                          child: RotatedBox(
+                            quarterTurns: 3,
+                            child: SliderTheme(
+                              data: SliderThemeData(
+                                trackHeight: 4.h,
+                                activeTrackColor: appColors.primaryGold,
+                                inactiveTrackColor: appColors.surfaceContainerHigh,
+                                thumbColor: appColors.primaryGold,
+                                thumbShape:
+                                    RoundSliderThumbShape(enabledThumbRadius: 6.r),
+                              ),
+                              child: Slider(
+                                value: entry.value,
+                                onChanged: _isEqEnabled
+                                    ? (val) {
+                                        setState(() {
+                                          _bandValues[entry.key] = val;
+                                          _selectedPreset = 'Custom';
+                                        });
+                                      }
+                                    : null,
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 8.h),
+                        Text(
+                          entry.key,
+                          style: TextStyle(
+                            color: appColors.textSecondary,
+                            fontSize: 11.sp,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
                     ),
-                    SizedBox(height: 8.h),
-                    Text(
-                      entry.key,
-                      style: TextStyle(
-                        color: appColors.textSecondary,
-                        fontSize: 11.sp,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                );
-              }).toList(),
+                  );
+                }).toList(),
+              ),
             ),
           ),
           SizedBox(height: 28.h),

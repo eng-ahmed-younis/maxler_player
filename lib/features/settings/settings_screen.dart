@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:maxler_player/app/cubit/app_cubit.dart';
 import 'package:maxler_player/app/cubit/app_state.dart';
 import 'package:maxler_player/core/l10n/enum/app_language.dart';
@@ -206,7 +207,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     color: appColors.primaryGold,
                     size: 24.sp,
                   ),
-                  onTap: () {
+                  onTap: () async {
+                    try {
+                      final tempDir = await getTemporaryDirectory();
+                      if (await tempDir.exists()) {
+                        await tempDir.delete(recursive: true);
+                        await tempDir.create();
+                      }
+                    } catch (_) {}
                     _showSnackBar(l10n.tempCacheClearedMsg);
                   },
                 ),

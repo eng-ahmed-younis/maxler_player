@@ -33,6 +33,7 @@ class AddToPlaylistBottomSheet extends StatefulWidget {
 class _AddToPlaylistBottomSheetState extends State<AddToPlaylistBottomSheet> {
   late final DatabaseRepository _dbRepo;
   List<Playlist> _playlists = [];
+  Map<int, int> _playlistTrackCounts = {};
   bool _isLoading = true;
 
   @override
@@ -45,18 +46,16 @@ class _AddToPlaylistBottomSheetState extends State<AddToPlaylistBottomSheet> {
   Future<void> _loadPlaylists() async {
     setState(() => _isLoading = true);
     try {
-      var playlists = await _dbRepo.getAllPlaylists();
-      if (playlists.isEmpty) {
-        // Seed default playlists if database is empty
-        await _dbRepo.createPlaylist(name: 'Late Night Chill', formatTag: 'FLAC');
-        await _dbRepo.createPlaylist(name: 'Roadtrip Heavy Bass', formatTag: '24-BIT');
-        await _dbRepo.createPlaylist(name: 'Acoustic & Classical Sessions', formatTag: 'DSD');
-        await _dbRepo.createPlaylist(name: 'Offline Video Mixtape', formatTag: '4K HDR');
-        playlists = await _dbRepo.getAllPlaylists();
+      final playlists = await _dbRepo.getAllPlaylists();
+      final counts = <int, int>{};
+      for (final p in playlists) {
+        final songs = await _dbRepo.getSongsForPlaylist(p.id);
+        counts[p.id] = songs.length;
       }
       if (mounted) {
         setState(() {
           _playlists = playlists;
+          _playlistTrackCounts = counts;
           _isLoading = false;
         });
       }
@@ -64,6 +63,23 @@ class _AddToPlaylistBottomSheetState extends State<AddToPlaylistBottomSheet> {
       if (mounted) {
         setState(() => _isLoading = false);
       }
+    }
+  }
+
+  Future<void> _handleCreateAndAdd() async {
+    final result = await CreatePlaylistBottomSheet.show(context: context);
+    if (result != null && mounted) {
+      final newId = await _dbRepo.createPlaylist(
+        name: result.name,
+        formatTag: 'PLAYLIST',
+      );
+      final newPlaylist = Playlist(
+        id: newId,
+        name: result.name,
+        formatTag: 'PLAYLIST',
+        createdAt: DateTime.now(),
+      );
+      await _addTrackToPlaylist(newPlaylist);
     }
   }
 
@@ -114,9 +130,16 @@ class _AddToPlaylistBottomSheetState extends State<AddToPlaylistBottomSheet> {
         color: appColors.surfaceContainerLow,
         borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
         border: Border.all(
-          color: appColors.primaryGold.withValues(alpha: 0.25),
-          width: 1,
+          color: appColors.primaryGold.withValues(alpha: 0.3),
+          width: 1.2,
         ),
+        boxShadow: [
+          BoxShadow(
+            color: appColors.primaryGold.withValues(alpha: 0.15),
+            blurRadius: 28,
+            offset: const Offset(0, -6),
+          ),
+        ],
       ),
       child: SafeArea(
         top: false,
@@ -132,14 +155,14 @@ class _AddToPlaylistBottomSheetState extends State<AddToPlaylistBottomSheet> {
                   width: 38.w,
                   height: 4.h,
                   decoration: BoxDecoration(
-                    color: appColors.outline.withValues(alpha: 0.3),
+                    color: appColors.outline.withValues(alpha: 0.35),
                     borderRadius: BorderRadius.circular(2.r),
                   ),
                 ),
               ),
               SizedBox(height: 16.h),
 
-              // Title Row (+ New Playlist Button)
+              // Title Row (+ New Playlist Action)
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -150,11 +173,15 @@ class _AddToPlaylistBottomSheetState extends State<AddToPlaylistBottomSheet> {
                         decoration: BoxDecoration(
                           color: appColors.primaryGold.withValues(alpha: 0.15),
                           shape: BoxShape.circle,
+                          border: Border.all(
+                            color: appColors.primaryGold.withValues(alpha: 0.4),
+                            width: 1,
+                          ),
                         ),
                         child: Icon(
                           Icons.playlist_add_rounded,
                           color: appColors.primaryGold,
-                          size: 20.sp,
+                          size: 22.sp,
                         ),
                       ),
                       SizedBox(width: 10.w),
@@ -163,55 +190,154 @@ class _AddToPlaylistBottomSheetState extends State<AddToPlaylistBottomSheet> {
                         style: TextStyle(
                           color: appColors.textPrimary,
                           fontSize: 18.sp,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w800,
                         ),
                       ),
                     ],
                   ),
-                  TextButton.icon(
-                    onPressed: () async {
-                      final result = await CreatePlaylistBottomSheet.show(context: context);
-                      if (result != null && mounted) {
-                        await _dbRepo.createPlaylist(
-                          name: result.name,
-                          formatTag: result.formatTag,
-                        );
-                        _loadPlaylists();
-                      }
-                    },
-                    icon: Icon(Icons.add_rounded, color: appColors.primaryGold, size: 18.sp),
+                  ElevatedButton.icon(
+                    onPressed: _handleCreateAndAdd,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: appColors.primaryGold,
+                      foregroundColor: Colors.black,
+                      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12.r),
+                      ),
+                      elevation: 0,
+                    ),
+                    icon: Icon(Icons.add_rounded, color: Colors.black, size: 18.sp),
                     label: Text(
                       context.currentLocalizations.newPlaylist,
                       style: TextStyle(
-                        color: appColors.primaryGold,
+                        color: Colors.black,
                         fontSize: 12.sp,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
                   ),
                 ],
               ),
-              SizedBox(height: 12.h),
+              SizedBox(height: 14.h),
+
+              // Audio Track Preview Card
+              Container(
+                padding: EdgeInsets.all(12.r),
+                decoration: BoxDecoration(
+                  color: appColors.surfaceContainer,
+                  borderRadius: BorderRadius.circular(16.r),
+                  border: Border.all(
+                    color: appColors.primaryGold.withValues(alpha: 0.25),
+                    width: 1,
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 44.r,
+                      height: 44.r,
+                      decoration: BoxDecoration(
+                        color: appColors.primaryGold.withValues(alpha: 0.18),
+                        borderRadius: BorderRadius.circular(12.r),
+                      ),
+                      child: Center(
+                        child: Icon(
+                          Icons.music_note_rounded,
+                          color: appColors.primaryGold,
+                          size: 24.sp,
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 12.w),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            widget.track.title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: appColors.textPrimary,
+                              fontSize: 14.sp,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          SizedBox(height: 2.h),
+                          Text(
+                            '${widget.track.artist} • ${widget.track.durationFormatted}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: appColors.textSecondary,
+                              fontSize: 12.sp,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 16.h),
+
+              // Section Label: Select Target Playlist
+              Text(
+                isRtl ? 'اختر قائمة التشغيل:' : 'Select Target Playlist:',
+                style: TextStyle(
+                  color: appColors.textSecondary,
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              SizedBox(height: 10.h),
 
               // Playlist Options List
               if (_isLoading)
                 Padding(
-                  padding: EdgeInsets.symmetric(vertical: 32.h),
+                  padding: EdgeInsets.symmetric(vertical: 28.h),
                   child: Center(
                     child: CircularProgressIndicator(color: appColors.primaryGold),
                   ),
                 )
               else if (_playlists.isEmpty)
-                Padding(
-                  padding: EdgeInsets.symmetric(vertical: 24.h),
-                  child: Center(
-                    child: Text(
-                      isRtl ? 'لا توجد قوائم تشغيل مخصصة' : 'No custom playlists available',
-                      style: TextStyle(
-                        color: appColors.textSecondary,
-                        fontSize: 14.sp,
-                      ),
+                Container(
+                  padding: EdgeInsets.all(20.r),
+                  decoration: BoxDecoration(
+                    color: appColors.surfaceContainer,
+                    borderRadius: BorderRadius.circular(16.r),
+                    border: Border.all(
+                      color: appColors.outline.withValues(alpha: 0.15),
                     ),
+                  ),
+                  child: Column(
+                    children: [
+                      Icon(
+                        Icons.queue_music_rounded,
+                        color: appColors.textSecondary.withValues(alpha: 0.5),
+                        size: 40.sp,
+                      ),
+                      SizedBox(height: 10.h),
+                      Text(
+                        isRtl ? 'لا توجد قوائم تشغيل مخصصة حالياً' : 'No Custom Playlists Created Yet',
+                        style: TextStyle(
+                          color: appColors.textPrimary,
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      SizedBox(height: 4.h),
+                      Text(
+                        isRtl
+                            ? 'انقر على "قائمة جديدة" لإنشاء قائمة وإضافة هذا المقطع إليها.'
+                            : 'Tap "+ New Playlist" to create a playlist and add this song directly.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: appColors.textSecondary,
+                          fontSize: 12.sp,
+                        ),
+                      ),
+                    ],
                   ),
                 )
               else
@@ -220,33 +346,40 @@ class _AddToPlaylistBottomSheetState extends State<AddToPlaylistBottomSheet> {
                     shrinkWrap: true,
                     physics: const BouncingScrollPhysics(),
                     itemCount: _playlists.length,
-                    separatorBuilder: (context, index) => SizedBox(height: 8.h),
+                    separatorBuilder: (context, index) => SizedBox(height: 10.h),
                     itemBuilder: (context, index) {
                       final playlist = _playlists[index];
+                      final trackCount = _playlistTrackCounts[playlist.id] ?? 0;
+
                       return Container(
                         decoration: BoxDecoration(
                           color: appColors.surfaceContainer,
-                          borderRadius: BorderRadius.circular(14.r),
+                          borderRadius: BorderRadius.circular(16.r),
                           border: Border.all(
-                            color: appColors.outline.withValues(alpha: 0.1),
+                            color: appColors.outline.withValues(alpha: 0.15),
+                            width: 1,
                           ),
                         ),
                         child: Material(
                           color: Colors.transparent,
-                          borderRadius: BorderRadius.circular(14.r),
+                          borderRadius: BorderRadius.circular(16.r),
                           child: InkWell(
                             onTap: () => _addTrackToPlaylist(playlist),
-                            borderRadius: BorderRadius.circular(14.r),
+                            borderRadius: BorderRadius.circular(16.r),
                             child: Padding(
                               padding: EdgeInsets.all(12.r),
                               child: Row(
                                 children: [
                                   Container(
-                                    width: 42.r,
-                                    height: 42.r,
+                                    width: 44.r,
+                                    height: 44.r,
                                     decoration: BoxDecoration(
                                       color: appColors.primaryGold.withValues(alpha: 0.15),
-                                      borderRadius: BorderRadius.circular(10.r),
+                                      borderRadius: BorderRadius.circular(12.r),
+                                      border: Border.all(
+                                        color: appColors.primaryGold.withValues(alpha: 0.3),
+                                        width: 1,
+                                      ),
                                     ),
                                     child: Center(
                                       child: Icon(
@@ -267,26 +400,49 @@ class _AddToPlaylistBottomSheetState extends State<AddToPlaylistBottomSheet> {
                                           overflow: TextOverflow.ellipsis,
                                           style: TextStyle(
                                             color: appColors.textPrimary,
-                                            fontSize: 14.sp,
-                                            fontWeight: FontWeight.w700,
+                                            fontSize: 15.sp,
+                                            fontWeight: FontWeight.w800,
                                           ),
                                         ),
                                         SizedBox(height: 2.h),
                                         Text(
-                                          playlist.formatTag,
+                                          trackCount == 1
+                                              ? (isRtl ? 'مقطع واحد' : '1 track')
+                                              : (isRtl ? '$trackCount مقاطع' : '$trackCount tracks'),
                                           style: TextStyle(
                                             color: appColors.primaryGold,
-                                            fontSize: 10.sp,
-                                            fontWeight: FontWeight.w700,
+                                            fontSize: 11.5.sp,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                       ],
                                     ),
                                   ),
-                                  Icon(
-                                    Icons.add_circle_outline_rounded,
-                                    color: appColors.primaryGold,
-                                    size: 22.sp,
+                                  Container(
+                                    padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+                                    decoration: BoxDecoration(
+                                      color: appColors.primaryGold.withValues(alpha: 0.15),
+                                      borderRadius: BorderRadius.circular(10.r),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(
+                                          Icons.add_rounded,
+                                          color: appColors.primaryGold,
+                                          size: 16.sp,
+                                        ),
+                                        SizedBox(width: 4.w),
+                                        Text(
+                                          isRtl ? 'إضافة' : 'Add',
+                                          style: TextStyle(
+                                            color: appColors.primaryGold,
+                                            fontSize: 11.5.sp,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ],
                               ),

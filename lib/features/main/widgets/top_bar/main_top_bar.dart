@@ -49,6 +49,7 @@ class MainTopBar extends StatelessWidget {
           ),
           if (onMorePressed != null) ...[
             Container(
+              key: const Key('btn_more'),
               width: 42.r,
               height: 42.r,
               decoration: BoxDecoration(
@@ -145,6 +146,7 @@ class MainTopBar extends StatelessWidget {
     VoidCallback? onTap,
   }) {
     return Container(
+      key: const Key('btn_profile'),
       width: 44.r,
       height: 44.r,
       decoration: BoxDecoration(

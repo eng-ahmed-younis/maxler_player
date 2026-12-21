@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 
 class CreatePlaylistResult {
   final String name;
-  final String formatTag;
+  final List<LocalAudioTrack> selectedTracks;
 
   const CreatePlaylistResult({
     required this.name,
-    required this.formatTag,
+    required this.selectedTracks,
   });
 }
 
@@ -35,16 +38,16 @@ class CreatePlaylistBottomSheet extends StatefulWidget {
       _CreatePlaylistBottomSheetState();
 }
 
-class _CreatePlaylistBottomSheetState extends State<CreatePlaylistBottomSheet> {
+class _CreatePlaylistBottomSheetState
+    extends State<CreatePlaylistBottomSheet> {
   late final TextEditingController _nameController;
-  String _selectedFormatTag = 'FLAC';
-
-  final List<String> _formatTags = ['FLAC', '24-BIT', 'DSD', '4K HDR', 'LOCAL', 'ALAC'];
+  String _searchQuery = '';
+  final Set<LocalAudioTrack> _selectedTracks = {};
 
   @override
   void initState() {
     super.initState();
-    _nameController = TextEditingController(text: 'My Custom Playlist');
+    _nameController = TextEditingController();
   }
 
   @override
@@ -56,23 +59,36 @@ class _CreatePlaylistBottomSheetState extends State<CreatePlaylistBottomSheet> {
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
+
+    final homeState = context.read<HomeBloc>().state;
+    final availableTracks = homeState.audioTracks;
+
+    final filteredTracks = _searchQuery.isEmpty
+        ? availableTracks
+        : availableTracks.where((t) {
+            final query = _searchQuery.toLowerCase();
+            return t.title.toLowerCase().contains(query) ||
+                t.artist.toLowerCase().contains(query);
+          }).toList();
 
     return Padding(
       padding: EdgeInsets.only(bottom: bottomInset),
       child: Container(
+        height: 0.85.sh,
         decoration: BoxDecoration(
-          color: const Color(0xFF161512),
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+          color: appColors.surfaceContainerLow,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
           border: Border.all(
-            color: appColors.primaryGold.withValues(alpha: 0.25),
-            width: 1,
+            color: appColors.primaryGold.withValues(alpha: 0.3),
+            width: 1.2,
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.6),
-              blurRadius: 24,
-              offset: const Offset(0, -4),
+              color: appColors.primaryGold.withValues(alpha: 0.15),
+              blurRadius: 28,
+              offset: const Offset(0, -6),
             ),
           ],
         ),
@@ -81,8 +97,7 @@ class _CreatePlaylistBottomSheetState extends State<CreatePlaylistBottomSheet> {
           child: Padding(
             padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 20.h),
             child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 // Smooth Drag Handle Bar
                 Center(
@@ -99,56 +114,77 @@ class _CreatePlaylistBottomSheetState extends State<CreatePlaylistBottomSheet> {
 
                 // Header Title
                 Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Container(
-                      padding: EdgeInsets.all(8.r),
-                      decoration: BoxDecoration(
-                        color: appColors.primaryGold.withValues(alpha: 0.15),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(
-                        Icons.playlist_add_rounded,
-                        color: appColors.primaryGold,
-                        size: 22.sp,
-                      ),
+                    Row(
+                      children: [
+                        Container(
+                          padding: EdgeInsets.all(10.r),
+                          decoration: BoxDecoration(
+                            color: appColors.primaryGold.withValues(alpha: 0.15),
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: appColors.primaryGold.withValues(alpha: 0.4),
+                              width: 1,
+                            ),
+                          ),
+                          child: Icon(
+                            Icons.playlist_add_rounded,
+                            color: appColors.primaryGold,
+                            size: 22.sp,
+                          ),
+                        ),
+                        SizedBox(width: 12.w),
+                        Text(
+                          context.currentLocalizations.newPlaylist,
+                          style: TextStyle(
+                            color: appColors.textPrimary,
+                            fontSize: 20.sp,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ],
                     ),
-                    SizedBox(width: 12.w),
-                    Text(
-                      context.currentLocalizations.newPlaylist,
-                      style: TextStyle(
-                        color: appColors.textPrimary,
-                        fontSize: 18.sp,
-                        fontWeight: FontWeight.w800,
+                    if (_selectedTracks.isNotEmpty)
+                      Container(
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+                        decoration: BoxDecoration(
+                          color: appColors.primaryGold.withValues(alpha: 0.2),
+                          borderRadius: BorderRadius.circular(12.r),
+                          border: Border.all(
+                            color: appColors.primaryGold.withValues(alpha: 0.4),
+                          ),
+                        ),
+                        child: Text(
+                          isRtl
+                              ? 'تم تحديد ${_selectedTracks.length}'
+                              : 'Selected (${_selectedTracks.length})',
+                          style: TextStyle(
+                            color: appColors.primaryGold,
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
                       ),
-                    ),
                   ],
                 ),
-                SizedBox(height: 20.h),
+                SizedBox(height: 18.h),
 
-                // Playlist Name Input Label
-                Text(
-                  'Playlist Name',
-                  style: TextStyle(
-                    color: appColors.textSecondary,
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                SizedBox(height: 8.h),
-
-                // Playlist Name TextField
+                // Playlist Name Input Field
                 TextField(
                   controller: _nameController,
+                  autofocus: true,
                   style: TextStyle(
                     color: appColors.textPrimary,
-                    fontSize: 14.sp,
+                    fontSize: 15.sp,
                     fontWeight: FontWeight.w600,
                   ),
                   cursorColor: appColors.primaryGold,
                   decoration: InputDecoration(
                     filled: true,
-                    fillColor: appColors.surfaceContainerLow,
-                    hintText: 'Enter playlist title...',
+                    fillColor: appColors.surfaceContainer,
+                    hintText: isRtl ? 'أدخل اسم قائمة التشغيل...' : 'Enter playlist name...',
                     hintStyle: TextStyle(
                       color: appColors.textSecondary.withValues(alpha: 0.5),
                     ),
@@ -157,13 +193,13 @@ class _CreatePlaylistBottomSheetState extends State<CreatePlaylistBottomSheet> {
                       vertical: 14.h,
                     ),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12.r),
+                      borderRadius: BorderRadius.circular(14.r),
                       borderSide: BorderSide(
                         color: appColors.outline.withValues(alpha: 0.2),
                       ),
                     ),
                     focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12.r),
+                      borderRadius: BorderRadius.circular(14.r),
                       borderSide: BorderSide(
                         color: appColors.primaryGold,
                         width: 1.5,
@@ -171,65 +207,228 @@ class _CreatePlaylistBottomSheetState extends State<CreatePlaylistBottomSheet> {
                     ),
                   ),
                 ),
-                SizedBox(height: 20.h),
+                SizedBox(height: 16.h),
 
-                // Audio Format Tag Label
-                Text(
-                  'Format Tag / Quality Badge',
-                  style: TextStyle(
-                    color: appColors.textSecondary,
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                SizedBox(height: 10.h),
-
-                // Format Tags Chips
-                Wrap(
-                  spacing: 8.w,
-                  runSpacing: 8.h,
-                  children: _formatTags.map((tag) {
-                    final isSelected = _selectedFormatTag == tag;
-                    return GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          _selectedFormatTag = tag;
-                        });
-                      },
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 14.w,
-                          vertical: 8.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: isSelected
-                              ? appColors.primaryGold.withValues(alpha: 0.2)
-                              : appColors.surfaceContainerLow,
-                          borderRadius: BorderRadius.circular(10.r),
-                          border: Border.all(
-                            color: isSelected
-                                ? appColors.primaryGold
-                                : appColors.outline.withValues(alpha: 0.2),
-                            width: isSelected ? 1.5 : 1,
-                          ),
-                        ),
+                // Section Title: Add Songs to Playlist
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      isRtl ? 'اختر الأغاني للإضافة للقائمة:' : 'Select Audio Tracks to Add:',
+                      style: TextStyle(
+                        color: appColors.textSecondary,
+                        fontSize: 12.5.sp,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    if (availableTracks.isNotEmpty)
+                      GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            if (_selectedTracks.length == availableTracks.length) {
+                              _selectedTracks.clear();
+                            } else {
+                              _selectedTracks.addAll(availableTracks);
+                            }
+                          });
+                        },
                         child: Text(
-                          tag,
+                          _selectedTracks.length == availableTracks.length
+                              ? (isRtl ? 'إلغاء التحديد' : 'Deselect All')
+                              : (isRtl ? 'تحديد الكل' : 'Select All'),
                           style: TextStyle(
-                            color: isSelected
-                                ? appColors.primaryGold
-                                : appColors.textSecondary,
-                            fontSize: 11.sp,
+                            color: appColors.primaryGold,
+                            fontSize: 12.sp,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
-                    );
-                  }).toList(),
+                  ],
                 ),
-                SizedBox(height: 28.h),
+                SizedBox(height: 10.h),
 
-                // Action Buttons (Cancel & Create)
+                // Search Bar to filter available tracks
+                TextField(
+                  onChanged: (val) {
+                    setState(() {
+                      _searchQuery = val;
+                    });
+                  },
+                  cursorColor: appColors.primaryGold,
+                  style: TextStyle(
+                    color: appColors.textPrimary,
+                    fontSize: 13.5.sp,
+                  ),
+                  decoration: InputDecoration(
+                    filled: true,
+                    fillColor: appColors.surfaceContainer,
+                    hintText: isRtl ? 'ابحث في أغاني الجهاز...' : 'Search device tracks...',
+                    hintStyle: TextStyle(
+                      color: appColors.textSecondary.withValues(alpha: 0.5),
+                      fontSize: 12.5.sp,
+                    ),
+                    prefixIcon: Icon(
+                      Icons.search_rounded,
+                      color: appColors.textSecondary,
+                      size: 18.sp,
+                    ),
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal: 14.w,
+                      vertical: 10.h,
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12.r),
+                      borderSide: BorderSide(
+                        color: appColors.outline.withValues(alpha: 0.15),
+                      ),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12.r),
+                      borderSide: BorderSide(
+                        color: appColors.primaryGold,
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(height: 12.h),
+
+                // Tracks List
+                Expanded(
+                  child: availableTracks.isEmpty
+                      ? Center(
+                          child: Text(
+                            isRtl ? 'لا توجد أغانٍ مفهرسة على الجهاز' : 'No tracks found on device storage',
+                            style: TextStyle(
+                              color: appColors.textSecondary,
+                              fontSize: 13.sp,
+                            ),
+                          ),
+                        )
+                      : filteredTracks.isEmpty
+                          ? Center(
+                              child: Text(
+                                isRtl ? 'لا توجد نتائج تطابق البحث' : 'No tracks match search',
+                                style: TextStyle(
+                                  color: appColors.textSecondary,
+                                  fontSize: 13.sp,
+                                ),
+                              ),
+                            )
+                          : ListView.separated(
+                              physics: const BouncingScrollPhysics(),
+                              itemCount: filteredTracks.length,
+                              separatorBuilder: (context, index) =>
+                                  SizedBox(height: 8.h),
+                              itemBuilder: (context, index) {
+                                final track = filteredTracks[index];
+                                final isSelected =
+                                    _selectedTracks.contains(track);
+
+                                return Container(
+                                  decoration: BoxDecoration(
+                                    color: isSelected
+                                        ? appColors.primaryGold
+                                            .withValues(alpha: 0.12)
+                                        : appColors.surfaceContainer,
+                                    borderRadius: BorderRadius.circular(14.r),
+                                    border: Border.all(
+                                      color: isSelected
+                                          ? appColors.primaryGold
+                                          : appColors.outline
+                                              .withValues(alpha: 0.1),
+                                      width: isSelected ? 1.5 : 1,
+                                    ),
+                                  ),
+                                  child: Material(
+                                    color: Colors.transparent,
+                                    borderRadius: BorderRadius.circular(14.r),
+                                    child: InkWell(
+                                      onTap: () {
+                                        setState(() {
+                                          if (isSelected) {
+                                            _selectedTracks.remove(track);
+                                          } else {
+                                            _selectedTracks.add(track);
+                                          }
+                                        });
+                                      },
+                                      borderRadius: BorderRadius.circular(14.r),
+                                      child: Padding(
+                                        padding: EdgeInsets.all(12.r),
+                                        child: Row(
+                                          children: [
+                                            // Selection Checkbox Icon
+                                            Container(
+                                              width: 24.r,
+                                              height: 24.r,
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: isSelected
+                                                    ? appColors.primaryGold
+                                                    : Colors.transparent,
+                                                border: Border.all(
+                                                  color: isSelected
+                                                      ? appColors.primaryGold
+                                                      : appColors.textSecondary
+                                                          .withValues(alpha: 0.4),
+                                                  width: 1.5,
+                                                ),
+                                              ),
+                                              child: isSelected
+                                                  ? Icon(
+                                                      Icons.check_rounded,
+                                                      color: Colors.black,
+                                                      size: 16.sp,
+                                                    )
+                                                  : null,
+                                            ),
+                                            SizedBox(width: 12.w),
+
+                                            // Track Info
+                                            Expanded(
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    track.title,
+                                                    maxLines: 1,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                    style: TextStyle(
+                                                      color: appColors.textPrimary,
+                                                      fontSize: 14.sp,
+                                                      fontWeight:
+                                                          FontWeight.w700,
+                                                    ),
+                                                  ),
+                                                  SizedBox(height: 2.h),
+                                                  Text(
+                                                    '${track.artist} • ${track.durationFormatted}',
+                                                    maxLines: 1,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                    style: TextStyle(
+                                                      color: appColors
+                                                          .textSecondary,
+                                                      fontSize: 12.sp,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                ),
+                SizedBox(height: 16.h),
+
+                // Action Buttons (Cancel & Create Playlist)
                 Row(
                   children: [
                     Expanded(
@@ -245,7 +444,7 @@ class _CreatePlaylistBottomSheetState extends State<CreatePlaylistBottomSheet> {
                           ),
                         ),
                         child: Text(
-                          'Cancel',
+                          isRtl ? 'إلغاء' : 'Cancel',
                           style: TextStyle(
                             color: appColors.textSecondary,
                             fontSize: 14.sp,
@@ -262,8 +461,8 @@ class _CreatePlaylistBottomSheetState extends State<CreatePlaylistBottomSheet> {
                           Navigator.pop(
                             context,
                             CreatePlaylistResult(
-                              name: name.isEmpty ? 'New Custom Playlist' : name,
-                              formatTag: _selectedFormatTag,
+                              name: name.isEmpty ? 'My Playlist' : name,
+                              selectedTracks: _selectedTracks.toList(),
                             ),
                           );
                         },
@@ -272,13 +471,14 @@ class _CreatePlaylistBottomSheetState extends State<CreatePlaylistBottomSheet> {
                           foregroundColor: Colors.black,
                           padding: EdgeInsets.symmetric(vertical: 14.h),
                           elevation: 4,
-                          shadowColor: appColors.primaryGold.withValues(alpha: 0.4),
+                          shadowColor:
+                              appColors.primaryGold.withValues(alpha: 0.4),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14.r),
                           ),
                         ),
                         child: Text(
-                          'Create Playlist',
+                          isRtl ? 'إنشاء القائمة' : 'Create Playlist',
                           style: TextStyle(
                             color: Colors.black,
                             fontSize: 14.sp,

@@ -1,0 +1,267 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:maxler_player/core/database/app_database.dart';
+import 'package:maxler_player/core/service/di/service_locator.dart';
+import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
+import 'package:maxler_player/core/service/navigation/app_routes.dart';
+import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
+import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/widgets/app_back_button.dart';
+import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
+import 'package:maxler_player/features/main/widgets/main_mini_player.dart';
+import 'package:maxler_player/features/playlist_details/bloc/playlist_details_bloc.dart';
+import 'package:maxler_player/features/playlist_details/bloc/playlist_details_event.dart';
+import 'package:maxler_player/features/playlist_details/bloc/playlist_details_state.dart';
+import 'package:maxler_player/features/playlist_details/widgets/widgets.dart';
+import 'package:maxler_player/features/playlists/bloc/playlists_state.dart';
+
+class PlaylistDetailsScreen extends StatelessWidget {
+  final CustomPlaylistItemData playlist;
+
+  const PlaylistDetailsScreen({
+    super.key,
+    required this.playlist,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => serviceLocator<PlaylistDetailsBloc>()
+        ..add(
+          LoadPlaylistDetailsEvent(
+            playlistId: playlist.id,
+            title: playlist.title,
+          ),
+        ),
+      child: PlaylistDetailsView(playlist: playlist),
+    );
+  }
+}
+
+class PlaylistDetailsView extends StatelessWidget {
+  final CustomPlaylistItemData playlist;
+
+  const PlaylistDetailsView({
+    super.key,
+    required this.playlist,
+  });
+
+  LocalAudioTrack _getTrackForSong(BuildContext context, PlaylistSong song) {
+    final homeTracks = context.read<HomeBloc>().state.audioTracks;
+    final match = homeTracks.cast<LocalAudioTrack?>().firstWhere(
+          (t) =>
+              t != null &&
+              (t.id.toString() == song.songId ||
+                  t.path == song.path ||
+                  t.title == song.title),
+          orElse: () => null,
+        );
+    if (match != null) return match;
+
+    return LocalAudioTrack(
+      id: int.tryParse(song.songId) ?? song.id,
+      title: song.title,
+      artist: song.artist ?? 'Unknown Artist',
+      album: playlist.title,
+      durationMs: 240000,
+      path: song.path ?? '',
+      fileSize: 1024 * 1024 * 5,
+      fileFormat: song.path != null && song.path!.contains('.')
+          ? song.path!.split('.').last
+          : 'mp3',
+      bitrate: 320000,
+      sampleRate: 44100,
+    );
+  }
+
+  void _playSong(BuildContext context, PlaylistSong song) {
+    final track = _getTrackForSong(context, song);
+    context.read<HomeBloc>().add(HomeEvent.playTrack(track: track));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Playing "${track.title}"'),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
+  void _playAll(BuildContext context, List<PlaylistSong> songs) {
+    if (songs.isNotEmpty) {
+      _playSong(context, songs.first);
+    }
+  }
+
+  void _showAddSongsModal(
+    BuildContext context,
+    PlaylistDetailsState detailState,
+  ) {
+    final availableTracks = context.read<HomeBloc>().state.audioTracks;
+    final existingSongIds = detailState.songs.map((s) => s.songId).toSet();
+    final detailBloc = context.read<PlaylistDetailsBloc>();
+
+    PlaylistAddSongsModal.show(
+      context: context,
+      playlist: playlist,
+      availableTracks: availableTracks,
+      existingSongIds: existingSongIds,
+      onAddTrack: (track) {
+        detailBloc.add(AddSongToPlaylistDetailsEvent(track: track));
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final appColors = context.appColors;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: AppSystemBarStyle.styleFor(context),
+      child: Scaffold(
+        backgroundColor: appColors.surface,
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          leading: const AppBackButton(),
+          title: Text(
+            playlist.title,
+            style: TextStyle(
+              color: appColors.textPrimary,
+              fontSize: 18.sp,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.delete_outline_rounded,
+                  color: Colors.redAccent),
+              onPressed: () {
+                showDialog(
+                  context: context,
+                  builder: (dialogContext) {
+                    return AlertDialog(
+                      backgroundColor: appColors.surfaceContainerLow,
+                      title: Text('Delete Playlist',
+                          style: TextStyle(color: appColors.textPrimary)),
+                      content: Text(
+                        'Are you sure you want to delete "${playlist.title}"?',
+                        style: TextStyle(color: appColors.textSecondary),
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(dialogContext),
+                          child: Text('Cancel',
+                              style: TextStyle(color: appColors.textSecondary)),
+                        ),
+                        TextButton(
+                          onPressed: () {
+                            Navigator.pop(dialogContext);
+                            context
+                                .read<PlaylistDetailsBloc>()
+                                .add(const DeletePlaylistDetailsEvent());
+                            context.pop();
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text('Deleted playlist "${playlist.title}"'),
+                              ),
+                            );
+                          },
+                          child: const Text('Delete',
+                              style: TextStyle(
+                                  color: Colors.redAccent,
+                                  fontWeight: FontWeight.bold)),
+                        ),
+                      ],
+                    );
+                  },
+                );
+              },
+            ),
+          ],
+        ),
+        body: BlocBuilder<PlaylistDetailsBloc, PlaylistDetailsState>(
+          builder: (context, state) {
+            if (state.status == PlaylistDetailsStatus.loading) {
+              return Center(
+                child: CircularProgressIndicator(color: appColors.primaryGold),
+              );
+            }
+
+            return SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              padding: EdgeInsets.all(16.r),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  // Playlist Cover Header Widget
+                  PlaylistDetailsHeader(
+                    playlist: playlist,
+                    songCount: state.songs.length,
+                    onPlayAllTap: () => _playAll(context, state.songs),
+                    onAddTracksTap: () => _showAddSongsModal(context, state),
+                  ),
+                  SizedBox(height: 24.h),
+
+                  // Playlist Tracks Section Header
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      isRtl
+                          ? 'مقاطع القائمة (${state.songs.length})'
+                          : 'PLAYLIST TRACKS (${state.songs.length})',
+                      style: TextStyle(
+                        color: appColors.textSecondary,
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 0.8,
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 12.h),
+
+                  // Tracks List Widget
+                  PlaylistDetailsTracksList(
+                    songs: state.songs,
+                    onSongTap: (song) => _playSong(context, song),
+                    onRemoveSongTap: (song) {
+                      context
+                          .read<PlaylistDetailsBloc>()
+                          .add(RemoveSongFromPlaylistDetailsEvent(song: song));
+                    },
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+        bottomNavigationBar: BlocBuilder<HomeBloc, HomeState>(
+          buildWhen: (previous, current) =>
+              previous.activePlayingTrack != current.activePlayingTrack ||
+              previous.isAudioPlaying != current.isAudioPlaying,
+          builder: (context, homeState) {
+            final activeTrack = homeState.activePlayingTrack;
+            if (activeTrack == null) return const SizedBox.shrink();
+
+            return MainMiniPlayer(
+              hasActiveTrack: true,
+              isPlaying: homeState.isAudioPlaying,
+              title: activeTrack.title,
+              artist: activeTrack.artist,
+              format: activeTrack.fileFormat.toUpperCase(),
+              audioSpec: activeTrack.formattedAudioSpec,
+              onTap: () {
+                context.push(AppRoutes.player);
+              },
+              onPlayPausePressed: () {
+                context.read<HomeBloc>().add(const HomeEvent.togglePlayPause());
+              },
+            );
+          },
+        ),
+      ),
+    );
+  }
+}

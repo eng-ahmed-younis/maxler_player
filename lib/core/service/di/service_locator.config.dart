@@ -69,6 +69,7 @@ import '../../../features/online_media_streaming/online_audio/presentation/bloc/
 import '../../../features/permissions/bloc/permission_bloc.dart' as _i775;
 import '../../../features/player/bloc/now_playing_bloc.dart' as _i1046;
 import '../../../features/playlists/bloc/playlists_bloc.dart' as _i760;
+import '../../../features/playlist_details/bloc/playlist_details_bloc.dart' as _i999;
 import '../../../features/profile/bloc/profile_bloc.dart' as _i128;
 import '../../../features/radio/bloc/fm_radio_bloc.dart' as _i36;
 import '../../../features/recently_added/bloc/recently_added_bloc.dart'
@@ -159,6 +160,11 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i760.PlaylistsBloc(
         gh<_i424.GetAllPlaylistsUseCase>(),
         gh<_i206.CreatePlaylistUseCase>(),
+        gh<_i458.DatabaseRepository>(),
+      ),
+    );
+    gh.factory<_i999.PlaylistDetailsBloc>(
+      () => _i999.PlaylistDetailsBloc(
         gh<_i458.DatabaseRepository>(),
       ),
     );

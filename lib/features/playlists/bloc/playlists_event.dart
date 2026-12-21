@@ -1,3 +1,5 @@
+import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
+
 sealed class PlaylistsEvent {
   const PlaylistsEvent();
 
@@ -13,7 +15,8 @@ sealed class PlaylistsEvent {
 
   const factory PlaylistsEvent.createPlaylist({
     required String name,
-    required String formatTag,
+    String formatTag,
+    List<LocalAudioTrack> initialTracks,
   }) = CreatePlaylistEvent;
 
   const factory PlaylistsEvent.playPlaylist({required String playlistTitle}) =
@@ -48,9 +51,11 @@ final class SelectPlaylistsSortOrderEvent extends PlaylistsEvent {
 final class CreatePlaylistEvent extends PlaylistsEvent {
   final String name;
   final String formatTag;
+  final List<LocalAudioTrack> initialTracks;
   const CreatePlaylistEvent({
     required this.name,
-    this.formatTag = 'LOCAL',
+    this.formatTag = 'PLAYLIST',
+    this.initialTracks = const [],
   });
 }
 

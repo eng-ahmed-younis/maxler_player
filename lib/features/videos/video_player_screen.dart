@@ -72,11 +72,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         if (await file.exists()) {
           _controller = VideoPlayerController.file(file);
         } else {
-          _controller = VideoPlayerController.networkUrl(
-            Uri.parse(
-              'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4',
-            ),
-          );
+          throw Exception('Local video file does not exist at path: $path');
         }
       }
 
@@ -93,33 +89,12 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         _updateAudioService();
       }
     } catch (e) {
-      // Attempt fallback sample video stream
-      try {
-        _controller = VideoPlayerController.networkUrl(
-          Uri.parse(
-            'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4',
-          ),
-        );
-        await _controller!.initialize();
-        _controller!.addListener(_onPlayerStateChanged);
-
-        if (mounted) {
-          setState(() {
-            _isInitialized = true;
-            _hasError = false;
-          });
-          _controller!.play();
-          _startHideControlsTimer();
-          _updateAudioService();
-        }
-      } catch (fallbackError) {
-        if (mounted) {
-          setState(() {
-            _isInitialized = false;
-            _hasError = true;
-            _errorMessage = e.toString();
-          });
-        }
+      if (mounted) {
+        setState(() {
+          _isInitialized = false;
+          _hasError = true;
+          _errorMessage = 'Unable to play local video file: ${e.toString()}';
+        });
       }
     }
   }

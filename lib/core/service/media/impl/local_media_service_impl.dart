@@ -283,15 +283,19 @@ class LocalMediaServiceImpl implements LocalMediaService {
                   _coverWallpapers[coverIndex % _coverWallpapers.length];
               coverIndex++;
 
+              final minDim = asset.width < asset.height ? asset.width : asset.height;
+              final maxDim = asset.width > asset.height ? asset.width : asset.height;
+              final resTag = minDim > 0 ? '${minDim}p' : '1080p';
+
               videosMap[path] = LocalVideoFile(
                 id: asset.id,
                 title: titleName,
                 durationMs: asset.duration * 1000,
                 path: path,
                 fileSize: file != null ? await file.length() : 20000000,
-                resolution: '${asset.width}x${asset.height}',
+                resolution: '${maxDim}x$minDim',
                 mimeType: asset.mimeType ?? 'video/mp4',
-                tags: ['Local', '${asset.width}p'],
+                tags: ['Local', resTag],
                 thumbnailBytes: thumbBytes,
                 thumbnailUrl: wallpaperUrl,
               );
