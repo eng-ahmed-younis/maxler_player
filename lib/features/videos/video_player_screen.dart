@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui';
-import 'package:audio_service/audio_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -86,7 +85,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         });
         _controller!.play();
         _startHideControlsTimer();
-        _updateAudioService();
+        _attachAudioService();
       }
     } catch (e) {
       if (mounted) {
@@ -99,21 +98,16 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     }
   }
 
-  void _updateAudioService() {
+  void _attachAudioService() {
     try {
       if (_controller != null && _isInitialized) {
-        final audioHandler = serviceLocator<AudioPlayerHandler>();
-        audioHandler.mediaItem.add(MediaItem(
-          id: widget.videoFile.id.toString(),
-          title: widget.videoFile.title,
-          artist: 'Maxler Video Vault',
-          album: 'Video Playback',
-          duration: _controller!.value.duration,
-        ));
-        audioHandler.playbackState.add(audioHandler.playbackState.value.copyWith(
-          playing: _controller!.value.isPlaying,
-          updatePosition: _controller!.value.position,
-        ));
+        if (serviceLocator.isRegistered<AudioPlayerHandler>()) {
+          final audioHandler = serviceLocator<AudioPlayerHandler>();
+          audioHandler.attachVideoController(
+            videoFile: widget.videoFile,
+            controller: _controller!,
+          );
+        }
       }
     } catch (_) {}
   }
@@ -121,7 +115,6 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   void _onPlayerStateChanged() {
     if (mounted) {
       setState(() {});
-      _updateAudioService();
     }
   }
 
@@ -213,7 +206,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Could not share video: $e')),
+          SnackBar(content: Text(context.currentLocalizations.couldNotShareVideo(e.toString()))),
         );
       }
     }
@@ -224,14 +217,16 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     _hideControlsTimer?.cancel();
     _seekFeedbackTimer?.cancel();
     if (_controller != null) {
+      try {
+        if (serviceLocator.isRegistered<AudioPlayerHandler>()) {
+          serviceLocator<AudioPlayerHandler>().detachVideoController(_controller!);
+        }
+      } catch (_) {}
       _controller!.removeListener(_onPlayerStateChanged);
       _controller!.dispose();
     }
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-    try {
-      serviceLocator<AudioPlayerHandler>().stop();
-    } catch (_) {}
     super.dispose();
   }
 

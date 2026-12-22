@@ -1582,4 +1582,266 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scanningDeviceMediaSubtitle =>
       'Indexing local FLAC, DSD, audio tracks & 4K video files';
+
+  @override
+  String get pureAcousticEngine => 'PURE ACOUSTIC ENGINE • 32-BIT / 384kHz';
+
+  @override
+  String get checkingUpdates => 'Checking Updates...';
+
+  @override
+  String get checkForUpdates => 'Check for Updates';
+
+  @override
+  String craftedWithPrecision(String year) {
+    return 'Crafted with precision for audiophiles worldwide.\n© $year Maxler Acoustic Audio.';
+  }
+
+  @override
+  String shareAppMessage(String url) {
+    return 'Check out Maxler Player - Premium Offline Acoustic Player: $url';
+  }
+
+  @override
+  String updateUpToDate(String version) {
+    return 'Maxler Player v$version is up to date • Latest Acoustic Engine';
+  }
+
+  @override
+  String playingTrackMsg(String title) {
+    return 'Playing \"$title\"';
+  }
+
+  @override
+  String updatedAliasMsg(String alias) {
+    return 'Updated user alias to \"$alias\"';
+  }
+
+  @override
+  String get cameraPluginError =>
+      'Please stop and rebuild the app (Full Restart) to register new native camera & gallery plugins.';
+
+  @override
+  String cameraAccessFailed(String error) {
+    return 'Camera access failed: $error';
+  }
+
+  @override
+  String galleryAccessFailed(String error) {
+    return 'Gallery access failed: $error';
+  }
+
+  @override
+  String get musicLabel => 'Music';
+
+  @override
+  String get videoLabel => 'Video';
+
+  @override
+  String get freeSpaceLabel => 'Free Space';
+
+  @override
+  String get availableLabel => 'Available';
+
+  @override
+  String get highResDigitalBroadcast => 'High-Res Digital Broadcast';
+
+  @override
+  String stationsCount(String count) {
+    return '$count Stations';
+  }
+
+  @override
+  String get availableStations => 'Available Stations';
+
+  @override
+  String signalPercentage(String percent) {
+    return '$percent% Signal';
+  }
+
+  @override
+  String get liveBroadcast => 'Live Broadcast';
+
+  @override
+  String get selectStation => 'Select Station';
+
+  @override
+  String stationFrequencyDesc(String frequency) {
+    return '$frequency MHz • Greater Cairo';
+  }
+
+  @override
+  String get digitalPrecisionTuning => 'Digital Precision Tuning';
+
+  @override
+  String get filterByRegion => 'Filter by Region & Country:';
+
+  @override
+  String get topArtists => 'Top Artists';
+
+  @override
+  String get listenNow => 'Listen';
+
+  @override
+  String get nowPlayingHeader => 'Now Playing';
+
+  @override
+  String get urlPastedSuccess => 'URL pasted successfully';
+
+  @override
+  String get soundcloudPageUrlNotice =>
+      'SoundCloud web page links cannot be played directly as streams.';
+
+  @override
+  String get directStreamAdvice =>
+      'To stream directly in the app, use a direct MP3/AAC stream link or search for the track title.';
+
+  @override
+  String get externalDirectStream => 'Direct stream from external URL';
+
+  @override
+  String get externalStreamLabel => 'External Stream (Direct Stream)';
+
+  @override
+  String get supportsDirectAudioLinks =>
+      'Supports streaming direct audio URLs (MP3, AAC, SoundCloud Streams)';
+
+  @override
+  String get trackNameOptionalHint => 'Audio Track Title (Optional)';
+
+  @override
+  String get quranRecitationsAndListening =>
+      'Holy Quran Recitations & Listening';
+
+  @override
+  String get allTrendingSongs => 'All Trending Songs';
+
+  @override
+  String get noTrendingSongsAvailable =>
+      'No trending songs available at the moment';
+
+  @override
+  String deletePlaylistConfirm(String title) {
+    return 'Are you sure you want to delete playlist \"$title\"? This cannot be undone.';
+  }
+
+  @override
+  String get deletePlaylist => 'Delete Playlist';
+
+  @override
+  String deletedPlaylistMsg(String title) {
+    return 'Deleted playlist \"$title\"';
+  }
+
+  @override
+  String playlistTracksHeader(String count) {
+    return 'PLAYLIST TRACKS ($count)';
+  }
+
+  @override
+  String get addTracksToPlaylist => 'Add Tracks to Playlist';
+
+  @override
+  String get searchTracksOrArtistsHint => 'Search device tracks or artists...';
+
+  @override
+  String get noAudioTracksFoundDevice =>
+      'No audio tracks found on device storage';
+
+  @override
+  String get noTracksMatchQuery => 'No tracks match your search query';
+
+  @override
+  String addedTrackToPlaylistMsg(String track, String playlist) {
+    return 'Added \"$track\" to $playlist';
+  }
+
+  @override
+  String get added => 'Added';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String createdPlaylistAndAddedTracks(String name) {
+    return 'Created \"$name\" and added tracks';
+  }
+
+  @override
+  String failedToCreatePlaylist(String error) {
+    return 'Failed to create playlist: $error';
+  }
+
+  @override
+  String failedToAddToPlaylist(String error) {
+    return 'Failed to add to playlist: $error';
+  }
+
+  @override
+  String selectedCount(String count) {
+    return 'Selected ($count)';
+  }
+
+  @override
+  String get enterPlaylistNameHint => 'Enter playlist name...';
+
+  @override
+  String get selectTracksToAddHeader => 'Select Audio Tracks to Add:';
+
+  @override
+  String get selectAll => 'Select All';
+
+  @override
+  String get deselectAll => 'Deselect All';
+
+  @override
+  String get searchDeviceTracksHint => 'Search device tracks...';
+
+  @override
+  String get noIndexedTracksDevice =>
+      'No indexed tracks found on device storage';
+
+  @override
+  String get noTracksMatchSearch => 'No tracks match search';
+
+  @override
+  String deleteVideoConfirm(String title) {
+    return 'Are you sure you want to delete \"$title\" from device storage? This cannot be undone.';
+  }
+
+  @override
+  String couldNotShareVideo(String error) {
+    return 'Could not share video: $error';
+  }
+
+  @override
+  String get timerOff => 'Off';
+
+  @override
+  String get timer15Min => '15 min';
+
+  @override
+  String get timer30Min => '30 min';
+
+  @override
+  String get timer45Min => '45 min';
+
+  @override
+  String get timer60Min => '60 min';
+
+  @override
+  String get timerEndOfTrack => 'End of Current Track';
+
+  @override
+  String get noCustomPlaylistsYet => 'No Custom Playlists Yet';
+
+  @override
+  String get craftPersonalizedSets =>
+      'Craft your personalized acoustic sets and organize your offline music library.';
+
+  @override
+  String get createFirstPlaylist => 'Create Your First Playlist';
+
+  @override
+  String get loadingCaps => 'LOADING...';
 }

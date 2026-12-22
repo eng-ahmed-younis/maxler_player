@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/l10n/app_localizations.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 
 class NowPlayingTimerSheet extends StatefulWidget {
@@ -29,20 +31,33 @@ class NowPlayingTimerSheet extends StatefulWidget {
 }
 
 class _NowPlayingTimerSheetState extends State<NowPlayingTimerSheet> {
-  String _selectedOption = '30 min';
+  String _selectedOptionKey = '30min';
 
-  final List<String> _timerOptions = [
-    'Off',
-    '15 min',
-    '30 min',
-    '45 min',
-    '60 min',
-    'End of Current Track',
+  final List<String> _timerOptionKeys = [
+    'off',
+    '15min',
+    '30min',
+    '45min',
+    '60min',
+    'end_of_track',
   ];
+
+  String _getOptionLabel(AppLocalizations l10n, String key) {
+    return switch (key) {
+      'off' => l10n.timerOff,
+      '15min' => l10n.timer15Min,
+      '30min' => l10n.timer30Min,
+      '45min' => l10n.timer45Min,
+      '60min' => l10n.timer60Min,
+      'end_of_track' => l10n.timerEndOfTrack,
+      _ => key,
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
+    final l10n = context.currentLocalizations;
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -77,7 +92,7 @@ class _NowPlayingTimerSheetState extends State<NowPlayingTimerSheet> {
               ),
               SizedBox(width: 10.w),
               Text(
-                'Sleep Timer',
+                l10n.sleepTimer(''),
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 18.sp,
@@ -94,11 +109,12 @@ class _NowPlayingTimerSheetState extends State<NowPlayingTimerSheet> {
           ListView.separated(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            itemCount: _timerOptions.length,
+            itemCount: _timerOptionKeys.length,
             separatorBuilder: (context, index) => SizedBox(height: 4.h),
             itemBuilder: (context, index) {
-              final option = _timerOptions[index];
-              final isSelected = option == _selectedOption;
+              final optionKey = _timerOptionKeys[index];
+              final label = _getOptionLabel(l10n, optionKey);
+              final isSelected = optionKey == _selectedOptionKey;
 
               return Container(
                 decoration: BoxDecoration(
@@ -110,13 +126,13 @@ class _NowPlayingTimerSheetState extends State<NowPlayingTimerSheet> {
                 child: ListTile(
                   onTap: () {
                     setState(() {
-                      _selectedOption = option;
+                      _selectedOptionKey = optionKey;
                     });
-                    widget.onTimerSelected?.call(option);
+                    widget.onTimerSelected?.call(label);
                     Navigator.pop(context);
                   },
                   title: Text(
-                    option,
+                    label,
                     style: TextStyle(
                       color: isSelected
                           ? appColors.primaryGold

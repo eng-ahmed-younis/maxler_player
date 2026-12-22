@@ -1,25 +1,25 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/navigation/app_routes.dart';
-import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
-import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
-import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
-import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/profile/bloc/profile_bloc.dart';
 import 'package:maxler_player/features/profile/bloc/profile_event.dart';
 import 'package:maxler_player/features/profile/bloc/profile_state.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
+import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
+import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
+import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/profile/widgets/profile_header_card.dart';
 import 'package:maxler_player/features/profile/widgets/select_photo_bottom_sheet.dart';
-import 'package:go_router/go_router.dart';
 
-import 'package:maxler_player/core/theme/app_theme_colors.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -36,7 +36,7 @@ class ProfileScreen extends StatelessWidget {
       profileBloc.add(ProfileEvent.updateLocalAlias(alias: newAlias));
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Updated user alias to "$newAlias"'),
+          content: Text(context.currentLocalizations.updatedAliasMsg(newAlias)),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -93,10 +93,10 @@ class ProfileScreen extends StatelessWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(isChannelError
-                ? 'Please stop and rebuild the app (Full Restart) to register new native camera & gallery plugins.'
+                ? context.currentLocalizations.cameraPluginError
                 : (source == ImageSource.camera
-                    ? 'Camera access failed: $e'
-                    : 'Gallery access failed: $e')),
+                    ? context.currentLocalizations.cameraAccessFailed(e.toString())
+                    : context.currentLocalizations.galleryAccessFailed(e.toString()))),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -248,7 +248,7 @@ class ProfileScreen extends StatelessWidget {
                                     child: _buildStorageStatPill(
                                       appColors: appColors,
                                       dotColor: appColors.primaryGold,
-                                      label: isRtl ? 'الموسيقى' : 'Music',
+                                      label: l10n.musicLabel,
                                       gbText: '${state.musicGb.toStringAsFixed(1)} GB',
                                       countText: l10n.tracksCount(state.tracksCount.toString()),
                                     ),
@@ -258,7 +258,7 @@ class ProfileScreen extends StatelessWidget {
                                     child: _buildStorageStatPill(
                                       appColors: appColors,
                                       dotColor: Colors.amber.shade700,
-                                      label: isRtl ? 'الفيديو' : 'Video',
+                                      label: l10n.videoLabel,
                                       gbText: '${state.videoGb.toStringAsFixed(1)} GB',
                                       countText: l10n.filesCount(state.videosCount.toString()),
                                     ),
@@ -268,9 +268,9 @@ class ProfileScreen extends StatelessWidget {
                                     child: _buildStorageStatPill(
                                       appColors: appColors,
                                       dotColor: appColors.textSecondary.withValues(alpha: 0.4),
-                                      label: isRtl ? 'المساحة الحرة' : 'Free Space',
+                                      label: l10n.freeSpaceLabel,
                                       gbText: '${freeGb.toStringAsFixed(1)} GB',
-                                      countText: isRtl ? 'متاحة' : 'Available',
+                                      countText: l10n.availableLabel,
                                     ),
                                   ),
                                 ],

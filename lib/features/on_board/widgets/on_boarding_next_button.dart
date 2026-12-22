@@ -46,6 +46,14 @@ class OnboardingNextButton extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
+                if (isRtl) ...[
+                  Icon(
+                    Icons.arrow_back_rounded,
+                    color: Colors.black,
+                    size: 24.sp,
+                  ),
+                  SizedBox(width: 10.w),
+                ],
                 Text(
                   buttonText,
                   style: TextStyle(
@@ -54,12 +62,14 @@ class OnboardingNextButton extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                SizedBox(width: 10.w),
-                Icon(
-                  isRtl ? Icons.arrow_back_rounded : Icons.arrow_forward_rounded,
-                  color: Colors.black,
-                  size: 24.sp,
-                ),
+                if (!isRtl) ...[
+                  SizedBox(width: 10.w),
+                  Icon(
+                    Icons.arrow_back_rounded,
+                    color: Colors.black,
+                    size: 24.sp,
+                  ),
+                ],
               ],
             ),
           ),

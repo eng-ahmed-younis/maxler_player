@@ -9,6 +9,7 @@ abstract class DatabaseRepository {
   Future<int> deletePlaylist(int playlistId);
 
   // --- Playlist Songs ---
+  Stream<List<PlaylistSong>> watchSongsForPlaylist(int playlistId);
   Future<int> addSongToPlaylist({
     required int playlistId,
     required String songId,

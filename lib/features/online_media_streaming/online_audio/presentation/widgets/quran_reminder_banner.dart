@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/core/widgets/bouncy_pressable.dart';
 import 'package:maxler_player/features/online_media_streaming/online_audio/presentation/bloc/online_music_bloc.dart';
@@ -96,7 +97,7 @@ class QuranReminderBanner extends StatelessWidget {
                       ),
                       SizedBox(width: 4.w),
                       Text(
-                        'تلاوات القرآن الكريم والاستماع',
+                        context.currentLocalizations.quranRecitationsAndListening,
                         style: TextStyle(
                           color: appColors.primaryGold,
                           fontSize: 11.5.sp,

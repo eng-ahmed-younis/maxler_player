@@ -130,34 +130,62 @@ class _PlayerPreview extends StatelessWidget {
   }
 }
 
-class _PlaySymbol extends StatelessWidget {
+class _PlaySymbol extends StatefulWidget {
   const _PlaySymbol({required this.colors});
 
   final AppThemeColors colors;
 
   @override
+  State<_PlaySymbol> createState() => _PlaySymbolState();
+}
+
+class _PlaySymbolState extends State<_PlaySymbol>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1400),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 70,
-      height: 70,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        border: Border.all(color: colors.primaryGold),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [colors.primaryGold, colors.goldAccent],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: colors.primaryGold.withValues(alpha: 0.45),
-            blurRadius: 23,
-            spreadRadius: 2,
-          ),
-        ],
+    return ScaleTransition(
+      scale: Tween<double>(begin: 0.94, end: 1.08).animate(
+        CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
       ),
-      child: const Center(
-        child: Icon(Icons.play_arrow_rounded, size: 44, color: Colors.black),
+      child: Container(
+        width: 70,
+        height: 70,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(color: widget.colors.primaryGold),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [widget.colors.primaryGold, widget.colors.goldAccent],
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: widget.colors.primaryGold.withValues(alpha: 0.45),
+              blurRadius: 23,
+              spreadRadius: 2,
+            ),
+          ],
+        ),
+        child: const Center(
+          child: Icon(Icons.play_arrow_rounded, size: 44, color: Colors.black),
+        ),
       ),
     );
   }

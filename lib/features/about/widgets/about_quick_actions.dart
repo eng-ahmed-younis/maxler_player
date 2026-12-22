@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 
 class AboutQuickActions extends StatelessWidget {
@@ -16,6 +17,7 @@ class AboutQuickActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isRtl = context.isRtl;
+    final l10n = context.currentLocalizations;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -23,7 +25,7 @@ class AboutQuickActions extends StatelessWidget {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 4.w),
           child: Text(
-            'COMMUNITY & SUPPORT',
+            l10n.communityAndSupport,
             style: TextStyle(
               color: appColors.textSecondary,
               fontSize: 13.sp,
@@ -48,8 +50,8 @@ class AboutQuickActions extends StatelessWidget {
                 context: context,
                 isRtl: isRtl,
                 icon: Icons.star_outline_rounded,
-                title: 'Rate & Review Maxler Player',
-                subtitle: 'Support acoustic development on App Store',
+                title: l10n.rateAndReview,
+                subtitle: l10n.rateAndReviewSub,
                 onTap: () => onActionTap('https://maxler.app/rate'),
               ),
               _buildDivider(),
@@ -57,8 +59,8 @@ class AboutQuickActions extends StatelessWidget {
                 context: context,
                 isRtl: isRtl,
                 icon: Icons.bug_report_outlined,
-                title: 'Report an Issue / Feedback',
-                subtitle: 'Direct line to Maxler engineering team',
+                title: l10n.reportIssue,
+                subtitle: l10n.reportIssueSub,
                 onTap: () => onActionTap('mailto:support@maxler.app?subject=Maxler%20Player%20Feedback'),
               ),
               _buildDivider(),
@@ -66,8 +68,8 @@ class AboutQuickActions extends StatelessWidget {
                 context: context,
                 isRtl: isRtl,
                 icon: Icons.shield_outlined,
-                title: 'Privacy & Offline Policy',
-                subtitle: 'Learn more about local vault isolation',
+                title: l10n.privacyPolicy,
+                subtitle: l10n.privacyPolicySub,
                 onTap: () => onActionTap('https://maxler.app/privacy'),
               ),
               _buildDivider(),
@@ -75,7 +77,7 @@ class AboutQuickActions extends StatelessWidget {
                 context: context,
                 isRtl: isRtl,
                 icon: Icons.language_rounded,
-                title: 'Official Website & Docs',
+                title: l10n.officialWebsite,
                 subtitle: 'https://maxler.app',
                 onTap: () => onActionTap('https://maxler.app'),
               ),

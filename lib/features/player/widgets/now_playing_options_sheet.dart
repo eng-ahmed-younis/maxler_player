@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
+import 'package:maxler_player/features/playlists/widgets/add_to_playlist_bottom_sheet.dart';
 
 class NowPlayingOptionsSheet extends StatelessWidget {
   final String title;
@@ -35,9 +39,18 @@ class NowPlayingOptionsSheet extends StatelessWidget {
         label: context.currentLocalizations.addToPlaylist,
         onTap: () {
           Navigator.pop(context);
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(context.currentLocalizations.addedToPlaylist)),
-          );
+          final activeTrack = context.read<HomeBloc>().state.activePlayingTrack ??
+              LocalAudioTrack(
+                id: 0,
+                title: title,
+                artist: artist,
+                album: 'Now Playing',
+                durationMs: 180000,
+                path: '',
+                fileSize: 1024,
+                fileFormat: 'MP3',
+              );
+          AddToPlaylistBottomSheet.show(context: context, track: activeTrack);
         },
       ),
       _OptionItem(

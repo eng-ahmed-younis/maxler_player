@@ -6,6 +6,7 @@ import 'package:maxler_player/core/constants/app_assets.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
 import 'package:maxler_player/core/utils/app_side_effect.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/splash/bloc/splash_bloc.dart';
 import 'package:maxler_player/features/splash/bloc/splash_event.dart';
@@ -100,6 +101,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                       _buildLogo(appColors),
                       const SizedBox(height: 28),
                       _buildLoading(
+                        context: context,
                         controller: _controller,
                         appColors: appColors,
                       ),
@@ -159,6 +161,7 @@ Widget _buildLogo(AppThemeColors appColors) {
 }
 
 Widget _buildLoading({
+  required BuildContext context,
   required AnimationController controller,
   required AppThemeColors appColors,
 }) {
@@ -183,7 +186,7 @@ Widget _buildLoading({
       ),
       const SizedBox(height: 16),
       Text(
-        'LOADING...',
+        context.currentLocalizations.loadingCaps,
         style: TextStyle(
           color: appColors.textSecondary,
           fontSize: 16,

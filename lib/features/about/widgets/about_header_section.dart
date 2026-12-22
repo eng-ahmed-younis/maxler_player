@@ -144,7 +144,7 @@ class _AboutHeaderSectionState extends State<AboutHeaderSection>
               ),
               SizedBox(width: 10.w),
               Text(
-                'PURE ACOUSTIC ENGINE • 32-BIT / 384kHz',
+                context.currentLocalizations.pureAcousticEngine,
                 style: TextStyle(
                   color: appColors.primaryGold,
                   fontSize: 11.sp,
@@ -217,7 +217,9 @@ class _AboutHeaderSectionState extends State<AboutHeaderSection>
                       SizedBox(width: 6.w),
                     ],
                     Text(
-                      widget.isCheckingUpdate ? 'Checking Updates...' : 'Check for Updates',
+                      widget.isCheckingUpdate
+                          ? context.currentLocalizations.checkingUpdates
+                          : context.currentLocalizations.checkForUpdates,
                       style: TextStyle(
                         color: appColors.primaryGold,
                         fontSize: 12.sp,

@@ -44,6 +44,13 @@ class DatabaseRepositoryImpl implements DatabaseRepository {
   // --- Playlist Songs ---
 
   @override
+  Stream<List<PlaylistSong>> watchSongsForPlaylist(int playlistId) {
+    return (_db.select(_db.playlistSongs)
+          ..where((s) => s.playlistId.equals(playlistId)))
+        .watch();
+  }
+
+  @override
   Future<int> addSongToPlaylist({
     required int playlistId,
     required String songId,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_state.dart';
 
@@ -50,7 +51,6 @@ class _PlaylistAddSongsModalState extends State<PlaylistAddSongsModal> {
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
-    final isRtl = Directionality.of(context) == TextDirection.rtl;
 
     final filteredTracks = _searchQuery.isEmpty
         ? widget.availableTracks
@@ -133,7 +133,7 @@ class _PlaylistAddSongsModalState extends State<PlaylistAddSongsModal> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          isRtl ? 'إضافة مقاطع صوتية للقائمة' : 'Add Tracks to Playlist',
+                          context.currentLocalizations.addTracksToPlaylist,
                           style: TextStyle(
                             color: appColors.textPrimary,
                             fontSize: 18.sp,
@@ -177,7 +177,7 @@ class _PlaylistAddSongsModalState extends State<PlaylistAddSongsModal> {
                   fontSize: 14.sp,
                 ),
                 decoration: InputDecoration(
-                  hintText: isRtl ? 'ابحث عن الأغنية أو الفنان...' : 'Search device tracks or artists...',
+                  hintText: context.currentLocalizations.searchTracksOrArtistsHint,
                   hintStyle: TextStyle(
                     color: appColors.textSecondary.withValues(alpha: 0.6),
                     fontSize: 13.sp,
@@ -211,7 +211,7 @@ class _PlaylistAddSongsModalState extends State<PlaylistAddSongsModal> {
                 Expanded(
                   child: Center(
                     child: Text(
-                      isRtl ? 'لا توجد مقاطع صوتية متوفرة على الجهاز' : 'No audio tracks found on device storage',
+                      context.currentLocalizations.noAudioTracksFoundDevice,
                       style: TextStyle(color: appColors.textSecondary, fontSize: 13.sp),
                     ),
                   ),
@@ -220,7 +220,7 @@ class _PlaylistAddSongsModalState extends State<PlaylistAddSongsModal> {
                 Expanded(
                   child: Center(
                     child: Text(
-                      isRtl ? 'لم يتم العثور على أغانٍ تطابق بحثك' : 'No tracks match your search query',
+                      context.currentLocalizations.noTracksMatchQuery,
                       style: TextStyle(color: appColors.textSecondary, fontSize: 13.sp),
                     ),
                   ),
@@ -311,9 +311,10 @@ class _PlaylistAddSongsModalState extends State<PlaylistAddSongsModal> {
                                         ScaffoldMessenger.of(context).showSnackBar(
                                           SnackBar(
                                             content: Text(
-                                              isRtl
-                                                  ? 'تمت إضافة "${track.title}" إلى ${widget.playlist.title}'
-                                                  : 'Added "${track.title}" to ${widget.playlist.title}',
+                                              context.currentLocalizations.addedTrackToPlaylistMsg(
+                                                track.title,
+                                                widget.playlist.title,
+                                              ),
                                             ),
                                             behavior: SnackBarBehavior.floating,
                                             duration: const Duration(seconds: 2),
@@ -343,8 +344,8 @@ class _PlaylistAddSongsModalState extends State<PlaylistAddSongsModal> {
                                 ),
                                 label: Text(
                                   isAlreadyInPlaylist
-                                      ? (isRtl ? 'تمت الإضافة' : 'Added')
-                                      : (isRtl ? 'إضافة' : 'Add'),
+                                      ? context.currentLocalizations.added
+                                      : context.currentLocalizations.add,
                                   style: TextStyle(
                                     fontSize: 12.sp,
                                     fontWeight: FontWeight.w800,

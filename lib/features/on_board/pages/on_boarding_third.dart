@@ -49,9 +49,10 @@ class OnBoardingThird extends StatelessWidget {
                 context: context,
                 appColors: appColors,
                 onBack: onBack,
+                onSkip: onSkip,
               ),
               SizedBox(height: 26.h),
-              _shieldLogo(
+              _ShieldLogoWidget(
                 appColors: appColors,
               ),
               SizedBox(height: 28.h),
@@ -103,160 +104,160 @@ Widget _topBar({
   required BuildContext context,
   required AppThemeColors appColors,
   VoidCallback? onBack,
+  VoidCallback? onSkip,
 }) {
   return Row(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     children: [
-      _circularIconButton(
-        icon: Icons.arrow_back_ios_new_rounded,
-        appColors: appColors,
+      _BackButton(
+        colors: appColors,
         onPressed: onBack,
+        circular: true,
       ),
-      Container(
-        padding: EdgeInsetsDirectional.symmetric(
-          horizontal: 16.w,
-          vertical: 7.h,
-        ),
-        decoration: BoxDecoration(
-          color: appColors.surfaceContainerHighest.withValues(alpha: 0.5),
-          borderRadius: BorderRadius.circular(50.r),
-          border: Border.all(
-            color: appColors.primaryGold.withValues(alpha: 0.35),
-            width: 1,
+      TextButton(
+        onPressed: onSkip,
+        style: TextButton.styleFrom(
+          foregroundColor: appColors.textSecondary,
+          textStyle: TextStyle(
+            fontSize: 16.sp,
+            fontWeight: FontWeight.w600,
           ),
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.circle,
-              size: 8.sp,
-              color: appColors.primaryGold,
-            ),
-            SizedBox(width: 8.w),
-            Text(
-              context.currentLocalizations.onboarding3Step,
-              style: TextStyle(
-                color: appColors.textPrimary,
-                fontSize: 16.sp,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 1.4,
-                decoration: TextDecoration.none,
-              ),
-            ),
-          ],
-        ),
-      ),
-      Container(
-        width: 44.w,
-        height: 44.w,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(
-            color: appColors.primaryGold.withValues(alpha: 0.45),
-            width: 1,
-          ),
-          color: appColors.surfaceContainerHighest.withValues(alpha: 0.45),
-        ),
-        child: Center(
-          child: Text(
-            'MX',
-            style: TextStyle(
-              color: appColors.primaryGold,
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w600,
-              decoration: TextDecoration.none,
-              letterSpacing: 1.4,
-            ),
-          ),
-        ),
+        child: Text(context.currentLocalizations.skip),
       ),
     ],
   );
 }
 
-Widget _circularIconButton({
-  required IconData icon,
-  required AppThemeColors appColors,
-  VoidCallback? onPressed,
-}) {
-  return Container(
-    width: 44.w,
-    height: 44.w,
-    decoration: BoxDecoration(
-      shape: BoxShape.circle,
-      border: Border.all(
-        color: appColors.outline.withValues(alpha: 0.3),
-        width: 1,
-      ),
-      color: appColors.surfaceContainerHighest.withValues(alpha: 0.5),
-    ),
-    child: Material(
-      color: Colors.transparent,
-      shape: const CircleBorder(),
-      child: InkWell(
-        onTap: onPressed,
-        customBorder: const CircleBorder(),
-        child: Center(
-          child: Icon(
-            icon,
-            color: appColors.textPrimary,
-            size: 20.sp,
+class _BackButton extends StatelessWidget {
+  const _BackButton({
+    required this.colors,
+    this.onPressed,
+    this.circular = false,
+  });
+
+  final AppThemeColors colors;
+  final VoidCallback? onPressed;
+  final bool circular;
+
+  @override
+  Widget build(BuildContext context) {
+    final side = BorderSide(
+      color: colors.outline.withValues(alpha: 0.3),
+    );
+
+    return SizedBox.fromSize(
+      size: Size(44.r, 44.r),
+      child: Material(
+        color: colors.surfaceContainerHighest.withValues(alpha: 0.5),
+        shape: RoundedRectangleBorder(
+          side: side,
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: IconButton(
+          onPressed: onPressed,
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          padding: EdgeInsets.zero,
+          icon: Icon(
+            Icons.arrow_back_rounded,
+            size: circular ? 20.sp : 24.sp,
           ),
+          color: colors.textPrimary,
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
-Widget _shieldLogo({
-  required AppThemeColors appColors,
-}) {
-  return Container(
-    width: 92.w,
-    height: 92.w,
-    decoration: BoxDecoration(
-      color: appColors.surfaceContainerHighest.withValues(alpha: 0.28),
-      borderRadius: BorderRadius.circular(24.r),
-      border: Border.all(
-        color: appColors.primaryGold.withValues(alpha: 0.4),
-        width: 1.5,
+class _ShieldLogoWidget extends StatefulWidget {
+  const _ShieldLogoWidget({required this.appColors});
+
+  final AppThemeColors appColors;
+
+  @override
+  State<_ShieldLogoWidget> createState() => _ShieldLogoWidgetState();
+}
+
+class _ShieldLogoWidgetState extends State<_ShieldLogoWidget>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1600),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ScaleTransition(
+      scale: Tween<double>(begin: 0.95, end: 1.06).animate(
+        CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
       ),
-    ),
-    child: Stack(
-      alignment: Alignment.center,
-      children: [
-        Icon(
-          Icons.verified_user_rounded,
-          size: 46.sp,
-          color: appColors.primaryGold,
-        ),
-        PositionedDirectional(
-          bottom: 7.w,
-          end: 7.w,
-          child: Container(
-            width: 25.w,
-            height: 25.w,
-            decoration: BoxDecoration(
-              color: appColors.surface,
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: appColors.primaryGold,
-                width: 1,
-              ),
-            ),
-            child: Center(
-              child: Icon(
-                Icons.lock_rounded,
-                size: 13.sp,
-                color: appColors.primaryGold,
-              ),
-            ),
+      child: Container(
+        width: 92.w,
+        height: 92.w,
+        decoration: BoxDecoration(
+          color: widget.appColors.surfaceContainerHighest.withValues(alpha: 0.28),
+          borderRadius: BorderRadius.circular(24.r),
+          border: Border.all(
+            color: widget.appColors.primaryGold.withValues(alpha: 0.5),
+            width: 1.5,
           ),
+          boxShadow: [
+            BoxShadow(
+              color: widget.appColors.primaryGold.withValues(alpha: 0.3),
+              blurRadius: 20,
+              spreadRadius: 2,
+            ),
+          ],
         ),
-      ],
-    ),
-  );
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            Icon(
+              Icons.verified_user_rounded,
+              size: 46.sp,
+              color: widget.appColors.primaryGold,
+            ),
+            PositionedDirectional(
+              bottom: 7.w,
+              end: 7.w,
+              child: Container(
+                width: 25.w,
+                height: 25.w,
+                decoration: BoxDecoration(
+                  color: widget.appColors.surface,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: widget.appColors.primaryGold,
+                    width: 1,
+                  ),
+                ),
+                child: Center(
+                  child: Icon(
+                    Icons.lock_rounded,
+                    size: 13.sp,
+                    color: widget.appColors.primaryGold,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 Widget _titleAndSubtitle({

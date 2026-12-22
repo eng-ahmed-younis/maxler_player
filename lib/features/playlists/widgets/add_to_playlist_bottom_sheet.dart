@@ -69,17 +69,61 @@ class _AddToPlaylistBottomSheetState extends State<AddToPlaylistBottomSheet> {
   Future<void> _handleCreateAndAdd() async {
     final result = await CreatePlaylistBottomSheet.show(context: context);
     if (result != null && mounted) {
-      final newId = await _dbRepo.createPlaylist(
-        name: result.name,
-        formatTag: 'PLAYLIST',
-      );
-      final newPlaylist = Playlist(
-        id: newId,
-        name: result.name,
-        formatTag: 'PLAYLIST',
-        createdAt: DateTime.now(),
-      );
-      await _addTrackToPlaylist(newPlaylist);
+      try {
+        final newId = await _dbRepo.createPlaylist(
+          name: result.name,
+          formatTag: 'PLAYLIST',
+        );
+
+        // Add all tracks selected in the Create Playlist dialog
+        for (final track in result.selectedTracks) {
+          await _dbRepo.addSongToPlaylist(
+            playlistId: newId,
+            songId: track.id.toString(),
+            title: track.title,
+            artist: track.artist,
+            duration: track.durationFormatted,
+            path: track.path,
+          );
+        }
+
+        // Also add the triggering track if not already included in selectedTracks
+        final isAlreadyAdded = result.selectedTracks.any(
+          (t) => t.id.toString() == widget.track.id.toString() || t.path == widget.track.path,
+        );
+        if (!isAlreadyAdded) {
+          await _dbRepo.addSongToPlaylist(
+            playlistId: newId,
+            songId: widget.track.id.toString(),
+            title: widget.track.title,
+            artist: widget.track.artist,
+            duration: widget.track.durationFormatted,
+            path: widget.track.path,
+          );
+        }
+
+        if (mounted) {
+          Navigator.pop(context);
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                context.currentLocalizations.createdPlaylistAndAddedTracks(result.name),
+              ),
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+        }
+      } catch (e) {
+        if (mounted) {
+          Navigator.pop(context);
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(context.currentLocalizations.failedToCreatePlaylist(e.toString())),
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+        }
+      }
     }
   }
 
@@ -95,13 +139,13 @@ class _AddToPlaylistBottomSheetState extends State<AddToPlaylistBottomSheet> {
       );
       if (mounted) {
         Navigator.pop(context);
-        final isRtl = Directionality.of(context) == TextDirection.rtl;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              isRtl
-                  ? 'تمت إضافة "${widget.track.title}" إلى ${playlist.name}'
-                  : 'Added "${widget.track.title}" to ${playlist.name}',
+              context.currentLocalizations.addedTrackToPlaylistMsg(
+                widget.track.title,
+                playlist.name,
+              ),
             ),
             behavior: SnackBarBehavior.floating,
           ),
@@ -112,7 +156,7 @@ class _AddToPlaylistBottomSheetState extends State<AddToPlaylistBottomSheet> {
         Navigator.pop(context);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Failed to add to playlist: $e'),
+            content: Text(context.currentLocalizations.failedToAddToPlaylist(e.toString())),
             behavior: SnackBarBehavior.floating,
           ),
         );

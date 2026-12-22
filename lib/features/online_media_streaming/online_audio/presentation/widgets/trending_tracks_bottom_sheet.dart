@@ -5,6 +5,7 @@ import 'package:maxler_player/core/database/usecase/is_favorite_use_case.dart';
 import 'package:maxler_player/core/database/usecase/toggle_favorite_use_case.dart';
 import 'package:maxler_player/core/service/audio/api/audio_player_service.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/online_media_streaming/online_audio/domain/model/online_track.dart';
 import 'package:maxler_player/features/online_media_streaming/online_audio/presentation/bloc/online_music_bloc.dart';
@@ -84,7 +85,7 @@ class TrendingTracksBottomSheet extends StatelessWidget {
                             ),
                             SizedBox(width: 8.w),
                             Text(
-                              'جميع الأغاني الرائجة',
+                              context.currentLocalizations.allTrendingSongs,
                               style: TextStyle(
                                 color: appColors.textPrimary,
                                 fontSize: 18.sp,
@@ -106,7 +107,7 @@ class TrendingTracksBottomSheet extends StatelessWidget {
                             ),
                           ),
                           child: Text(
-                            '${state.tracks.length} مقطع صوتی',
+                            context.currentLocalizations.tracksCount(state.tracks.length.toString()),
                             style: TextStyle(
                               color: appColors.primaryGold,
                               fontSize: 11.5.sp,
@@ -140,7 +141,7 @@ class TrendingTracksBottomSheet extends StatelessWidget {
                     if (state.tracks.isEmpty) {
                       return Center(
                         child: Text(
-                          'لا توجد أغاني قائمة حالياً',
+                          context.currentLocalizations.noTrendingSongsAvailable,
                           style: TextStyle(
                             color: appColors.textSecondary,
                             fontSize: 14.sp,
@@ -253,8 +254,8 @@ class _TrendingSheetTrackCardState extends State<_TrendingSheetTrackCard> {
           SnackBar(
             content: Text(
               _isFavorite
-                  ? 'تمت إضافة "${widget.track.title}" لقائمة المفضلة'
-                  : 'تمت إزالة "${widget.track.title}" من قائمة المفضلة',
+                  ? context.currentLocalizations.addedToFavoritesMsg(widget.track.title)
+                  : context.currentLocalizations.removedFromFavoritesMsg(widget.track.title),
             ),
             behavior: SnackBarBehavior.floating,
             duration: const Duration(seconds: 2),

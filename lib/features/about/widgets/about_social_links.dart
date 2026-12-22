@@ -64,7 +64,7 @@ class AboutSocialLinks extends StatelessWidget {
         ),
         SizedBox(height: 24.h),
         Text(
-          'Crafted with precision for audiophiles worldwide.\n© ${DateTime.now().year} Maxler Acoustic Audio.',
+          context.currentLocalizations.craftedWithPrecision(DateTime.now().year.toString()),
           textAlign: TextAlign.center,
           style: TextStyle(
             color: appColors.textSecondary.withValues(alpha: 0.6),

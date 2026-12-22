@@ -204,30 +204,27 @@ class _BackButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final size = circular ? 44.r : 56.r;
     final side = BorderSide(
       color: colors.outline.withValues(alpha: 0.3),
     );
 
-    final OutlinedBorder shape = circular
-        ? CircleBorder(side: side)
-        : RoundedRectangleBorder(
-      side: side,
-      borderRadius: BorderRadius.circular(16.r),
-    );
-
-    return SizedBox.square(
-      dimension: size,
+    return SizedBox.fromSize(
+      size: Size(44.r, 44.r),
+    //  dimension: size,
       child: Material(
         color: colors.surfaceContainerHighest.withValues(alpha: 0.5),
-        shape: shape,
+        shape: RoundedRectangleBorder(
+          side: side,
+          borderRadius: BorderRadius.circular(16.r),
+        ),
         clipBehavior: Clip.antiAlias,
         child: IconButton(
           onPressed: onPressed,
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           padding: EdgeInsets.zero,
           icon: Icon(
-            context.isRtl ? Icons.arrow_forward_rounded : Icons.arrow_back_rounded,
+            // auto direction
+            Icons.arrow_back_rounded,
             size: circular ? 20.sp : 24.sp,
           ),
           color: colors.textPrimary,

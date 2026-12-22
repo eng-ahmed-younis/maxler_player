@@ -1577,4 +1577,263 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get scanningDeviceMediaSubtitle =>
       'فهرسة ملفات FLAC، DSD، الصوتيات ومقاطع الفيديو محلياً';
+
+  @override
+  String get pureAcousticEngine => 'محرك صوتي نقي • 32-بت / 384 كيلوهرتز';
+
+  @override
+  String get checkingUpdates => 'جاري التحقق من التحديثات...';
+
+  @override
+  String get checkForUpdates => 'التحقق من وجود تحديثات';
+
+  @override
+  String craftedWithPrecision(String year) {
+    return 'صُمم بدقة لعشاق الصوتيات حول العالم.\n© $year Maxler Acoustic Audio.';
+  }
+
+  @override
+  String shareAppMessage(String url) {
+    return 'جرب تطبيق Maxler Player - مشغل الصوتيات الأوفلاين الفاخر: $url';
+  }
+
+  @override
+  String updateUpToDate(String version) {
+    return 'تطبيق Maxler Player إصدار v$version محدث لأحدث نسخة • أحدث محرك صوتي';
+  }
+
+  @override
+  String playingTrackMsg(String title) {
+    return 'جاري تشغيل \"$title\"';
+  }
+
+  @override
+  String updatedAliasMsg(String alias) {
+    return 'تم تحديث اسم المستخدم إلى \"$alias\"';
+  }
+
+  @override
+  String get cameraPluginError =>
+      'يرجى إعادة تشغيل التطبيق بالكامل لتفعيل إضافات الكاميرا والمعرض.';
+
+  @override
+  String cameraAccessFailed(String error) {
+    return 'فشل الوصول إلى الكاميرا: $error';
+  }
+
+  @override
+  String galleryAccessFailed(String error) {
+    return 'فشل الوصول إلى المعرض: $error';
+  }
+
+  @override
+  String get musicLabel => 'الموسيقى';
+
+  @override
+  String get videoLabel => 'الفيديو';
+
+  @override
+  String get freeSpaceLabel => 'المساحة الحرة';
+
+  @override
+  String get availableLabel => 'متاحة';
+
+  @override
+  String get highResDigitalBroadcast => 'بث رقمي عالي الدقة';
+
+  @override
+  String stationsCount(String count) {
+    return '$count محطات';
+  }
+
+  @override
+  String get availableStations => 'المحطات المتاحة';
+
+  @override
+  String signalPercentage(String percent) {
+    return '$percent% إشارة';
+  }
+
+  @override
+  String get liveBroadcast => 'بث حي مباشر';
+
+  @override
+  String get selectStation => 'اختر محطة';
+
+  @override
+  String stationFrequencyDesc(String frequency) {
+    return '$frequency ميغاهرتز • القاهرة الكبرى';
+  }
+
+  @override
+  String get digitalPrecisionTuning => 'توليف رقمي دقيق';
+
+  @override
+  String get filterByRegion => 'تصفية حسب الدولة والمنطقة:';
+
+  @override
+  String get topArtists => 'أبرز الفنانين';
+
+  @override
+  String get listenNow => 'استماع';
+
+  @override
+  String get nowPlayingHeader => 'جاري التشغيل الآن';
+
+  @override
+  String get urlPastedSuccess => 'تم لصق الرابط بنجاح';
+
+  @override
+  String get soundcloudPageUrlNotice =>
+      'رابط ساوند كلاود هذا هو رابط صفحة ويب وليس ملف صوتي مباشر.';
+
+  @override
+  String get directStreamAdvice =>
+      'لتشغيل الصوت مباشرة في التطبيق استخدم رابط مباشر (Direct MP3/Stream) أو ابحث عن اسم الأغنية في شريط البحث.';
+
+  @override
+  String get externalDirectStream => 'بث مباشر من رابط خارجي';
+
+  @override
+  String get externalStreamLabel => 'رابط خارجي (Direct Stream)';
+
+  @override
+  String get supportsDirectAudioLinks =>
+      'يدعم تشغيل أحدث روابط الصوت المباشرة (MP3, AAC, SoundCloud, Streams)';
+
+  @override
+  String get trackNameOptionalHint => 'اسم المقطع الصوتي (اختياري)';
+
+  @override
+  String get quranRecitationsAndListening => 'تلاوات القرآن الكريم والاستماع';
+
+  @override
+  String get allTrendingSongs => 'جميع الأغاني الرائجة';
+
+  @override
+  String get noTrendingSongsAvailable => 'لا توجد أغاني قائمة حالياً';
+
+  @override
+  String deletePlaylistConfirm(String title) {
+    return 'هل أنت متأكد من حذف قائمة التشغيل \"$title\"؟ لا يمكن التراجع عن هذا الإجراء.';
+  }
+
+  @override
+  String get deletePlaylist => 'حذف قائمة التشغيل';
+
+  @override
+  String deletedPlaylistMsg(String title) {
+    return 'تم حذف قائمة التشغيل \"$title\"';
+  }
+
+  @override
+  String playlistTracksHeader(String count) {
+    return 'مقاطع القائمة ($count)';
+  }
+
+  @override
+  String get addTracksToPlaylist => 'إضافة مقاطع صوتية للقائمة';
+
+  @override
+  String get searchTracksOrArtistsHint => 'ابحث عن الأغنية أو الفنان...';
+
+  @override
+  String get noAudioTracksFoundDevice =>
+      'لا توجد مقاطع صوتية متوفرة على الجهاز';
+
+  @override
+  String get noTracksMatchQuery => 'لم يتم العثور على أغانٍ تطابق بحثك';
+
+  @override
+  String addedTrackToPlaylistMsg(String track, String playlist) {
+    return 'تمت إضافة \"$track\" إلى $playlist';
+  }
+
+  @override
+  String get added => 'تمت الإضافة';
+
+  @override
+  String get add => 'إضافة';
+
+  @override
+  String createdPlaylistAndAddedTracks(String name) {
+    return 'تم إنشاء \"$name\" وإضافة المقاطع بنجاح';
+  }
+
+  @override
+  String failedToCreatePlaylist(String error) {
+    return 'فشل إنشاء قائمة التشغيل: $error';
+  }
+
+  @override
+  String failedToAddToPlaylist(String error) {
+    return 'فشل الإضافة إلى قائمة التشغيل: $error';
+  }
+
+  @override
+  String selectedCount(String count) {
+    return 'تم تحديد $count';
+  }
+
+  @override
+  String get enterPlaylistNameHint => 'أدخل اسم قائمة التشغيل...';
+
+  @override
+  String get selectTracksToAddHeader => 'اختر الأغاني للإضافة للقائمة:';
+
+  @override
+  String get selectAll => 'تحديد الكل';
+
+  @override
+  String get deselectAll => 'إلغاء التحديد';
+
+  @override
+  String get searchDeviceTracksHint => 'ابحث في أغاني الجهاز...';
+
+  @override
+  String get noIndexedTracksDevice => 'لا توجد أغانٍ مفهرسة على الجهاز';
+
+  @override
+  String get noTracksMatchSearch => 'لا توجد نتائج تطابق البحث';
+
+  @override
+  String deleteVideoConfirm(String title) {
+    return 'هل أنت متأكد من حذف \"$title\" من ذاكرة الجهاز؟ لا يمكن التراجع عن هذا الإجراء.';
+  }
+
+  @override
+  String couldNotShareVideo(String error) {
+    return 'تعذر مشاركة الفيديو: $error';
+  }
+
+  @override
+  String get timerOff => 'إيقاف';
+
+  @override
+  String get timer15Min => '15 دقيقة';
+
+  @override
+  String get timer30Min => '30 دقيقة';
+
+  @override
+  String get timer45Min => '45 دقيقة';
+
+  @override
+  String get timer60Min => '60 دقيقة';
+
+  @override
+  String get timerEndOfTrack => 'نهاية المقطع الحالي';
+
+  @override
+  String get noCustomPlaylistsYet => 'لا توجد قوائم تشغيل مخصصة بعد';
+
+  @override
+  String get craftPersonalizedSets =>
+      'قم بتصميم مجموعاتك الصوتية المخصصة وقم بتنظيم مكتبة الموسيقى غير المتصلة بالإنترنت.';
+
+  @override
+  String get createFirstPlaylist => 'أنشئ قائمة التشغيل الأولى الخاصة بك';
+
+  @override
+  String get loadingCaps => 'جاري التحميل...';
 }

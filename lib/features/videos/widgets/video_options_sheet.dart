@@ -305,9 +305,7 @@ class VideoOptionsSheet extends StatelessWidget {
             style: TextStyle(color: appColors.textPrimary),
           ),
           content: Text(
-            isRtl
-                ? 'هل أنت أحدث من التأكد من حذف "${video.title}" من ذاكرة الجهاز؟ لا يمكن التراجع عن هذا الإجراء.'
-                : 'Are you sure you want to delete "${video.title}" from device storage? This cannot be undone.',
+            context.currentLocalizations.deleteVideoConfirm(video.title),
             style: TextStyle(color: appColors.textSecondary, fontSize: 13.sp),
           ),
           actions: [

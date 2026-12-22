@@ -8,6 +8,7 @@ import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/service/navigation/app_routes.dart';
 import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/core/widgets/app_back_button.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
@@ -82,7 +83,7 @@ class PlaylistDetailsView extends StatelessWidget {
     context.read<HomeBloc>().add(HomeEvent.playTrack(track: track));
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Playing "${track.title}"'),
+        content: Text(context.currentLocalizations.playingTrackMsg(track.title)),
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -116,7 +117,7 @@ class PlaylistDetailsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
-    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final l10n = context.currentLocalizations;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: AppSystemBarStyle.styleFor(context),
@@ -144,16 +145,16 @@ class PlaylistDetailsView extends StatelessWidget {
                   builder: (dialogContext) {
                     return AlertDialog(
                       backgroundColor: appColors.surfaceContainerLow,
-                      title: Text('Delete Playlist',
+                      title: Text(l10n.deletePlaylist,
                           style: TextStyle(color: appColors.textPrimary)),
                       content: Text(
-                        'Are you sure you want to delete "${playlist.title}"?',
+                        l10n.deletePlaylistConfirm(playlist.title),
                         style: TextStyle(color: appColors.textSecondary),
                       ),
                       actions: [
                         TextButton(
                           onPressed: () => Navigator.pop(dialogContext),
-                          child: Text('Cancel',
+                          child: Text(l10n.cancel,
                               style: TextStyle(color: appColors.textSecondary)),
                         ),
                         TextButton(
@@ -165,12 +166,12 @@ class PlaylistDetailsView extends StatelessWidget {
                             context.pop();
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: Text('Deleted playlist "${playlist.title}"'),
+                                content: Text(l10n.deletedPlaylistMsg(playlist.title)),
                               ),
                             );
                           },
-                          child: const Text('Delete',
-                              style: TextStyle(
+                          child: Text(l10n.delete,
+                              style: const TextStyle(
                                   color: Colors.redAccent,
                                   fontWeight: FontWeight.bold)),
                         ),
@@ -209,9 +210,7 @@ class PlaylistDetailsView extends StatelessWidget {
                   Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      isRtl
-                          ? 'مقاطع القائمة (${state.songs.length})'
-                          : 'PLAYLIST TRACKS (${state.songs.length})',
+                      l10n.playlistTracksHeader(state.songs.length.toString()),
                       style: TextStyle(
                         color: appColors.textSecondary,
                         fontSize: 12.sp,

@@ -1,10 +1,34 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 
-class OfflineMusicIllustration extends StatelessWidget {
+class OfflineMusicIllustration extends StatefulWidget {
   const OfflineMusicIllustration({super.key});
+
+  @override
+  State<OfflineMusicIllustration> createState() => _OfflineMusicIllustrationState();
+}
+
+class _OfflineMusicIllustrationState extends State<OfflineMusicIllustration>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 12),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -25,8 +49,11 @@ class OfflineMusicIllustration extends StatelessWidget {
               child: SizedBox(
                 width: 250,
                 height: 250,
-                child: CustomPaint(
-                  painter: _VinylPainter(colors: colors),
+                child: RotationTransition(
+                  turns: _controller,
+                  child: CustomPaint(
+                    painter: _VinylPainter(colors: colors),
+                  ),
                 ),
               ),
             ),
@@ -146,10 +173,33 @@ class _StorageCard extends StatelessWidget {
   }
 }
 
-class _Waveform extends StatelessWidget {
+class _Waveform extends StatefulWidget {
   const _Waveform({required this.colors});
 
   final AppThemeColors colors;
+
+  @override
+  State<_Waveform> createState() => _WaveformState();
+}
+
+class _WaveformState extends State<_Waveform> with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1200),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
   static const _heights = <double>[18, 32, 49, 26, 41, 55, 23, 46, 36, 18, 32, 14];
 
   @override
@@ -158,34 +208,39 @@ class _Waveform extends StatelessWidget {
       height: 72,
       padding: const EdgeInsets.fromLTRB(5, 6, 5, 8),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerLowest,
+        color: widget.colors.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: colors.outline.withValues(alpha: 0.3)),
+        border: Border.all(color: widget.colors.outline.withValues(alpha: 0.3)),
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          for (final height in _heights)
-            Container(
-              width: 8,
-              height: height,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(6),
-                border: Border.all(color: colors.primaryGold.withValues(alpha: 0.4)),
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: height >= 40
-                      ? [colors.primaryGold, colors.goldAccent]
-                      : [colors.primaryGold.withValues(alpha: 0.7), colors.primaryGoldDark],
+      child: AnimatedBuilder(
+        animation: _controller,
+        builder: (context, child) {
+          return Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              for (int i = 0; i < _heights.length; i++)
+                Container(
+                  width: 8,
+                  height: _heights[i] * (0.75 + 0.35 * math.sin(_controller.value * 2 * math.pi + i * 0.5).abs()),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(6),
+                    border: Border.all(color: widget.colors.primaryGold.withValues(alpha: 0.4)),
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: _heights[i] >= 40
+                          ? [widget.colors.primaryGold, widget.colors.goldAccent]
+                          : [widget.colors.primaryGold.withValues(alpha: 0.7), widget.colors.primaryGoldDark],
+                    ),
+                    boxShadow: _heights[i] >= 40
+                        ? [BoxShadow(color: widget.colors.primaryGold.withValues(alpha: 0.4), blurRadius: 8)]
+                        : null,
+                  ),
                 ),
-                boxShadow: height >= 40
-                    ? [BoxShadow(color: colors.primaryGold.withValues(alpha: 0.4), blurRadius: 8)]
-                    : null,
-              ),
-            ),
-        ],
+            ],
+          );
+        },
       ),
     );
   }

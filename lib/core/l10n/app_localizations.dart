@@ -3025,6 +3025,432 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Indexing local FLAC, DSD, audio tracks & 4K video files'**
   String get scanningDeviceMediaSubtitle;
+
+  /// No description provided for @pureAcousticEngine.
+  ///
+  /// In en, this message translates to:
+  /// **'PURE ACOUSTIC ENGINE • 32-BIT / 384kHz'**
+  String get pureAcousticEngine;
+
+  /// No description provided for @checkingUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking Updates...'**
+  String get checkingUpdates;
+
+  /// No description provided for @checkForUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for Updates'**
+  String get checkForUpdates;
+
+  /// No description provided for @craftedWithPrecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Crafted with precision for audiophiles worldwide.\n© {year} Maxler Acoustic Audio.'**
+  String craftedWithPrecision(String year);
+
+  /// No description provided for @shareAppMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Check out Maxler Player - Premium Offline Acoustic Player: {url}'**
+  String shareAppMessage(String url);
+
+  /// No description provided for @updateUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Maxler Player v{version} is up to date • Latest Acoustic Engine'**
+  String updateUpToDate(String version);
+
+  /// No description provided for @playingTrackMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing \"{title}\"'**
+  String playingTrackMsg(String title);
+
+  /// No description provided for @updatedAliasMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated user alias to \"{alias}\"'**
+  String updatedAliasMsg(String alias);
+
+  /// No description provided for @cameraPluginError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please stop and rebuild the app (Full Restart) to register new native camera & gallery plugins.'**
+  String get cameraPluginError;
+
+  /// No description provided for @cameraAccessFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access failed: {error}'**
+  String cameraAccessFailed(String error);
+
+  /// No description provided for @galleryAccessFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery access failed: {error}'**
+  String galleryAccessFailed(String error);
+
+  /// No description provided for @musicLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Music'**
+  String get musicLabel;
+
+  /// No description provided for @videoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get videoLabel;
+
+  /// No description provided for @freeSpaceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Free Space'**
+  String get freeSpaceLabel;
+
+  /// No description provided for @availableLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get availableLabel;
+
+  /// No description provided for @highResDigitalBroadcast.
+  ///
+  /// In en, this message translates to:
+  /// **'High-Res Digital Broadcast'**
+  String get highResDigitalBroadcast;
+
+  /// No description provided for @stationsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} Stations'**
+  String stationsCount(String count);
+
+  /// No description provided for @availableStations.
+  ///
+  /// In en, this message translates to:
+  /// **'Available Stations'**
+  String get availableStations;
+
+  /// No description provided for @signalPercentage.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% Signal'**
+  String signalPercentage(String percent);
+
+  /// No description provided for @liveBroadcast.
+  ///
+  /// In en, this message translates to:
+  /// **'Live Broadcast'**
+  String get liveBroadcast;
+
+  /// No description provided for @selectStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Station'**
+  String get selectStation;
+
+  /// No description provided for @stationFrequencyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'{frequency} MHz • Greater Cairo'**
+  String stationFrequencyDesc(String frequency);
+
+  /// No description provided for @digitalPrecisionTuning.
+  ///
+  /// In en, this message translates to:
+  /// **'Digital Precision Tuning'**
+  String get digitalPrecisionTuning;
+
+  /// No description provided for @filterByRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by Region & Country:'**
+  String get filterByRegion;
+
+  /// No description provided for @topArtists.
+  ///
+  /// In en, this message translates to:
+  /// **'Top Artists'**
+  String get topArtists;
+
+  /// No description provided for @listenNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get listenNow;
+
+  /// No description provided for @nowPlayingHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Now Playing'**
+  String get nowPlayingHeader;
+
+  /// No description provided for @urlPastedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'URL pasted successfully'**
+  String get urlPastedSuccess;
+
+  /// No description provided for @soundcloudPageUrlNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'SoundCloud web page links cannot be played directly as streams.'**
+  String get soundcloudPageUrlNotice;
+
+  /// No description provided for @directStreamAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'To stream directly in the app, use a direct MP3/AAC stream link or search for the track title.'**
+  String get directStreamAdvice;
+
+  /// No description provided for @externalDirectStream.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct stream from external URL'**
+  String get externalDirectStream;
+
+  /// No description provided for @externalStreamLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'External Stream (Direct Stream)'**
+  String get externalStreamLabel;
+
+  /// No description provided for @supportsDirectAudioLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Supports streaming direct audio URLs (MP3, AAC, SoundCloud Streams)'**
+  String get supportsDirectAudioLinks;
+
+  /// No description provided for @trackNameOptionalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio Track Title (Optional)'**
+  String get trackNameOptionalHint;
+
+  /// No description provided for @quranRecitationsAndListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Holy Quran Recitations & Listening'**
+  String get quranRecitationsAndListening;
+
+  /// No description provided for @allTrendingSongs.
+  ///
+  /// In en, this message translates to:
+  /// **'All Trending Songs'**
+  String get allTrendingSongs;
+
+  /// No description provided for @noTrendingSongsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No trending songs available at the moment'**
+  String get noTrendingSongsAvailable;
+
+  /// No description provided for @deletePlaylistConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete playlist \"{title}\"? This cannot be undone.'**
+  String deletePlaylistConfirm(String title);
+
+  /// No description provided for @deletePlaylist.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Playlist'**
+  String get deletePlaylist;
+
+  /// No description provided for @deletedPlaylistMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted playlist \"{title}\"'**
+  String deletedPlaylistMsg(String title);
+
+  /// No description provided for @playlistTracksHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'PLAYLIST TRACKS ({count})'**
+  String playlistTracksHeader(String count);
+
+  /// No description provided for @addTracksToPlaylist.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Tracks to Playlist'**
+  String get addTracksToPlaylist;
+
+  /// No description provided for @searchTracksOrArtistsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search device tracks or artists...'**
+  String get searchTracksOrArtistsHint;
+
+  /// No description provided for @noAudioTracksFoundDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'No audio tracks found on device storage'**
+  String get noAudioTracksFoundDevice;
+
+  /// No description provided for @noTracksMatchQuery.
+  ///
+  /// In en, this message translates to:
+  /// **'No tracks match your search query'**
+  String get noTracksMatchQuery;
+
+  /// No description provided for @addedTrackToPlaylistMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Added \"{track}\" to {playlist}'**
+  String addedTrackToPlaylistMsg(String track, String playlist);
+
+  /// No description provided for @added.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get added;
+
+  /// No description provided for @add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// No description provided for @createdPlaylistAndAddedTracks.
+  ///
+  /// In en, this message translates to:
+  /// **'Created \"{name}\" and added tracks'**
+  String createdPlaylistAndAddedTracks(String name);
+
+  /// No description provided for @failedToCreatePlaylist.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to create playlist: {error}'**
+  String failedToCreatePlaylist(String error);
+
+  /// No description provided for @failedToAddToPlaylist.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to add to playlist: {error}'**
+  String failedToAddToPlaylist(String error);
+
+  /// No description provided for @selectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected ({count})'**
+  String selectedCount(String count);
+
+  /// No description provided for @enterPlaylistNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter playlist name...'**
+  String get enterPlaylistNameHint;
+
+  /// No description provided for @selectTracksToAddHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Audio Tracks to Add:'**
+  String get selectTracksToAddHeader;
+
+  /// No description provided for @selectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select All'**
+  String get selectAll;
+
+  /// No description provided for @deselectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Deselect All'**
+  String get deselectAll;
+
+  /// No description provided for @searchDeviceTracksHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search device tracks...'**
+  String get searchDeviceTracksHint;
+
+  /// No description provided for @noIndexedTracksDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'No indexed tracks found on device storage'**
+  String get noIndexedTracksDevice;
+
+  /// No description provided for @noTracksMatchSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'No tracks match search'**
+  String get noTracksMatchSearch;
+
+  /// No description provided for @deleteVideoConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete \"{title}\" from device storage? This cannot be undone.'**
+  String deleteVideoConfirm(String title);
+
+  /// No description provided for @couldNotShareVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not share video: {error}'**
+  String couldNotShareVideo(String error);
+
+  /// No description provided for @timerOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get timerOff;
+
+  /// No description provided for @timer15Min.
+  ///
+  /// In en, this message translates to:
+  /// **'15 min'**
+  String get timer15Min;
+
+  /// No description provided for @timer30Min.
+  ///
+  /// In en, this message translates to:
+  /// **'30 min'**
+  String get timer30Min;
+
+  /// No description provided for @timer45Min.
+  ///
+  /// In en, this message translates to:
+  /// **'45 min'**
+  String get timer45Min;
+
+  /// No description provided for @timer60Min.
+  ///
+  /// In en, this message translates to:
+  /// **'60 min'**
+  String get timer60Min;
+
+  /// No description provided for @timerEndOfTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'End of Current Track'**
+  String get timerEndOfTrack;
+
+  /// No description provided for @noCustomPlaylistsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No Custom Playlists Yet'**
+  String get noCustomPlaylistsYet;
+
+  /// No description provided for @craftPersonalizedSets.
+  ///
+  /// In en, this message translates to:
+  /// **'Craft your personalized acoustic sets and organize your offline music library.'**
+  String get craftPersonalizedSets;
+
+  /// No description provided for @createFirstPlaylist.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Your First Playlist'**
+  String get createFirstPlaylist;
+
+  /// No description provided for @loadingCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'LOADING...'**
+  String get loadingCaps;
 }
 
 class _AppLocalizationsDelegate

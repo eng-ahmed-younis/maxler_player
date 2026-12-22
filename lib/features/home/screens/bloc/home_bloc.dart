@@ -7,6 +7,8 @@ import 'package:just_audio/just_audio.dart';
 import 'package:maxler_player/core/constants/sort/audio_sort_type.dart';
 import 'package:maxler_player/core/constants/sort/audio_sort_order.dart';
 import 'package:maxler_player/core/service/audio/api/audio_player_service.dart';
+import 'package:maxler_player/core/service/audio/impl/audio_player_handler.dart';
+import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/service/media/model/local_video_file.dart';
 import 'package:maxler_player/core/utils/app_side_effect.dart';
@@ -57,6 +59,21 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<DeleteVideoEvent>(_onDeleteVideo);
 
     _listenToPlayerState();
+    _setupNotificationCallbacks();
+  }
+
+  void _setupNotificationCallbacks() {
+    try {
+      if (serviceLocator.isRegistered<AudioPlayerHandler>()) {
+        final handler = serviceLocator<AudioPlayerHandler>();
+        handler.onSkipToNext = () async {
+          add(const PlayNextTrackEvent());
+        };
+        handler.onSkipToPrevious = () async {
+          add(const PlayPreviousTrackEvent());
+        };
+      }
+    } catch (_) {}
   }
 
   void _listenToPlayerState() {

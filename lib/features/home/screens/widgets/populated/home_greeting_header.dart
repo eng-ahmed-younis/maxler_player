@@ -112,14 +112,14 @@ class HomeGreetingHeader extends StatelessWidget {
         Icon(
           Icons.verified_rounded,
           color: appColors.primaryGold,
-          size: 18.sp,
+          size: 20.sp,
         ),
         SizedBox(width: 6.w),
         Text(
           context.currentLocalizations.onDeviceBadge,
           style: TextStyle(
             color: appColors.primaryGold,
-            fontSize: 13.sp,
+            fontSize: 14.sp,
             fontWeight: FontWeight.w800,
             letterSpacing: 1.1,
           ),
@@ -165,8 +165,8 @@ class HomeGreetingHeader extends StatelessWidget {
             ),
             style: TextStyle(
               color: appColors.textPrimary,
-              fontSize: 13.sp,
-              fontWeight: FontWeight.w600,
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w500,
             ),
           ),
         ],

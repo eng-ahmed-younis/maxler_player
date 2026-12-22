@@ -105,7 +105,7 @@ class _FmRadioScreenState extends State<FmRadioScreen> {
                               ),
                               SizedBox(width: 6.w),
                               Text(
-                                'بث رقمي عالي الدقة',
+                                l10n.highResDigitalBroadcast,
                                 style: TextStyle(
                                   color: appColors.textSecondary,
                                   fontSize: 11.sp,
@@ -136,7 +136,7 @@ class _FmRadioScreenState extends State<FmRadioScreen> {
                                     final stations = state.stations ??
                                         FmRadioPresets.getCairoStations(l10n);
                                     return Text(
-                                      '${stations.length} محطات',
+                                      l10n.stationsCount(stations.length.toString()),
                                       style: TextStyle(
                                         color: appColors.primaryGold,
                                         fontSize: 11.sp,
@@ -148,7 +148,7 @@ class _FmRadioScreenState extends State<FmRadioScreen> {
                               ),
                               SizedBox(width: 8.w),
                               Text(
-                                'المحطات المتاحة',
+                                l10n.availableStations,
                                 style: TextStyle(
                                   color: appColors.textPrimary,
                                   fontSize: 16.sp,

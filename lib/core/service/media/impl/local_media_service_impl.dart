@@ -146,7 +146,8 @@ class LocalMediaServiceImpl implements LocalMediaService {
 
       for (final song in songs) {
         if (song.data.isNotEmpty) {
-          tracksMap[song.data] = LocalAudioTrack(
+          final resolvedPath = song.uri ?? song.data;
+          tracksMap[resolvedPath] = LocalAudioTrack(
             id: song.id,
             title: song.title.isNotEmpty ? song.title : 'Unknown Title',
             artist: song.artist != null && song.artist != '<unknown>'
@@ -156,7 +157,7 @@ class LocalMediaServiceImpl implements LocalMediaService {
                 ? song.album!
                 : 'Unknown Album',
             durationMs: song.duration ?? 0,
-            path: song.data,
+            path: resolvedPath,
             fileSize: song.size,
             fileFormat:
                 song.fileExtension.isNotEmpty ? song.fileExtension : 'mp3',

@@ -87,7 +87,7 @@ class FmHeroPlayerCard extends StatelessWidget {
                     SizedBox(width: 6.w),
                     _buildChip(
                       context,
-                      label: '98% إشارة',
+                      label: l10n.signalPercentage('98'),
                       icon: Icons.wifi_rounded,
                       color: colors.primaryGold,
                     ),
@@ -116,7 +116,7 @@ class FmHeroPlayerCard extends StatelessWidget {
                           ),
                           SizedBox(width: 6.w),
                           Text(
-                            'بث حي مباشر',
+                            l10n.liveBroadcast,
                             style: TextStyle(
                               color: Colors.amber,
                               fontSize: 11.sp,
@@ -163,7 +163,7 @@ class FmHeroPlayerCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text(
-                          station?.name ?? 'اختر محطة',
+                          station?.name ?? l10n.selectStation,
                           textAlign: TextAlign.right,
                           style: TextStyle(
                             color: colors.textPrimary,
@@ -174,7 +174,7 @@ class FmHeroPlayerCard extends StatelessWidget {
                         SizedBox(height: 4.h),
                         Text(
                           station != null
-                              ? '${station.frequencyLabel} ميغاهرتز • القاهرة الكبرى'
+                              ? l10n.stationFrequencyDesc(station.frequencyLabel)
                               : 'FM Tuner',
                           textAlign: TextAlign.right,
                           style: TextStyle(
@@ -240,7 +240,7 @@ class FmHeroPlayerCard extends StatelessWidget {
                   Row(
                     children: [
                       Text(
-                        'توليف رقمي دقيق',
+                        l10n.digitalPrecisionTuning,
                         style: TextStyle(
                           color: colors.primaryGold,
                           fontSize: 11.sp,

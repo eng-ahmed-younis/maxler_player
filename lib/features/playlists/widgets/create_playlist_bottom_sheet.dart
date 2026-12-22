@@ -157,9 +157,7 @@ class _CreatePlaylistBottomSheetState
                           ),
                         ),
                         child: Text(
-                          isRtl
-                              ? 'تم تحديد ${_selectedTracks.length}'
-                              : 'Selected (${_selectedTracks.length})',
+                          context.currentLocalizations.selectedCount(_selectedTracks.length.toString()),
                           style: TextStyle(
                             color: appColors.primaryGold,
                             fontSize: 12.sp,
@@ -184,7 +182,7 @@ class _CreatePlaylistBottomSheetState
                   decoration: InputDecoration(
                     filled: true,
                     fillColor: appColors.surfaceContainer,
-                    hintText: isRtl ? 'أدخل اسم قائمة التشغيل...' : 'Enter playlist name...',
+                    hintText: context.currentLocalizations.enterPlaylistNameHint,
                     hintStyle: TextStyle(
                       color: appColors.textSecondary.withValues(alpha: 0.5),
                     ),
@@ -214,7 +212,7 @@ class _CreatePlaylistBottomSheetState
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      isRtl ? 'اختر الأغاني للإضافة للقائمة:' : 'Select Audio Tracks to Add:',
+                      context.currentLocalizations.selectTracksToAddHeader,
                       style: TextStyle(
                         color: appColors.textSecondary,
                         fontSize: 12.5.sp,
@@ -234,8 +232,8 @@ class _CreatePlaylistBottomSheetState
                         },
                         child: Text(
                           _selectedTracks.length == availableTracks.length
-                              ? (isRtl ? 'إلغاء التحديد' : 'Deselect All')
-                              : (isRtl ? 'تحديد الكل' : 'Select All'),
+                              ? context.currentLocalizations.deselectAll
+                              : context.currentLocalizations.selectAll,
                           style: TextStyle(
                             color: appColors.primaryGold,
                             fontSize: 12.sp,
@@ -262,7 +260,7 @@ class _CreatePlaylistBottomSheetState
                   decoration: InputDecoration(
                     filled: true,
                     fillColor: appColors.surfaceContainer,
-                    hintText: isRtl ? 'ابحث في أغاني الجهاز...' : 'Search device tracks...',
+                    hintText: context.currentLocalizations.searchDeviceTracksHint,
                     hintStyle: TextStyle(
                       color: appColors.textSecondary.withValues(alpha: 0.5),
                       fontSize: 12.5.sp,
@@ -297,7 +295,7 @@ class _CreatePlaylistBottomSheetState
                   child: availableTracks.isEmpty
                       ? Center(
                           child: Text(
-                            isRtl ? 'لا توجد أغانٍ مفهرسة على الجهاز' : 'No tracks found on device storage',
+                            context.currentLocalizations.noIndexedTracksDevice,
                             style: TextStyle(
                               color: appColors.textSecondary,
                               fontSize: 13.sp,
@@ -307,7 +305,7 @@ class _CreatePlaylistBottomSheetState
                       : filteredTracks.isEmpty
                           ? Center(
                               child: Text(
-                                isRtl ? 'لا توجد نتائج تطابق البحث' : 'No tracks match search',
+                                context.currentLocalizations.noTracksMatchSearch,
                                 style: TextStyle(
                                   color: appColors.textSecondary,
                                   fontSize: 13.sp,

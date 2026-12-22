@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:maxler_player/core/service/navigation/app_routes.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/core/widgets/fade_slide_in.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_bloc.dart';
@@ -36,13 +37,13 @@ class PlaylistsScreen extends StatelessWidget {
 
         return SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+          padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 24.h),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Header Actions Row (Sort | View | + New Playlist)
               PlaylistsHeaderActions(
-                currentSortType: 'Date Modified',
+                currentSortType: context.currentLocalizations.dateModified,
                 isGridView: false,
                 onNewPlaylistTap: () => _handleNewPlaylist(context, playlistsBloc),
               ),
@@ -65,26 +66,15 @@ class PlaylistsScreen extends StatelessWidget {
               SizedBox(height: 24.h),
 
               // User Custom Playlists Section or Animated Empty State
-              if (state.customPlaylists.isNotEmpty) ...[
+              if (state.customPlaylists.isNotEmpty)
                 CustomPlaylistsSection(
                   playlists: state.customPlaylists,
-                ),
-                SizedBox(height: 24.h),
-              ] else ...[
+                )
+              else
                 FadeSlideIn(
                   delay: const Duration(milliseconds: 100),
                   child: _buildEmptyCustomPlaylistsCard(context, appColors, playlistsBloc),
                 ),
-                SizedBox(height: 24.h),
-              ],
-
-              // Local Metadata Backup Card
-              PlaylistsBackupCard(
-                onBackupTap: () {
-                  playlistsBloc.add(const PlaylistsEvent.backupMetadata());
-                },
-              ),
-              SizedBox(height: 24.h),
             ],
           ),
         );
@@ -142,7 +132,7 @@ class PlaylistsScreen extends StatelessWidget {
           ),
           SizedBox(height: 16.h),
           Text(
-            'No Custom Playlists Yet',
+            context.currentLocalizations.noCustomPlaylistsYet,
             style: TextStyle(
               color: appColors.textPrimary,
               fontSize: 17.sp,
@@ -151,7 +141,7 @@ class PlaylistsScreen extends StatelessWidget {
           ),
           SizedBox(height: 6.h),
           Text(
-            'Craft your personalized acoustic sets and organize your offline music library.',
+            context.currentLocalizations.craftPersonalizedSets,
             textAlign: TextAlign.center,
             style: TextStyle(
               color: appColors.textSecondary,
@@ -174,7 +164,7 @@ class PlaylistsScreen extends StatelessWidget {
             ),
             icon: Icon(Icons.add_rounded, size: 20.sp),
             label: Text(
-              'Create Your First Playlist',
+              context.currentLocalizations.createFirstPlaylist,
               style: TextStyle(
                 fontSize: 13.5.sp,
                 fontWeight: FontWeight.w800,

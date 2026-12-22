@@ -621,5 +621,178 @@
   "yourFavorites": "Your favorites",
   "scanCompleteTitle": "Scan Complete",
   "scanningDeviceMediaTitle": "Scanning Device Media...",
-  "scanningDeviceMediaSubtitle": "Indexing local FLAC, DSD, audio tracks & 4K video files"
+  "scanningDeviceMediaSubtitle": "Indexing local FLAC, DSD, audio tracks & 4K video files",
+
+  "pureAcousticEngine": "PURE ACOUSTIC ENGINE • 32-BIT / 384kHz",
+  "checkingUpdates": "Checking Updates...",
+  "checkForUpdates": "Check for Updates",
+  "craftedWithPrecision": "Crafted with precision for audiophiles worldwide.\n© {year} Maxler Acoustic Audio.",
+  "@craftedWithPrecision": {
+    "placeholders": {
+      "year": {"type": "String"}
+    }
+  },
+  "shareAppMessage": "Check out Maxler Player - Premium Offline Acoustic Player: {url}",
+  "@shareAppMessage": {
+    "placeholders": {
+      "url": {"type": "String"}
+    }
+  },
+  "updateUpToDate": "Maxler Player v{version} is up to date • Latest Acoustic Engine",
+  "@updateUpToDate": {
+    "placeholders": {
+      "version": {"type": "String"}
+    }
+  },
+  "playingTrackMsg": "Playing \"{title}\"",
+  "@playingTrackMsg": {
+    "placeholders": {
+      "title": {"type": "String"}
+    }
+  },
+  "updatedAliasMsg": "Updated user alias to \"{alias}\"",
+  "@updatedAliasMsg": {
+    "placeholders": {
+      "alias": {"type": "String"}
+    }
+  },
+  "cameraPluginError": "Please stop and rebuild the app (Full Restart) to register new native camera & gallery plugins.",
+  "cameraAccessFailed": "Camera access failed: {error}",
+  "@cameraAccessFailed": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "galleryAccessFailed": "Gallery access failed: {error}",
+  "@galleryAccessFailed": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "musicLabel": "Music",
+  "videoLabel": "Video",
+  "freeSpaceLabel": "Free Space",
+  "availableLabel": "Available",
+  "highResDigitalBroadcast": "High-Res Digital Broadcast",
+  "stationsCount": "{count} Stations",
+  "@stationsCount": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "availableStations": "Available Stations",
+  "signalPercentage": "{percent}% Signal",
+  "@signalPercentage": {
+    "placeholders": {
+      "percent": {"type": "String"}
+    }
+  },
+  "liveBroadcast": "Live Broadcast",
+  "selectStation": "Select Station",
+  "stationFrequencyDesc": "{frequency} MHz • Greater Cairo",
+  "@stationFrequencyDesc": {
+    "placeholders": {
+      "frequency": {"type": "String"}
+    }
+  },
+  "digitalPrecisionTuning": "Digital Precision Tuning",
+  "filterByRegion": "Filter by Region & Country:",
+  "topArtists": "Top Artists",
+  "listenNow": "Listen",
+  "nowPlayingHeader": "Now Playing",
+  "urlPastedSuccess": "URL pasted successfully",
+  "soundcloudPageUrlNotice": "SoundCloud web page links cannot be played directly as streams.",
+  "directStreamAdvice": "To stream directly in the app, use a direct MP3/AAC stream link or search for the track title.",
+  "externalDirectStream": "Direct stream from external URL",
+  "externalStreamLabel": "External Stream (Direct Stream)",
+  "supportsDirectAudioLinks": "Supports streaming direct audio URLs (MP3, AAC, SoundCloud Streams)",
+  "trackNameOptionalHint": "Audio Track Title (Optional)",
+  "quranRecitationsAndListening": "Holy Quran Recitations & Listening",
+  "allTrendingSongs": "All Trending Songs",
+  "noTrendingSongsAvailable": "No trending songs available at the moment",
+  "deletePlaylistConfirm": "Are you sure you want to delete playlist \"{title}\"? This cannot be undone.",
+  "@deletePlaylistConfirm": {
+    "placeholders": {
+      "title": {"type": "String"}
+    }
+  },
+  "deletePlaylist": "Delete Playlist",
+  "deletedPlaylistMsg": "Deleted playlist \"{title}\"",
+  "@deletedPlaylistMsg": {
+    "placeholders": {
+      "title": {"type": "String"}
+    }
+  },
+  "playlistTracksHeader": "PLAYLIST TRACKS ({count})",
+  "@playlistTracksHeader": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "addTracksToPlaylist": "Add Tracks to Playlist",
+  "searchTracksOrArtistsHint": "Search device tracks or artists...",
+  "noAudioTracksFoundDevice": "No audio tracks found on device storage",
+  "noTracksMatchQuery": "No tracks match your search query",
+  "addedTrackToPlaylistMsg": "Added \"{track}\" to {playlist}",
+  "@addedTrackToPlaylistMsg": {
+    "placeholders": {
+      "track": {"type": "String"},
+      "playlist": {"type": "String"}
+    }
+  },
+  "added": "Added",
+  "add": "Add",
+  "createdPlaylistAndAddedTracks": "Created \"{name}\" and added tracks",
+  "@createdPlaylistAndAddedTracks": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "failedToCreatePlaylist": "Failed to create playlist: {error}",
+  "@failedToCreatePlaylist": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "failedToAddToPlaylist": "Failed to add to playlist: {error}",
+  "@failedToAddToPlaylist": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "selectedCount": "Selected ({count})",
+  "@selectedCount": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "enterPlaylistNameHint": "Enter playlist name...",
+  "selectTracksToAddHeader": "Select Audio Tracks to Add:",
+  "selectAll": "Select All",
+  "deselectAll": "Deselect All",
+  "searchDeviceTracksHint": "Search device tracks...",
+  "noIndexedTracksDevice": "No indexed tracks found on device storage",
+  "noTracksMatchSearch": "No tracks match search",
+  "deleteVideoConfirm": "Are you sure you want to delete \"{title}\" from device storage? This cannot be undone.",
+  "@deleteVideoConfirm": {
+    "placeholders": {
+      "title": {"type": "String"}
+    }
+  },
+  "couldNotShareVideo": "Could not share video: {error}",
+  "@couldNotShareVideo": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "timerOff": "Off",
+  "timer15Min": "15 min",
+  "timer30Min": "30 min",
+  "timer45Min": "45 min",
+  "timer60Min": "60 min",
+  "timerEndOfTrack": "End of Current Track",
+  "noCustomPlaylistsYet": "No Custom Playlists Yet",
+  "craftPersonalizedSets": "Craft your personalized acoustic sets and organize your offline music library.",
+  "createFirstPlaylist": "Create Your First Playlist",
+  "loadingCaps": "LOADING..."
 }

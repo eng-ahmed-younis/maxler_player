@@ -19,23 +19,28 @@ class AppBackButton extends StatelessWidget {
     final appColors = context.appColors;
     final isRtl = context.isRtl;
 
-    return Center(
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.h),
       child: Material(
-        color: Colors.transparent,
+        color: appColors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(12.r),
+        clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onPressed ?? () {
-            if (context.canPop()) {
-              context.pop();
+            if (Navigator.of(context).canPop()) {
+              Navigator.of(context).pop();
             } else {
-              Navigator.of(context).maybePop();
+              try {
+                if (context.canPop()) {
+                  context.pop();
+                }
+              } catch (_) {}
             }
           },
-          borderRadius: BorderRadius.circular(12.r),
           child: Container(
             width: 38.r,
             height: 38.r,
             decoration: BoxDecoration(
-              color: appColors.surfaceContainerLow,
               borderRadius: BorderRadius.circular(12.r),
               border: Border.all(
                 color: appColors.outline.withValues(alpha: 0.15),

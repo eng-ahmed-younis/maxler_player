@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:maxler_player/core/service/navigation/app_routes.dart';
 import 'package:maxler_player/core/utils/app_side_effect.dart';
+import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 import 'package:maxler_player/features/on_board/bloc/on_board_bloc.dart';
 import 'package:maxler_player/features/on_board/pages/on_boarding_one.dart';
 import 'package:maxler_player/features/on_board/pages/on_boarding_two.dart';
@@ -100,7 +101,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 child: PageView(
                   controller: _pageController,
                   scrollDirection: Axis.horizontal,
-                  reverse: false,
+                  reverse: context.isRtl,
                   physics: const NeverScrollableScrollPhysics(),
                   onPageChanged: (index) {
                     context.read<OnBoardBloc>().add(OnBoardEvent.pageChanged(pageIndex: index));

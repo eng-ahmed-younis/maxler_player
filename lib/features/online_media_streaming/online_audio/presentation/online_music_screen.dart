@@ -136,7 +136,7 @@ class _OnlineMusicScreenState extends State<OnlineMusicScreen> {
                                         color: appColors.primaryGold, size: 15.sp),
                                     SizedBox(width: 6.w),
                                     Text(
-                                      'تصفية حسب الدولة والمنطقة:',
+                                      context.currentLocalizations.filterByRegion,
                                       style: TextStyle(
                                         color: appColors.textSecondary,
                                         fontSize: 12.sp,
@@ -550,7 +550,7 @@ class _OnlineMusicScreenState extends State<OnlineMusicScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'أبرز الفنانين',
+                  context.currentLocalizations.topArtists,
                   style: TextStyle(
                     color: appColors.textPrimary,
                     fontSize: 18.sp,
@@ -565,7 +565,7 @@ class _OnlineMusicScreenState extends State<OnlineMusicScreen> {
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                   child: Text(
-                    'عرض الكل',
+                    context.currentLocalizations.seeAll,
                     style: TextStyle(
                       color: appColors.primaryGold,
                       fontSize: 13.sp,
@@ -706,7 +706,7 @@ class _OnlineMusicScreenState extends State<OnlineMusicScreen> {
                                 ),
                                 SizedBox(width: 3.w),
                                 Text(
-                                  'استماع',
+                                  context.currentLocalizations.listenNow,
                                   style: TextStyle(
                                     color: appColors.primaryGold,
                                     fontSize: 10.5.sp,
@@ -848,7 +848,7 @@ class _OnlineMusicScreenState extends State<OnlineMusicScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'اكتشف المقاطع الصوتية',
+              context.currentLocalizations.discoverAudioTracks,
               style: TextStyle(
                 color: appColors.textPrimary,
                 fontSize: 18.sp,
@@ -957,7 +957,7 @@ class _OnlineMusicScreenState extends State<OnlineMusicScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'جاري التشغيل الآن',
+              context.currentLocalizations.nowPlayingHeader,
               style: TextStyle(
                 color: appColors.textPrimary,
                 fontSize: 18.sp,
@@ -1090,8 +1090,8 @@ class _OnlineTrackCardState extends State<_OnlineTrackCard> {
           SnackBar(
             content: Text(
               _isFavorite
-                  ? 'تمت إضافة "${widget.track.title}" لقائمة المفضلة'
-                  : 'تمت إزالة "${widget.track.title}" من قائمة المفضلة',
+                  ? context.currentLocalizations.addedToFavoritesMsg(widget.track.title)
+                  : context.currentLocalizations.removedFromFavoritesMsg(widget.track.title),
             ),
             behavior: SnackBarBehavior.floating,
             duration: const Duration(seconds: 2),
@@ -1163,7 +1163,7 @@ class _OnlineTrackCardState extends State<_OnlineTrackCard> {
                   color: appColors.primaryGold,
                 ),
                 title: Text(
-                  'تشغيل المقطع الصوتي',
+                  context.currentLocalizations.playTrack,
                   style: TextStyle(color: appColors.textPrimary),
                 ),
                 onTap: () {
@@ -1179,7 +1179,9 @@ class _OnlineTrackCardState extends State<_OnlineTrackCard> {
                   color: appColors.primaryGold,
                 ),
                 title: Text(
-                  _isFavorite ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة',
+                  _isFavorite
+                      ? context.currentLocalizations.removeFromFavorites
+                      : context.currentLocalizations.addToFavorites,
                   style: TextStyle(color: appColors.textPrimary),
                 ),
                 onTap: () {

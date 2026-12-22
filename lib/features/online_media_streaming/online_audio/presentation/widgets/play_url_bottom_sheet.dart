@@ -85,9 +85,9 @@ class _PlayUrlBottomSheetState extends State<PlayUrlBottomSheet>
       if (mounted) {
         ScaffoldMessenger.of(context).clearSnackBars();
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('تم لصق الرابط بنجاح'),
-            duration: Duration(seconds: 1),
+          SnackBar(
+            content: Text(context.currentLocalizations.urlPastedSuccess),
+            duration: const Duration(seconds: 1),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -106,15 +106,15 @@ class _PlayUrlBottomSheetState extends State<PlayUrlBottomSheet>
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: const [
+            children: [
               Text(
-                'رابط ساوند كلاود ده هو رابط صفحة ويب وليس ملف صوت مباشر.',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13.5),
+                context.currentLocalizations.soundcloudPageUrlNotice,
+                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13.5),
               ),
-              SizedBox(height: 4),
+              const SizedBox(height: 4),
               Text(
-                'عشان تشغل الصوت مباشرة في التطبيق استخدم رابط مباشر (Direct MP3/Stream) أو ابحث عن اسم الأغنية في شريط البحث.',
-                style: TextStyle(fontSize: 12),
+                context.currentLocalizations.directStreamAdvice,
+                style: const TextStyle(fontSize: 12),
               ),
             ],
           ),
@@ -128,14 +128,14 @@ class _PlayUrlBottomSheetState extends State<PlayUrlBottomSheet>
 
     final title = _titleController.text.trim().isNotEmpty
         ? _titleController.text.trim()
-        : 'بث مباشر من رابط خارجي';
+        : context.currentLocalizations.externalDirectStream;
 
     const defaultArtwork = 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500&q=80';
 
     final track = OnlineTrack(
       id: 'custom_${DateTime.now().millisecondsSinceEpoch}',
       title: title,
-      artistName: 'رابط خارجي (Direct Stream)',
+      artistName: context.currentLocalizations.externalStreamLabel,
       durationMs: 0,
       streamUrl: url,
       artworkUrl: defaultArtwork,
@@ -252,7 +252,7 @@ class _PlayUrlBottomSheetState extends State<PlayUrlBottomSheet>
                 SizedBox(height: 6.h),
                 Center(
                   child: Text(
-                    'يدعم تشغيل أحدث روابط الصوت المباشرة (MP3, AAC, SoundCloud, Streams)',
+                    context.currentLocalizations.supportsDirectAudioLinks,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: appColors.textSecondary,
@@ -349,7 +349,7 @@ class _PlayUrlBottomSheetState extends State<PlayUrlBottomSheet>
                       fontWeight: FontWeight.w600,
                     ),
                     decoration: InputDecoration(
-                      hintText: 'اسم المقطع الصوتي (اختياري)',
+                      hintText: context.currentLocalizations.trackNameOptionalHint,
                       hintStyle: TextStyle(
                         color: appColors.textSecondary.withValues(alpha: 0.65),
                         fontSize: 13.sp,
@@ -387,7 +387,7 @@ class _PlayUrlBottomSheetState extends State<PlayUrlBottomSheet>
                           padding: EdgeInsets.symmetric(vertical: 15.h),
                         ),
                         child: Text(
-                          'إلغاء',
+                          context.currentLocalizations.cancel,
                           style: TextStyle(
                             fontSize: 15.sp,
                             fontWeight: FontWeight.w700,

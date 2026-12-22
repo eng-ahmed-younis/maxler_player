@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_state.dart';
 
@@ -66,7 +67,7 @@ class PlaylistOptionsSheet extends StatelessWidget {
               ),
               SizedBox(width: 10.w),
               Text(
-                isRtl ? 'حذف قائمة التشغيل' : 'Delete Playlist',
+                context.currentLocalizations.deletePlaylist,
                 style: TextStyle(
                   color: appColors.textPrimary,
                   fontSize: 17.sp,
@@ -76,9 +77,7 @@ class PlaylistOptionsSheet extends StatelessWidget {
             ],
           ),
           content: Text(
-            isRtl
-                ? 'هل أنت متأكد من حذف قائمة التشغيل "${playlist.title}"؟ لا يمكن التراجع عن هذا الإجراء.'
-                : 'Are you sure you want to delete playlist "${playlist.title}"? This cannot be undone.',
+            context.currentLocalizations.deletePlaylistConfirm(playlist.title),
             style: TextStyle(
               color: appColors.textSecondary,
               fontSize: 13.sp,
@@ -89,7 +88,7 @@ class PlaylistOptionsSheet extends StatelessWidget {
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
               child: Text(
-                isRtl ? 'إلغاء' : 'Cancel',
+                context.currentLocalizations.cancel,
                 style: TextStyle(color: appColors.textSecondary),
               ),
             ),
@@ -100,7 +99,7 @@ class PlaylistOptionsSheet extends StatelessWidget {
                 onDelete();
               },
               child: Text(
-                isRtl ? 'حذف' : 'Delete',
+                context.currentLocalizations.delete,
                 style: const TextStyle(
                   color: Colors.redAccent,
                   fontWeight: FontWeight.bold,

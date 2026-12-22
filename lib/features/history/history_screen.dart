@@ -103,7 +103,7 @@ class HistoryScreen extends StatelessWidget {
                                             context.read<HomeBloc>().add(HomeEvent.playTrack(track: track));
                                             ScaffoldMessenger.of(context).showSnackBar(
                                               SnackBar(
-                                                content: Text('Playing "${track.title}"'),
+                                                content: Text(l10n.playingTrackMsg(track.title)),
                                                 behavior: SnackBarBehavior.floating,
                                               ),
                                             );

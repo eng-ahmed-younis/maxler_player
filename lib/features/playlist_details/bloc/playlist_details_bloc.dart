@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:maxler_player/core/database/api/database_repository.dart';
+import 'package:maxler_player/core/database/app_database.dart';
 import 'package:maxler_player/features/playlist_details/bloc/playlist_details_event.dart';
 import 'package:maxler_player/features/playlist_details/bloc/playlist_details_state.dart';
 
@@ -8,26 +10,41 @@ import 'package:maxler_player/features/playlist_details/bloc/playlist_details_st
 class PlaylistDetailsBloc
     extends Bloc<PlaylistDetailsEvent, PlaylistDetailsState> {
   final DatabaseRepository _dbRepo;
+  StreamSubscription<List<PlaylistSong>>? _songsSubscription;
 
   PlaylistDetailsBloc(this._dbRepo) : super(const PlaylistDetailsState()) {
     on<LoadPlaylistDetailsEvent>(_onLoadPlaylistDetails);
+    on<PlaylistSongsUpdatedEvent>(_onSongsUpdated);
     on<AddSongToPlaylistDetailsEvent>(_onAddSong);
     on<RemoveSongFromPlaylistDetailsEvent>(_onRemoveSong);
     on<DeletePlaylistDetailsEvent>(_onDeletePlaylist);
   }
 
+  @override
+  Future<void> close() {
+    _songsSubscription?.cancel();
+    return super.close();
+  }
+
   Future<int?> _resolveTargetId(int? givenId, String title) async {
     if (givenId != null && givenId > 0) {
-      return givenId;
-    }
-    try {
-      final allPlaylists = await _dbRepo.getAllPlaylists();
-      for (final p in allPlaylists) {
-        if (p.name.trim().toLowerCase() == title.trim().toLowerCase()) {
-          return p.id;
+      try {
+        final playlists = await _dbRepo.getAllPlaylists();
+        if (playlists.any((p) => p.id == givenId)) {
+          return givenId;
         }
-      }
-    } catch (_) {}
+      } catch (_) {}
+    }
+    if (title.isNotEmpty) {
+      try {
+        final allPlaylists = await _dbRepo.getAllPlaylists();
+        for (final p in allPlaylists) {
+          if (p.name.trim().toLowerCase() == title.trim().toLowerCase()) {
+            return p.id;
+          }
+        }
+      } catch (_) {}
+    }
     return null;
   }
 
@@ -37,12 +54,20 @@ class PlaylistDetailsBloc
   ) async {
     emit(state.copyWith(
       status: PlaylistDetailsStatus.loading,
+      playlistId: event.playlistId,
       title: event.title,
     ));
 
     try {
       final targetId = await _resolveTargetId(event.playlistId, event.title);
       if (targetId != null) {
+        await _songsSubscription?.cancel();
+        _songsSubscription = _dbRepo.watchSongsForPlaylist(targetId).listen(
+          (songs) {
+            add(PlaylistSongsUpdatedEvent(songs: songs));
+          },
+        );
+
         final songs = await _dbRepo.getSongsForPlaylist(targetId);
         emit(state.copyWith(
           status: PlaylistDetailsStatus.success,
@@ -52,15 +77,27 @@ class PlaylistDetailsBloc
       } else {
         emit(state.copyWith(
           status: PlaylistDetailsStatus.success,
+          playlistId: event.playlistId,
           songs: const [],
         ));
       }
     } catch (_) {
       emit(state.copyWith(
         status: PlaylistDetailsStatus.failure,
+        playlistId: event.playlistId,
         songs: const [],
       ));
     }
+  }
+
+  void _onSongsUpdated(
+    PlaylistSongsUpdatedEvent event,
+    Emitter<PlaylistDetailsState> emit,
+  ) {
+    emit(state.copyWith(
+      status: PlaylistDetailsStatus.success,
+      songs: event.songs,
+    ));
   }
 
   Future<void> _onAddSong(
@@ -80,13 +117,11 @@ class PlaylistDetailsBloc
         path: event.track.path,
       );
 
-      final songs = await _dbRepo.getSongsForPlaylist(targetId);
       final updatedNewlyAdded = Set<String>.from(state.newlyAddedSongIds)
         ..add(event.track.id.toString());
 
       emit(state.copyWith(
         playlistId: targetId,
-        songs: songs,
         newlyAddedSongIds: updatedNewlyAdded,
       ));
     } catch (_) {}
@@ -104,8 +139,6 @@ class PlaylistDetailsBloc
         playlistId: targetId,
         songId: event.song.songId,
       );
-      final songs = await _dbRepo.getSongsForPlaylist(targetId);
-      emit(state.copyWith(songs: songs));
     } catch (_) {}
   }
 

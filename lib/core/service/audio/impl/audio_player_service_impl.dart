@@ -43,6 +43,7 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
     try {
       final session = await AudioSession.instance;
       await session.configure(const AudioSessionConfiguration.music());
+      await session.setActive(true);
       _isSessionConfigured = true;
     } catch (_) {}
   }
@@ -81,7 +82,6 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
     } catch (_) {}
 
     try {
-      await _player.stop();
       // Keep user's current volume level when changing songs (do NOT force 100% reset)
 
       String url = track.path;
@@ -90,13 +90,15 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
         if (url.contains('api.audius.co') && !url.contains('app_name=')) {
           url = '$url?app_name=MaxlerPlayer';
         }
-        await _player.setUrl(url);
+        await _player.setAudioSource(AudioSource.uri(Uri.parse(url)));
+      } else if (url.startsWith('content://') || url.startsWith('file://')) {
+        await _player.setAudioSource(AudioSource.uri(Uri.parse(url)));
       } else {
-        final file = File(track.path);
+        final file = File(url);
         if (await file.exists()) {
-          await _player.setFilePath(track.path);
+          await _player.setFilePath(url);
         } else {
-          await _player.setUrl(track.path);
+          await _player.setAudioSource(AudioSource.uri(Uri.file(url)));
         }
       }
 

@@ -22,6 +22,17 @@ final class LoadPlaylistDetailsEvent extends PlaylistDetailsEvent {
   List<Object?> get props => [playlistId, title];
 }
 
+final class PlaylistSongsUpdatedEvent extends PlaylistDetailsEvent {
+  final List<PlaylistSong> songs;
+
+  const PlaylistSongsUpdatedEvent({
+    required this.songs,
+  });
+
+  @override
+  List<Object?> get props => [songs];
+}
+
 final class AddSongToPlaylistDetailsEvent extends PlaylistDetailsEvent {
   final LocalAudioTrack track;
 

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/l10n/app_localizations.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 
 class SelectPhotoBottomSheet extends StatelessWidget {
@@ -33,39 +35,45 @@ class SelectPhotoBottomSheet extends StatelessWidget {
   final List<Map<String, dynamic>> _presets = const [
     {
       'id': 'preset_headphones',
-      'label': 'Headphones',
       'icon': Icons.headphones_rounded,
     },
     {
       'id': 'preset_vinyl',
-      'label': 'Vinyl',
       'icon': Icons.album_rounded,
     },
     {
       'id': 'preset_tube',
-      'label': 'Tube Amp',
       'icon': Icons.radio_rounded,
     },
     {
       'id': 'preset_mic',
-      'label': 'Studio Mic',
       'icon': Icons.mic_rounded,
     },
     {
       'id': 'preset_cassette',
-      'label': 'Cassette',
       'icon': Icons.graphic_eq_rounded,
     },
     {
       'id': 'preset_wave',
-      'label': 'Sound Wave',
       'icon': Icons.equalizer_rounded,
     },
   ];
 
+  String _getPresetLabel(AppLocalizations l10n, String id) {
+    return switch (id) {
+      'preset_vinyl' => l10n.presetVinyl,
+      'preset_tube' => l10n.presetTube,
+      'preset_mic' => l10n.presetMic,
+      'preset_cassette' => l10n.presetCassette,
+      'preset_wave' => l10n.presetWave,
+      _ => l10n.presetHeadphones,
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
+    final l10n = context.currentLocalizations;
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -104,7 +112,7 @@ class SelectPhotoBottomSheet extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Select Profile Photo',
+                  l10n.selectProfilePhoto,
                   style: TextStyle(
                     color: appColors.textPrimary,
                     fontSize: 18.sp,
@@ -116,7 +124,7 @@ class SelectPhotoBottomSheet extends StatelessWidget {
                     onPressed: () => Navigator.of(context).pop(''),
                     icon: Icon(Icons.delete_outline_rounded, size: 16.sp, color: appColors.error),
                     label: Text(
-                      'Remove',
+                      l10n.remove,
                       style: TextStyle(color: appColors.error, fontSize: 13.sp),
                     ),
                   ),
@@ -158,7 +166,7 @@ class SelectPhotoBottomSheet extends StatelessWidget {
                           ),
                           SizedBox(height: 10.h),
                           Text(
-                            'Take Photo',
+                            l10n.takePhoto,
                             style: TextStyle(
                               color: appColors.textPrimary,
                               fontSize: 14.sp,
@@ -167,7 +175,7 @@ class SelectPhotoBottomSheet extends StatelessWidget {
                           ),
                           SizedBox(height: 2.h),
                           Text(
-                            'Use camera',
+                            l10n.useCamera,
                             style: TextStyle(
                               color: appColors.textSecondary,
                               fontSize: 11.sp,
@@ -209,7 +217,7 @@ class SelectPhotoBottomSheet extends StatelessWidget {
                           ),
                           SizedBox(height: 10.h),
                           Text(
-                            'Choose Gallery',
+                            l10n.chooseGallery,
                             style: TextStyle(
                               color: appColors.textPrimary,
                               fontSize: 14.sp,
@@ -218,7 +226,7 @@ class SelectPhotoBottomSheet extends StatelessWidget {
                           ),
                           SizedBox(height: 2.h),
                           Text(
-                            'Select from device',
+                            l10n.selectFromDevice,
                             style: TextStyle(
                               color: appColors.textSecondary,
                               fontSize: 11.sp,
@@ -236,7 +244,7 @@ class SelectPhotoBottomSheet extends StatelessWidget {
 
             // Acoustic Presets Section
             Text(
-              'ACOUSTIC PRESETS',
+              l10n.acousticPresets,
               style: TextStyle(
                 color: appColors.textSecondary,
                 fontSize: 11.sp,
@@ -286,7 +294,7 @@ class SelectPhotoBottomSheet extends StatelessWidget {
                           ),
                           SizedBox(height: 4.h),
                           Text(
-                            preset['label'] as String,
+                            _getPresetLabel(l10n, preset['id'] as String),
                             style: TextStyle(
                               color: appColors.textPrimary,
                               fontSize: 10.sp,

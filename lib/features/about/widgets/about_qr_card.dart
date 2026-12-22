@@ -113,7 +113,9 @@ class AboutQrCard extends StatelessWidget {
                   ),
                   SizedBox(width: 8.w),
                   Text(
-                    isLinkCopied ? 'Link copied to clipboard!' : appLink,
+                    isLinkCopied
+                        ? context.currentLocalizations.linkCopiedToClipboard
+                        : appLink,
                     style: TextStyle(
                       color: isLinkCopied ? appColors.success : appColors.textSecondary,
                       fontSize: 12.sp,
