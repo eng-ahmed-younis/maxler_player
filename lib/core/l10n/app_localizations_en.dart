@@ -1843,5 +1843,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createFirstPlaylist => 'Create Your First Playlist';
 
   @override
+  String get selectCoverSource => 'Select Cover Source';
+
+  @override
+  String get takeAPhoto => 'Take a Photo';
+
+  @override
+  String get captureNewCoverWithCamera => 'Capture new cover with camera';
+
+  @override
+  String get chooseFromGallery => 'Choose from Gallery';
+
+  @override
+  String get selectImageFromStorage => 'Select image from device storage';
+
+  @override
   String get loadingCaps => 'LOADING...';
 }

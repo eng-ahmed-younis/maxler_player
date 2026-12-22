@@ -9,6 +9,7 @@ class PlaylistDetailsState extends Equatable {
   final String title;
   final List<PlaylistSong> songs;
   final Set<String> newlyAddedSongIds;
+  final String? customImagePath;
 
   const PlaylistDetailsState({
     this.status = PlaylistDetailsStatus.initial,
@@ -16,6 +17,7 @@ class PlaylistDetailsState extends Equatable {
     this.title = '',
     this.songs = const [],
     this.newlyAddedSongIds = const {},
+    this.customImagePath,
   });
 
   PlaylistDetailsState copyWith({
@@ -24,6 +26,7 @@ class PlaylistDetailsState extends Equatable {
     String? title,
     List<PlaylistSong>? songs,
     Set<String>? newlyAddedSongIds,
+    String? customImagePath,
   }) {
     return PlaylistDetailsState(
       status: status ?? this.status,
@@ -31,9 +34,10 @@ class PlaylistDetailsState extends Equatable {
       title: title ?? this.title,
       songs: songs ?? this.songs,
       newlyAddedSongIds: newlyAddedSongIds ?? this.newlyAddedSongIds,
+      customImagePath: customImagePath ?? this.customImagePath,
     );
   }
 
   @override
-  List<Object?> get props => [status, playlistId, title, songs, newlyAddedSongIds];
+  List<Object?> get props => [status, playlistId, title, songs, newlyAddedSongIds, customImagePath];
 }

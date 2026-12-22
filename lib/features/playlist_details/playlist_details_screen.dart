@@ -3,19 +3,19 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:maxler_player/core/database/app_database.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
-import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/service/navigation/app_routes.dart';
 import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/core/widgets/app_back_button.dart';
+import 'package:maxler_player/core/widgets/fade_slide_in.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/main/widgets/main_mini_player.dart';
 import 'package:maxler_player/features/playlist_details/bloc/playlist_details_bloc.dart';
 import 'package:maxler_player/features/playlist_details/bloc/playlist_details_event.dart';
 import 'package:maxler_player/features/playlist_details/bloc/playlist_details_state.dart';
+import 'package:maxler_player/features/playlist_details/utils/playlist_song_extension.dart';
 import 'package:maxler_player/features/playlist_details/widgets/widgets.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_state.dart';
 
@@ -49,51 +49,6 @@ class PlaylistDetailsView extends StatelessWidget {
     super.key,
     required this.playlist,
   });
-
-  LocalAudioTrack _getTrackForSong(BuildContext context, PlaylistSong song) {
-    final homeTracks = context.read<HomeBloc>().state.audioTracks;
-    final match = homeTracks.cast<LocalAudioTrack?>().firstWhere(
-          (t) =>
-              t != null &&
-              (t.id.toString() == song.songId ||
-                  t.path == song.path ||
-                  t.title == song.title),
-          orElse: () => null,
-        );
-    if (match != null) return match;
-
-    return LocalAudioTrack(
-      id: int.tryParse(song.songId) ?? song.id,
-      title: song.title,
-      artist: song.artist ?? 'Unknown Artist',
-      album: playlist.title,
-      durationMs: 240000,
-      path: song.path ?? '',
-      fileSize: 1024 * 1024 * 5,
-      fileFormat: song.path != null && song.path!.contains('.')
-          ? song.path!.split('.').last
-          : 'mp3',
-      bitrate: 320000,
-      sampleRate: 44100,
-    );
-  }
-
-  void _playSong(BuildContext context, PlaylistSong song) {
-    final track = _getTrackForSong(context, song);
-    context.read<HomeBloc>().add(HomeEvent.playTrack(track: track));
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(context.currentLocalizations.playingTrackMsg(track.title)),
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
-  }
-
-  void _playAll(BuildContext context, List<PlaylistSong> songs) {
-    if (songs.isNotEmpty) {
-      _playSong(context, songs.first);
-    }
-  }
 
   void _showAddSongsModal(
     BuildContext context,
@@ -197,39 +152,56 @@ class PlaylistDetailsView extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  // Playlist Cover Header Widget
-                  PlaylistDetailsHeader(
-                    playlist: playlist,
-                    songCount: state.songs.length,
-                    onPlayAllTap: () => _playAll(context, state.songs),
-                    onAddTracksTap: () => _showAddSongsModal(context, state),
+                  // Playlist Cover Header Widget with Animation
+                  FadeSlideIn(
+                    delay: const Duration(milliseconds: 200),
+                    child: PlaylistDetailsHeader(
+                      playlist: playlist,
+                      songCount: state.songs.length,
+                      customImagePath: state.customImagePath,
+                      onImagePicked: (path) {
+                        context.read<PlaylistDetailsBloc>().add(UpdatePlaylistImageEvent(imagePath: path));
+                      },
+                      onPlayAllTap: () {
+                        if (state.songs.isNotEmpty) {
+                          state.songs.first.play(context, playlist.title);
+                        }
+                      },
+                      onAddTracksTap: () => _showAddSongsModal(context, state),
+                    ),
                   ),
                   SizedBox(height: 24.h),
 
                   // Playlist Tracks Section Header
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      l10n.playlistTracksHeader(state.songs.length.toString()),
-                      style: TextStyle(
-                        color: appColors.textSecondary,
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.8,
+                  FadeSlideIn(
+                    delay: const Duration(milliseconds: 300),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        l10n.playlistTracksHeader(state.songs.length.toString()),
+                        style: TextStyle(
+                          color: appColors.textSecondary,
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.8,
+                        ),
                       ),
                     ),
                   ),
                   SizedBox(height: 12.h),
 
-                  // Tracks List Widget
-                  PlaylistDetailsTracksList(
-                    songs: state.songs,
-                    onSongTap: (song) => _playSong(context, song),
-                    onRemoveSongTap: (song) {
-                      context
-                          .read<PlaylistDetailsBloc>()
-                          .add(RemoveSongFromPlaylistDetailsEvent(song: song));
-                    },
+                  // Tracks List Widget with Staggered Animation
+                  FadeSlideIn(
+                    delay: const Duration(milliseconds: 150),
+                    child: PlaylistDetailsTracksList(
+                      songs: state.songs,
+                      onSongTap: (song) => song.play(context, playlist.title),
+                      onRemoveSongTap: (song) {
+                        context
+                            .read<PlaylistDetailsBloc>()
+                            .add(RemoveSongFromPlaylistDetailsEvent(song: song));
+                      },
+                    ),
                   ),
                 ],
               ),

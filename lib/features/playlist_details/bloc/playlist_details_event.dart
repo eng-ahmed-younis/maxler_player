@@ -58,3 +58,13 @@ final class RemoveSongFromPlaylistDetailsEvent extends PlaylistDetailsEvent {
 final class DeletePlaylistDetailsEvent extends PlaylistDetailsEvent {
   const DeletePlaylistDetailsEvent();
 }
+
+final class UpdatePlaylistImageEvent extends PlaylistDetailsEvent {
+  final String imagePath;
+
+  const UpdatePlaylistImageEvent({required this.imagePath});
+
+  @override
+  List<Object?> get props => [imagePath];
+}
+

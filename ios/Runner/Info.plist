@@ -9,7 +9,9 @@
 		<key>CFBundleDisplayName</key>
 		<string>Maxler Player</string>
 		<key>NSPhotoLibraryUsageDescription</key>
-		<string>Maxler Player requires access to your photo and video library to play local video files.</string>
+		<string>Maxler Player requires access to your photo and video library to play local video files and set custom playlist covers.</string>
+		<key>NSCameraUsageDescription</key>
+		<string>Allow access to take photos for custom playlist covers.</string>
 		<key>NSAppleMusicUsageDescription</key>
 		<string>Maxler Player requires access to your music library to play local audio files.</string>
 		<key>CFBundleExecutable</key>

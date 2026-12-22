@@ -1835,5 +1835,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get createFirstPlaylist => 'أنشئ قائمة التشغيل الأولى الخاصة بك';
 
   @override
+  String get selectCoverSource => 'اختر مصدر الغلاف';
+
+  @override
+  String get takeAPhoto => 'التقاط صورة';
+
+  @override
+  String get captureNewCoverWithCamera => 'التقاط غلاف جديد باستخدام الكاميرا';
+
+  @override
+  String get chooseFromGallery => 'اختر من المعرض';
+
+  @override
+  String get selectImageFromStorage => 'اختر صورة من ذاكرة الجهاز';
+
+  @override
   String get loadingCaps => 'جاري التحميل...';
 }

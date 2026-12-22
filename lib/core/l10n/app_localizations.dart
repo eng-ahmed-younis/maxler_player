@@ -3446,6 +3446,36 @@ abstract class AppLocalizations {
   /// **'Create Your First Playlist'**
   String get createFirstPlaylist;
 
+  /// No description provided for @selectCoverSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Cover Source'**
+  String get selectCoverSource;
+
+  /// No description provided for @takeAPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a Photo'**
+  String get takeAPhoto;
+
+  /// No description provided for @captureNewCoverWithCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture new cover with camera'**
+  String get captureNewCoverWithCamera;
+
+  /// No description provided for @chooseFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from Gallery'**
+  String get chooseFromGallery;
+
+  /// No description provided for @selectImageFromStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Select image from device storage'**
+  String get selectImageFromStorage;
+
   /// No description provided for @loadingCaps.
   ///
   /// In en, this message translates to:

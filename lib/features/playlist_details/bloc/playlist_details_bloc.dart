@@ -18,6 +18,14 @@ class PlaylistDetailsBloc
     on<AddSongToPlaylistDetailsEvent>(_onAddSong);
     on<RemoveSongFromPlaylistDetailsEvent>(_onRemoveSong);
     on<DeletePlaylistDetailsEvent>(_onDeletePlaylist);
+    on<UpdatePlaylistImageEvent>(_onUpdateImage);
+  }
+
+  void _onUpdateImage(
+    UpdatePlaylistImageEvent event,
+    Emitter<PlaylistDetailsState> emit,
+  ) {
+    emit(state.copyWith(customImagePath: event.imagePath));
   }
 
   @override

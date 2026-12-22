@@ -794,5 +794,10 @@
   "noCustomPlaylistsYet": "No Custom Playlists Yet",
   "craftPersonalizedSets": "Craft your personalized acoustic sets and organize your offline music library.",
   "createFirstPlaylist": "Create Your First Playlist",
+  "selectCoverSource": "Select Cover Source",
+  "takeAPhoto": "Take a Photo",
+  "captureNewCoverWithCamera": "Capture new cover with camera",
+  "chooseFromGallery": "Choose from Gallery",
+  "selectImageFromStorage": "Select image from device storage",
   "loadingCaps": "LOADING..."
 }

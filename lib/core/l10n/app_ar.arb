@@ -693,5 +693,10 @@
   "noCustomPlaylistsYet": "لا توجد قوائم تشغيل مخصصة بعد",
   "craftPersonalizedSets": "قم بتصميم مجموعاتك الصوتية المخصصة وقم بتنظيم مكتبة الموسيقى غير المتصلة بالإنترنت.",
   "createFirstPlaylist": "أنشئ قائمة التشغيل الأولى الخاصة بك",
+  "selectCoverSource": "اختر مصدر الغلاف",
+  "takeAPhoto": "التقاط صورة",
+  "captureNewCoverWithCamera": "التقاط غلاف جديد باستخدام الكاميرا",
+  "chooseFromGallery": "اختر من المعرض",
+  "selectImageFromStorage": "اختر صورة من ذاكرة الجهاز",
   "loadingCaps": "جاري التحميل..."
 }

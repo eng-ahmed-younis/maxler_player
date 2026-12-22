@@ -80,6 +80,12 @@ final class AppColors {
   static const Color warning = Color(0xFFE0A93A);
   static const Color errorState = Color(0xFFE05A5A);
 
+  // Modern Accent Colors
+  static const Color modernIndigo = Color(0xFF6366F1);
+  static const Color cyberTeal = Color(0xFF06B6D4);
+  static const Color emeraldGreen = Color(0xFF10B981);
+  static const Color vibrantPurple = Color(0xFF8B5CF6);
+
   // App Layout, Container & Surface Colors
   static const Color miniPlayerBackground = Color(0xFF181818);
   static const Color bottomNavBackground = Color(0xFF121212);

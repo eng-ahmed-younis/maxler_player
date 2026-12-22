@@ -1,12 +1,17 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/features/playlist_details/widgets/picker/Image_source_picker_sheet.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_state.dart';
 
 class PlaylistDetailsHeader extends StatelessWidget {
   final CustomPlaylistItemData playlist;
   final int songCount;
+  final String? customImagePath;
+  final ValueChanged<String>? onImagePicked;
   final VoidCallback? onPlayAllTap;
   final VoidCallback? onAddTracksTap;
 
@@ -14,9 +19,21 @@ class PlaylistDetailsHeader extends StatelessWidget {
     super.key,
     required this.playlist,
     required this.songCount,
+    this.customImagePath,
+    this.onImagePicked,
     this.onPlayAllTap,
     this.onAddTracksTap,
   });
+
+  Future<void> _pickImage(BuildContext context) async {
+    final imageSource = await ImageSourcePickerSheet.show(context);
+    if (imageSource == null) return;
+    final image = await ImagePicker().pickImage(source: imageSource);
+
+    if (image != null && onImagePicked != null) {
+      onImagePicked?.call(image.path);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,35 +65,62 @@ class PlaylistDetailsHeader extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          // Playlist Cover Thumbnail Box with Glowing Aura
-          Container(
-            width: 96.r,
-            height: 96.r,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(22.r),
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: gradientColors,
-              ),
-              border: Border.all(
-                color: appColors.primaryGold.withValues(alpha: 0.5),
-                width: 1.8,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: appColors.primaryGold.withValues(alpha: 0.25),
-                  blurRadius: 18,
-                  spreadRadius: 2,
+          // Playlist Cover Thumbnail Box with Glowing Aura & Image Picker
+          GestureDetector(
+            onTap: () => _pickImage(context),
+            child: Stack(
+              alignment: Alignment.bottomRight,
+              children: [
+                Container(
+                  width: 96.r,
+                  height: 96.r,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(22.r),
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: gradientColors,
+                    ),
+                    border: Border.all(
+                      color: appColors.primaryGold.withValues(alpha: 0.5),
+                      width: 1.8,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: appColors.primaryGold.withValues(alpha: 0.25),
+                        blurRadius: 18,
+                        spreadRadius: 2,
+                      ),
+                    ],
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: customImagePath != null && customImagePath!.isNotEmpty
+                      ? Image.file(
+                          File(customImagePath!),
+                          fit: BoxFit.cover,
+                        )
+                      : Center(
+                          child: Icon(
+                            playlist.thumbnailIcon,
+                            color: appColors.primaryGold,
+                            size: 42.sp,
+                          ),
+                        ),
+                ),
+                Container(
+                  padding: EdgeInsets.all(6.r),
+                  decoration: BoxDecoration(
+                    color: appColors.primaryGold,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: appColors.surface, width: 2),
+                  ),
+                  child: Icon(
+                    Icons.camera_alt_rounded,
+                    color: Colors.black,
+                    size: 14.sp,
+                  ),
                 ),
               ],
-            ),
-            child: Center(
-              child: Icon(
-                playlist.thumbnailIcon,
-                color: appColors.primaryGold,
-                size: 42.sp,
-              ),
             ),
           ),
           SizedBox(height: 16.h),
@@ -126,7 +170,7 @@ class PlaylistDetailsHeader extends StatelessWidget {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: appColors.primaryGold,
                     foregroundColor: Colors.black,
-                    padding: EdgeInsets.symmetric(vertical: 13.h),
+                    padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 13.h),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14.r),
                     ),
@@ -134,29 +178,34 @@ class PlaylistDetailsHeader extends StatelessWidget {
                     shadowColor: appColors.primaryGold.withValues(alpha: 0.4),
                   ),
                   icon: const Icon(Icons.play_arrow_rounded, color: Colors.black),
-                  label: Text(
-                    l10n.playTrack,
-                    style: TextStyle(fontSize: 13.5.sp, fontWeight: FontWeight.w800),
+                  label: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      l10n.playTrack,
+                      style: TextStyle(fontSize: 12.5.sp, fontWeight: FontWeight.w800),
+                    ),
                   ),
                 ),
               ),
-              SizedBox(width: 12.w),
+              SizedBox(width: 10.w),
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: onAddTracksTap,
                   style: OutlinedButton.styleFrom(
                     foregroundColor: appColors.primaryGold,
                     side: BorderSide(color: appColors.primaryGold.withValues(alpha: 0.6), width: 1.2),
-                    padding: EdgeInsets.symmetric(vertical: 13.h),
+                    padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 13.h),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14.r),
                     ),
                   ),
                   icon: const Icon(Icons.add_rounded),
-                  label: Text(
-                    l10n.addTracksToPlaylist,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 13.5.sp, fontWeight: FontWeight.w800),
+                  label: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      l10n.addTracksToPlaylist,
+                      style: TextStyle(fontSize: 12.5.sp, fontWeight: FontWeight.w800),
+                    ),
                   ),
                 ),
               ),
