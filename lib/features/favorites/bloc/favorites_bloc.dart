@@ -1,23 +1,26 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:maxler_player/core/database/api/database_repository.dart';
 import 'package:maxler_player/core/database/app_database.dart';
+import 'package:maxler_player/core/database/usecase/get_favorite_tracks_use_case.dart';
+import 'package:maxler_player/core/database/usecase/toggle_favorite_use_case.dart';
+import 'package:maxler_player/core/database/usecase/watch_favorites_use_case.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
-import 'package:maxler_player/features/home/domain/usecase/get_audio_tracks_use_case.dart';
 
 import 'favorites_event.dart';
 import 'favorites_state.dart';
 
 @injectable
 class FavoritesBloc extends Bloc<FavoritesEvent, FavoritesState> {
-  final DatabaseRepository _databaseRepository;
-  final GetAudioTracksUseCase _getAudioTracksUseCase;
+  final GetFavoriteTracksUseCase _getFavoriteTracksUseCase;
+  final WatchFavoritesUseCase _watchFavoritesUseCase;
+  final ToggleFavoriteUseCase _toggleFavoriteUseCase;
   StreamSubscription<List<Favorite>>? _favoritesSubscription;
 
   FavoritesBloc(
-    this._databaseRepository,
-    this._getAudioTracksUseCase,
+    this._getFavoriteTracksUseCase,
+    this._watchFavoritesUseCase,
+    this._toggleFavoriteUseCase,
   ) : super(const FavoritesState()) {
     on<LoadFavoritesEvent>(_onLoadFavorites);
     on<ToggleFavoriteTrackEvent>(_onToggleFavoriteTrack);
@@ -27,7 +30,7 @@ class FavoritesBloc extends Bloc<FavoritesEvent, FavoritesState> {
   }
 
   void _subscribeToFavorites() {
-    _favoritesSubscription = _databaseRepository.watchFavorites().listen((favorites) async {
+    _favoritesSubscription = _watchFavoritesUseCase.execute().listen((_) {
       add(const LoadFavoritesEvent());
     });
   }
@@ -43,11 +46,7 @@ class FavoritesBloc extends Bloc<FavoritesEvent, FavoritesState> {
     Emitter<FavoritesState> emit,
   ) async {
     try {
-      final allTracks = await _getAudioTracksUseCase.execute();
-      final favoritesList = await _databaseRepository.watchFavorites().first;
-      final favSongIds = favoritesList.map((f) => f.songId).toSet();
-
-      final favTracks = allTracks.where((track) => favSongIds.contains(track.id.toString())).toList();
+      final favTracks = await _getFavoriteTracksUseCase.execute();
 
       List<LocalAudioTrack> filtered = favTracks;
       if (state.searchQuery.isNotEmpty) {
@@ -73,10 +72,14 @@ class FavoritesBloc extends Bloc<FavoritesEvent, FavoritesState> {
     ToggleFavoriteTrackEvent event,
     Emitter<FavoritesState> emit,
   ) async {
-    await _databaseRepository.toggleFavorite(
+    await _toggleFavoriteUseCase.execute(
       songId: event.track.id.toString(),
       title: event.track.title,
       artist: event.track.artist,
+      album: event.track.album,
+      path: event.track.path,
+      durationMs: event.track.durationMs,
+      albumArtUri: event.track.albumArtUri,
     );
   }
 

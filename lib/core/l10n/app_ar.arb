@@ -698,5 +698,49 @@
   "captureNewCoverWithCamera": "التقاط غلاف جديد باستخدام الكاميرا",
   "chooseFromGallery": "اختر من المعرض",
   "selectImageFromStorage": "اختر صورة من ذاكرة الجهاز",
-  "loadingCaps": "جاري التحميل..."
+  "tuneCustomFrequency": "ضبط تردد مخصص",
+  "frequencyMhz": "التردد: {freq} ميجاهرتز",
+  "@frequencyMhz": {
+    "placeholders": {
+      "freq": {"type": "String"}
+    }
+  },
+  "stationName": "اسم المحطة",
+  "saveAndTune": "حفظ وضبط المحطة",
+  "loadingCaps": "جاري التحميل...",
+  "nowPlayingStatus": "قيد التشغيل",
+  "connectingStatus": "جاري الاتصال...",
+  "selectedStatus": "مختار",
+  "streamUnavailable": "البث غير متاح",
+  "radioCategoryReligious": "ديني",
+  "radioCategoryNews": "أخبار",
+  "radioCategoryCulture": "ثقافة",
+  "radioCategorySports": "رياضة",
+  "radioCategoryMusic": "موسيقى",
+  "radioCategoryEntertainment": "ترفيه",
+  "radioCategoryGeneral": "عام",
+  "streamUnavailableForStation": "البث غير متاح لهذه المحطة.",
+  "unableToPlayStationTryAgain": "تعذّر تشغيل المحطة. حاول مرة أخرى.",
+  "customFmStation": "محطة إف إم مخصصة",
+  "fmTunerTitle": "موالف إف إم",
+  "radioPresetsLabel": "المحطات المجهزة:",
+  "eachStepIncrement": "كل خطوة تمثل زيادة 0.1 ميجاهرتز",
+  "editCustomStation": "تعديل المحطة المخصصة",
+  "updateStation": "تحديث المحطة",
+  "updatedStationMsg": "تم تحديث المحطة {name}",
+  "@updatedStationMsg": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "tunedToStation": "تم الضبط على {name} ({freq} ميجاهرتز)",
+  "@tunedToStation": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "freq": {"type": "String"}
+    }
+  },
+  "defaultQuranTrackTitle": "سورة الأنبياء (الآية 18)",
+  "defaultQuranTrackArtist": "الشيخ عبد الباسط عبد الصمد",
+  "defaultQuranTrackAlbum": "تلاوات القرآن الكريم"
 }

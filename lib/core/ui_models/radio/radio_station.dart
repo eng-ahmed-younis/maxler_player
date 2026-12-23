@@ -103,6 +103,25 @@ class RadioStation extends Equatable {
     return category.icon;
   }
 
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'frequencyKhz': frequencyKhz,
+      'streamUrl': streamUrl?.toString(),
+    };
+  }
+
+  factory RadioStation.fromJson(Map<String, dynamic> json) {
+    return RadioStation(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      frequencyKhz: json['frequencyKhz'] as int,
+      streamUrl: json['streamUrl'] != null ? Uri.tryParse(json['streamUrl'] as String) : null,
+      icon: Icons.radio_rounded,
+    );
+  }
+
   @override
   List<Object?> get props => [id, name, frequencyKhz, category, streamUrl, icon];
 }

@@ -778,6 +778,46 @@ class $FavoritesTable extends Favorites
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _albumMeta = const VerificationMeta('album');
+  @override
+  late final GeneratedColumn<String> album = GeneratedColumn<String>(
+    'album',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pathMeta = const VerificationMeta('path');
+  @override
+  late final GeneratedColumn<String> path = GeneratedColumn<String>(
+    'path',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _durationMsMeta = const VerificationMeta(
+    'durationMs',
+  );
+  @override
+  late final GeneratedColumn<int> durationMs = GeneratedColumn<int>(
+    'duration_ms',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _albumArtUriMeta = const VerificationMeta(
+    'albumArtUri',
+  );
+  @override
+  late final GeneratedColumn<String> albumArtUri = GeneratedColumn<String>(
+    'album_art_uri',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _addedAtMeta = const VerificationMeta(
     'addedAt',
   );
@@ -790,7 +830,16 @@ class $FavoritesTable extends Favorites
     requiredDuringInsert: false,
   );
   @override
-  List<GeneratedColumn> get $columns => [songId, title, artist, addedAt];
+  List<GeneratedColumn> get $columns => [
+    songId,
+    title,
+    artist,
+    album,
+    path,
+    durationMs,
+    albumArtUri,
+    addedAt,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -825,6 +874,33 @@ class $FavoritesTable extends Favorites
         artist.isAcceptableOrUnknown(data['artist']!, _artistMeta),
       );
     }
+    if (data.containsKey('album')) {
+      context.handle(
+        _albumMeta,
+        album.isAcceptableOrUnknown(data['album']!, _albumMeta),
+      );
+    }
+    if (data.containsKey('path')) {
+      context.handle(
+        _pathMeta,
+        path.isAcceptableOrUnknown(data['path']!, _pathMeta),
+      );
+    }
+    if (data.containsKey('duration_ms')) {
+      context.handle(
+        _durationMsMeta,
+        durationMs.isAcceptableOrUnknown(data['duration_ms']!, _durationMsMeta),
+      );
+    }
+    if (data.containsKey('album_art_uri')) {
+      context.handle(
+        _albumArtUriMeta,
+        albumArtUri.isAcceptableOrUnknown(
+          data['album_art_uri']!,
+          _albumArtUriMeta,
+        ),
+      );
+    }
     if (data.containsKey('added_at')) {
       context.handle(
         _addedAtMeta,
@@ -852,6 +928,22 @@ class $FavoritesTable extends Favorites
         DriftSqlType.string,
         data['${effectivePrefix}artist'],
       ),
+      album: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}album'],
+      ),
+      path: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}path'],
+      ),
+      durationMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}duration_ms'],
+      ),
+      albumArtUri: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}album_art_uri'],
+      ),
       addedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}added_at'],
@@ -869,11 +961,19 @@ class Favorite extends DataClass implements Insertable<Favorite> {
   final String songId;
   final String title;
   final String? artist;
+  final String? album;
+  final String? path;
+  final int? durationMs;
+  final String? albumArtUri;
   final DateTime? addedAt;
   const Favorite({
     required this.songId,
     required this.title,
     this.artist,
+    this.album,
+    this.path,
+    this.durationMs,
+    this.albumArtUri,
     this.addedAt,
   });
   @override
@@ -883,6 +983,18 @@ class Favorite extends DataClass implements Insertable<Favorite> {
     map['title'] = Variable<String>(title);
     if (!nullToAbsent || artist != null) {
       map['artist'] = Variable<String>(artist);
+    }
+    if (!nullToAbsent || album != null) {
+      map['album'] = Variable<String>(album);
+    }
+    if (!nullToAbsent || path != null) {
+      map['path'] = Variable<String>(path);
+    }
+    if (!nullToAbsent || durationMs != null) {
+      map['duration_ms'] = Variable<int>(durationMs);
+    }
+    if (!nullToAbsent || albumArtUri != null) {
+      map['album_art_uri'] = Variable<String>(albumArtUri);
     }
     if (!nullToAbsent || addedAt != null) {
       map['added_at'] = Variable<DateTime>(addedAt);
@@ -897,6 +1009,16 @@ class Favorite extends DataClass implements Insertable<Favorite> {
       artist: artist == null && nullToAbsent
           ? const Value.absent()
           : Value(artist),
+      album: album == null && nullToAbsent
+          ? const Value.absent()
+          : Value(album),
+      path: path == null && nullToAbsent ? const Value.absent() : Value(path),
+      durationMs: durationMs == null && nullToAbsent
+          ? const Value.absent()
+          : Value(durationMs),
+      albumArtUri: albumArtUri == null && nullToAbsent
+          ? const Value.absent()
+          : Value(albumArtUri),
       addedAt: addedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(addedAt),
@@ -912,6 +1034,10 @@ class Favorite extends DataClass implements Insertable<Favorite> {
       songId: serializer.fromJson<String>(json['songId']),
       title: serializer.fromJson<String>(json['title']),
       artist: serializer.fromJson<String?>(json['artist']),
+      album: serializer.fromJson<String?>(json['album']),
+      path: serializer.fromJson<String?>(json['path']),
+      durationMs: serializer.fromJson<int?>(json['durationMs']),
+      albumArtUri: serializer.fromJson<String?>(json['albumArtUri']),
       addedAt: serializer.fromJson<DateTime?>(json['addedAt']),
     );
   }
@@ -922,6 +1048,10 @@ class Favorite extends DataClass implements Insertable<Favorite> {
       'songId': serializer.toJson<String>(songId),
       'title': serializer.toJson<String>(title),
       'artist': serializer.toJson<String?>(artist),
+      'album': serializer.toJson<String?>(album),
+      'path': serializer.toJson<String?>(path),
+      'durationMs': serializer.toJson<int?>(durationMs),
+      'albumArtUri': serializer.toJson<String?>(albumArtUri),
       'addedAt': serializer.toJson<DateTime?>(addedAt),
     };
   }
@@ -930,11 +1060,19 @@ class Favorite extends DataClass implements Insertable<Favorite> {
     String? songId,
     String? title,
     Value<String?> artist = const Value.absent(),
+    Value<String?> album = const Value.absent(),
+    Value<String?> path = const Value.absent(),
+    Value<int?> durationMs = const Value.absent(),
+    Value<String?> albumArtUri = const Value.absent(),
     Value<DateTime?> addedAt = const Value.absent(),
   }) => Favorite(
     songId: songId ?? this.songId,
     title: title ?? this.title,
     artist: artist.present ? artist.value : this.artist,
+    album: album.present ? album.value : this.album,
+    path: path.present ? path.value : this.path,
+    durationMs: durationMs.present ? durationMs.value : this.durationMs,
+    albumArtUri: albumArtUri.present ? albumArtUri.value : this.albumArtUri,
     addedAt: addedAt.present ? addedAt.value : this.addedAt,
   );
   Favorite copyWithCompanion(FavoritesCompanion data) {
@@ -942,6 +1080,14 @@ class Favorite extends DataClass implements Insertable<Favorite> {
       songId: data.songId.present ? data.songId.value : this.songId,
       title: data.title.present ? data.title.value : this.title,
       artist: data.artist.present ? data.artist.value : this.artist,
+      album: data.album.present ? data.album.value : this.album,
+      path: data.path.present ? data.path.value : this.path,
+      durationMs: data.durationMs.present
+          ? data.durationMs.value
+          : this.durationMs,
+      albumArtUri: data.albumArtUri.present
+          ? data.albumArtUri.value
+          : this.albumArtUri,
       addedAt: data.addedAt.present ? data.addedAt.value : this.addedAt,
     );
   }
@@ -952,13 +1098,26 @@ class Favorite extends DataClass implements Insertable<Favorite> {
           ..write('songId: $songId, ')
           ..write('title: $title, ')
           ..write('artist: $artist, ')
+          ..write('album: $album, ')
+          ..write('path: $path, ')
+          ..write('durationMs: $durationMs, ')
+          ..write('albumArtUri: $albumArtUri, ')
           ..write('addedAt: $addedAt')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(songId, title, artist, addedAt);
+  int get hashCode => Object.hash(
+    songId,
+    title,
+    artist,
+    album,
+    path,
+    durationMs,
+    albumArtUri,
+    addedAt,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -966,6 +1125,10 @@ class Favorite extends DataClass implements Insertable<Favorite> {
           other.songId == this.songId &&
           other.title == this.title &&
           other.artist == this.artist &&
+          other.album == this.album &&
+          other.path == this.path &&
+          other.durationMs == this.durationMs &&
+          other.albumArtUri == this.albumArtUri &&
           other.addedAt == this.addedAt);
 }
 
@@ -973,12 +1136,20 @@ class FavoritesCompanion extends UpdateCompanion<Favorite> {
   final Value<String> songId;
   final Value<String> title;
   final Value<String?> artist;
+  final Value<String?> album;
+  final Value<String?> path;
+  final Value<int?> durationMs;
+  final Value<String?> albumArtUri;
   final Value<DateTime?> addedAt;
   final Value<int> rowid;
   const FavoritesCompanion({
     this.songId = const Value.absent(),
     this.title = const Value.absent(),
     this.artist = const Value.absent(),
+    this.album = const Value.absent(),
+    this.path = const Value.absent(),
+    this.durationMs = const Value.absent(),
+    this.albumArtUri = const Value.absent(),
     this.addedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -986,6 +1157,10 @@ class FavoritesCompanion extends UpdateCompanion<Favorite> {
     required String songId,
     required String title,
     this.artist = const Value.absent(),
+    this.album = const Value.absent(),
+    this.path = const Value.absent(),
+    this.durationMs = const Value.absent(),
+    this.albumArtUri = const Value.absent(),
     this.addedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : songId = Value(songId),
@@ -994,6 +1169,10 @@ class FavoritesCompanion extends UpdateCompanion<Favorite> {
     Expression<String>? songId,
     Expression<String>? title,
     Expression<String>? artist,
+    Expression<String>? album,
+    Expression<String>? path,
+    Expression<int>? durationMs,
+    Expression<String>? albumArtUri,
     Expression<DateTime>? addedAt,
     Expression<int>? rowid,
   }) {
@@ -1001,6 +1180,10 @@ class FavoritesCompanion extends UpdateCompanion<Favorite> {
       if (songId != null) 'song_id': songId,
       if (title != null) 'title': title,
       if (artist != null) 'artist': artist,
+      if (album != null) 'album': album,
+      if (path != null) 'path': path,
+      if (durationMs != null) 'duration_ms': durationMs,
+      if (albumArtUri != null) 'album_art_uri': albumArtUri,
       if (addedAt != null) 'added_at': addedAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -1010,6 +1193,10 @@ class FavoritesCompanion extends UpdateCompanion<Favorite> {
     Value<String>? songId,
     Value<String>? title,
     Value<String?>? artist,
+    Value<String?>? album,
+    Value<String?>? path,
+    Value<int?>? durationMs,
+    Value<String?>? albumArtUri,
     Value<DateTime?>? addedAt,
     Value<int>? rowid,
   }) {
@@ -1017,6 +1204,10 @@ class FavoritesCompanion extends UpdateCompanion<Favorite> {
       songId: songId ?? this.songId,
       title: title ?? this.title,
       artist: artist ?? this.artist,
+      album: album ?? this.album,
+      path: path ?? this.path,
+      durationMs: durationMs ?? this.durationMs,
+      albumArtUri: albumArtUri ?? this.albumArtUri,
       addedAt: addedAt ?? this.addedAt,
       rowid: rowid ?? this.rowid,
     );
@@ -1034,6 +1225,18 @@ class FavoritesCompanion extends UpdateCompanion<Favorite> {
     if (artist.present) {
       map['artist'] = Variable<String>(artist.value);
     }
+    if (album.present) {
+      map['album'] = Variable<String>(album.value);
+    }
+    if (path.present) {
+      map['path'] = Variable<String>(path.value);
+    }
+    if (durationMs.present) {
+      map['duration_ms'] = Variable<int>(durationMs.value);
+    }
+    if (albumArtUri.present) {
+      map['album_art_uri'] = Variable<String>(albumArtUri.value);
+    }
     if (addedAt.present) {
       map['added_at'] = Variable<DateTime>(addedAt.value);
     }
@@ -1049,6 +1252,10 @@ class FavoritesCompanion extends UpdateCompanion<Favorite> {
           ..write('songId: $songId, ')
           ..write('title: $title, ')
           ..write('artist: $artist, ')
+          ..write('album: $album, ')
+          ..write('path: $path, ')
+          ..write('durationMs: $durationMs, ')
+          ..write('albumArtUri: $albumArtUri, ')
           ..write('addedAt: $addedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -2039,6 +2246,10 @@ typedef $$FavoritesTableCreateCompanionBuilder = FavoritesCompanion Function({
   required String songId,
   required String title,
   Value<String?> artist,
+  Value<String?> album,
+  Value<String?> path,
+  Value<int?> durationMs,
+  Value<String?> albumArtUri,
   Value<DateTime?> addedAt,
   Value<int> rowid,
 });
@@ -2046,6 +2257,10 @@ typedef $$FavoritesTableUpdateCompanionBuilder = FavoritesCompanion Function({
   Value<String> songId,
   Value<String> title,
   Value<String?> artist,
+  Value<String?> album,
+  Value<String?> path,
+  Value<int?> durationMs,
+  Value<String?> albumArtUri,
   Value<DateTime?> addedAt,
   Value<int> rowid,
 });
@@ -2071,6 +2286,26 @@ class $$FavoritesTableFilterComposer
 
   ColumnFilters<String> get artist => $composableBuilder(
     column: $table.artist,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get album => $composableBuilder(
+    column: $table.album,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get path => $composableBuilder(
+    column: $table.path,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get albumArtUri => $composableBuilder(
+    column: $table.albumArtUri,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2104,6 +2339,26 @@ class $$FavoritesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get album => $composableBuilder(
+    column: $table.album,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get path => $composableBuilder(
+    column: $table.path,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get albumArtUri => $composableBuilder(
+    column: $table.albumArtUri,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get addedAt => $composableBuilder(
     column: $table.addedAt,
     builder: (column) => ColumnOrderings(column),
@@ -2127,6 +2382,22 @@ class $$FavoritesTableAnnotationComposer
 
   GeneratedColumn<String> get artist =>
       $composableBuilder(column: $table.artist, builder: (column) => column);
+
+  GeneratedColumn<String> get album =>
+      $composableBuilder(column: $table.album, builder: (column) => column);
+
+  GeneratedColumn<String> get path =>
+      $composableBuilder(column: $table.path, builder: (column) => column);
+
+  GeneratedColumn<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get albumArtUri => $composableBuilder(
+    column: $table.albumArtUri,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<DateTime> get addedAt =>
       $composableBuilder(column: $table.addedAt, builder: (column) => column);
@@ -2163,12 +2434,20 @@ class $$FavoritesTableTableManager
                 Value<String> songId = const Value.absent(),
                 Value<String> title = const Value.absent(),
                 Value<String?> artist = const Value.absent(),
+                Value<String?> album = const Value.absent(),
+                Value<String?> path = const Value.absent(),
+                Value<int?> durationMs = const Value.absent(),
+                Value<String?> albumArtUri = const Value.absent(),
                 Value<DateTime?> addedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => FavoritesCompanion(
                 songId: songId,
                 title: title,
                 artist: artist,
+                album: album,
+                path: path,
+                durationMs: durationMs,
+                albumArtUri: albumArtUri,
                 addedAt: addedAt,
                 rowid: rowid,
               ),
@@ -2177,12 +2456,20 @@ class $$FavoritesTableTableManager
                 required String songId,
                 required String title,
                 Value<String?> artist = const Value.absent(),
+                Value<String?> album = const Value.absent(),
+                Value<String?> path = const Value.absent(),
+                Value<int?> durationMs = const Value.absent(),
+                Value<String?> albumArtUri = const Value.absent(),
                 Value<DateTime?> addedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => FavoritesCompanion.insert(
                 songId: songId,
                 title: title,
                 artist: artist,
+                album: album,
+                path: path,
+                durationMs: durationMs,
+                albumArtUri: albumArtUri,
                 addedAt: addedAt,
                 rowid: rowid,
               ),

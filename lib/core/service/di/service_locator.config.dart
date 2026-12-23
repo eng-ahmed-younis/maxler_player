@@ -67,9 +67,10 @@ import '../../../features/online_media_streaming/online_audio/domain/usecase/sea
 import '../../../features/online_media_streaming/online_audio/presentation/bloc/online_music_bloc.dart'
     as _i462;
 import '../../../features/permissions/bloc/permission_bloc.dart' as _i775;
-import '../../../features/player/bloc/now_playing_bloc.dart' as _i1046;
+import '../../../features/player/bloc/now_playing_bloc.dart' as _i1047;
+import '../../../features/playlist_details/bloc/playlist_details_bloc.dart'
+    as _i137;
 import '../../../features/playlists/bloc/playlists_bloc.dart' as _i760;
-import '../../../features/playlist_details/bloc/playlist_details_bloc.dart' as _i999;
 import '../../../features/profile/bloc/profile_bloc.dart' as _i128;
 import '../../../features/radio/bloc/fm_radio_bloc.dart' as _i36;
 import '../../../features/recently_added/bloc/recently_added_bloc.dart'
@@ -78,11 +79,20 @@ import '../../../features/splash/bloc/splash_bloc.dart' as _i875;
 import '../../database/api/database_repository.dart' as _i458;
 import '../../database/app_database.dart' as _i234;
 import '../../database/impl/database_repository_impl.dart' as _i988;
+import '../../database/usecase/add_song_to_playlist_use_case.dart' as _i942;
+import '../../database/usecase/clear_history_use_case.dart' as _i982;
 import '../../database/usecase/create_playlist_use_case.dart' as _i206;
+import '../../database/usecase/delete_playlist_use_case.dart' as _i1046;
 import '../../database/usecase/get_all_playlists_use_case.dart' as _i424;
+import '../../database/usecase/get_favorite_tracks_use_case.dart' as _i995;
+import '../../database/usecase/get_most_played_use_case.dart' as _i90;
 import '../../database/usecase/is_favorite_use_case.dart' as _i339;
 import '../../database/usecase/record_play_use_case.dart' as _i535;
+import '../../database/usecase/remove_song_from_playlist_use_case.dart'
+    as _i113;
 import '../../database/usecase/toggle_favorite_use_case.dart' as _i626;
+import '../../database/usecase/watch_favorites_use_case.dart' as _i955;
+import '../../database/usecase/watch_playlist_songs_use_case.dart' as _i896;
 import '../../network/client/api_client.dart' as _i12;
 import '../../network/network.dart' as _i602;
 import '../audio/api/audio_player_service.dart' as _i771;
@@ -112,7 +122,6 @@ extension GetItInjectableX on _i174.GetIt {
     final networkModule = _$NetworkModule();
     final storageModule = _$StorageModule();
     gh.factory<_i247.AboutBloc>(() => _i247.AboutBloc());
-    gh.factory<_i36.FmRadioBloc>(() => _i36.FmRadioBloc());
     gh.lazySingleton<_i583.GoRouter>(() => appModule.router);
     gh.lazySingleton<_i501.AudioPlayer>(() => audioModule.audioPlayer);
     gh.lazySingleton<_i859.OnAudioQuery>(() => audioModule.onAudioQuery);
@@ -141,11 +150,23 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i771.AudioPlayerService>(
       () => _i714.AudioPlayerServiceImpl(gh<_i501.AudioPlayer>()),
     );
+    gh.lazySingleton<_i942.AddSongToPlaylistUseCase>(
+      () => _i942.AddSongToPlaylistUseCase(gh<_i458.DatabaseRepository>()),
+    );
+    gh.lazySingleton<_i982.ClearHistoryUseCase>(
+      () => _i982.ClearHistoryUseCase(gh<_i458.DatabaseRepository>()),
+    );
     gh.lazySingleton<_i206.CreatePlaylistUseCase>(
       () => _i206.CreatePlaylistUseCase(gh<_i458.DatabaseRepository>()),
     );
+    gh.lazySingleton<_i1046.DeletePlaylistUseCase>(
+      () => _i1046.DeletePlaylistUseCase(gh<_i458.DatabaseRepository>()),
+    );
     gh.lazySingleton<_i424.GetAllPlaylistsUseCase>(
       () => _i424.GetAllPlaylistsUseCase(gh<_i458.DatabaseRepository>()),
+    );
+    gh.lazySingleton<_i90.GetMostPlayedUseCase>(
+      () => _i90.GetMostPlayedUseCase(gh<_i458.DatabaseRepository>()),
     );
     gh.lazySingleton<_i339.IsFavoriteUseCase>(
       () => _i339.IsFavoriteUseCase(gh<_i458.DatabaseRepository>()),
@@ -153,20 +174,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i535.RecordPlayUseCase>(
       () => _i535.RecordPlayUseCase(gh<_i458.DatabaseRepository>()),
     );
+    gh.lazySingleton<_i113.RemoveSongFromPlaylistUseCase>(
+      () => _i113.RemoveSongFromPlaylistUseCase(gh<_i458.DatabaseRepository>()),
+    );
     gh.lazySingleton<_i626.ToggleFavoriteUseCase>(
       () => _i626.ToggleFavoriteUseCase(gh<_i458.DatabaseRepository>()),
     );
-    gh.factory<_i760.PlaylistsBloc>(
-      () => _i760.PlaylistsBloc(
-        gh<_i424.GetAllPlaylistsUseCase>(),
-        gh<_i206.CreatePlaylistUseCase>(),
-        gh<_i458.DatabaseRepository>(),
-      ),
+    gh.lazySingleton<_i955.WatchFavoritesUseCase>(
+      () => _i955.WatchFavoritesUseCase(gh<_i458.DatabaseRepository>()),
     );
-    gh.factory<_i999.PlaylistDetailsBloc>(
-      () => _i999.PlaylistDetailsBloc(
-        gh<_i458.DatabaseRepository>(),
-      ),
+    gh.lazySingleton<_i896.WatchPlaylistSongsUseCase>(
+      () => _i896.WatchPlaylistSongsUseCase(gh<_i458.DatabaseRepository>()),
     );
     gh.factory<_i547.OnBoardBloc>(
       () => _i547.OnBoardBloc(
@@ -179,6 +197,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i491.AppCubit>(
       () => _i491.AppCubit(gh<_i865.StorageService>()),
+    );
+    gh.lazySingleton<_i36.FmRadioBloc>(
+      () => _i36.FmRadioBloc(gh<_i865.StorageService>()),
     );
     gh.lazySingleton<_i164.OnlineAudioRemoteDataSource>(
       () => _i991.OnlineAudioRemoteDataSourceImpl(gh<_i602.ApiClient>()),
@@ -197,8 +218,26 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i865.StorageService>(),
       ),
     );
-    gh.factory<_i1046.NowPlayingBloc>(
-      () => _i1046.NowPlayingBloc(
+    gh.factory<_i137.PlaylistDetailsBloc>(
+      () => _i137.PlaylistDetailsBloc(
+        gh<_i896.WatchPlaylistSongsUseCase>(),
+        gh<_i424.GetAllPlaylistsUseCase>(),
+        gh<_i942.AddSongToPlaylistUseCase>(),
+        gh<_i113.RemoveSongFromPlaylistUseCase>(),
+        gh<_i1046.DeletePlaylistUseCase>(),
+      ),
+    );
+    gh.factory<_i760.PlaylistsBloc>(
+      () => _i760.PlaylistsBloc(
+        gh<_i424.GetAllPlaylistsUseCase>(),
+        gh<_i206.CreatePlaylistUseCase>(),
+        gh<_i1046.DeletePlaylistUseCase>(),
+        gh<_i942.AddSongToPlaylistUseCase>(),
+        gh<_i896.WatchPlaylistSongsUseCase>(),
+      ),
+    );
+    gh.factory<_i1047.NowPlayingBloc>(
+      () => _i1047.NowPlayingBloc(
         gh<_i339.IsFavoriteUseCase>(),
         gh<_i626.ToggleFavoriteUseCase>(),
         gh<_i771.AudioPlayerService>(),
@@ -233,12 +272,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i8.SearchOnlineTracksUseCase>(
       () => _i8.SearchOnlineTracksUseCase(gh<_i549.OnlineAudioRepository>()),
     );
-    gh.factory<_i785.HistoryBloc>(
-      () => _i785.HistoryBloc(
-        gh<_i153.GetRecentMediaUseCase>(),
-        gh<_i458.DatabaseRepository>(),
-      ),
-    );
     gh.lazySingleton<_i257.GetAudioTracksUseCase>(
       () => _i257.GetAudioTracksUseCase(gh<_i1023.HomeRepository>()),
     );
@@ -258,14 +291,20 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i535.RecordPlayUseCase>(),
       ),
     );
-    gh.factory<_i449.FavoritesBloc>(
-      () => _i449.FavoritesBloc(
-        gh<_i458.DatabaseRepository>(),
-        gh<_i257.GetAudioTracksUseCase>(),
+    gh.factory<_i785.HistoryBloc>(
+      () => _i785.HistoryBloc(
+        gh<_i153.GetRecentMediaUseCase>(),
+        gh<_i982.ClearHistoryUseCase>(),
       ),
     );
     gh.factory<_i318.MostPlayedBloc>(
       () => _i318.MostPlayedBloc(
+        gh<_i90.GetMostPlayedUseCase>(),
+        gh<_i257.GetAudioTracksUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i995.GetFavoriteTracksUseCase>(
+      () => _i995.GetFavoriteTracksUseCase(
         gh<_i458.DatabaseRepository>(),
         gh<_i257.GetAudioTracksUseCase>(),
       ),
@@ -307,6 +346,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i257.GetAudioTracksUseCase>(),
         gh<_i685.GetVideoFilesUseCase>(),
         gh<_i153.GetRecentMediaUseCase>(),
+      ),
+    );
+    gh.factory<_i449.FavoritesBloc>(
+      () => _i449.FavoritesBloc(
+        gh<_i995.GetFavoriteTracksUseCase>(),
+        gh<_i955.WatchFavoritesUseCase>(),
+        gh<_i626.ToggleFavoriteUseCase>(),
       ),
     );
     return this;

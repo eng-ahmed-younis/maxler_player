@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:maxler_player/core/database/api/database_repository.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
@@ -16,7 +15,6 @@ import 'package:maxler_player/features/main/widgets/main_mini_player.dart';
 import 'package:maxler_player/features/favorites/bloc/favorites_bloc.dart';
 import 'package:maxler_player/features/favorites/bloc/favorites_event.dart';
 import 'package:maxler_player/features/favorites/bloc/favorites_state.dart';
-import 'package:maxler_player/features/home/domain/usecase/get_audio_tracks_use_case.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/music/widgets/music_track_card.dart';
 
@@ -29,12 +27,7 @@ class FavoritesScreen extends StatelessWidget {
     final l10n = context.currentLocalizations;
 
     return BlocProvider(
-      create: (context) => serviceLocator.isRegistered<FavoritesBloc>()
-          ? (serviceLocator<FavoritesBloc>()..add(const LoadFavoritesEvent()))
-          : FavoritesBloc(
-              serviceLocator<DatabaseRepository>(),
-              serviceLocator<GetAudioTracksUseCase>(),
-            )..add(const LoadFavoritesEvent()),
+      create: (context) => serviceLocator<FavoritesBloc>()..add(const LoadFavoritesEvent()),
       child: BlocBuilder<FavoritesBloc, FavoritesState>(
         builder: (context, state) {
           final favoritesBloc = context.read<FavoritesBloc>();
@@ -190,6 +183,7 @@ class FavoritesScreen extends StatelessWidget {
                 return MainMiniPlayer(
                   hasActiveTrack: true,
                   isPlaying: homeState.isAudioPlaying,
+                  activeTrack: activeTrack,
                   title: activeTrack.title,
                   artist: activeTrack.artist,
                   format: activeTrack.fileFormat.toUpperCase(),

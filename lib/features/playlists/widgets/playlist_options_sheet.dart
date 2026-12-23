@@ -37,7 +37,6 @@ class PlaylistOptionsSheet extends StatelessWidget {
 
   void _showDeleteDialog(BuildContext context) {
     final appColors = context.appColors;
-    final isRtl = Directionality.of(context) == TextDirection.rtl;
 
     showDialog(
       context: context,

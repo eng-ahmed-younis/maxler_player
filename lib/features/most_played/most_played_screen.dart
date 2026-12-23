@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:maxler_player/core/database/api/database_repository.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
@@ -11,7 +10,6 @@ import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/core/widgets/app_back_button.dart';
-import 'package:maxler_player/features/home/domain/usecase/get_audio_tracks_use_case.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/core/service/navigation/app_routes.dart';
 import 'package:maxler_player/features/main/widgets/main_mini_player.dart';
@@ -29,12 +27,7 @@ class MostPlayedScreen extends StatelessWidget {
     final l10n = context.currentLocalizations;
 
     return BlocProvider(
-      create: (context) => serviceLocator.isRegistered<MostPlayedBloc>()
-          ? (serviceLocator<MostPlayedBloc>()..add(const LoadMostPlayedEvent()))
-          : MostPlayedBloc(
-              serviceLocator<DatabaseRepository>(),
-              serviceLocator<GetAudioTracksUseCase>(),
-            )..add(const LoadMostPlayedEvent()),
+      create: (context) => serviceLocator<MostPlayedBloc>()..add(const LoadMostPlayedEvent()),
       child: BlocBuilder<MostPlayedBloc, MostPlayedState>(
         builder: (context, state) {
           final bloc = context.read<MostPlayedBloc>();
@@ -189,6 +182,7 @@ class MostPlayedScreen extends StatelessWidget {
                 return MainMiniPlayer(
                   hasActiveTrack: true,
                   isPlaying: homeState.isAudioPlaying,
+                  activeTrack: activeTrack,
                   title: activeTrack.title,
                   artist: activeTrack.artist,
                   format: activeTrack.fileFormat.toUpperCase(),

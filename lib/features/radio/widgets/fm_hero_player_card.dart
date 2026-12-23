@@ -175,7 +175,7 @@ class FmHeroPlayerCard extends StatelessWidget {
                         Text(
                           station != null
                               ? l10n.stationFrequencyDesc(station.frequencyLabel)
-                              : 'FM Tuner',
+                              : l10n.fmTunerTitle,
                           textAlign: TextAlign.right,
                           style: TextStyle(
                             color: colors.primaryGold,

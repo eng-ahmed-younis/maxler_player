@@ -14,7 +14,6 @@ import 'package:maxler_player/features/profile/bloc/profile_event.dart';
 import 'package:maxler_player/features/profile/bloc/profile_state.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
-import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/profile/widgets/profile_header_card.dart';
@@ -123,7 +122,6 @@ class ProfileScreen extends StatelessWidget {
         builder: (context, state) {
           final appColors = context.appColors;
           final l10n = context.currentLocalizations;
-          final isRtl = context.isRtl;
           final percent = state.totalSpaceGb > 0 ? (state.usedSpaceGb / state.totalSpaceGb) * 100 : 0.0;
           final freeGb = state.totalSpaceGb - state.usedSpaceGb > 0 ? state.totalSpaceGb - state.usedSpaceGb : 0.0;
 

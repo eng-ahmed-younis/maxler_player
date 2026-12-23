@@ -9,8 +9,8 @@ class NowPlayingProgressBar extends StatelessWidget {
 
   const NowPlayingProgressBar({
     super.key,
-    this.currentPositionMs = 134000, // 2:14
-    this.totalDurationMs = 242000, // 4:02 total -> remaining -1:48
+    this.currentPositionMs = 0.0,
+    this.totalDurationMs = 242000,
     this.onSeek,
   });
 
@@ -22,57 +22,60 @@ class NowPlayingProgressBar extends StatelessWidget {
         ? (currentPositionMs / totalDurationMs).clamp(0.0, 1.0)
         : 0.0;
 
-    final remainingMs = totalDurationMs - currentPositionMs;
+    final remainingMs = (totalDurationMs - currentPositionMs).clamp(0.0, double.infinity);
 
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
-      child: Column(
-        children: [
-          // Slider
-          SliderTheme(
-            data: SliderThemeData(
-              trackHeight: 4.h,
-              activeTrackColor: appColors.primaryGold,
-              inactiveTrackColor: appColors.surfaceContainerHigh,
-              thumbColor: appColors.primaryGold,
-              thumbShape: RoundSliderThumbShape(enabledThumbRadius: 7.r),
-              overlayColor: appColors.primaryGold.withValues(alpha: 0.2),
-              overlayShape: RoundSliderOverlayShape(overlayRadius: 16.r),
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
+        child: Column(
+          children: [
+            // Slider
+            SliderTheme(
+              data: SliderThemeData(
+                trackHeight: 4.h,
+                activeTrackColor: appColors.primaryGold,
+                inactiveTrackColor: appColors.surfaceContainerHigh,
+                thumbColor: appColors.primaryGold,
+                thumbShape: RoundSliderThumbShape(enabledThumbRadius: 7.r),
+                overlayColor: appColors.primaryGold.withValues(alpha: 0.2),
+                overlayShape: RoundSliderOverlayShape(overlayRadius: 16.r),
+              ),
+              child: Slider(
+                value: progress,
+                onChanged: (val) {
+                  onSeek?.call(val * totalDurationMs);
+                },
+              ),
             ),
-            child: Slider(
-              value: progress,
-              onChanged: (val) {
-                onSeek?.call(val * totalDurationMs);
-              },
-            ),
-          ),
 
-          // Time Labels Row
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 10.w),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  _formatTime(currentPositionMs),
-                  style: TextStyle(
-                    color: appColors.textSecondary,
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w500,
+            // Time Labels Row
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 10.w),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    _formatTime(currentPositionMs),
+                    style: TextStyle(
+                      color: appColors.textSecondary,
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
-                ),
-                Text(
-                  '-${_formatTime(remainingMs)}',
-                  style: TextStyle(
-                    color: appColors.textSecondary,
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w500,
+                  Text(
+                    '-${_formatTime(remainingMs)}',
+                    style: TextStyle(
+                      color: appColors.textSecondary,
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

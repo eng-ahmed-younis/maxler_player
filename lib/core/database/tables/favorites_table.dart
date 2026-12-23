@@ -8,6 +8,14 @@ class Favorites extends Table {
 
   TextColumn get artist => text().nullable()();
 
+  TextColumn get album => text().nullable()();
+
+  TextColumn get path => text().nullable()();
+
+  IntColumn get durationMs => integer().nullable()();
+
+  TextColumn get albumArtUri => text().nullable()();
+
   DateTimeColumn get addedAt => dateTime().nullable()();
 
   // Why override primaryKey: Because these tables don't need an auto-incrementing integer ID

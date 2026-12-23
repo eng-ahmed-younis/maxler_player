@@ -13,6 +13,7 @@ import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/navigation/app_routes.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
+import 'package:maxler_player/core/utils/default_values.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
@@ -83,9 +84,10 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
           }
           final isPlaying = state.isAudioPlaying;
 
-          final title = activeTrack?.title ?? 'Aura Nova';
-          final artist = activeTrack?.artist ?? 'Aura Nova';
-          final album = activeTrack?.album ?? 'Maxler High-Res Studio';
+          final defaultTrack = DefaultValues.getDefaultQuranTrack(context);
+          final title = activeTrack?.displayTitle(context) ?? defaultTrack.displayTitle(context);
+          final artist = activeTrack?.displayArtist(context) ?? defaultTrack.displayArtist(context);
+          final album = activeTrack?.displayAlbum(context) ?? defaultTrack.displayAlbum(context);
           final formatSpec = activeTrack != null
               ? '${activeTrack.fileFormat.toUpperCase()} ${activeTrack.formattedAudioSpec}'
               : 'FLAC 96KHZ/24-BIT';
@@ -176,6 +178,10 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                                         songId: activeTrack.id.toString(),
                                         title: activeTrack.title,
                                         artist: activeTrack.artist,
+                                        album: activeTrack.album,
+                                        path: activeTrack.path,
+                                        durationMs: activeTrack.durationMs,
+                                        albumArtUri: activeTrack.albumArtUri,
                                       );
                                       final isFav = await serviceLocator<IsFavoriteUseCase>().execute(activeTrack.id.toString());
                                       setState(() {
@@ -197,9 +203,13 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                               // Real-time Progress Bar & Time Labels
                               StreamBuilder<Duration>(
                                 stream: audioPlayerService.positionStream,
+                                initialData: Duration.zero,
                                 builder: (context, positionSnapshot) {
                                   return StreamBuilder<Duration?>(
                                     stream: audioPlayerService.durationStream,
+                                    initialData: activeTrack != null
+                                        ? Duration(milliseconds: activeTrack.durationMs)
+                                        : null,
                                     builder: (context, durationSnapshot) {
                                       final currentPosMs = (positionSnapshot
                                                   .data?.inMilliseconds ??

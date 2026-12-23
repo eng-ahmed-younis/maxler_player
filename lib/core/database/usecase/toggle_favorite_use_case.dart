@@ -11,11 +11,19 @@ class ToggleFavoriteUseCase {
     required String songId,
     required String title,
     String? artist,
+    String? album,
+    String? path,
+    int? durationMs,
+    String? albumArtUri,
   }) {
     return _repository.toggleFavorite(
       songId: songId,
       title: title,
       artist: artist,
+      album: album,
+      path: path,
+      durationMs: durationMs,
+      albumArtUri: albumArtUri,
     );
   }
 }

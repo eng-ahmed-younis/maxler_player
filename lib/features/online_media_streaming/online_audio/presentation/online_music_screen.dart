@@ -1080,6 +1080,10 @@ class _OnlineTrackCardState extends State<_OnlineTrackCard> {
         songId: widget.track.id,
         title: widget.track.title,
         artist: widget.track.artistName,
+        album: 'Online Streaming',
+        path: widget.track.streamUrl,
+        durationMs: widget.track.durationMs,
+        albumArtUri: widget.track.artworkUrl,
       );
       setState(() {
         _isFavorite = !_isFavorite;

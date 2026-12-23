@@ -5,7 +5,7 @@ import 'package:maxler_player/core/ui_models/radio/radio_station_category.dart';
 
 abstract final class FmRadioPresets {
   static final Map<String, Uri> _streamUrls = {
-    'quran_radio': Uri.parse('https://radio.mp3islam.com/listen/quran_radio/radio.mp3'),
+    'quran_radio': Uri.parse('https://stream.radiojar.com/8s5u8sp448uvh'),
     'mix_fm': Uri.parse('https://stream-29.zeno.fm/na3vpvn10qruv'),
     'radio_hits': Uri.parse('https://radiohits882.radioca.st/;'),
     'radio_masr': Uri.parse('https://live.radiomasr.net/RADIOMASR'),
@@ -72,6 +72,31 @@ abstract final class FmRadioPresets {
         _station('youth_sports', l10n.stationYouthSports, 108000,
             RadioStationCategory.sports, Icons.fitness_center_rounded),
       ];
+
+  static Uri resolveStreamUrlForFrequency(int frequencyKhz) {
+    final mhz = frequencyKhz / 1000;
+    if (mhz < 88.5) {
+      return _streamUrls['mix_fm']!;
+    } else if (mhz < 90.0) {
+      return _streamUrls['radio_hits']!;
+    } else if (mhz < 92.0) {
+      return _streamUrls['radio_9090']!;
+    } else if (mhz < 94.0) {
+      return _streamUrls['nrj']!;
+    } else if (mhz < 97.0) {
+      return _streamUrls['shaaby_fm']!;
+    } else if (mhz < 100.0) {
+      return _streamUrls['quran_radio']!;
+    } else if (mhz < 102.0) {
+      return _streamUrls['nogoum_fm']!;
+    } else if (mhz < 105.0) {
+      return _streamUrls['nile_fm']!;
+    } else if (mhz < 107.0) {
+      return _streamUrls['nagham_fm']!;
+    } else {
+      return _streamUrls['radio_masr']!;
+    }
+  }
 
   static RadioStation _station(
     String id,

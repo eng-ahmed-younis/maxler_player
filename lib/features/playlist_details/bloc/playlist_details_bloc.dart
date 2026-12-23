@@ -1,18 +1,33 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:maxler_player/core/database/api/database_repository.dart';
 import 'package:maxler_player/core/database/app_database.dart';
+import 'package:maxler_player/core/database/usecase/add_song_to_playlist_use_case.dart';
+import 'package:maxler_player/core/database/usecase/delete_playlist_use_case.dart';
+import 'package:maxler_player/core/database/usecase/get_all_playlists_use_case.dart';
+import 'package:maxler_player/core/database/usecase/remove_song_from_playlist_use_case.dart';
+import 'package:maxler_player/core/database/usecase/watch_playlist_songs_use_case.dart';
 import 'package:maxler_player/features/playlist_details/bloc/playlist_details_event.dart';
 import 'package:maxler_player/features/playlist_details/bloc/playlist_details_state.dart';
 
 @injectable
 class PlaylistDetailsBloc
     extends Bloc<PlaylistDetailsEvent, PlaylistDetailsState> {
-  final DatabaseRepository _dbRepo;
+  final WatchPlaylistSongsUseCase _watchPlaylistSongsUseCase;
+  final GetAllPlaylistsUseCase _getAllPlaylistsUseCase;
+  final AddSongToPlaylistUseCase _addSongToPlaylistUseCase;
+  final RemoveSongFromPlaylistUseCase _removeSongFromPlaylistUseCase;
+  final DeletePlaylistUseCase _deletePlaylistUseCase;
+
   StreamSubscription<List<PlaylistSong>>? _songsSubscription;
 
-  PlaylistDetailsBloc(this._dbRepo) : super(const PlaylistDetailsState()) {
+  PlaylistDetailsBloc(
+    this._watchPlaylistSongsUseCase,
+    this._getAllPlaylistsUseCase,
+    this._addSongToPlaylistUseCase,
+    this._removeSongFromPlaylistUseCase,
+    this._deletePlaylistUseCase,
+  ) : super(const PlaylistDetailsState()) {
     on<LoadPlaylistDetailsEvent>(_onLoadPlaylistDetails);
     on<PlaylistSongsUpdatedEvent>(_onSongsUpdated);
     on<AddSongToPlaylistDetailsEvent>(_onAddSong);
@@ -37,7 +52,7 @@ class PlaylistDetailsBloc
   Future<int?> _resolveTargetId(int? givenId, String title) async {
     if (givenId != null && givenId > 0) {
       try {
-        final playlists = await _dbRepo.getAllPlaylists();
+        final playlists = await _getAllPlaylistsUseCase.execute();
         if (playlists.any((p) => p.id == givenId)) {
           return givenId;
         }
@@ -45,7 +60,7 @@ class PlaylistDetailsBloc
     }
     if (title.isNotEmpty) {
       try {
-        final allPlaylists = await _dbRepo.getAllPlaylists();
+        final allPlaylists = await _getAllPlaylistsUseCase.execute();
         for (final p in allPlaylists) {
           if (p.name.trim().toLowerCase() == title.trim().toLowerCase()) {
             return p.id;
@@ -70,13 +85,13 @@ class PlaylistDetailsBloc
       final targetId = await _resolveTargetId(event.playlistId, event.title);
       if (targetId != null) {
         await _songsSubscription?.cancel();
-        _songsSubscription = _dbRepo.watchSongsForPlaylist(targetId).listen(
+        _songsSubscription = _watchPlaylistSongsUseCase.execute(targetId).listen(
           (songs) {
             add(PlaylistSongsUpdatedEvent(songs: songs));
           },
         );
 
-        final songs = await _dbRepo.getSongsForPlaylist(targetId);
+        final songs = await _watchPlaylistSongsUseCase.execute(targetId).first;
         emit(state.copyWith(
           status: PlaylistDetailsStatus.success,
           playlistId: targetId,
@@ -116,7 +131,7 @@ class PlaylistDetailsBloc
     if (targetId == null) return;
 
     try {
-      await _dbRepo.addSongToPlaylist(
+      await _addSongToPlaylistUseCase.execute(
         playlistId: targetId,
         songId: event.track.id.toString(),
         title: event.track.title,
@@ -143,7 +158,7 @@ class PlaylistDetailsBloc
     if (targetId == null) return;
 
     try {
-      await _dbRepo.removeSongFromPlaylist(
+      await _removeSongFromPlaylistUseCase.execute(
         playlistId: targetId,
         songId: event.song.songId,
       );
@@ -158,7 +173,7 @@ class PlaylistDetailsBloc
     if (targetId == null) return;
 
     try {
-      await _dbRepo.deletePlaylist(targetId);
+      await _deletePlaylistUseCase.execute(targetId);
       emit(state.copyWith(songs: const []));
     } catch (_) {}
   }

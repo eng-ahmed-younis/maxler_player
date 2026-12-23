@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:typed_data';
 import 'package:flutter/services.dart';
 import 'package:get_thumbnail_video/index.dart';
 import 'package:get_thumbnail_video/video_thumbnail.dart';
@@ -41,7 +40,20 @@ class MediaNotificationImageHelper {
     final artUriStr = track.albumArtUri;
     if (artUriStr != null && artUriStr.isNotEmpty) {
       try {
-        if (artUriStr.startsWith('http://') ||
+        if (artUriStr.startsWith('assets/') || artUriStr.startsWith('asset:///')) {
+          final assetPath = artUriStr.startsWith('asset:///')
+              ? artUriStr.replaceFirst('asset:///', '')
+              : artUriStr;
+          final tempDir = await getTemporaryDirectory();
+          final fileName = assetPath.split('/').last;
+          final tempFile = File('${tempDir.path}/$fileName');
+          if (!await tempFile.exists()) {
+            final ByteData data = await rootBundle.load(assetPath);
+            final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+            await tempFile.writeAsBytes(bytes, flush: true);
+          }
+          return Uri.file(tempFile.path);
+        } else if (artUriStr.startsWith('http://') ||
             artUriStr.startsWith('https://') ||
             artUriStr.startsWith('content://') ||
             artUriStr.startsWith('file://')) {
@@ -85,13 +97,13 @@ class MediaNotificationImageHelper {
       if (!video.path.startsWith('http://') && !video.path.startsWith('https://')) {
         final videoFile = File(video.path);
         if (await videoFile.exists()) {
-          final Uint8List? generatedBytes = await VideoThumbnail.thumbnailData(
+          final generatedBytes = await VideoThumbnail.thumbnailData(
             video: video.path,
             imageFormat: ImageFormat.JPEG,
             maxWidth: 600,
             quality: 75,
           );
-          if (generatedBytes != null && generatedBytes.isNotEmpty) {
+          if (generatedBytes.isNotEmpty) {
             await thumbFile.writeAsBytes(generatedBytes, flush: true);
             return Uri.file(thumbFile.path);
           }

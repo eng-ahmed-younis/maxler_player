@@ -293,7 +293,6 @@ class VideoOptionsSheet extends StatelessWidget {
 
   void _showDeleteDialog(BuildContext context, LocalVideoFile video) {
     final appColors = context.appColors;
-    final isRtl = Directionality.of(context) == TextDirection.rtl;
 
     showDialog(
       context: context,

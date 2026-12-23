@@ -6,8 +6,9 @@ import 'package:video_player/video_player.dart';
 import 'package:maxler_player/core/service/media/helper/media_notification_image_helper.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/service/media/model/local_video_file.dart';
+import 'package:maxler_player/core/ui_models/radio/radio_station.dart';
 
-enum ActiveMediaMode { audio, video }
+enum ActiveMediaMode { audio, video, radio }
 
 class AudioPlayerHandler extends BaseAudioHandler with SeekHandler {
   final AudioPlayer _player;
@@ -18,6 +19,10 @@ class AudioPlayerHandler extends BaseAudioHandler with SeekHandler {
   VoidCallback? _videoListener;
   DateTime? _lastVideoStateUpdate;
 
+  AudioPlayer? _radioPlayer;
+  RadioStation? _radioStation;
+  StreamSubscription<PlayerState>? _radioPlayerStateSubscription;
+
   /// Callbacks triggered when next / previous action buttons are pressed on notification or lock screen.
   Future<void> Function()? onSkipToNext;
   Future<void> Function()? onSkipToPrevious;
@@ -27,6 +32,8 @@ class AudioPlayerHandler extends BaseAudioHandler with SeekHandler {
   }
 
   ActiveMediaMode get activeMode => _activeMode;
+  LocalVideoFile? get activeVideoFile => _videoFile;
+  RadioStation? get activeRadioStation => _radioStation;
 
   void _initAudioListeners() {
     // Broadcast duration updates
@@ -103,6 +110,7 @@ class AudioPlayerHandler extends BaseAudioHandler with SeekHandler {
   /// Updates notification metadata and active playback mode for an Audio Track.
   Future<void> updateTrack(LocalAudioTrack track) async {
     _detachVideoControllerInternal();
+    _detachRadioPlayerInternal();
     _activeMode = ActiveMediaMode.audio;
 
     final artUri = await MediaNotificationImageHelper.getAudioTrackArtworkUri(track);
@@ -149,6 +157,7 @@ class AudioPlayerHandler extends BaseAudioHandler with SeekHandler {
     }
 
     _detachVideoControllerInternal();
+    _detachRadioPlayerInternal();
 
     _activeMode = ActiveMediaMode.video;
     _videoController = controller;
@@ -256,11 +265,90 @@ class AudioPlayerHandler extends BaseAudioHandler with SeekHandler {
     ));
   }
 
+  /// Attaches a Radio Station player to synchronize live radio playback state with media notifications.
+  Future<void> attachRadioPlayer({
+    required RadioStation station,
+    required AudioPlayer radioPlayer,
+  }) async {
+    // 1. Pause local audio track player if currently playing
+    if (_player.playing) {
+      await _player.pause();
+    }
+
+    _detachVideoControllerInternal();
+    _detachRadioPlayerInternal();
+
+    _activeMode = ActiveMediaMode.radio;
+    _radioPlayer = radioPlayer;
+    _radioStation = station;
+
+    final radioArtUri = await MediaNotificationImageHelper.getFallbackArtworkUri();
+
+    mediaItem.add(MediaItem(
+      id: station.id,
+      title: station.name,
+      artist: 'FM Radio • ${station.frequencyLabel} MHz',
+      album: 'Live Digital Broadcast',
+      artUri: radioArtUri,
+    ));
+
+    _updateRadioPlaybackState(radioPlayer.playerState);
+
+    _radioPlayerStateSubscription = radioPlayer.playerStateStream.listen((playerState) {
+      if (_activeMode == ActiveMediaMode.radio && _radioPlayer == radioPlayer) {
+        _updateRadioPlaybackState(playerState);
+      }
+    });
+  }
+
+  void detachRadioPlayer() {
+    _detachRadioPlayerInternal();
+    if (_activeMode == ActiveMediaMode.radio) {
+      playbackState.add(playbackState.value.copyWith(
+        playing: false,
+        processingState: AudioProcessingState.idle,
+      ));
+    }
+  }
+
+  void _detachRadioPlayerInternal() {
+    _radioPlayerStateSubscription?.cancel();
+    _radioPlayerStateSubscription = null;
+    _radioPlayer = null;
+    _radioStation = null;
+  }
+
+  void _updateRadioPlaybackState(PlayerState playerState) {
+    if (_radioPlayer == null) return;
+
+    final playing = playerState.playing;
+    final processingState = _mapProcessingState(playerState.processingState);
+
+    playbackState.add(playbackState.value.copyWith(
+      controls: [
+        MediaControl.skipToPrevious,
+        playing ? MediaControl.pause : MediaControl.play,
+        MediaControl.stop,
+        MediaControl.skipToNext,
+      ],
+      systemActions: const {
+        MediaAction.skipToNext,
+        MediaAction.skipToPrevious,
+      },
+      androidCompactActionIndices: const [0, 1, 3],
+      playing: playing,
+      processingState: processingState,
+      speed: 1.0,
+    ));
+  }
+
   @override
   Future<void> play() async {
     if (_activeMode == ActiveMediaMode.video && _videoController != null) {
       await _videoController!.play();
       _updateVideoPlaybackState(force: true);
+    } else if (_activeMode == ActiveMediaMode.radio && _radioPlayer != null) {
+      await _radioPlayer!.play();
     } else {
       await _player.play();
     }
@@ -271,6 +359,8 @@ class AudioPlayerHandler extends BaseAudioHandler with SeekHandler {
     if (_activeMode == ActiveMediaMode.video && _videoController != null) {
       await _videoController!.pause();
       _updateVideoPlaybackState(force: true);
+    } else if (_activeMode == ActiveMediaMode.radio && _radioPlayer != null) {
+      await _radioPlayer!.pause();
     } else {
       await _player.pause();
     }
@@ -281,7 +371,7 @@ class AudioPlayerHandler extends BaseAudioHandler with SeekHandler {
     if (_activeMode == ActiveMediaMode.video && _videoController != null) {
       await _videoController!.seekTo(position);
       _updateVideoPlaybackState(force: true);
-    } else {
+    } else if (_activeMode != ActiveMediaMode.radio) {
       await _player.seek(position);
     }
   }
@@ -291,6 +381,8 @@ class AudioPlayerHandler extends BaseAudioHandler with SeekHandler {
     if (_activeMode == ActiveMediaMode.video && _videoController != null) {
       await _videoController!.pause();
       _updateVideoPlaybackState(force: true);
+    } else if (_activeMode == ActiveMediaMode.radio && _radioPlayer != null) {
+      await _radioPlayer!.pause();
     } else {
       await _player.stop();
     }

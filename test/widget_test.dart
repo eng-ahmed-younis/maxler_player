@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:maxler_player/app/app_startup_manager.dart';
 import 'package:maxler_player/core/service/storage/storage_service.dart';
@@ -68,5 +69,11 @@ void main() {
     final storage = FakeStorageService(onboardingCompleted: true, permissionGranted: true);
     final manager = AppStartupManager(storage);
     expect(await manager.determineInitialRoute(), '/home');
+  });
+
+  testWidgets('Verify asset audio loading', (tester) async {
+    final data = await tester.runAsync(() => rootBundle.load('assets/audio/al-anbiya_018.mp3'));
+    expect(data, isNotNull);
+    expect(data!.lengthInBytes, greaterThan(0));
   });
 }

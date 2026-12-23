@@ -1,9 +1,11 @@
 import 'dart:io';
 import 'dart:async';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:injectable/injectable.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:audio_session/audio_session.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/service/audio/api/audio_player_service.dart';
@@ -38,13 +40,14 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
     } catch (_) {}
   }
 
-  Future<void> _ensureAudioSessionConfigured() async {
-    if (_isSessionConfigured) return;
+  Future<void> _ensureAudioSessionActive() async {
     try {
       final session = await AudioSession.instance;
-      await session.configure(const AudioSessionConfiguration.music());
+      if (!_isSessionConfigured) {
+        await session.configure(const AudioSessionConfiguration.music());
+        _isSessionConfigured = true;
+      }
       await session.setActive(true);
-      _isSessionConfigured = true;
     } catch (_) {}
   }
 
@@ -71,7 +74,7 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
 
   @override
   Future<void> playTrack(LocalAudioTrack track) async {
-    await _ensureAudioSessionConfigured();
+    await _ensureAudioSessionActive();
 
     _currentTrack = track;
     try {
@@ -82,11 +85,30 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
     } catch (_) {}
 
     try {
-      // Keep user's current volume level when changing songs (do NOT force 100% reset)
+      if (_player.volume <= 0.001) {
+        await _player.setVolume(1.0);
+      }
 
       String url = track.path;
 
-      if (url.startsWith('http://') || url.startsWith('https://')) {
+      if (url.startsWith('assets/') || url.startsWith('asset:///')) {
+        final assetPath = url.startsWith('asset:///')
+            ? url.replaceFirst('asset:///', '')
+            : url;
+        try {
+          final tempDir = await getTemporaryDirectory();
+          final fileName = assetPath.split('/').last;
+          final tempFile = File('${tempDir.path}/$fileName');
+          if (!await tempFile.exists()) {
+            final ByteData data = await rootBundle.load(assetPath);
+            final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+            await tempFile.writeAsBytes(bytes, flush: true);
+          }
+          await _player.setFilePath(tempFile.path);
+        } catch (_) {
+          await _player.setAudioSource(AudioSource.asset(assetPath));
+        }
+      } else if (url.startsWith('http://') || url.startsWith('https://')) {
         if (url.contains('api.audius.co') && !url.contains('app_name=')) {
           url = '$url?app_name=MaxlerPlayer';
         }
@@ -96,7 +118,11 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
       } else {
         final file = File(url);
         if (await file.exists()) {
-          await _player.setFilePath(url);
+          try {
+            await _player.setFilePath(url);
+          } catch (_) {
+            await _player.setAudioSource(AudioSource.uri(Uri.file(url)));
+          }
         } else {
           await _player.setAudioSource(AudioSource.uri(Uri.file(url)));
         }
@@ -109,6 +135,10 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   }
 
   Future<void> play() async {
+    await _ensureAudioSessionActive();
+    if (_player.volume <= 0.001) {
+      await _player.setVolume(1.0);
+    }
     await _player.play();
   }
 
@@ -119,6 +149,10 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
 
   @override
   Future<void> resume() async {
+    await _ensureAudioSessionActive();
+    if (_player.volume <= 0.001) {
+      await _player.setVolume(1.0);
+    }
     await _player.play();
   }
 
@@ -133,8 +167,10 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   Future<void> togglePlayPause() async {
     if (_player.playing) {
       await _player.pause();
+    } else if (_currentTrack != null && _player.processingState == ProcessingState.idle) {
+      await playTrack(_currentTrack!);
     } else {
-      await _player.play();
+      await play();
     }
   }
 

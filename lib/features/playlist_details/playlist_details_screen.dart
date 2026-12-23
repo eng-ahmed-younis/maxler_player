@@ -219,6 +219,7 @@ class PlaylistDetailsView extends StatelessWidget {
             return MainMiniPlayer(
               hasActiveTrack: true,
               isPlaying: homeState.isAudioPlaying,
+              activeTrack: activeTrack,
               title: activeTrack.title,
               artist: activeTrack.artist,
               format: activeTrack.fileFormat.toUpperCase(),

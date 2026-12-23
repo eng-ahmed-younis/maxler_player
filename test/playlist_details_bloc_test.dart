@@ -2,6 +2,11 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:maxler_player/core/database/api/database_repository.dart';
 import 'package:maxler_player/core/database/app_database.dart';
+import 'package:maxler_player/core/database/usecase/add_song_to_playlist_use_case.dart';
+import 'package:maxler_player/core/database/usecase/delete_playlist_use_case.dart';
+import 'package:maxler_player/core/database/usecase/get_all_playlists_use_case.dart';
+import 'package:maxler_player/core/database/usecase/remove_song_from_playlist_use_case.dart';
+import 'package:maxler_player/core/database/usecase/watch_playlist_songs_use_case.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/features/playlist_details/bloc/playlist_details_bloc.dart';
 import 'package:maxler_player/features/playlist_details/bloc/playlist_details_event.dart';
@@ -104,7 +109,15 @@ class FakeDatabaseRepository implements DatabaseRepository {
   Future<bool> isFavorite(String songId) async => false;
 
   @override
-  Future<void> toggleFavorite({required String songId, required String title, String? artist}) async {}
+  Future<void> toggleFavorite({
+    required String songId,
+    required String title,
+    String? artist,
+    String? album,
+    String? path,
+    int? durationMs,
+    String? albumArtUri,
+  }) async {}
 
   @override
   Future<void> recordPlay({required String songId}) async {}
@@ -126,7 +139,13 @@ void main() {
 
     setUp(() {
       dbRepo = FakeDatabaseRepository();
-      bloc = PlaylistDetailsBloc(dbRepo);
+      bloc = PlaylistDetailsBloc(
+        WatchPlaylistSongsUseCase(dbRepo),
+        GetAllPlaylistsUseCase(dbRepo),
+        AddSongToPlaylistUseCase(dbRepo),
+        RemoveSongFromPlaylistUseCase(dbRepo),
+        DeletePlaylistUseCase(dbRepo),
+      );
     });
 
     tearDown(() {

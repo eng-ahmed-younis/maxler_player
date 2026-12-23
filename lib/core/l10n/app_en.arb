@@ -799,5 +799,49 @@
   "captureNewCoverWithCamera": "Capture new cover with camera",
   "chooseFromGallery": "Choose from Gallery",
   "selectImageFromStorage": "Select image from device storage",
-  "loadingCaps": "LOADING..."
+  "tuneCustomFrequency": "Tune Custom Frequency",
+  "frequencyMhz": "Frequency: {freq} MHz",
+  "@frequencyMhz": {
+    "placeholders": {
+      "freq": {"type": "String"}
+    }
+  },
+  "stationName": "Station Name",
+  "saveAndTune": "Save & Tune Station",
+  "loadingCaps": "LOADING...",
+  "nowPlayingStatus": "Now Playing",
+  "connectingStatus": "Connecting...",
+  "selectedStatus": "Selected",
+  "streamUnavailable": "Stream Unavailable",
+  "radioCategoryReligious": "Religious",
+  "radioCategoryNews": "News",
+  "radioCategoryCulture": "Culture",
+  "radioCategorySports": "Sports",
+  "radioCategoryMusic": "Music",
+  "radioCategoryEntertainment": "Entertainment",
+  "radioCategoryGeneral": "General",
+  "streamUnavailableForStation": "Stream is unavailable for this station.",
+  "unableToPlayStationTryAgain": "Unable to play station. Try again.",
+  "customFmStation": "Custom FM Station",
+  "fmTunerTitle": "FM TUNER",
+  "radioPresetsLabel": "Presets:",
+  "eachStepIncrement": "Each step represents 0.1 MHz increment",
+  "editCustomStation": "Edit Custom Station",
+  "updateStation": "Update Station",
+  "updatedStationMsg": "Updated station {name}",
+  "@updatedStationMsg": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "tunedToStation": "Tuned to {name} ({freq} MHz)",
+  "@tunedToStation": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "freq": {"type": "String"}
+    }
+  },
+  "defaultQuranTrackTitle": "Surah Al-Anbiya (Verse 18)",
+  "defaultQuranTrackArtist": "Sheikh Abdul Basit bin Abdul Samad",
+  "defaultQuranTrackAlbum": "Holy Quran Recitations"
 }

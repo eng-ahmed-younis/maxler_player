@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:maxler_player/core/database/api/database_repository.dart';
 import 'package:maxler_player/core/database/usecase/get_all_playlists_use_case.dart';
 import 'package:maxler_player/core/database/usecase/create_playlist_use_case.dart';
+import 'package:maxler_player/core/database/usecase/delete_playlist_use_case.dart';
+import 'package:maxler_player/core/database/usecase/add_song_to_playlist_use_case.dart';
+import 'package:maxler_player/core/database/usecase/watch_playlist_songs_use_case.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_event.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_state.dart';
 
@@ -11,12 +13,16 @@ import 'package:maxler_player/features/playlists/bloc/playlists_state.dart';
 class PlaylistsBloc extends Bloc<PlaylistsEvent, PlaylistsState> {
   final GetAllPlaylistsUseCase _getAllPlaylistsUseCase;
   final CreatePlaylistUseCase _createPlaylistUseCase;
-  final DatabaseRepository _databaseRepository;
+  final DeletePlaylistUseCase _deletePlaylistUseCase;
+  final AddSongToPlaylistUseCase _addSongToPlaylistUseCase;
+  final WatchPlaylistSongsUseCase _watchPlaylistSongsUseCase;
 
   PlaylistsBloc(
     this._getAllPlaylistsUseCase,
     this._createPlaylistUseCase,
-    this._databaseRepository,
+    this._deletePlaylistUseCase,
+    this._addSongToPlaylistUseCase,
+    this._watchPlaylistSongsUseCase,
   ) : super(const PlaylistsState()) {
     on<LoadPlaylistsEvent>(_onLoadPlaylists);
     on<FilterPlaylistsEvent>(_onFilterPlaylists);
@@ -43,9 +49,9 @@ class PlaylistsBloc extends Bloc<PlaylistsEvent, PlaylistsState> {
             p.name == 'Roadtrip Heavy Bass' ||
             p.name == 'Acoustic & Classical Sessions' ||
             p.name == 'Offline Video Mixtape') {
-          final songs = await _databaseRepository.getSongsForPlaylist(p.id);
+          final songs = await _watchPlaylistSongsUseCase.execute(p.id).first;
           if (songs.isEmpty) {
-            await _databaseRepository.deletePlaylist(p.id);
+            await _deletePlaylistUseCase.execute(p.id);
           }
         }
       }
@@ -53,7 +59,7 @@ class PlaylistsBloc extends Bloc<PlaylistsEvent, PlaylistsState> {
 
       final customPlaylists = <CustomPlaylistItemData>[];
       for (final p in dbPlaylists) {
-        final songs = await _databaseRepository.getSongsForPlaylist(p.id);
+        final songs = await _watchPlaylistSongsUseCase.execute(p.id).first;
         final count = songs.length;
         customPlaylists.add(
           CustomPlaylistItemData(
@@ -114,7 +120,7 @@ class PlaylistsBloc extends Bloc<PlaylistsEvent, PlaylistsState> {
     );
 
     for (final track in event.initialTracks) {
-      await _databaseRepository.addSongToPlaylist(
+      await _addSongToPlaylistUseCase.execute(
         playlistId: newId,
         songId: track.id.toString(),
         title: track.title,
@@ -133,7 +139,7 @@ class PlaylistsBloc extends Bloc<PlaylistsEvent, PlaylistsState> {
     Emitter<PlaylistsState> emit,
   ) async {
     try {
-      await _databaseRepository.deletePlaylist(event.playlistId);
+      await _deletePlaylistUseCase.execute(event.playlistId);
       add(const LoadPlaylistsEvent());
     } catch (_) {}
   }

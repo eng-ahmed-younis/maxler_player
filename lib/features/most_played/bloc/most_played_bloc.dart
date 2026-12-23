@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:maxler_player/core/database/api/database_repository.dart';
+import 'package:maxler_player/core/database/usecase/get_most_played_use_case.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/features/home/domain/usecase/get_audio_tracks_use_case.dart';
 
@@ -9,11 +9,11 @@ import 'most_played_state.dart';
 
 @injectable
 class MostPlayedBloc extends Bloc<MostPlayedEvent, MostPlayedState> {
-  final DatabaseRepository _databaseRepository;
+  final GetMostPlayedUseCase _getMostPlayedUseCase;
   final GetAudioTracksUseCase _getAudioTracksUseCase;
 
   MostPlayedBloc(
-    this._databaseRepository,
+    this._getMostPlayedUseCase,
     this._getAudioTracksUseCase,
   ) : super(const MostPlayedState()) {
     on<LoadMostPlayedEvent>(_onLoadMostPlayed);
@@ -26,7 +26,7 @@ class MostPlayedBloc extends Bloc<MostPlayedEvent, MostPlayedState> {
   ) async {
     emit(state.copyWith(isLoading: true));
     try {
-      final stats = await _databaseRepository.getMostPlayed(limit: 100);
+      final stats = await _getMostPlayedUseCase.execute(limit: 100);
       final allTracks = await _getAudioTracksUseCase.execute();
 
       final trackMap = <String, LocalAudioTrack>{};

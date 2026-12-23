@@ -305,51 +305,54 @@ class _OnlineTrackPlayerSheetState extends State<OnlineTrackPlayerSheet>
           SizedBox(height: 26.h),
 
           // Progress Slider & Timestamps
-          Column(
-            children: [
-              SliderTheme(
-                data: SliderThemeData(
-                  activeTrackColor: appColors.primaryGold,
-                  inactiveTrackColor: appColors.outline.withValues(alpha: 0.25),
-                  thumbColor: appColors.primaryGold,
-                  overlayColor: appColors.primaryGold.withValues(alpha: 0.2),
-                  trackHeight: 5.5.h,
-                  thumbShape: RoundSliderThumbShape(enabledThumbRadius: 8.5.r),
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Column(
+              children: [
+                SliderTheme(
+                  data: SliderThemeData(
+                    activeTrackColor: appColors.primaryGold,
+                    inactiveTrackColor: appColors.outline.withValues(alpha: 0.25),
+                    thumbColor: appColors.primaryGold,
+                    overlayColor: appColors.primaryGold.withValues(alpha: 0.2),
+                    trackHeight: 5.5.h,
+                    thumbShape: RoundSliderThumbShape(enabledThumbRadius: 8.5.r),
+                  ),
+                  child: Slider(
+                    value: currentSeconds,
+                    min: 0.0,
+                    max: maxSeconds,
+                    onChanged: (val) {
+                      _audioPlayerService.seek(Duration(seconds: val.toInt()));
+                    },
+                  ),
                 ),
-                child: Slider(
-                  value: currentSeconds,
-                  min: 0.0,
-                  max: maxSeconds,
-                  onChanged: (val) {
-                    _audioPlayerService.seek(Duration(seconds: val.toInt()));
-                  },
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      _formatDuration(_position),
-                      style: TextStyle(
-                        color: appColors.textSecondary,
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w600,
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        _formatDuration(_position),
+                        style: TextStyle(
+                          color: appColors.textSecondary,
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                    Text(
-                      _formatDuration(_duration),
-                      style: TextStyle(
-                        color: appColors.textSecondary,
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w600,
+                      Text(
+                        _formatDuration(_duration),
+                        style: TextStyle(
+                          color: appColors.textSecondary,
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
           SizedBox(height: 24.h),
 

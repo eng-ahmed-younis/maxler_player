@@ -1,19 +1,28 @@
+import 'dart:async';
+import 'dart:convert';
 import 'package:bloc/bloc.dart';
+import 'package:flutter/material.dart';
 import 'package:injectable/injectable.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:maxler_player/core/constants/more/fm_radio_presets.dart';
+import 'package:maxler_player/core/constants/storage_keys.dart';
+import 'package:maxler_player/core/service/audio/impl/audio_player_handler.dart';
+import 'package:maxler_player/core/service/di/service_locator.dart';
+import 'package:maxler_player/core/service/storage/storage_service.dart';
 import 'package:maxler_player/core/ui_models/radio/radio_playback_status.dart';
 import 'package:maxler_player/core/ui_models/radio/radio_station.dart';
 import 'package:maxler_player/features/radio/bloc/fm_radio_event.dart';
 
 import 'fm_radio_state.dart';
 
-@injectable
+@lazySingleton
 class FmRadioBloc extends Bloc<FmRadioEvent, FmRadioState> {
+  final StorageService _storageService;
   final _player = AudioPlayer();
   int _playRequestId = 0;
   double _previousVolume = 1.0;
 
-  FmRadioBloc() : super(const FmRadioState()) {
+  FmRadioBloc(this._storageService) : super(const FmRadioState()) {
     on<FetchStations>(_fetchStations);
     on<ChangeEffect>(_changeEffect);
     on<RadioStationPressed>(_onRadioStationPressed);
@@ -21,12 +30,165 @@ class FmRadioBloc extends Bloc<FmRadioEvent, FmRadioState> {
     on<SetVolume>(_onSetVolume);
     on<NextStation>(_onNextStation);
     on<PreviousStation>(_onPreviousStation);
+    on<AddCustomStation>(_onAddCustomStation);
+    on<EditCustomStation>(_onEditCustomStation);
+
+    _setupNotificationCallbacks();
   }
 
-  void _fetchStations(FetchStations event, Emitter<FmRadioState> emit) {
+  void _setupNotificationCallbacks() {
+    try {
+      if (serviceLocator.isRegistered<AudioPlayerHandler>()) {
+        final handler = serviceLocator<AudioPlayerHandler>();
+        final oldNext = handler.onSkipToNext;
+        final oldPrev = handler.onSkipToPrevious;
+
+        handler.onSkipToNext = () async {
+          if (handler.activeMode == ActiveMediaMode.radio) {
+            add(const NextStation());
+          } else if (oldNext != null) {
+            await oldNext();
+          }
+        };
+
+        handler.onSkipToPrevious = () async {
+          if (handler.activeMode == ActiveMediaMode.radio) {
+            add(const PreviousStation());
+          } else if (oldPrev != null) {
+            await oldPrev();
+          }
+        };
+      }
+    } catch (_) {}
+  }
+
+  Future<void> _onAddCustomStation(
+    AddCustomStation event,
+    Emitter<FmRadioState> emit,
+  ) async {
+    final currentStations = List<RadioStation>.from(state.stations ?? []);
+
+    final newStation = RadioStation(
+      id: 'custom_${event.frequencyKhz}_${DateTime.now().millisecondsSinceEpoch}',
+      name: event.name,
+      frequencyKhz: event.frequencyKhz,
+      streamUrl: FmRadioPresets.resolveStreamUrlForFrequency(event.frequencyKhz),
+      icon: Icons.radio_rounded,
+    );
+
+    final updated = [newStation, ...currentStations];
+    emit(state.copyWith(stations: updated));
+
+    add(RadioStationPressed(newStation.id));
+
+    try {
+      final customStations = updated.where((s) => s.id.startsWith('custom_')).toList();
+      final encoded = jsonEncode(customStations.map((s) => s.toJson()).toList());
+      await _storageService.setString(LocalStorageKeys.customRadioStationsKey, encoded);
+    } catch (_) {}
+  }
+
+  Future<void> _onEditCustomStation(
+    EditCustomStation event,
+    Emitter<FmRadioState> emit,
+  ) async {
+    final currentStations = List<RadioStation>.from(state.stations ?? []);
+    final index = currentStations.indexWhere((s) => s.id == event.stationId);
+    if (index != -1) {
+      final oldStation = currentStations[index];
+      final updatedStation = RadioStation(
+        id: oldStation.id,
+        name: event.newName,
+        frequencyKhz: event.newFrequencyKhz,
+        streamUrl: FmRadioPresets.resolveStreamUrlForFrequency(event.newFrequencyKhz),
+        icon: oldStation.icon,
+      );
+      currentStations[index] = updatedStation;
+      emit(state.copyWith(
+        stations: currentStations,
+        effectId: DateTime.now().millisecondsSinceEpoch,
+      ));
+
+      // Instantly tune & broadcast audio with the updated station details
+      await _playStationDirectly(updatedStation, emit);
+
+      try {
+        final customStations = currentStations.where((s) => s.id.startsWith('custom_')).toList();
+        final encoded = jsonEncode(customStations.map((s) => s.toJson()).toList());
+        await _storageService.setString(LocalStorageKeys.customRadioStationsKey, encoded);
+      } catch (_) {}
+    }
+  }
+
+  Future<void> _playStationDirectly(
+    RadioStation station,
+    Emitter<FmRadioState> emit,
+  ) async {
+    final streamUrl = station.streamUrl;
+
+    if (streamUrl == null) {
+      emit(state.copyWith(playbackError: 'stream_unavailable'));
+      return;
+    }
+
+    final requestId = ++_playRequestId;
+    bool isCurrent() => !emit.isDone && requestId == _playRequestId;
+
+    emit(state.copyWith(
+      selectedStationId: station.id,
+      playbackStatus: RadioPlaybackStatus.connecting,
+      playbackError: null,
+    ));
+
+    try {
+      await _player.stop();
+      if (!isCurrent()) return;
+
+      await _player.setUrl(streamUrl.toString());
+      if (!isCurrent()) return;
+
+      // Apply active volume
+      await _player.setVolume(state.volume);
+
+      // Start audio playback
+      _player.play();
+
+      try {
+        if (serviceLocator.isRegistered<AudioPlayerHandler>()) {
+          final handler = serviceLocator<AudioPlayerHandler>();
+          await handler.attachRadioPlayer(station: station, radioPlayer: _player);
+        }
+      } catch (_) {}
+
+      if (!isCurrent()) return;
+      emit(state.copyWith(
+        playbackStatus: RadioPlaybackStatus.playing,
+        playbackError: null,
+      ));
+    } catch (_) {
+      if (!isCurrent()) return;
+
+      emit(state.copyWith(
+        playbackStatus: RadioPlaybackStatus.failure,
+        playbackError: 'unable_to_play_station',
+      ));
+    }
+  }
+
+  Future<void> _fetchStations(FetchStations event, Emitter<FmRadioState> emit) async {
+    List<RadioStation> customStations = [];
+    try {
+      final jsonString = await _storageService.getString(LocalStorageKeys.customRadioStationsKey);
+      if (jsonString != null && jsonString.isNotEmpty) {
+        final List decoded = jsonDecode(jsonString);
+        customStations = decoded.map((e) => RadioStation.fromJson(e as Map<String, dynamic>)).toList();
+      }
+    } catch (_) {}
+
+    final combined = [...customStations, ...event.radioStations];
     emit(
       state.copyWith(
-        stations: event.radioStations,
+        stations: combined,
         effectId: DateTime.now().millisecondsSinceEpoch,
       ),
     );
@@ -128,7 +290,7 @@ class FmRadioBloc extends Bloc<FmRadioEvent, FmRadioState> {
     final streamUrl = station?.streamUrl;
 
     if (station == null || streamUrl == null) {
-      emit(state.copyWith(playbackError: 'البث غير متاح لهذه المحطة'));
+      emit(state.copyWith(playbackError: 'stream_unavailable'));
       return;
     }
 
@@ -154,6 +316,13 @@ class FmRadioBloc extends Bloc<FmRadioEvent, FmRadioState> {
       // البدء بالتشغيل
       _player.play();
 
+      try {
+        if (serviceLocator.isRegistered<AudioPlayerHandler>()) {
+          final handler = serviceLocator<AudioPlayerHandler>();
+          await handler.attachRadioPlayer(station: station, radioPlayer: _player);
+        }
+      } catch (_) {}
+
       if (!isCurrent()) return;
       emit(state.copyWith(
         playbackStatus: RadioPlaybackStatus.playing,
@@ -164,7 +333,7 @@ class FmRadioBloc extends Bloc<FmRadioEvent, FmRadioState> {
 
       emit(state.copyWith(
         playbackStatus: RadioPlaybackStatus.failure,
-        playbackError: 'تعذّر تشغيل المحطة. حاول مرة تانية.',
+        playbackError: 'unable_to_play',
       ));
     }
   }

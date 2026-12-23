@@ -4,10 +4,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:maxler_player/core/ui_models/radio/radio_playback_status.dart';
 import 'package:maxler_player/core/ui_models/radio/radio_station.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/radio/bloc/fm_radio_bloc.dart';
 import 'package:maxler_player/features/radio/bloc/fm_radio_event.dart';
 import 'package:maxler_player/features/radio/bloc/fm_radio_state.dart';
+import 'package:maxler_player/features/radio/widgets/fm_frequency_stepper_sheet.dart';
 
 import '../../../core/ui_models/radio/radio_station_category.dart';
 
@@ -29,10 +31,17 @@ class RadioStationCard extends StatelessWidget {
         final wasSelected = previous.selectedStationId == station.id;
         final isSelected = current.selectedStationId == station.id;
         return wasSelected != isSelected ||
+            previous.stations != current.stations ||
+            previous.effectId != current.effectId ||
             (isSelected && previous.playbackStatus != current.playbackStatus);
       },
       builder: (context, state) {
-        final isSelected = station.id == state.selectedStationId;
+        final activeStation = state.stations?.firstWhere(
+              (s) => s.id == station.id,
+              orElse: () => station,
+            ) ??
+            station;
+        final isSelected = activeStation.id == state.selectedStationId;
         final isPlaying = isSelected && state.playbackStatus == RadioPlaybackStatus.playing;
         final isConnecting = isSelected && state.playbackStatus == RadioPlaybackStatus.connecting;
 
@@ -57,7 +66,7 @@ class RadioStationCard extends StatelessWidget {
             ),
             onTap: canPlay
                 ? () => context.read<FmRadioBloc>().add(
-                      RadioStationPressed(station.id),
+                      RadioStationPressed(activeStation.id),
                     )
                 : null,
             leading: Container(
@@ -85,7 +94,7 @@ class RadioStationCard extends StatelessWidget {
                       ),
                     )
                   : Icon(
-                      station.resolvedIcon,
+                      activeStation.resolvedIcon,
                       color: colors.primaryGold,
                       size: 22.sp,
                     ),
@@ -94,7 +103,7 @@ class RadioStationCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    station.name,
+                    activeStation.name,
                     style: TextStyle(
                       color: colors.textPrimary,
                       fontSize: 15.sp,
@@ -113,7 +122,11 @@ class RadioStationCard extends StatelessWidget {
                       ),
                     ),
                     child: Text(
-                      isPlaying ? 'قيد التشغيل' : (isConnecting ? 'جاري الاتصال...' : 'مختار'),
+                      isPlaying
+                          ? context.currentLocalizations.nowPlayingStatus
+                          : (isConnecting
+                              ? context.currentLocalizations.connectingStatus
+                              : context.currentLocalizations.selectedStatus),
                       style: TextStyle(
                         color: colors.primaryGold,
                         fontSize: 10.sp,
@@ -131,7 +144,7 @@ class RadioStationCard extends StatelessWidget {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Text(
-                    '${station.frequencyLabel} MHz',
+                    '${activeStation.frequencyLabel} MHz',
                     textDirection: TextDirection.ltr,
                     style: TextStyle(
                       color: colors.primaryGold,
@@ -140,7 +153,7 @@ class RadioStationCard extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    _categoryLabel(station.category),
+                    _categoryLabel(context, activeStation.category),
                     style: TextStyle(
                       color: colors.textSecondary,
                       fontSize: 12.sp,
@@ -148,7 +161,7 @@ class RadioStationCard extends StatelessWidget {
                   ),
                   if (!canPlay)
                     Text(
-                      'البث غير متاح',
+                      context.currentLocalizations.streamUnavailable,
                       style: TextStyle(
                         color: colors.textSecondary,
                         fontSize: 11.sp,
@@ -157,28 +170,53 @@ class RadioStationCard extends StatelessWidget {
                 ],
               ),
             ),
-            trailing: canPlay
-                ? Icon(
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (station.id.startsWith('custom_')) ...[
+                  IconButton(
+                    icon: Icon(
+                      Icons.edit_rounded,
+                      color: colors.primaryGold,
+                      size: 20.sp,
+                    ),
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(),
+                    onPressed: () {
+                      FmFrequencyStepperSheet.show(
+                        context,
+                        stationToEdit: station,
+                      );
+                    },
+                  ),
+                  SizedBox(width: 10.w),
+                ],
+                if (canPlay)
+                  Icon(
                     isSelected && isPlaying
                         ? Icons.pause_circle_filled_rounded
                         : Icons.play_circle_fill_rounded,
                     color: colors.primaryGold,
                     size: 32.sp,
-                  )
-                : null,
+                  ),
+              ],
+            ),
           ),
         );
       },
     );
   }
 
-  String _categoryLabel(RadioStationCategory category) => switch (category) {
-        RadioStationCategory.religious => 'ديني',
-        RadioStationCategory.news => 'أخبار',
-        RadioStationCategory.culture => 'ثقافة',
-        RadioStationCategory.sports => 'رياضة',
-        RadioStationCategory.music => 'موسيقى',
-        RadioStationCategory.entertainment => 'ترفيه',
-        RadioStationCategory.general => 'عام',
-      };
+  String _categoryLabel(BuildContext context, RadioStationCategory category) {
+    final l10n = context.currentLocalizations;
+    return switch (category) {
+      RadioStationCategory.religious => l10n.radioCategoryReligious,
+      RadioStationCategory.news => l10n.radioCategoryNews,
+      RadioStationCategory.culture => l10n.radioCategoryCulture,
+      RadioStationCategory.sports => l10n.radioCategorySports,
+      RadioStationCategory.music => l10n.radioCategoryMusic,
+      RadioStationCategory.entertainment => l10n.radioCategoryEntertainment,
+      RadioStationCategory.general => l10n.radioCategoryGeneral,
+    };
+  }
 }

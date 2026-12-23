@@ -1858,5 +1858,97 @@ class AppLocalizationsEn extends AppLocalizations {
   String get selectImageFromStorage => 'Select image from device storage';
 
   @override
+  String get tuneCustomFrequency => 'Tune Custom Frequency';
+
+  @override
+  String frequencyMhz(String freq) {
+    return 'Frequency: $freq MHz';
+  }
+
+  @override
+  String get stationName => 'Station Name';
+
+  @override
+  String get saveAndTune => 'Save & Tune Station';
+
+  @override
   String get loadingCaps => 'LOADING...';
+
+  @override
+  String get nowPlayingStatus => 'Now Playing';
+
+  @override
+  String get connectingStatus => 'Connecting...';
+
+  @override
+  String get selectedStatus => 'Selected';
+
+  @override
+  String get streamUnavailable => 'Stream Unavailable';
+
+  @override
+  String get radioCategoryReligious => 'Religious';
+
+  @override
+  String get radioCategoryNews => 'News';
+
+  @override
+  String get radioCategoryCulture => 'Culture';
+
+  @override
+  String get radioCategorySports => 'Sports';
+
+  @override
+  String get radioCategoryMusic => 'Music';
+
+  @override
+  String get radioCategoryEntertainment => 'Entertainment';
+
+  @override
+  String get radioCategoryGeneral => 'General';
+
+  @override
+  String get streamUnavailableForStation =>
+      'Stream is unavailable for this station.';
+
+  @override
+  String get unableToPlayStationTryAgain =>
+      'Unable to play station. Try again.';
+
+  @override
+  String get customFmStation => 'Custom FM Station';
+
+  @override
+  String get fmTunerTitle => 'FM TUNER';
+
+  @override
+  String get radioPresetsLabel => 'Presets:';
+
+  @override
+  String get eachStepIncrement => 'Each step represents 0.1 MHz increment';
+
+  @override
+  String get editCustomStation => 'Edit Custom Station';
+
+  @override
+  String get updateStation => 'Update Station';
+
+  @override
+  String updatedStationMsg(String name) {
+    return 'Updated station $name';
+  }
+
+  @override
+  String tunedToStation(String name, String freq) {
+    return 'Tuned to $name ($freq MHz)';
+  }
+
+  @override
+  String get defaultQuranTrackTitle => 'Surah Al-Anbiya (Verse 18)';
+
+  @override
+  String get defaultQuranTrackArtist => 'Sheikh Abdul Basit bin Abdul Samad';
+
+  @override
+  String get defaultQuranTrackAlbum => 'Holy Quran Recitations';
 }

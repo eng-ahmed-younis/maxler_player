@@ -1,5 +1,8 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:on_audio_query/on_audio_query.dart';
+import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
@@ -9,6 +12,7 @@ import 'package:maxler_player/core/widgets/marquee_text.dart';
 class MainMiniPlayer extends StatelessWidget {
   final bool hasActiveTrack;
   final bool isPlaying;
+  final LocalAudioTrack? activeTrack;
   final String title;
   final String artist;
   final String format;
@@ -21,6 +25,7 @@ class MainMiniPlayer extends StatelessWidget {
     super.key,
     this.hasActiveTrack = false,
     this.isPlaying = false,
+    this.activeTrack,
     this.title = 'Aura Nova',
     this.artist = 'Aura Nova',
     this.format = 'FLAC',
@@ -209,9 +214,10 @@ class MainMiniPlayer extends StatelessWidget {
   ) {
     return Row(
       children: [
-        // Rotating Vinyl Disc Icon
+        // Rotating Vinyl Disc Icon or Track Artwork
         _RotatingVinylDisc(
           isPlaying: isPlaying,
+          activeTrack: activeTrack,
           goldColor: appColors.primaryGold,
           surfaceColor: appColors.surfaceContainer,
         ),
@@ -330,14 +336,16 @@ class MainMiniPlayer extends StatelessWidget {
   }
 }
 
-/// Rotating Vinyl Record Disc Icon for Mini Player
+/// Rotating Vinyl Record Disc Icon or Artwork Thumbnail for Mini Player
 class _RotatingVinylDisc extends StatefulWidget {
   final bool isPlaying;
+  final LocalAudioTrack? activeTrack;
   final Color goldColor;
   final Color surfaceColor;
 
   const _RotatingVinylDisc({
     required this.isPlaying,
+    this.activeTrack,
     required this.goldColor,
     required this.surfaceColor,
   });
@@ -382,9 +390,51 @@ class _RotatingVinylDiscState extends State<_RotatingVinylDisc>
 
   @override
   Widget build(BuildContext context) {
+    final track = widget.activeTrack;
+    Widget defaultArtwork = Icon(
+      Icons.album_rounded,
+      color: widget.goldColor,
+      size: 28.sp,
+    );
+
+    Widget artworkWidget = defaultArtwork;
+
+    if (track != null && track.albumArtUri != null && track.albumArtUri!.isNotEmpty) {
+      if (track.albumArtUri!.startsWith('assets/') || track.albumArtUri!.startsWith('asset:///')) {
+        final assetPath = track.albumArtUri!.replaceFirst('asset:///', '');
+        artworkWidget = Image.asset(
+          assetPath,
+          width: 44.r,
+          height: 44.r,
+          fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) => defaultArtwork,
+        );
+      } else if (File(track.albumArtUri!).existsSync()) {
+        artworkWidget = Image.file(
+          File(track.albumArtUri!),
+          width: 44.r,
+          height: 44.r,
+          fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) => defaultArtwork,
+        );
+      }
+    } else if (track != null && track.id > 0) {
+      artworkWidget = QueryArtworkWidget(
+        id: track.id,
+        type: ArtworkType.AUDIO,
+        artworkWidth: 44.r,
+        artworkHeight: 44.r,
+        artworkBorder: BorderRadius.circular(22.r),
+        artworkFit: BoxFit.cover,
+        nullArtworkWidget: defaultArtwork,
+        errorBuilder: (context, error, stackTrace) => defaultArtwork,
+      );
+    }
+
     return Container(
       width: 44.r,
       height: 44.r,
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: widget.surfaceColor,
@@ -404,12 +454,8 @@ class _RotatingVinylDiscState extends State<_RotatingVinylDisc>
       ),
       child: RotationTransition(
         turns: _rotationController,
-        child: Center(
-          child: Icon(
-            Icons.album_rounded,
-            color: widget.goldColor,
-            size: 28.sp,
-          ),
+        child: ClipOval(
+          child: artworkWidget,
         ),
       ),
     );

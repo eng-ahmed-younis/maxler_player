@@ -138,8 +138,8 @@ GoRouter createAppRouter() {
           ),
           GoRoute(
             path: AppRoutes.fmRadio,
-            builder: (context, state) => BlocProvider<FmRadioBloc>(
-              create: (context) => serviceLocator<FmRadioBloc>(),
+            builder: (context, state) => BlocProvider<FmRadioBloc>.value(
+              value: serviceLocator<FmRadioBloc>(),
               child: const FmRadioScreen(),
             ),
           ),

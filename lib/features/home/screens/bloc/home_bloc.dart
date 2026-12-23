@@ -129,7 +129,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         audioTracks: audioTracks,
         videoFiles: videoFiles,
         activePlayingTrack: state.activePlayingTrack ??
-            (audioTracks.isNotEmpty ? audioTracks.first : null),
+            (audioTracks.isNotEmpty ? audioTracks.first : DefaultValues.defaultQuranTrack),
       ));
     } catch (e) {
       emit(state.copyWith(
@@ -179,7 +179,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         recentAudios: recentMedia.recentAudios,
         recentVideos: recentMedia.recentVideos,
         activePlayingTrack: state.activePlayingTrack ??
-            (audioTracks.isNotEmpty ? audioTracks.first : null),
+            (audioTracks.isNotEmpty ? audioTracks.first : DefaultValues.defaultQuranTrack),
         effect: AppSideEffect.showMessage,
         effectId: DateTime.now().millisecondsSinceEpoch,
       ));
@@ -250,9 +250,15 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     TogglePlayPauseEvent event,
     Emitter<HomeState> emit,
   ) async {
-    final nextIsPlaying = !state.isAudioPlaying;
-    emit(state.copyWith(isAudioPlaying: nextIsPlaying));
-    await _audioPlayerService.togglePlayPause();
+    final activeTrack = state.activePlayingTrack ?? DefaultValues.defaultQuranTrack;
+    if (_audioPlayerService.currentTrack == null) {
+      emit(state.copyWith(activePlayingTrack: activeTrack, isAudioPlaying: true));
+      await _audioPlayerService.playTrack(activeTrack);
+    } else {
+      final nextIsPlaying = !state.isAudioPlaying;
+      emit(state.copyWith(isAudioPlaying: nextIsPlaying));
+      await _audioPlayerService.togglePlayPause();
+    }
   }
 
   void _onAudioPlaybackStateChanged(

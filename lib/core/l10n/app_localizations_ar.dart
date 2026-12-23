@@ -1850,5 +1850,96 @@ class AppLocalizationsAr extends AppLocalizations {
   String get selectImageFromStorage => 'اختر صورة من ذاكرة الجهاز';
 
   @override
+  String get tuneCustomFrequency => 'ضبط تردد مخصص';
+
+  @override
+  String frequencyMhz(String freq) {
+    return 'التردد: $freq ميجاهرتز';
+  }
+
+  @override
+  String get stationName => 'اسم المحطة';
+
+  @override
+  String get saveAndTune => 'حفظ وضبط المحطة';
+
+  @override
   String get loadingCaps => 'جاري التحميل...';
+
+  @override
+  String get nowPlayingStatus => 'قيد التشغيل';
+
+  @override
+  String get connectingStatus => 'جاري الاتصال...';
+
+  @override
+  String get selectedStatus => 'مختار';
+
+  @override
+  String get streamUnavailable => 'البث غير متاح';
+
+  @override
+  String get radioCategoryReligious => 'ديني';
+
+  @override
+  String get radioCategoryNews => 'أخبار';
+
+  @override
+  String get radioCategoryCulture => 'ثقافة';
+
+  @override
+  String get radioCategorySports => 'رياضة';
+
+  @override
+  String get radioCategoryMusic => 'موسيقى';
+
+  @override
+  String get radioCategoryEntertainment => 'ترفيه';
+
+  @override
+  String get radioCategoryGeneral => 'عام';
+
+  @override
+  String get streamUnavailableForStation => 'البث غير متاح لهذه المحطة.';
+
+  @override
+  String get unableToPlayStationTryAgain =>
+      'تعذّر تشغيل المحطة. حاول مرة أخرى.';
+
+  @override
+  String get customFmStation => 'محطة إف إم مخصصة';
+
+  @override
+  String get fmTunerTitle => 'موالف إف إم';
+
+  @override
+  String get radioPresetsLabel => 'المحطات المجهزة:';
+
+  @override
+  String get eachStepIncrement => 'كل خطوة تمثل زيادة 0.1 ميجاهرتز';
+
+  @override
+  String get editCustomStation => 'تعديل المحطة المخصصة';
+
+  @override
+  String get updateStation => 'تحديث المحطة';
+
+  @override
+  String updatedStationMsg(String name) {
+    return 'تم تحديث المحطة $name';
+  }
+
+  @override
+  String tunedToStation(String name, String freq) {
+    return 'تم الضبط على $name ($freq ميجاهرتز)';
+  }
+
+  @override
+  String get defaultQuranTrackTitle => 'سورة الأنبياء (الآية 18)';
+
+  @override
+  String get defaultQuranTrackArtist => 'الشيخ عبد الباسط عبد الصمد';
+
+  @override
+  String get defaultQuranTrackAlbum => 'تلاوات القرآن الكريم';
 }

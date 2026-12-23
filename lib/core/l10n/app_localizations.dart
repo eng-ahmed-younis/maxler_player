@@ -3476,11 +3476,179 @@ abstract class AppLocalizations {
   /// **'Select image from device storage'**
   String get selectImageFromStorage;
 
+  /// No description provided for @tuneCustomFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Tune Custom Frequency'**
+  String get tuneCustomFrequency;
+
+  /// No description provided for @frequencyMhz.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency: {freq} MHz'**
+  String frequencyMhz(String freq);
+
+  /// No description provided for @stationName.
+  ///
+  /// In en, this message translates to:
+  /// **'Station Name'**
+  String get stationName;
+
+  /// No description provided for @saveAndTune.
+  ///
+  /// In en, this message translates to:
+  /// **'Save & Tune Station'**
+  String get saveAndTune;
+
   /// No description provided for @loadingCaps.
   ///
   /// In en, this message translates to:
   /// **'LOADING...'**
   String get loadingCaps;
+
+  /// No description provided for @nowPlayingStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Now Playing'**
+  String get nowPlayingStatus;
+
+  /// No description provided for @connectingStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting...'**
+  String get connectingStatus;
+
+  /// No description provided for @selectedStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get selectedStatus;
+
+  /// No description provided for @streamUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Stream Unavailable'**
+  String get streamUnavailable;
+
+  /// No description provided for @radioCategoryReligious.
+  ///
+  /// In en, this message translates to:
+  /// **'Religious'**
+  String get radioCategoryReligious;
+
+  /// No description provided for @radioCategoryNews.
+  ///
+  /// In en, this message translates to:
+  /// **'News'**
+  String get radioCategoryNews;
+
+  /// No description provided for @radioCategoryCulture.
+  ///
+  /// In en, this message translates to:
+  /// **'Culture'**
+  String get radioCategoryCulture;
+
+  /// No description provided for @radioCategorySports.
+  ///
+  /// In en, this message translates to:
+  /// **'Sports'**
+  String get radioCategorySports;
+
+  /// No description provided for @radioCategoryMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'Music'**
+  String get radioCategoryMusic;
+
+  /// No description provided for @radioCategoryEntertainment.
+  ///
+  /// In en, this message translates to:
+  /// **'Entertainment'**
+  String get radioCategoryEntertainment;
+
+  /// No description provided for @radioCategoryGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get radioCategoryGeneral;
+
+  /// No description provided for @streamUnavailableForStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Stream is unavailable for this station.'**
+  String get streamUnavailableForStation;
+
+  /// No description provided for @unableToPlayStationTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to play station. Try again.'**
+  String get unableToPlayStationTryAgain;
+
+  /// No description provided for @customFmStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom FM Station'**
+  String get customFmStation;
+
+  /// No description provided for @fmTunerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'FM TUNER'**
+  String get fmTunerTitle;
+
+  /// No description provided for @radioPresetsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Presets:'**
+  String get radioPresetsLabel;
+
+  /// No description provided for @eachStepIncrement.
+  ///
+  /// In en, this message translates to:
+  /// **'Each step represents 0.1 MHz increment'**
+  String get eachStepIncrement;
+
+  /// No description provided for @editCustomStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Custom Station'**
+  String get editCustomStation;
+
+  /// No description provided for @updateStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Station'**
+  String get updateStation;
+
+  /// No description provided for @updatedStationMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated station {name}'**
+  String updatedStationMsg(String name);
+
+  /// No description provided for @tunedToStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuned to {name} ({freq} MHz)'**
+  String tunedToStation(String name, String freq);
+
+  /// No description provided for @defaultQuranTrackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah Al-Anbiya (Verse 18)'**
+  String get defaultQuranTrackTitle;
+
+  /// No description provided for @defaultQuranTrackArtist.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheikh Abdul Basit bin Abdul Samad'**
+  String get defaultQuranTrackArtist;
+
+  /// No description provided for @defaultQuranTrackAlbum.
+  ///
+  /// In en, this message translates to:
+  /// **'Holy Quran Recitations'**
+  String get defaultQuranTrackAlbum;
 }
 
 class _AppLocalizationsDelegate

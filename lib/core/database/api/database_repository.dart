@@ -31,6 +31,10 @@ abstract class DatabaseRepository {
     required String songId,
     required String title,
     String? artist,
+    String? album,
+    String? path,
+    int? durationMs,
+    String? albumArtUri,
   });
 
   // --- Playback Stats (Most Played & Recent) ---

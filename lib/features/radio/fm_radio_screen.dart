@@ -12,6 +12,7 @@ import 'package:maxler_player/core/utils/extention/theme_context_extension.dart'
 import 'package:maxler_player/features/radio/bloc/fm_radio_bloc.dart';
 import 'package:maxler_player/features/radio/bloc/fm_radio_event.dart';
 import 'package:maxler_player/features/radio/bloc/fm_radio_state.dart';
+import 'package:maxler_player/features/radio/widgets/fm_frequency_stepper_sheet.dart';
 import 'package:maxler_player/features/radio/widgets/fm_hero_player_card.dart';
 import 'package:maxler_player/features/radio/widgets/radio_app_bar.dart';
 import 'package:maxler_player/features/radio/widgets/radio_search_bar.dart';
@@ -85,6 +86,26 @@ class _FmRadioScreenState extends State<FmRadioScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       const FmHeroPlayerCard(),
+                      SizedBox(height: 16.h),
+                      ElevatedButton.icon(
+                        onPressed: () {
+                          FmFrequencyStepperSheet.show(context);
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: appColors.primaryGold,
+                          foregroundColor: Colors.black,
+                          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16.r),
+                          ),
+                          elevation: 4,
+                        ),
+                        icon: const Icon(Icons.add_rounded),
+                        label: Text(
+                          l10n.tuneCustomFrequency,
+                          style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w800),
+                        ),
+                      ),
                       SizedBox(height: 16.h),
                       RadioSearchBar(
                         controller: _searchController,

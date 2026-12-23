@@ -107,6 +107,10 @@ class DatabaseRepositoryImpl implements DatabaseRepository {
     required String songId,
     required String title,
     String? artist,
+    String? album,
+    String? path,
+    int? durationMs,
+    String? albumArtUri,
   }) async {
     final exists = await isFavorite(songId);
     if (exists) {
@@ -117,6 +121,10 @@ class DatabaseRepositoryImpl implements DatabaseRepository {
               songId: songId,
               title: title,
               artist: Value(artist),
+              album: Value(album),
+              path: Value(path),
+              durationMs: Value(durationMs),
+              albumArtUri: Value(albumArtUri),
               addedAt: Value(DateTime.now()),
             ),
           );

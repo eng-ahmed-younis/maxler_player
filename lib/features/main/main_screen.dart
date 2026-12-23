@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:maxler_player/core/helpers/nav_title_helper.dart';
 import 'package:maxler_player/core/service/navigation/app_routes.dart';
 import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
+import 'package:maxler_player/core/utils/default_values.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
@@ -91,8 +92,11 @@ class _MainScreenState extends State<MainScreen> {
                     return MainMiniPlayer(
                       hasActiveTrack: activeTrack != null,
                       isPlaying: state.isAudioPlaying,
-                      title: activeTrack?.title ?? 'Aura Nova',
-                      artist: activeTrack?.artist ?? 'Aura Nova',
+                      activeTrack: activeTrack,
+                      title: activeTrack?.displayTitle(context) ??
+                          DefaultValues.getDefaultQuranTrack(context).displayTitle(context),
+                      artist: activeTrack?.displayArtist(context) ??
+                          DefaultValues.getDefaultQuranTrack(context).displayArtist(context),
                       format: activeTrack?.fileFormat.toUpperCase() ?? 'FLAC',
                       audioSpec:
                           activeTrack?.formattedAudioSpec ?? '24-bit / 96kHz',

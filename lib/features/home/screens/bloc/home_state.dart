@@ -38,7 +38,7 @@ final class HomeState {
     this.recentVideos = const [],
     this.audioCount = 0,
     this.videoCount = 0,
-    this.activePlayingTrack,
+    this.activePlayingTrack = DefaultValues.defaultQuranTrack,
     this.isAudioPlaying = false,
     this.volume = 1.0,
     this.searchQuery = '',

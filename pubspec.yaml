@@ -107,6 +107,7 @@ flutter:
     - assets/images/launcher/
     - assets/images/
     - assets/images/app_icon_transparent.png
+    - assets/audio/
   #   - images/a_dot_ham.jpeg
 
 flutter_launcher_icons:
