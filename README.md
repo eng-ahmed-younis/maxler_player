@@ -37,7 +37,6 @@ Featuring a dark luxury surface aesthetic highlighted by refined gold accents (`
   - 💿 **Spinning Vinyl Record Card ([`NowPlayingAlbumCard`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/player/widgets/now_playing_album_card.dart)):** Realistic animated vinyl record with groove rings, specular sheen reflection, and center label featuring the track's album art image.
   - 📝 **Synced Lyrics Engine ([`NowPlayingLyricsSheet`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/player/widgets/now_playing_lyrics_sheet.dart)):** Dynamic real-time synchronized lyrics view that tracks song playback position and highlights the active verse.
   - 🌙 **Sleep Timer System ([`NowPlayingTimerSheet`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/player/widgets/now_playing_timer_sheet.dart)):** Automatic playback pause after 15m, 30m, 45m, 60m, or at the end of the current track.
-  - 🎛️ **10-Band Graphic EQ Sheet ([`now_playing_eq_sheet.dart`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/player/widgets/now_playing_eq_sheet.dart)):** Customizable frequency response & preset curves (Flat, Bass+, Vocal, Treble, Acoustic).
   - 🎶 **Up Next Queue Sheet ([`now_playing_queue_sheet.dart`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/player/widgets/now_playing_queue_sheet.dart)):** Interactive track reordering and queue management.
   - ⚙️ **Track Options Sheet ([`now_playing_options_sheet.dart`](file:///Users/Flutter/flutter_projects/maxler_player/lib/features/player/widgets/now_playing_options_sheet.dart)):** File metadata inspection, path details, and quick sharing.
 - **Marquee Ticker Text:** Auto-scrolling track titles in `MainMiniPlayer` and music screen track cards during active playback.
@@ -85,7 +84,7 @@ Maxler Player provides professional-grade audio and video codec support, ensurin
 | Format Category | Supported Codecs / Containers | Bit Depth / Sample Rate | DSP & Rendering Pipeline |
 | :--- | :--- | :--- | :--- |
 | **Lossless Audio** | FLAC, ALAC, WAV, DSD, APE | Up to 32-bit / 384kHz | Bit-perfect bypass of Android/iOS OS resamplers |
-| **Lossy Audio** | MP3, AAC, M4A, OGG, WMA | Up to 320 kbps | Floating-point 10-band graphic equalizer & Replay Gain |
+| **Lossy Audio** | MP3, AAC, M4A, OGG, WMA | Up to 320 kbps | Native audio decoding |
 | **Video Vault** | 4K HDR, Dolby Vision, MKV, MP4, AVI, MOV, WEBM | 1080p / 4K at 60fps | Hardware-accelerated decoder with zero-latency buffer |
 
 ---
@@ -102,12 +101,12 @@ Maxler Player provides professional-grade audio and video codec support, ensurin
 | **6. Video Deck Screen** (`VideosScreen`) | **As a video enthusiast**, I want to browse local video files, check 4K/1080p resolutions, and launch the fullscreen hardware-accelerated video player. |
 | **7. Playlists & Smart Crates** (`PlaylistsScreen`) | **As a curator**, I want automated Smart Crates (Favorites, Recently Added, Most Played, Hi-Res) alongside custom user playlists and M3U metadata backup. |
 | **8. Playlist Detail Screen** (`PlaylistDetailScreen`) | **As a playlist owner**, I want to view, play, add, and remove songs inside a custom playlist backed by Drift SQLite storage. |
-| **9. Now Playing Screen** (`NowPlayingScreen`) | **As an active listener**, I want an immersive player featuring a spinning vinyl turntable card, real-time synchronized lyrics, 10-band graphic EQ, and sleep timer. |
+| **9. Now Playing Screen** (`NowPlayingScreen`) | **As an active listener**, I want an immersive player featuring a spinning vinyl turntable card, real-time synchronized lyrics and a sleep timer. |
 | **10. History Screen** (`HistoryScreen`) | **As a listener**, I want to review my recently played audio and video history in dedicated tabs with clear history capabilities. |
 | **11. Favorites Screen** (`FavoritesScreen`) | **As a fan**, I want to instantly access all my starred favorite songs in a dedicated lossless vault with shuffle and search. |
 | **12. Most Played Screen** (`MostPlayedScreen`) | **As a heavy listener**, I want to see my most-played tracks ranked by play count in a Heavy Rotation crate. |
 | **13. Recently Added Screen** (`RecentlyAddedScreen`) | **As an explorer**, I want to view the newest audio additions indexed on my device sorted by ID. |
-| **14. Settings Screen** (`SettingsScreen`) | **As a power user**, I want to configure DSP audio engine settings (Bit-perfect, gapless playback, replay gain), language (English / Arabic RTL), and OLED pure black theme mode. |
+| **14. Settings Screen** (`SettingsScreen`) | **As a power user**, I want to configure the gapless playback preference, language (English / Arabic RTL), and OLED pure black theme mode. |
 | **15. Profile Screen** (`ProfileScreen`) | **As a local user**, I want to manage my avatar, edit my local user alias, inspect local vault storage usage, and toggle hardware signal chain options. |
 | **16. About Screen** (`AboutScreen`) | **As a supporter**, I want to view version metadata, check for updates, scan the QR code to share the app, and visit official developer links. |
 | **17. More Screen** (`MoreScreen`) | **As a user**, I want a dedicated modules hub to explore custom player utilities, extension tools, and feature cards in a unified view. |
@@ -196,23 +195,22 @@ Maxler Player provides professional-grade audio and video codec support, ensurin
 - **Chronologically Sorted Track List:** Displays newest media additions indexed on the device sorted by file ID.
 
 ### 14. **Settings Screen (`SettingsScreen`)**
-- **Audio Engine & DSP Section:** Toggles for Precision Graphic EQ, Bit-Perfect Output, Gapless Playback, and Replay Gain Normalization.
+- **Audio Engine & DSP Section:** Gapless Playback preference.
 - **Storage & Media Vault Section:** Actions for Rescan Device Storage and Clearing Temporary Audio Cache.
 - **Appearance & Localization Section:** App Language Dropdown (English / العربية RTL) and OLED Pure Black Theme Mode switch.
-- **Privacy & System Guarantees Section:** Offline Sanctuary Guarantee badge and link to the About screen.
+- **About:** Link to the About screen.
 
 ### 15. **Profile Screen (`ProfileScreen`)**
 - **Profile Header Card:** Custom avatar with preset/gallery photo picker, editable local user alias, and QR code access.
 - **Local Vault Storage Card:** Disk space breakdown showing music, video, and free space meters.
 - **History & About Navigation Cards:** Quick links to listening history and app information.
-- **Hardware & Signal Chain Card:** Bit-perfect output toggle and direct PCM sample rate indicator.
 - **Vault Privacy Guarantee Card:** 100% local offline guarantee summary.
 
 ### 16. **About Screen (`AboutScreen`)**
 - **Glowing Animated Logo Header:** Animated pulsing logo container and application title.
 - **Engine Badge & Version Info:** Displays *"PURE ACOUSTIC ENGINE • 32-BIT / 384kHz"* badge, version, build number, and interactive **Check for Updates** button with loading state and success status banner.
 - **Acoustic Craftsmanship Card:** Explains lossless audio engine, cinema vault, and offline privacy principles.
-- **Engine Specs Grid:** 4-card architectural grid covering Bit-Perfect DSP, Offline Sanctuary, Lossless Codec Suite, and 10-Band EQ.
+- **Engine Specs Grid:** Cards for online music and lossless audio.
 - **QR Code Download Card:** High-contrast QR code for sharing the app install link, with **Share App** and **Copy Link** buttons.
 - **Community & Support Quick Actions:** Links for App Store rating, issue reporting, privacy policy, and official website.
 - **Social Links:** Circular icon buttons for Web, Facebook, Instagram, and X/Twitter.

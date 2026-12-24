@@ -401,59 +401,6 @@ class ProfileScreen extends StatelessWidget {
                         ),
                         SizedBox(height: 16.h),
 
-                        // Audio & Hardware Card
-                        Container(
-                          width: double.infinity,
-                          padding: EdgeInsets.all(16.r),
-                          decoration: BoxDecoration(
-                            color: appColors.surfaceContainerLow.withValues(alpha: 0.35),
-                            borderRadius: BorderRadius.circular(16.r),
-                            border: Border.all(color: appColors.outline.withValues(alpha: 0.12)),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Icon(Icons.hardware_rounded, color: appColors.primaryGold, size: 20.sp),
-                                  SizedBox(width: 8.w),
-                                  Text(
-                                    l10n.hardwareAndSignalChain,
-                                    style: TextStyle(
-                                      color: appColors.textPrimary,
-                                      fontSize: 16.sp,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              SizedBox(height: 12.h),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(l10n.bitPerfectOutput, style: TextStyle(color: appColors.textSecondary, fontSize: 13.sp)),
-                                  Switch(
-                                    value: state.bitPerfectEnabled,
-                                    onChanged: (val) {
-                                      context.read<ProfileBloc>().add(ProfileEvent.toggleBitPerfect(enabled: val));
-                                    },
-                                    activeThumbColor: appColors.primaryGold,
-                                  ),
-                                ],
-                              ),
-                              SizedBox(height: 8.h),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(l10n.outputPipeline, style: TextStyle(color: appColors.textSecondary, fontSize: 13.sp)),
-                                  Text(l10n.directPcmVal, style: TextStyle(color: appColors.textPrimary, fontSize: 13.sp, fontWeight: FontWeight.w600)),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                        SizedBox(height: 16.h),
-
                         // Privacy Guarantee Card
                         Container(
                           width: double.infinity,

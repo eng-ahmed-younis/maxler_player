@@ -5,20 +5,16 @@ import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 
 class NowPlayingQuickPills extends StatelessWidget {
-  final String eqPreset;
   final String sleepTimerText;
   final String speedText;
-  final VoidCallback? onEqPressed;
   final VoidCallback? onTimerPressed;
   final VoidCallback? onSpeedPressed;
   final VoidCallback? onLyricsPressed;
 
   const NowPlayingQuickPills({
     super.key,
-    this.eqPreset = 'EQ Bass+',
     this.sleepTimerText = '30 min',
     this.speedText = '1.0x',
-    this.onEqPressed,
     this.onTimerPressed,
     this.onSpeedPressed,
     this.onLyricsPressed,
@@ -42,15 +38,6 @@ class NowPlayingQuickPills extends StatelessWidget {
               icon: Icons.speed_rounded,
               label: speedText.isNotEmpty ? speedText : '1.0x',
               onTap: onSpeedPressed,
-            ),
-            SizedBox(width: 8.w),
-
-            // EQ Preset Pill
-            _buildPill(
-              appColors: appColors,
-              icon: Icons.bar_chart_rounded,
-              label: eqPreset.isNotEmpty ? eqPreset : context.currentLocalizations.eqPreset,
-              onTap: onEqPressed,
             ),
             SizedBox(width: 8.w),
 

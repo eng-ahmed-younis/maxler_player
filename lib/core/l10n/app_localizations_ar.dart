@@ -449,9 +449,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get losslessBadge => 'بدون فقدان';
 
   @override
-  String get eqPreset => 'معادل Bass+';
-
-  @override
   String sleepTimer(String minutes) {
     return '$minutes دقيقة';
   }
@@ -616,35 +613,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get audioEngineAndDsp => 'محرك الصوت ومعالجة الإشارات';
 
   @override
-  String get precisionGraphicEq => 'معادل رسومي دقيق بـ 10 نطاقات';
-
-  @override
-  String get precisionGraphicEqDesc =>
-      'استجابة ترددية مخصصة ومنحنيات نغمة صوتية';
-
-  @override
-  String get bitPerfectOutput => 'إخراج مباشر عالي الدقة (Bit-Perfect)';
-
-  @override
-  String get bitPerfectOutputDesc =>
-      'تجاوز مازج نظام أندرويد للحصول على المباشر للـ DAC';
-
-  @override
   String get appearanceAndLanguage => 'المظهر واللغة';
 
   @override
   String get appLanguage => 'لغة التطبيق';
-
-  @override
-  String get privacyAndSystemGuarantees => 'الخصوصية وضمانات النظام';
-
-  @override
-  String get offlineSanctuaryGuarantee =>
-      'ضمان الملاذ الخالي من الإنترنت بنسبة 100%';
-
-  @override
-  String get offlineSanctuaryGuaranteeDesc =>
-      'بدون تتبع، بدون مزامنة خلفية، وبدون حسابات سحابية';
 
   @override
   String get aboutMaxlerPlayer => 'حول ماكسلر بلاير';
@@ -721,19 +693,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profilePlaylistsSubtitle => 'M3U8 غير متصل';
 
   @override
-  String get hardwareAndSignalChain => 'الأجهزة وسلسلة الإشارات';
-
-  @override
   String get usbOtgaAccess => 'وصول مباشر للعتاد عبر USB-C OTG';
-
-  @override
-  String get bitPerfectBadge => 'دقة البت';
-
-  @override
-  String get outputPipeline => 'خط إخراج الإشارات:';
-
-  @override
-  String get directPcmVal => 'مباشر PCM • 32-بت / 384 كيلوهرتز';
 
   @override
   String get mixerBypass => 'تجاوز المازج:';
@@ -879,25 +839,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get engineAndArchitectureHeading => 'المحرك والهندسة المعمارية';
 
   @override
-  String get bitPerfectDspTitle => 'محرك المعالجة الرقمية المطابق للبت';
-
-  @override
-  String get bitPerfectDspSub =>
-      'يتجاوز معالجات إعادة العينة بنظام أندرويد لمعدلات عينة DAC الأصلية';
-
-  @override
   String get losslessCodecTitle => 'حزمة الترميز بدون فقدان';
 
   @override
   String get losslessCodecSub =>
       'تشغيل أصلي لملفات FLAC عهدة 24-bit/192kHz، DSD، WAV و 4K HDR';
-
-  @override
-  String get precision10BandEqTitle => 'معادل صوتي دقيق ١٠ نطاقات';
-
-  @override
-  String get precision10BandEqSub =>
-      'مرشحات صوتية ذات فاصل عائم مع تحكم معاير بالنغمة';
 
   @override
   String get scanning => 'جاري المسح...';
@@ -973,13 +919,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'القضاء على الصمت بين مسارات الألبومات للحفلات الحية';
 
   @override
-  String get replayGain => 'تطبيع مستوى الصوت (Replay Gain)';
-
-  @override
-  String get replayGainDesc =>
-      'موازنة مستوى الصوت تلقائياً عبر التسجيلات المختلفة';
-
-  @override
   String get storageAndMediaVault => 'التخزين ومستودع الوسائط';
 
   @override
@@ -996,24 +935,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get oledPureBlackThemeDesc => 'خلفية داكنة للغاية محسنة لشاشات AMOLED';
 
   @override
-  String get bitPerfectEnabledMsg =>
-      'تم تفعيل الإخراج فائق النقاء (Bit-Perfect)';
-
-  @override
-  String get bitPerfectDisabledMsg =>
-      'تم تعطيل الإخراج فائق النقاء (Bit-Perfect)';
-
-  @override
   String get gaplessEnabledMsg => 'تم تفعيل التشغيل بدون فواصل';
 
   @override
   String get gaplessDisabledMsg => 'تم تعطيل التشغيل بدون فواصل';
-
-  @override
-  String get replayGainEnabledMsg => 'تم تفعيل تطبيع الصوت';
-
-  @override
-  String get replayGainDisabledMsg => 'تم تعطيل تطبيع الصوت';
 
   @override
   String get scanningDeviceStorageMsg => 'جاري مسح تخزين الجهاز للوسائط...';

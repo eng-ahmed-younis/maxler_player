@@ -16,24 +16,14 @@ class AboutSpecsSection extends StatelessWidget {
     final l10n = context.currentLocalizations;
     final specs = [
       _SpecItem(
-        icon: Icons.graphic_eq_rounded,
-        title: l10n.bitPerfectDspTitle,
-        subtitle: l10n.bitPerfectDspSub,
-      ),
-      _SpecItem(
-        icon: Icons.security_rounded,
-        title: l10n.offlineSanctuary,
-        subtitle: l10n.offlineSanctuaryGuaranteeDesc,
+        icon: Icons.stream_rounded,
+        title: l10n.onlineMusicTitle,
+        subtitle: l10n.onlineMusicSubtitle,
       ),
       _SpecItem(
         icon: Icons.audio_file_rounded,
         title: l10n.losslessCodecTitle,
         subtitle: l10n.losslessCodecSub,
-      ),
-      _SpecItem(
-        icon: Icons.tune_rounded,
-        title: l10n.precision10BandEqTitle,
-        subtitle: l10n.precision10BandEqSub,
       ),
     ];
 

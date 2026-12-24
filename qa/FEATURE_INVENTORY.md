@@ -43,7 +43,7 @@
 - `user_photo_path_key`
 - `oled_black_mode_key`
 
-> **Note:** No `SharedPreferences` keys exist for Bit-Perfect, Gapless Playback, ReplayGain, EQ presets/bands, Shuffle, Repeat, or Volume.
+> **Note:** No `SharedPreferences` keys exist for EQ presets/bands, Shuffle, Repeat, or Volume.
 
 ---
 
@@ -66,7 +66,7 @@
 | `/home` (Tab 4) | `SettingsScreen` (in `MainScreen`) | DSP section, Storage section (real temp cache delete), Appearance & Language, Privacy & About | **Partial** (DSP switches still local booleans, not wired to `AudioPlayerService`!) |
 | `/player` | `NowPlayingScreen` | Full-screen audio player, artwork, favorite, seek, volume, controls, quick pills, sheets | **Partial** (shuffle/repeat wired to engine, UI doesn't sync on reopen; EQ still local state) |
 | `/videoPlayer` | `VideoPlayerScreen` | Fullscreen video playback, ±10s double-tap, BoxFit, speed, lock, share | Implemented (see network fallback risk) |
-| `/profile` | `ProfileScreen` | Alias edit, avatar photo picker/presets, storage vault stats, bit-perfect switch, history & about links | Implemented |
+| `/profile` | `ProfileScreen` | Alias edit, avatar photo picker/presets, storage vault stats, history & about links | Implemented |
 | `/history` | `HistoryScreen` | Listening/viewing history | Implemented |
 | `/favorites` | `FavoritesScreen` | Favorites smart crate with search & playback | Implemented |
 | `/mostPlayed` | `MostPlayedScreen` | Most played smart crate ranked by `PlaybackStats` | Implemented |
@@ -83,7 +83,6 @@
 - `AudioSortBottomSheet` (`home/screens/widgets/`)
 - `MusicTrackOptionsSheet` (`music/widgets/`)
 - `VideoOptionsSheet` (`videos/widgets/`)
-- `NowPlayingEqSheet` (`player/widgets/`) — titled "10-Band" but renders **5 sliders**, local state only
 - `NowPlayingSpeedSheet` (`player/widgets/`)
 - `NowPlayingTimerSheet` (`player/widgets/`)
 - `NowPlayingLyricsSheet` (`player/widgets/`)
@@ -120,7 +119,7 @@
    - Resets volume to `1.0` on every `playTrack()` call (`await _player.setVolume(1.0)`).
    - Clamps volume to `[0.0, 1.0]` and speed to `[0.25, 4.0]`.
    - Sleep timer supports countdown durations (`Timer.periodic`) and `endOfTrack` (`ProcessingState.completed`).
-   - `isBitPerfectEnabled`, `isGaplessPlaybackEnabled`, `isReplayGainEnabled` are plain in-memory booleans with no audio engine or storage side effect.
+   - `isGaplessPlaybackEnabled` is a stored preference with no effect on audio playback.
 6. **Playlists (`PlaylistsBloc`):**
    - Auto-seeds 4 default playlists (`Late Night Chill`, `Roadtrip Heavy Bass`, `Acoustic & Classical Sessions`, `Offline Video Mixtape`) with **hardcoded track count strings** when DB is empty.
    - `PlayPlaylistEvent`, `BatchEditPlaylistsEvent`, and `BackupPlaylistsMetadataEvent` are empty no-op handlers.
@@ -141,7 +140,7 @@
     - Popular Artists "عرض الكل" button has an empty `onPressed: () {}` callback.
 11. **Settings (`SettingsScreen`):**
     - `AppLanguage` (`en`/`ar`), `ThemeMode` (`system`/`light`/`dark`), and `oledBlackMode` are persisted via `AppCubit` → `SharedPreferences`.
-    - Bit-Perfect, Gapless, and ReplayGain switches are local `State` booleans in `_SettingsScreenState` (reset on rebuild/restart and disconnected from `ProfileBloc` and `AudioPlayerService`).
+    - The Gapless switch is a local `State` boolean in `_SettingsScreenState` (reset on rebuild/restart and disconnected from `ProfileBloc` and `AudioPlayerService`).
 
 ---
 
@@ -158,8 +157,7 @@
 | `DISC-004` | Functional / Media Badge | **Fixed in Code (Pending Runtime Verify)** | `local_media_service_impl.dart` now computes `minDim`/`maxDim` for `resTag = '${minDim}p'` and `resolution = '${maxDim}x$minDim'`. |
 | `DISC-005` | Playlists | **Partially Fixed** | `PlaylistsScreen` now mounts `PlaylistsHeaderActions` + `CustomPlaylistsSection` (live verified: `قوائم مخصصة (5)`); fake default seeding removed from `PlaylistsBloc`. `PlayPlaylistEvent`, `BatchEditPlaylistsEvent`, and `BackupPlaylistsMetadataEvent` remain empty no-ops. |
 | `DISC-006` | Smart Crates | **Implementation Gap / Stub (Open)** | `SmartCratesSection` still displays hardcoded counts (`'128'`, `'45'`, `'64'`, `'88'`; verified live at `14:35`: `64 مقطع • استماع مكثف`, `88 مقطع • 24-bit / 96kHz+`). |
-| `DISC-007` | Settings / DSP & Cache | **Partially Fixed** | `clearTempAudioCache` now deletes/recreates `getTemporaryDirectory()` (pending runtime verify). `AudioPlayerServiceImpl` persists `dsp_bit_perfect`/`dsp_gapless`/`dsp_replay_gain` in `SharedPreferences`, **but `SettingsScreen` switches are still disconnected local booleans**! |
-| `DISC-008` | Audio Player / EQ | **Partially Fixed** | `NowPlayingEqSheet` now renders 10 bands (`31Hz`–`16kHz`) horizontally, **but** remains local widget state only (not wired to DSP/storage; presets do not update sliders; title hardcoded English). |
+| `DISC-007` | Settings / DSP & Cache | **Partially Fixed** | `clearTempAudioCache` now deletes/recreates `getTemporaryDirectory()` (pending runtime verify). `AudioPlayerServiceImpl` persists `dsp_gapless` in `SharedPreferences`, **but the `SettingsScreen` switch is a local boolean**! |
 | `DISC-009` | Audio Player Controls | **Fixed in Code (Pending Runtime Verify)** | `NowPlayingScreen` now calls `audioPlayerService.setShuffleModeEnabled(_isShuffle)` and `setLoopMode(_isRepeat ? LoopMode.one : LoopMode.off)` (SnackBar: `'Repeat Track On'`). UI flags still do not sync from engine on reopen; `_sleepTimerText` still defaults to `'30 min'`. |
 | `DISC-010` | Audio Volume Rule | **Fixed in Code (Pending Runtime Verify)** | Removed `await _player.setVolume(1.0);` in `AudioPlayerServiceImpl.playTrack()`. |
 | `DISC-011` | Sound Check Card | **Suspected Issue (Open)** | `SoundCheckCard` is still always rendered on Home (`noTracksStoredYet`) and dispatches `path: ''`. |

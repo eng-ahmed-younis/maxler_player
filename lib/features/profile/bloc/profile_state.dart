@@ -9,7 +9,6 @@ class ProfileState {
   final int tracksCount;
   final int videosCount;
   final int playlistsCount;
-  final bool bitPerfectEnabled;
   final bool isRescanning;
   final String? rescanSummary;
   final List<String> mountedDirectories;
@@ -25,7 +24,6 @@ class ProfileState {
     this.tracksCount = 0,
     this.videosCount = 0,
     this.playlistsCount = 0,
-    this.bitPerfectEnabled = true,
     this.isRescanning = false,
     this.rescanSummary,
     this.mountedDirectories = const [],
@@ -42,7 +40,6 @@ class ProfileState {
     int? tracksCount,
     int? videosCount,
     int? playlistsCount,
-    bool? bitPerfectEnabled,
     bool? isRescanning,
     String? rescanSummary,
     List<String>? mountedDirectories,
@@ -58,7 +55,6 @@ class ProfileState {
       tracksCount: tracksCount ?? this.tracksCount,
       videosCount: videosCount ?? this.videosCount,
       playlistsCount: playlistsCount ?? this.playlistsCount,
-      bitPerfectEnabled: bitPerfectEnabled ?? this.bitPerfectEnabled,
       isRescanning: isRescanning ?? this.isRescanning,
       rescanSummary: rescanSummary,
       mountedDirectories: mountedDirectories ?? this.mountedDirectories,

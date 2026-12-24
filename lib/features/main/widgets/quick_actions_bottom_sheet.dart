@@ -7,7 +7,6 @@ import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
-import 'package:maxler_player/features/player/widgets/now_playing_eq_sheet.dart';
 
 class QuickActionsBottomSheet extends StatelessWidget {
   const QuickActionsBottomSheet({super.key});
@@ -77,16 +76,6 @@ class QuickActionsBottomSheet extends StatelessWidget {
         onTap: () {
           Navigator.pop(context);
           context.push(AppRoutes.history);
-        },
-      ),
-      _QuickActionItem(
-        icon: Icons.tune_rounded,
-        title: l10n.precisionGraphicEq,
-        subtitle: isRtl ? 'معادل صوتي ١٠ نطاقات' : '10-Band graphic equalizer',
-        color: appColors.primaryGold,
-        onTap: () {
-          Navigator.pop(context);
-          NowPlayingEqSheet.show(context);
         },
       ),
       _QuickActionItem(

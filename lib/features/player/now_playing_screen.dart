@@ -19,7 +19,6 @@ import 'package:maxler_player/core/utils/extention/theme_context_extension.dart'
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/player/widgets/now_playing_album_card.dart';
 import 'package:maxler_player/features/player/widgets/now_playing_controls.dart';
-import 'package:maxler_player/features/player/widgets/now_playing_eq_sheet.dart';
 import 'package:maxler_player/features/player/widgets/now_playing_lyrics_sheet.dart';
 import 'package:maxler_player/features/player/widgets/now_playing_options_sheet.dart';
 import 'package:maxler_player/features/player/widgets/now_playing_progress_bar.dart';
@@ -319,13 +318,9 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
 
                                   return NowPlayingQuickPills(
                                     speedText: speedText,
-                                    eqPreset: context.currentLocalizations.eqPreset,
                                     sleepTimerText: _sleepTimerText,
                                     onSpeedPressed: () {
                                       NowPlayingSpeedSheet.show(context);
-                                    },
-                                    onEqPressed: () {
-                                      NowPlayingEqSheet.show(context);
                                     },
                                     onTimerPressed: () {
                                       NowPlayingTimerSheet.show(

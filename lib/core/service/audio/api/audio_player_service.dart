@@ -70,15 +70,7 @@ abstract class AudioPlayerService {
   /// Stream of remaining sleep timer duration
   Stream<Duration?> get sleepTimerStream;
 
-  /// Bit-perfect audio output setting
-  bool get isBitPerfectEnabled;
-  void setBitPerfectEnabled(bool enabled);
-
   /// Gapless playback setting
   bool get isGaplessPlaybackEnabled;
   void setGaplessPlaybackEnabled(bool enabled);
-
-  /// Replay gain normalization setting
-  bool get isReplayGainEnabled;
-  void setReplayGainEnabled(bool enabled);
 }

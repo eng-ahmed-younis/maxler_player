@@ -25,7 +25,6 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     on<UpdateLocalAliasEvent>(_onUpdateLocalAlias);
     on<UpdateUserPhotoEvent>(_onUpdateUserPhoto);
     on<RescanMediaVaultEvent>(_onRescanMediaVault);
-    on<ToggleBitPerfectEvent>(_onToggleBitPerfect);
   }
 
   Future<void> _fetchAndEmitProfile({
@@ -159,12 +158,5 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     Emitter<ProfileState> emit,
   ) async {
     await _fetchAndEmitProfile(emit: emit, isRescan: true);
-  }
-
-  Future<void> _onToggleBitPerfect(
-    ToggleBitPerfectEvent event,
-    Emitter<ProfileState> emit,
-  ) async {
-    emit(state.copyWith(bitPerfectEnabled: event.enabled));
   }
 }

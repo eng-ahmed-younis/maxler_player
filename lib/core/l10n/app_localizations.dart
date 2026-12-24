@@ -896,12 +896,6 @@ abstract class AppLocalizations {
   /// **'LOSSLESS'**
   String get losslessBadge;
 
-  /// No description provided for @eqPreset.
-  ///
-  /// In en, this message translates to:
-  /// **'EQ Bass+'**
-  String get eqPreset;
-
   /// No description provided for @sleepTimer.
   ///
   /// In en, this message translates to:
@@ -1196,30 +1190,6 @@ abstract class AppLocalizations {
   /// **'Audio Engine & DSP'**
   String get audioEngineAndDsp;
 
-  /// No description provided for @precisionGraphicEq.
-  ///
-  /// In en, this message translates to:
-  /// **'Precision 10-Band Graphic EQ'**
-  String get precisionGraphicEq;
-
-  /// No description provided for @precisionGraphicEqDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Custom frequency response & acoustic tone curves'**
-  String get precisionGraphicEqDesc;
-
-  /// No description provided for @bitPerfectOutput.
-  ///
-  /// In en, this message translates to:
-  /// **'Bit-Perfect Direct Output'**
-  String get bitPerfectOutput;
-
-  /// No description provided for @bitPerfectOutputDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Bypass Android system mixer for native DAC rate'**
-  String get bitPerfectOutputDesc;
-
   /// No description provided for @appearanceAndLanguage.
   ///
   /// In en, this message translates to:
@@ -1231,24 +1201,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'App Language'**
   String get appLanguage;
-
-  /// No description provided for @privacyAndSystemGuarantees.
-  ///
-  /// In en, this message translates to:
-  /// **'Privacy & System Guarantees'**
-  String get privacyAndSystemGuarantees;
-
-  /// No description provided for @offlineSanctuaryGuarantee.
-  ///
-  /// In en, this message translates to:
-  /// **'100% Offline Sanctuary Guarantee'**
-  String get offlineSanctuaryGuarantee;
-
-  /// No description provided for @offlineSanctuaryGuaranteeDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Zero telemetry, no background sync, no cloud accounts'**
-  String get offlineSanctuaryGuaranteeDesc;
 
   /// No description provided for @aboutMaxlerPlayer.
   ///
@@ -1388,35 +1340,11 @@ abstract class AppLocalizations {
   /// **'M3U8 Offline'**
   String get profilePlaylistsSubtitle;
 
-  /// No description provided for @hardwareAndSignalChain.
-  ///
-  /// In en, this message translates to:
-  /// **'Hardware & Signal Chain'**
-  String get hardwareAndSignalChain;
-
   /// No description provided for @usbOtgaAccess.
   ///
   /// In en, this message translates to:
   /// **'USB-C OTG Direct Hardware Access'**
   String get usbOtgaAccess;
-
-  /// No description provided for @bitPerfectBadge.
-  ///
-  /// In en, this message translates to:
-  /// **'BIT-PERFECT'**
-  String get bitPerfectBadge;
-
-  /// No description provided for @outputPipeline.
-  ///
-  /// In en, this message translates to:
-  /// **'Output Pipeline:'**
-  String get outputPipeline;
-
-  /// No description provided for @directPcmVal.
-  ///
-  /// In en, this message translates to:
-  /// **'Direct PCM • 32-bit / 384 kHz'**
-  String get directPcmVal;
 
   /// No description provided for @mixerBypass.
   ///
@@ -1694,18 +1622,6 @@ abstract class AppLocalizations {
   /// **'ENGINE & ARCHITECTURE'**
   String get engineAndArchitectureHeading;
 
-  /// No description provided for @bitPerfectDspTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Bit-Perfect DSP Engine'**
-  String get bitPerfectDspTitle;
-
-  /// No description provided for @bitPerfectDspSub.
-  ///
-  /// In en, this message translates to:
-  /// **'Bypasses Android OS resamplers for native DAC sampling rates'**
-  String get bitPerfectDspSub;
-
   /// No description provided for @losslessCodecTitle.
   ///
   /// In en, this message translates to:
@@ -1717,18 +1633,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Native playback for 24-bit/192kHz FLAC, DSD, WAV & 4K HDR'**
   String get losslessCodecSub;
-
-  /// No description provided for @precision10BandEqTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Precision 10-Band EQ'**
-  String get precision10BandEqTitle;
-
-  /// No description provided for @precision10BandEqSub.
-  ///
-  /// In en, this message translates to:
-  /// **'Floating-point audio filters with phase-calibrated tone control'**
-  String get precision10BandEqSub;
 
   /// No description provided for @scanning.
   ///
@@ -1862,18 +1766,6 @@ abstract class AppLocalizations {
   /// **'Eliminate silence between album tracks for live sessions'**
   String get gaplessPlaybackDesc;
 
-  /// No description provided for @replayGain.
-  ///
-  /// In en, this message translates to:
-  /// **'Replay Gain Normalization'**
-  String get replayGain;
-
-  /// No description provided for @replayGainDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Automatically equalize volume across different masters'**
-  String get replayGainDesc;
-
   /// No description provided for @storageAndMediaVault.
   ///
   /// In en, this message translates to:
@@ -1904,18 +1796,6 @@ abstract class AppLocalizations {
   /// **'Ultra-dark background optimized for AMOLED screens'**
   String get oledPureBlackThemeDesc;
 
-  /// No description provided for @bitPerfectEnabledMsg.
-  ///
-  /// In en, this message translates to:
-  /// **'Bit-Perfect Output Enabled'**
-  String get bitPerfectEnabledMsg;
-
-  /// No description provided for @bitPerfectDisabledMsg.
-  ///
-  /// In en, this message translates to:
-  /// **'Bit-Perfect Output Disabled'**
-  String get bitPerfectDisabledMsg;
-
   /// No description provided for @gaplessEnabledMsg.
   ///
   /// In en, this message translates to:
@@ -1927,18 +1807,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Gapless Playback Disabled'**
   String get gaplessDisabledMsg;
-
-  /// No description provided for @replayGainEnabledMsg.
-  ///
-  /// In en, this message translates to:
-  /// **'Replay Gain Enabled'**
-  String get replayGainEnabledMsg;
-
-  /// No description provided for @replayGainDisabledMsg.
-  ///
-  /// In en, this message translates to:
-  /// **'Replay Gain Disabled'**
-  String get replayGainDisabledMsg;
 
   /// No description provided for @scanningDeviceStorageMsg.
   ///

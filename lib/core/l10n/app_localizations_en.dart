@@ -450,9 +450,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get losslessBadge => 'LOSSLESS';
 
   @override
-  String get eqPreset => 'EQ Bass+';
-
-  @override
   String sleepTimer(String minutes) {
     return '$minutes min';
   }
@@ -618,34 +615,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get audioEngineAndDsp => 'Audio Engine & DSP';
 
   @override
-  String get precisionGraphicEq => 'Precision 10-Band Graphic EQ';
-
-  @override
-  String get precisionGraphicEqDesc =>
-      'Custom frequency response & acoustic tone curves';
-
-  @override
-  String get bitPerfectOutput => 'Bit-Perfect Direct Output';
-
-  @override
-  String get bitPerfectOutputDesc =>
-      'Bypass Android system mixer for native DAC rate';
-
-  @override
   String get appearanceAndLanguage => 'Appearance & Language';
 
   @override
   String get appLanguage => 'App Language';
-
-  @override
-  String get privacyAndSystemGuarantees => 'Privacy & System Guarantees';
-
-  @override
-  String get offlineSanctuaryGuarantee => '100% Offline Sanctuary Guarantee';
-
-  @override
-  String get offlineSanctuaryGuaranteeDesc =>
-      'Zero telemetry, no background sync, no cloud accounts';
 
   @override
   String get aboutMaxlerPlayer => 'About Maxler Player';
@@ -722,19 +695,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilePlaylistsSubtitle => 'M3U8 Offline';
 
   @override
-  String get hardwareAndSignalChain => 'Hardware & Signal Chain';
-
-  @override
   String get usbOtgaAccess => 'USB-C OTG Direct Hardware Access';
-
-  @override
-  String get bitPerfectBadge => 'BIT-PERFECT';
-
-  @override
-  String get outputPipeline => 'Output Pipeline:';
-
-  @override
-  String get directPcmVal => 'Direct PCM • 32-bit / 384 kHz';
 
   @override
   String get mixerBypass => 'Mixer Bypass:';
@@ -882,25 +843,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get engineAndArchitectureHeading => 'ENGINE & ARCHITECTURE';
 
   @override
-  String get bitPerfectDspTitle => 'Bit-Perfect DSP Engine';
-
-  @override
-  String get bitPerfectDspSub =>
-      'Bypasses Android OS resamplers for native DAC sampling rates';
-
-  @override
   String get losslessCodecTitle => 'Lossless Codec Suite';
 
   @override
   String get losslessCodecSub =>
       'Native playback for 24-bit/192kHz FLAC, DSD, WAV & 4K HDR';
-
-  @override
-  String get precision10BandEqTitle => 'Precision 10-Band EQ';
-
-  @override
-  String get precision10BandEqSub =>
-      'Floating-point audio filters with phase-calibrated tone control';
 
   @override
   String get scanning => 'Scanning...';
@@ -977,13 +924,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Eliminate silence between album tracks for live sessions';
 
   @override
-  String get replayGain => 'Replay Gain Normalization';
-
-  @override
-  String get replayGainDesc =>
-      'Automatically equalize volume across different masters';
-
-  @override
   String get storageAndMediaVault => 'Storage & Media Vault';
 
   @override
@@ -1001,22 +941,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Ultra-dark background optimized for AMOLED screens';
 
   @override
-  String get bitPerfectEnabledMsg => 'Bit-Perfect Output Enabled';
-
-  @override
-  String get bitPerfectDisabledMsg => 'Bit-Perfect Output Disabled';
-
-  @override
   String get gaplessEnabledMsg => 'Gapless Playback Enabled';
 
   @override
   String get gaplessDisabledMsg => 'Gapless Playback Disabled';
-
-  @override
-  String get replayGainEnabledMsg => 'Replay Gain Enabled';
-
-  @override
-  String get replayGainDisabledMsg => 'Replay Gain Disabled';
 
   @override
   String get scanningDeviceStorageMsg => 'Scanning device storage for media...';

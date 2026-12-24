@@ -13,7 +13,6 @@ import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
-import 'package:maxler_player/features/player/widgets/now_playing_eq_sheet.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -23,9 +22,7 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  bool _bitPerfectEnabled = true;
   bool _gaplessPlayback = true;
-  bool _replayGain = false;
 
   void _showSnackBar(String message) {
     ScaffoldMessenger.of(context).clearSnackBars();
@@ -88,42 +85,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
               children: [
                 _buildTile(
                   appColors: appColors,
-                  icon: Icons.tune_rounded,
-                  title: l10n.precisionGraphicEq,
-                  subtitle: l10n.precisionGraphicEqDesc,
-                  trailing: Icon(
-                    isRtl
-                        ? Icons.chevron_left_rounded
-                        : Icons.chevron_right_rounded,
-                    color: appColors.primaryGold,
-                    size: 24.sp,
-                  ),
-                  onTap: () {
-                    NowPlayingEqSheet.show(context);
-                  },
-                ),
-                _buildDivider(appColors),
-                _buildTile(
-                  appColors: appColors,
-                  icon: Icons.electric_bolt_rounded,
-                  title: l10n.bitPerfectOutput,
-                  subtitle: l10n.bitPerfectOutputDesc,
-                  trailing: Switch(
-                    value: _bitPerfectEnabled,
-                    onChanged: (val) {
-                      setState(() {
-                        _bitPerfectEnabled = val;
-                      });
-                      _showSnackBar(val
-                          ? l10n.bitPerfectEnabledMsg
-                          : l10n.bitPerfectDisabledMsg);
-                    },
-                    activeThumbColor: appColors.primaryGold,
-                  ),
-                ),
-                _buildDivider(appColors),
-                _buildTile(
-                  appColors: appColors,
                   icon: Icons.all_inclusive_rounded,
                   title: l10n.gaplessPlayback,
                   subtitle: l10n.gaplessPlaybackDesc,
@@ -136,25 +97,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       _showSnackBar(val
                           ? l10n.gaplessEnabledMsg
                           : l10n.gaplessDisabledMsg);
-                    },
-                    activeThumbColor: appColors.primaryGold,
-                  ),
-                ),
-                _buildDivider(appColors),
-                _buildTile(
-                  appColors: appColors,
-                  icon: Icons.volume_up_rounded,
-                  title: l10n.replayGain,
-                  subtitle: l10n.replayGainDesc,
-                  trailing: Switch(
-                    value: _replayGain,
-                    onChanged: (val) {
-                      setState(() {
-                        _replayGain = val;
-                      });
-                      _showSnackBar(val
-                          ? l10n.replayGainEnabledMsg
-                          : l10n.replayGainDisabledMsg);
                     },
                     activeThumbColor: appColors.primaryGold,
                   ),
@@ -371,30 +313,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           SizedBox(height: 28.h),
 
-          // Section 4: Privacy & System Guarantees
-          _buildSectionHeader(
-            context,
-            appColors,
-            title: l10n.privacyAndSystemGuarantees,
-            icon: Icons.security_rounded,
-          ),
-          SizedBox(height: 12.h),
+          // About
           _buildSettingsCard(
             appColors: appColors,
             child: Column(
               children: [
-                _buildTile(
-                  appColors: appColors,
-                  icon: Icons.verified_user_outlined,
-                  title: l10n.offlineSanctuaryGuarantee,
-                  subtitle: l10n.offlineSanctuaryGuaranteeDesc,
-                  trailing: Icon(
-                    Icons.check_circle_rounded,
-                    color: appColors.primaryGold,
-                    size: 24.sp,
-                  ),
-                ),
-                _buildDivider(appColors),
                 _buildTile(
                   appColors: appColors,
                   icon: Icons.info_outline_rounded,

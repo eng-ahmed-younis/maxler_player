@@ -23,9 +23,7 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   final _sleepTimerController = StreamController<Duration?>.broadcast();
   StreamSubscription<PlayerState>? _sleepPlayerStateSub;
 
-  bool _isBitPerfectEnabled = true;
   bool _isGaplessPlaybackEnabled = true;
-  bool _isReplayGainEnabled = false;
 
   AudioPlayerServiceImpl(this._player) {
     _loadStoredPreferences();
@@ -34,9 +32,7 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   Future<void> _loadStoredPreferences() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      _isBitPerfectEnabled = prefs.getBool('dsp_bit_perfect') ?? true;
       _isGaplessPlaybackEnabled = prefs.getBool('dsp_gapless') ?? true;
-      _isReplayGainEnabled = prefs.getBool('dsp_replay_gain') ?? false;
     } catch (_) {}
   }
 
@@ -267,29 +263,11 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   }
 
   @override
-  bool get isBitPerfectEnabled => _isBitPerfectEnabled;
-
-  @override
-  void setBitPerfectEnabled(bool enabled) {
-    _isBitPerfectEnabled = enabled;
-    SharedPreferences.getInstance().then((prefs) => prefs.setBool('dsp_bit_perfect', enabled));
-  }
-
-  @override
   bool get isGaplessPlaybackEnabled => _isGaplessPlaybackEnabled;
 
   @override
   void setGaplessPlaybackEnabled(bool enabled) {
     _isGaplessPlaybackEnabled = enabled;
     SharedPreferences.getInstance().then((prefs) => prefs.setBool('dsp_gapless', enabled));
-  }
-
-  @override
-  bool get isReplayGainEnabled => _isReplayGainEnabled;
-
-  @override
-  void setReplayGainEnabled(bool enabled) {
-    _isReplayGainEnabled = enabled;
-    SharedPreferences.getInstance().then((prefs) => prefs.setBool('dsp_replay_gain', enabled));
   }
 }

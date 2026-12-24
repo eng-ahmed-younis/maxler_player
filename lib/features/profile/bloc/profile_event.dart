@@ -5,7 +5,6 @@ abstract class ProfileEvent {
   const factory ProfileEvent.updateLocalAlias({required String alias}) = UpdateLocalAliasEvent;
   const factory ProfileEvent.updateUserPhoto({String? photoPath}) = UpdateUserPhotoEvent;
   const factory ProfileEvent.rescanMediaVault() = RescanMediaVaultEvent;
-  const factory ProfileEvent.toggleBitPerfect({required bool enabled}) = ToggleBitPerfectEvent;
 }
 
 class LoadProfileEvent extends ProfileEvent {
@@ -25,9 +24,4 @@ class UpdateUserPhotoEvent extends ProfileEvent {
 
 class RescanMediaVaultEvent extends ProfileEvent {
   const RescanMediaVaultEvent();
-}
-
-class ToggleBitPerfectEvent extends ProfileEvent {
-  final bool enabled;
-  const ToggleBitPerfectEvent({required this.enabled});
 }
