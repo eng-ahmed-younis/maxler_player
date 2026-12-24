@@ -7,7 +7,7 @@
 
   Browse your device library, pick up where you left off, and discover online music and radio when connected.
 
-  [Screenshots](#screenshots) · [Features](#features) · [Getting started](#getting-started) · [Project structure](#project-structure)
+  [Screenshots](#screenshots) · [Features](#features) · [App flow](#app-flow) · [Getting started](#getting-started) · [Project structure](#project-structure)
 </div>
 
 ## Screenshots
@@ -48,6 +48,28 @@ Captured on Android using the Arabic right-to-left interface. Select a screensho
 | **Language** | Use the app in English or Arabic with right-to-left layout support. |
 
 Local library playback uses files on your device. Supported formats depend on your device's media decoders.
+
+## App flow
+
+```mermaid
+flowchart LR
+    Launch([Launch app]) --> Splash[Splash]
+    Splash --> Setup{Onboarding complete?}
+    Setup -->|No| Onboarding[Onboarding]
+    Setup -->|Yes| Access{Media access recorded?}
+    Onboarding --> Access
+    Access -->|No| Permissions[Permissions screen]
+    Access -->|Yes| Home[Home]
+    Permissions -->|Grant or continue without access| Home
+    Home --> Audio[Music and audio player]
+    Home --> Video[Videos and video player]
+    Home --> Library[Playlists, Settings and Profile]
+```
+
+1. **Startup.** Splash reads the saved onboarding and media-access choices to select the next screen. [Startup manager](lib/app/app_startup_manager.dart)
+2. **Library.** Home requests local audio, recent videos, and playback history. Audio requests can share an in-flight scan. The video library reads metadata in batches and requests thumbnails as cards are displayed. [Home BLoC](lib/features/home/screens/bloc/home_bloc.dart) · [Local audio service](lib/core/service/media/impl/local_audio_service_impl.dart) · [Local video service](lib/core/service/media/impl/local_video_service_impl.dart)
+3. **Playback and resume.** The mini player and full audio player use the same playback service. Video progress is saved locally so **Continue Watching** can reopen an unfinished video at its saved position. [Audio service](lib/core/service/audio/api/audio_player_service.dart) · [Video resume store](lib/core/service/media/video_resume_store.dart)
+4. **External files.** Android and iOS pass the incoming file to Flutter over a native channel. A cold start can open the matching player directly. When Maxler is already open, the player opens above the current screen. [External media bridge](lib/core/service/navigation/external_media_bridge.dart)
 
 ## Open from another app
 
