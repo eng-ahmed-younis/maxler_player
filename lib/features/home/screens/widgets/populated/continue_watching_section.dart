@@ -236,10 +236,13 @@ class ContinueWatchingSection extends StatelessWidget {
                             ),
                           ],
                         ),
-                        child: Icon(
-                          Icons.play_arrow_rounded,
-                          color: appColors.onPrimary,
-                          size: 30.sp,
+                        child: Transform.flip(
+                          flipX: Directionality.of(context) == TextDirection.rtl,
+                          child: Icon(
+                            Icons.play_arrow_rounded,
+                            color: appColors.onPrimary,
+                            size: 30.sp,
+                          ),
                         ),
                       ),
                     ),

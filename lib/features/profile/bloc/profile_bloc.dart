@@ -1,138 +1,160 @@
+import 'dart:io';
+
+import 'package:disk_space_plus/disk_space_plus.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:disk_space_plus/disk_space_plus.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:maxler_player/core/constants/storage_keys.dart';
 import 'package:maxler_player/core/service/storage/storage_service.dart';
 import 'package:maxler_player/features/home/domain/usecase/get_audio_tracks_use_case.dart';
 import 'package:maxler_player/features/home/domain/usecase/get_video_files_use_case.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+
 import 'profile_event.dart';
 import 'profile_state.dart';
 
 @lazySingleton
 class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
-  final GetAudioTracksUseCase _getAudioTracksUseCase;
-  final GetVideoFilesUseCase _getVideoFilesUseCase;
-  final StorageService _storageService;
-  final DiskSpacePlus _diskSpacePlus = DiskSpacePlus();
-
   ProfileBloc(
     this._getAudioTracksUseCase,
     this._getVideoFilesUseCase,
     this._storageService,
   ) : super(const ProfileState()) {
     on<LoadProfileEvent>(_onLoadProfile);
-    on<UpdateLocalAliasEvent>(_onUpdateLocalAlias);
-    on<UpdateUserPhotoEvent>(_onUpdateUserPhoto);
-    on<RescanMediaVaultEvent>(_onRescanMediaVault);
+    on<LoadProfileStorageEvent>(_onLoadStorage);
+    on<UpdateLocalAliasEvent>(
+      _onUpdateLocalAlias,
+      transformer: (events, mapper) => events.asyncExpand(mapper),
+    );
+    on<UpdateUserPhotoEvent>(
+      _onUpdateUserPhoto,
+      transformer: (events, mapper) => events.asyncExpand(mapper),
+    );
   }
 
-  Future<void> _fetchAndEmitProfile({
-    required Emitter<ProfileState> emit,
-    bool isRescan = false,
-  }) async {
-    if (isRescan) {
-      emit(state.copyWith(isRescanning: true, rescanSummary: null));
-    } else {
-      if (state.tracksCount == 0) {
-        emit(state.copyWith(isLoading: true));
-      }
-    }
+  final GetAudioTracksUseCase _getAudioTracksUseCase;
+  final GetVideoFilesUseCase _getVideoFilesUseCase;
+  final StorageService _storageService;
+  final _diskSpace = DiskSpacePlus();
 
-    try {
-      final savedAlias = await _storageService.getString(LocalStorageKeys.userAliasKey);
-      final savedPhotoPath = await _storageService.getString(LocalStorageKeys.userPhotoPathKey);
-
-      final results = await Future.wait([
-        _getAudioTracksUseCase.execute(),
-        _getVideoFilesUseCase.summarizeStorage(),
-      ]);
-
-      final tracks = results[0] as List;
-      final videoStorage = results[1] as ({int count, int bytes});
-
-      int musicBytes = 0;
-      for (final track in tracks) {
-        musicBytes += (track.fileSize as int);
-      }
-
-      final musicGb = musicBytes / (1024 * 1024 * 1024);
-      final videoGb = videoStorage.bytes / (1024 * 1024 * 1024);
-      final scannedUsedGb = musicGb + videoGb;
-
-      double totalSpaceGb = 128.0;
-      double freeSpaceGb = 64.0;
-      try {
-        final totalMb = await _diskSpacePlus.getTotalDiskSpace;
-        if (totalMb != null && totalMb > 0) totalSpaceGb = totalMb / 1024.0;
-        final freeMb = await _diskSpacePlus.getFreeDiskSpace;
-        if (freeMb != null && freeMb >= 0) freeSpaceGb = freeMb / 1024.0;
-      } catch (_) {}
-
-      final usedSpaceGb = (totalSpaceGb - freeSpaceGb) > scannedUsedGb
-          ? (totalSpaceGb - freeSpaceGb)
-          : (scannedUsedGb > 0 ? scannedUsedGb : 12.5);
-
-      List<String> mountedPaths = ['/storage/emulated/0/Music'];
-      try {
-        final extDirs = await getExternalStorageDirectories();
-        if (extDirs != null && extDirs.isNotEmpty) {
-          mountedPaths = extDirs.map((d) => d.path).toList();
-        } else {
-          final appDir = await getApplicationDocumentsDirectory();
-          mountedPaths = [appDir.path];
-        }
-      } catch (_) {}
-
-      emit(
-        state.copyWith(
-          isLoading: false,
-          isRescanning: false,
-          userAlias: savedAlias ?? state.userAlias,
-          userPhotoPath: () => savedPhotoPath ?? state.userPhotoPath,
-          totalSpaceGb: totalSpaceGb,
-          usedSpaceGb: usedSpaceGb,
-          musicGb: musicGb,
-          videoGb: videoGb,
-          tracksCount: tracks.length,
-          videosCount: videoStorage.count,
-          playlistsCount: 4,
-          mountedDirectories: mountedPaths,
-          rescanSummary: isRescan ? 'Scanned ${tracks.length + videoStorage.count} files • Today' : null,
-        ),
-      );
-    } catch (e) {
-      emit(state.copyWith(isLoading: false, isRescanning: false));
-    }
-  }
+  bool _loadingIdentity = false;
+  bool _identityLoaded = false;
+  int? _storageRevision;
+  int _storageRequest = 0;
 
   Future<void> _onLoadProfile(
     LoadProfileEvent event,
     Emitter<ProfileState> emit,
   ) async {
-    final savedAlias = await _storageService.getString(LocalStorageKeys.userAliasKey);
-    final savedPhotoPath = await _storageService.getString(LocalStorageKeys.userPhotoPathKey);
-    if (savedAlias != null || savedPhotoPath != null) {
-      emit(state.copyWith(
-        userAlias: savedAlias ?? state.userAlias,
-        userPhotoPath: () => savedPhotoPath ?? state.userPhotoPath,
-      ));
-    }
+    if (_identityLoaded || _loadingIdentity) return;
+    _loadingIdentity = true;
+    final previous = state;
 
-    if (state.tracksCount > 0 && !event.force) {
+    try {
+      final [alias, photo] = await Future.wait([
+        _storageService.getString(LocalStorageKeys.userAliasKey),
+        _storageService.getString(LocalStorageKeys.userPhotoPathKey),
+      ]);
+      _identityLoaded = true;
+      // An edit saved while preferences were loading takes precedence.
+      emit(
+        state.copyWith(
+          userAlias: state.userAlias == previous.userAlias ? alias : null,
+          userPhotoPath: state.userPhotoPath == previous.userPhotoPath
+              ? () => photo
+              : null,
+        ),
+      );
+    } on Exception {
+      // Keep the default profile and retry when it is opened again.
+    } finally {
+      _loadingIdentity = false;
+    }
+  }
+
+  Future<void> _onLoadStorage(
+    LoadProfileStorageEvent event,
+    Emitter<ProfileState> emit,
+  ) async {
+    if (_storageRevision == event.revision &&
+        (state.isLoadingStorage || !event.force)) {
       return;
     }
-    await _fetchAndEmitProfile(emit: emit, isRescan: event.force);
+
+    _storageRevision = event.revision;
+    final request = ++_storageRequest;
+    emit(state.copyWith(isLoadingStorage: true));
+
+    final (disk, library) = await (_readDiskUsage(), _readLibraryUsage()).wait;
+    if (request != _storageRequest) return;
+
+    emit(
+      state.copyWith(
+        isLoadingStorage: false,
+        diskUsage: () => disk,
+        libraryUsage: () => library,
+      ),
+    );
+  }
+
+  Future<ProfileDiskUsage?> _readDiskUsage() async {
+    try {
+      final (total, free) = await (
+        _diskSpace.getTotalDiskSpace,
+        _diskSpace.getFreeDiskSpace,
+      ).wait;
+      if (total == null ||
+          free == null ||
+          !total.isFinite ||
+          !free.isFinite ||
+          total <= 0 ||
+          free < 0 ||
+          free > total) {
+        return null;
+      }
+      return (totalGb: total / 1024, freeGb: free / 1024);
+    } on ParallelWaitError {
+      return null;
+    }
+  }
+
+  Future<ProfileLibraryUsage?> _readLibraryUsage() async {
+    try {
+      final (tracks, videos) = await (
+        _getAudioTracksUseCase.execute(),
+        _getVideoFilesUseCase.summarizeStorage(),
+      ).wait;
+      final audioBytes = tracks.fold(0, (sum, track) => sum + track.fileSize);
+      const bytesPerGb = 1024 * 1024 * 1024;
+      return (
+        audioGb: audioBytes / bytesPerGb,
+        videoGb: videos.bytes / bytesPerGb,
+        audioCount: tracks.length,
+        videoCount: videos.count,
+      );
+    } on ParallelWaitError {
+      return null;
+    }
   }
 
   Future<void> _onUpdateLocalAlias(
     UpdateLocalAliasEvent event,
     Emitter<ProfileState> emit,
   ) async {
-    final trimmedAlias = event.alias.trim();
-    if (trimmedAlias.isNotEmpty) {
-      await _storageService.setString(LocalStorageKeys.userAliasKey, trimmedAlias);
-      emit(state.copyWith(userAlias: trimmedAlias));
+    final alias = event.alias.trim();
+    if (alias.isEmpty) return;
+
+    try {
+      await _storageService.setString(LocalStorageKeys.userAliasKey, alias);
+      emit(
+        state.copyWith(
+          userAlias: alias,
+          notice: ProfileNotice.aliasSaved,
+          noticeId: state.noticeId + 1,
+        ),
+      );
+    } on Exception {
+      _reportSaveFailure(emit);
     }
   }
 
@@ -140,18 +162,81 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     UpdateUserPhotoEvent event,
     Emitter<ProfileState> emit,
   ) async {
-    if (event.photoPath != null && event.photoPath!.isNotEmpty) {
-      await _storageService.setString(LocalStorageKeys.userPhotoPathKey, event.photoPath!);
-    } else {
-      await _storageService.remove(LocalStorageKeys.userPhotoPathKey);
+    final previous = state.userPhotoPath;
+    var path = event.photoPath;
+    File? imported;
+
+    try {
+      if (event.fromPicker && path != null) {
+        final source = File(path);
+        final documents = await getApplicationDocumentsDirectory();
+        final directory = Directory(p.join(documents.path, 'profile_avatars'));
+        await directory.create(recursive: true);
+        final filename =
+            '${DateTime.now().microsecondsSinceEpoch}${p.extension(path)}';
+        imported = await source.copy(p.join(directory.path, filename));
+        path = imported.path;
+      }
+
+      if (path == null) {
+        await _storageService.remove(LocalStorageKeys.userPhotoPathKey);
+      } else {
+        await _storageService.setString(
+          LocalStorageKeys.userPhotoPathKey,
+          path,
+        );
+      }
+    } on Exception {
+      if (imported != null) await _deleteFile(imported);
+      _reportSaveFailure(emit);
+      return;
     }
-    emit(state.copyWith(userPhotoPath: () => event.photoPath));
+
+    emit(
+      state.copyWith(
+        userPhotoPath: () => path,
+        notice: ProfileNotice.photoSaved,
+        noticeId: state.noticeId + 1,
+      ),
+    );
+
+    if (previous != null &&
+        previous != path &&
+        !previous.startsWith('preset_')) {
+      await _removePreviousPhoto(previous);
+    }
   }
 
-  Future<void> _onRescanMediaVault(
-    RescanMediaVaultEvent event,
-    Emitter<ProfileState> emit,
-  ) async {
-    await _fetchAndEmitProfile(emit: emit, isRescan: true);
+  Future<void> _removePreviousPhoto(String path) async {
+    try {
+      final documents = await getApplicationDocumentsDirectory();
+      final managed = p.equals(
+        p.dirname(path),
+        p.join(documents.path, 'profile_avatars'),
+      );
+      final legacy =
+          p.equals(p.dirname(path), documents.path) &&
+          RegExp(r'^profile_\d+\.jpg$').hasMatch(p.basename(path));
+      if (managed || legacy) await _deleteFile(File(path));
+    } on Exception {
+      // Cleanup can be skipped if the app's documents folder is unavailable.
+    }
+  }
+
+  Future<void> _deleteFile(File file) async {
+    try {
+      await file.delete();
+    } on FileSystemException {
+      // Saving the current photo has already been handled.
+    }
+  }
+
+  void _reportSaveFailure(Emitter<ProfileState> emit) {
+    emit(
+      state.copyWith(
+        notice: ProfileNotice.saveFailed,
+        noticeId: state.noticeId + 1,
+      ),
+    );
   }
 }

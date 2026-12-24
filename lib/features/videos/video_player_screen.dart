@@ -4,10 +4,12 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:maxler_player/core/service/audio/impl/audio_player_handler.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/media/model/local_video_file.dart';
 import 'package:maxler_player/core/service/media/video_resume_store.dart';
+import 'package:maxler_player/core/service/navigation/app_routes.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/app_share_helper.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
@@ -75,13 +77,16 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
 
     try {
       final path = widget.videoFile.path;
+      final uri = Uri.tryParse(path);
 
-      if (path.startsWith('http://') || path.startsWith('https://')) {
-        _controller = VideoPlayerController.networkUrl(Uri.parse(path));
-      } else if (path.startsWith('content://')) {
-        _controller = VideoPlayerController.contentUri(Uri.parse(path));
+      if (uri != null && (uri.scheme == 'http' || uri.scheme == 'https')) {
+        _controller = VideoPlayerController.networkUrl(uri);
+      } else if (uri != null && uri.scheme == 'content') {
+        _controller = VideoPlayerController.contentUri(uri);
       } else {
-        final file = File(path);
+        final file = uri != null && uri.scheme == 'file'
+            ? File.fromUri(uri)
+            : File(path);
         if (await file.exists()) {
           if (!mounted) return;
           _controller = VideoPlayerController.file(file);
@@ -135,6 +140,15 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         }
       }
     } catch (_) {}
+  }
+
+  void _closePlayer() {
+    final navigator = Navigator.of(context);
+    if (navigator.canPop()) {
+      navigator.pop();
+    } else {
+      context.go(AppRoutes.splash);
+    }
   }
 
   void _onPlayerStateChanged() {
@@ -534,7 +548,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 OutlinedButton.icon(
-                  onPressed: () => Navigator.of(context).pop(),
+                  onPressed: _closePlayer,
                   style: OutlinedButton.styleFrom(
                     side: BorderSide(
                         color: appColors.outline.withValues(alpha: 0.3)),
@@ -596,7 +610,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                   : Icons.arrow_back_rounded,
               color: Colors.white,
             ),
-            onPressed: () => Navigator.of(context).pop(),
+            onPressed: _closePlayer,
           ),
         ),
         SizedBox(width: 14.w),

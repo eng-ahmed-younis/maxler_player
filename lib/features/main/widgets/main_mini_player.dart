@@ -425,7 +425,7 @@ class _RotatingVinylDiscState extends State<_RotatingVinylDisc>
     super.initState();
     _rotationController = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 4),
+      duration: const Duration(seconds: 12),
     );
     if (widget.isPlaying) {
       _rotationController.repeat();

@@ -10,6 +10,36 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get profileLocalUser => 'Local user';
+
+  @override
+  String get profilePhotoSaved => 'Profile photo updated.';
+
+  @override
+  String get profileSaveFailed => 'Could not save your changes.';
+
+  @override
+  String get profileStorageUnavailable =>
+      'Device storage information is unavailable.';
+
+  @override
+  String get profileIndexedMedia => 'Indexed media';
+
+  @override
+  String get profileMediaSummaryUnavailable =>
+      'Indexed media information is unavailable.';
+
+  @override
+  String profileFreeOfTotal(Object free, Object total) {
+    return '$free GB free of $total GB';
+  }
+
+  @override
+  String profileGigabytes(Object size) {
+    return '$size GB';
+  }
+
+  @override
   String get clearAudioCacheFailed => 'Unable to clear the audio cache.';
 
   @override
@@ -173,6 +203,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String rescanSuccessMessage(String tracks, String videos) {
     return 'Vault Scan Complete • Recalled $tracks tracks & $videos videos';
   }
+
+  @override
+  String get profileContinueListening => 'Continue Listening';
 
   @override
   String get continueWatching => 'Continue Watching';
@@ -851,11 +884,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Dolby Vision & 4K offline playback with zero-latency buffer management.';
 
   @override
-  String get offlinePrivacyTitle => '100% Offline Privacy';
+  String get offlinePrivacyTitle => 'Local library and online streaming';
 
   @override
   String get offlinePrivacySub =>
-      'Zero cloud telemetry. Your media library stays securely on your device storage.';
+      'Your local library is stored on your device. Online search and streaming use an internet connection.';
 
   @override
   String get engineAndArchitectureHeading => 'ENGINE & ARCHITECTURE';

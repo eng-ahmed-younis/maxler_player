@@ -192,10 +192,13 @@ class JumpBackInSection extends StatelessWidget {
                           ),
                         ],
                       ),
-                      child: Icon(
-                        Icons.play_arrow_rounded,
-                        color: appColors.onPrimary,
-                        size: 28.sp,
+                      child: Transform.flip(
+                        flipX: Directionality.of(context) == TextDirection.rtl,
+                        child: Icon(
+                          Icons.play_arrow_rounded,
+                          color: appColors.onPrimary,
+                          size: 28.sp,
+                        ),
                       ),
                     ),
                   ),

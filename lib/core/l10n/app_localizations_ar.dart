@@ -10,6 +10,35 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get profileLocalUser => 'مستخدم محلي';
+
+  @override
+  String get profilePhotoSaved => 'تم تحديث صورة الملف الشخصي.';
+
+  @override
+  String get profileSaveFailed => 'تعذّر حفظ التغييرات.';
+
+  @override
+  String get profileStorageUnavailable => 'معلومات مساحة الجهاز غير متاحة.';
+
+  @override
+  String get profileIndexedMedia => 'الوسائط المفهرسة';
+
+  @override
+  String get profileMediaSummaryUnavailable =>
+      'معلومات الوسائط المفهرسة غير متاحة.';
+
+  @override
+  String profileFreeOfTotal(Object free, Object total) {
+    return '$free غ.ب متاحة من $total غ.ب';
+  }
+
+  @override
+  String profileGigabytes(Object size) {
+    return '$size غ.ب';
+  }
+
+  @override
   String get clearAudioCacheFailed => 'تعذّر مسح ذاكرة الصوت المؤقتة.';
 
   @override
@@ -173,6 +202,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String rescanSuccessMessage(String tracks, String videos) {
     return 'اكتمل مسح التخزين • تم استدعاء $tracks مقطعاً و $videos فيديو';
   }
+
+  @override
+  String get profileContinueListening => 'متابعة الاستماع';
 
   @override
   String get continueWatching => 'متابعة المشاهدة';
@@ -847,11 +879,11 @@ class AppLocalizationsAr extends AppLocalizations {
       'تشغيل Dolby Vision و 4K بدون إنترنت مع إدارة تخزين مؤقت خالية من التأخير.';
 
   @override
-  String get offlinePrivacyTitle => 'خصوصية ١٠٠٪ بدون إنترنت';
+  String get offlinePrivacyTitle => 'المكتبة المحلية والبث عبر الإنترنت';
 
   @override
   String get offlinePrivacySub =>
-      'بدون قياس سحابي. تبقى مكتبة الوسائط الخاصة بك بأمان على ذاكرة جهازك.';
+      'تُخزَّن مكتبتك المحلية على جهازك. يستخدم البحث والبث عبر الإنترنت اتصالًا بالشبكة.';
 
   @override
   String get engineAndArchitectureHeading => 'المحرك والهندسة المعمارية';

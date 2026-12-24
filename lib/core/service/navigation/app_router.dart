@@ -1,6 +1,10 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
+import 'package:maxler_player/core/service/navigation/external_media.dart';
+import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
+import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/service/media/model/local_video_file.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/main/main_screen.dart';
@@ -15,6 +19,7 @@ import 'package:maxler_player/features/playlist_details/playlist_details_screen.
 import 'package:maxler_player/features/music/bloc/music_bloc.dart';
 import 'package:maxler_player/features/music/bloc/music_event.dart';
 import 'package:maxler_player/features/player/now_playing_screen.dart';
+import 'package:maxler_player/features/player/external_audio_screen.dart';
 import 'package:maxler_player/features/profile/profile_screen.dart';
 import 'package:maxler_player/features/history/history_screen.dart';
 import 'package:maxler_player/features/favorites/favorites_screen.dart';
@@ -37,7 +42,62 @@ import 'app_routes.dart';
 GoRouter createAppRouter() {
   return GoRouter(
     initialLocation: AppRoutes.splash,
+    errorBuilder: (context, state) => const _MediaRouteError(),
     routes: [
+      GoRoute(
+        path: AppRoutes.externalAudio,
+        builder: (context, state) {
+          final request = ExternalMedia.fromRoute(
+            state.uri,
+            ExternalMediaType.audio,
+          );
+          if (request == null) return const _MediaRouteError();
+
+          return BlocProvider.value(
+            value: serviceLocator<HomeBloc>(),
+            child: ExternalAudioScreen(
+              key: ValueKey(state.uri),
+              track: LocalAudioTrack(
+                id: -request.source.hashCode - 1,
+                title: request.titleOr(context.currentLocalizations.navMusic),
+                artist: '',
+                album: '',
+                durationMs: 0,
+                path: request.source,
+                fileSize: request.size,
+                fileFormat: request.fileFormat,
+              ),
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.externalVideo,
+        builder: (context, state) {
+          final request = ExternalMedia.fromRoute(
+            state.uri,
+            ExternalMediaType.video,
+          );
+          if (request == null) return const _MediaRouteError();
+
+          return VideoPlayerScreen(
+            key: ValueKey(state.uri),
+            videoFile: LocalVideoFile(
+              id: request.source,
+              title: request.titleOr(context.currentLocalizations.navVideos),
+              durationMs: 0,
+              path: request.source,
+              fileSize: request.size,
+              resolution: '',
+              mimeType: request.mimeType ?? 'video/*',
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.externalMediaError,
+        builder: (context, state) => const _MediaRouteError(),
+      ),
       GoRoute(
         path: AppRoutes.splash,
         builder: (context, state) => BlocProvider(
@@ -156,4 +216,38 @@ GoRouter createAppRouter() {
       ),
     ],
   );
+}
+
+class _MediaRouteError extends StatelessWidget {
+  const _MediaRouteError();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.currentLocalizations;
+    return Scaffold(
+      appBar: AppBar(
+        leading: BackButton(
+          onPressed: () {
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go(AppRoutes.splash);
+            }
+          },
+        ),
+      ),
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(l10n.unknownError),
+            TextButton(
+              onPressed: () => context.go(AppRoutes.splash),
+              child: Text(l10n.navHome),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

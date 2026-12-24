@@ -1,4 +1,12 @@
 {
+  "profileLocalUser": "مستخدم محلي",
+  "profilePhotoSaved": "تم تحديث صورة الملف الشخصي.",
+  "profileSaveFailed": "تعذّر حفظ التغييرات.",
+  "profileStorageUnavailable": "معلومات مساحة الجهاز غير متاحة.",
+  "profileIndexedMedia": "الوسائط المفهرسة",
+  "profileMediaSummaryUnavailable": "معلومات الوسائط المفهرسة غير متاحة.",
+  "profileFreeOfTotal": "{free} غ.ب متاحة من {total} غ.ب",
+  "profileGigabytes": "{size} غ.ب",
   "clearAudioCacheFailed": "تعذّر مسح ذاكرة الصوت المؤقتة.",
   "exportPlaylistFile": "تصدير قائمة التشغيل بصيغة M3U8",
   "playlistCoverSaveFailed": "تعذّر حفظ غلاف قائمة التشغيل.",
@@ -68,6 +76,7 @@
       "videos": {"type": "String"}
     }
   },
+  "profileContinueListening": "متابعة الاستماع",
   "continueWatching": "متابعة المشاهدة",
   "inProgress": "{count} قيد التقدم",
   "@inProgress": {
@@ -376,8 +385,8 @@
   "losslessAudioEngineSub": "معالجة مباشرة للعتاد لملفات FLAC و ALAC و DSD و 32-بت / 384 كيلوهرتز.",
   "cinemaVaultTitle": "مستودع السينما و HDR",
   "cinemaVaultSub": "تشغيل Dolby Vision و 4K بدون إنترنت مع إدارة تخزين مؤقت خالية من التأخير.",
-  "offlinePrivacyTitle": "خصوصية ١٠٠٪ بدون إنترنت",
-  "offlinePrivacySub": "بدون قياس سحابي. تبقى مكتبة الوسائط الخاصة بك بأمان على ذاكرة جهازك.",
+  "offlinePrivacyTitle": "المكتبة المحلية والبث عبر الإنترنت",
+  "offlinePrivacySub": "تُخزَّن مكتبتك المحلية على جهازك. يستخدم البحث والبث عبر الإنترنت اتصالًا بالشبكة.",
   "engineAndArchitectureHeading": "المحرك والهندسة المعمارية",
   "losslessCodecTitle": "حزمة الترميز بدون فقدان",
   "losslessCodecSub": "تشغيل أصلي لملفات FLAC عهدة 24-bit/192kHz، DSD، WAV و 4K HDR",

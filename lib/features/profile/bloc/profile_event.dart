@@ -1,27 +1,37 @@
-abstract class ProfileEvent {
+sealed class ProfileEvent {
   const ProfileEvent();
 
-  const factory ProfileEvent.loadProfile({bool force}) = LoadProfileEvent;
-  const factory ProfileEvent.updateLocalAlias({required String alias}) = UpdateLocalAliasEvent;
-  const factory ProfileEvent.updateUserPhoto({String? photoPath}) = UpdateUserPhotoEvent;
-  const factory ProfileEvent.rescanMediaVault() = RescanMediaVaultEvent;
+  const factory ProfileEvent.loadProfile() = LoadProfileEvent;
+  const factory ProfileEvent.loadStorage({required int revision, bool force}) =
+      LoadProfileStorageEvent;
+  const factory ProfileEvent.updateLocalAlias({required String alias}) =
+      UpdateLocalAliasEvent;
+  const factory ProfileEvent.updateUserPhoto({
+    String? photoPath,
+    bool fromPicker,
+  }) = UpdateUserPhotoEvent;
 }
 
-class LoadProfileEvent extends ProfileEvent {
+final class LoadProfileEvent extends ProfileEvent {
+  const LoadProfileEvent();
+}
+
+final class LoadProfileStorageEvent extends ProfileEvent {
+  const LoadProfileStorageEvent({required this.revision, this.force = false});
+
+  final int revision;
   final bool force;
-  const LoadProfileEvent({this.force = false});
 }
 
-class UpdateLocalAliasEvent extends ProfileEvent {
-  final String alias;
+final class UpdateLocalAliasEvent extends ProfileEvent {
   const UpdateLocalAliasEvent({required this.alias});
+
+  final String alias;
 }
 
-class UpdateUserPhotoEvent extends ProfileEvent {
+final class UpdateUserPhotoEvent extends ProfileEvent {
+  const UpdateUserPhotoEvent({this.photoPath, this.fromPicker = false});
+
   final String? photoPath;
-  const UpdateUserPhotoEvent({this.photoPath});
-}
-
-class RescanMediaVaultEvent extends ProfileEvent {
-  const RescanMediaVaultEvent();
+  final bool fromPicker;
 }

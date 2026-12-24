@@ -31,7 +31,9 @@ import 'package:maxler_player/features/player/widgets/now_playing_up_next_hint.d
 import 'package:maxler_player/features/player/widgets/now_playing_volume_bar.dart';
 
 class NowPlayingScreen extends StatefulWidget {
-  const NowPlayingScreen({super.key});
+  const NowPlayingScreen({super.key, this.onClose});
+
+  final VoidCallback? onClose;
 
   @override
   State<NowPlayingScreen> createState() => _NowPlayingScreenState();
@@ -402,7 +404,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
               color: appColors.textPrimary,
               size: 28.sp,
             ),
-            onPressed: () {
+            onPressed: widget.onClose ?? () {
               if (context.canPop()) {
                 context.pop();
               } else {

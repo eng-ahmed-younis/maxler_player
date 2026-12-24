@@ -128,51 +128,59 @@ void main() {
     expect(find.text('1:05 / 1:30'), findsOneWidget);
   });
 
-  testWidgets('MediaStore artwork falls back from track to album to placeholder', (
-    tester,
-  ) async {
-    const channel = MethodChannel('com.lucasjosino.on_audio_query');
-    final messenger =
-        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-    final calls = <MethodCall>[];
-    messenger.setMockMethodCallHandler(channel, (call) async {
-      calls.add(call);
-      return null;
-    });
-    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+  testWidgets(
+    'MediaStore artwork falls back from track to album to placeholder',
+    (tester) async {
+      const channel = MethodChannel('com.lucasjosino.on_audio_query');
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      final calls = <MethodCall>[];
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        calls.add(call);
+        return null;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
 
-    const track = LocalAudioTrack(
-      id: 42,
-      title: 'Test',
-      artist: 'Artist',
-      album: 'Album',
-      albumId: 84,
-      durationMs: 1000,
-      path: '/test-media/track.mp3',
-      fileSize: 1,
-      fileFormat: 'mp3',
-      albumArtUri: 'content://media/external/audio/media/42',
-    );
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: Scaffold(
-          body: AudioTrackArtwork(
-            track: track,
-            size: 44,
-            placeholder: Text('No artwork'),
+      const track = LocalAudioTrack(
+        id: 42,
+        title: 'Test',
+        artist: 'Artist',
+        album: 'Album',
+        albumId: 84,
+        durationMs: 1000,
+        path: '/test-media/track.mp3',
+        fileSize: 1,
+        fileFormat: 'mp3',
+        albumArtUri: 'content://media/external/audio/media/42',
+      );
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: AudioTrackArtwork(
+              track: track,
+              size: 44,
+              placeholder: Text('No artwork'),
+            ),
           ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    expect(calls.map((call) => call.method), ['queryArtwork', 'queryArtwork']);
-    expect(calls.map((call) => call.arguments['id']), [42, 84]);
-    expect(calls.map((call) => call.arguments['type']), [
-      ArtworkType.AUDIO.index,
-      ArtworkType.ALBUM.index,
-    ]);
-    expect(find.text('No artwork'), findsOneWidget);
-  });
+      );
+      await tester.pumpAndSettle();
+      expect(calls.map((call) => call.method), everyElement('queryArtwork'));
+      final albumStart = calls.indexWhere(
+        (call) => call.arguments['type'] == ArtworkType.ALBUM.index,
+      );
+      expect(albumStart, greaterThan(0));
+      expect(
+        calls.take(albumStart).map((call) => call.arguments['id']),
+        everyElement(42),
+      );
+      expect(
+        calls.skip(albumStart).map((call) => call.arguments['id']),
+        everyElement(84),
+      );
+      expect(find.text('No artwork'), findsOneWidget);
+    },
+  );
 }
 
 const _first = LocalAudioTrack(

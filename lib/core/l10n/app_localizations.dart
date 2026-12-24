@@ -98,6 +98,54 @@ abstract class AppLocalizations {
     Locale('en'),
   ];
 
+  /// No description provided for @profileLocalUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Local user'**
+  String get profileLocalUser;
+
+  /// No description provided for @profilePhotoSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo updated.'**
+  String get profilePhotoSaved;
+
+  /// No description provided for @profileSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your changes.'**
+  String get profileSaveFailed;
+
+  /// No description provided for @profileStorageUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Device storage information is unavailable.'**
+  String get profileStorageUnavailable;
+
+  /// No description provided for @profileIndexedMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'Indexed media'**
+  String get profileIndexedMedia;
+
+  /// No description provided for @profileMediaSummaryUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Indexed media information is unavailable.'**
+  String get profileMediaSummaryUnavailable;
+
+  /// No description provided for @profileFreeOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{free} GB free of {total} GB'**
+  String profileFreeOfTotal(Object free, Object total);
+
+  /// No description provided for @profileGigabytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} GB'**
+  String profileGigabytes(Object size);
+
   /// No description provided for @clearAudioCacheFailed.
   ///
   /// In en, this message translates to:
@@ -397,6 +445,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Vault Scan Complete • Recalled {tracks} tracks & {videos} videos'**
   String rescanSuccessMessage(String tracks, String videos);
+
+  /// No description provided for @profileContinueListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue Listening'**
+  String get profileContinueListening;
 
   /// No description provided for @continueWatching.
   ///
@@ -1643,13 +1697,13 @@ abstract class AppLocalizations {
   /// No description provided for @offlinePrivacyTitle.
   ///
   /// In en, this message translates to:
-  /// **'100% Offline Privacy'**
+  /// **'Local library and online streaming'**
   String get offlinePrivacyTitle;
 
   /// No description provided for @offlinePrivacySub.
   ///
   /// In en, this message translates to:
-  /// **'Zero cloud telemetry. Your media library stays securely on your device storage.'**
+  /// **'Your local library is stored on your device. Online search and streaming use an internet connection.'**
   String get offlinePrivacySub;
 
   /// No description provided for @engineAndArchitectureHeading.

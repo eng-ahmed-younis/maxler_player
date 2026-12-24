@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
@@ -9,7 +10,6 @@ class ProfileHeaderCard extends StatelessWidget {
   final String? userPhotoPath;
   final VoidCallback onEditAliasPressed;
   final VoidCallback onEditPhotoPressed;
-  final VoidCallback onQrPressed;
 
   const ProfileHeaderCard({
     super.key,
@@ -17,7 +17,6 @@ class ProfileHeaderCard extends StatelessWidget {
     this.userPhotoPath,
     required this.onEditAliasPressed,
     required this.onEditPhotoPressed,
-    required this.onQrPressed,
   });
 
   @override
@@ -70,10 +69,7 @@ class ProfileHeaderCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: appColors.primaryGold,
                     shape: BoxShape.circle,
-                    border: Border.all(
-                      color: appColors.surface,
-                      width: 2.5,
-                    ),
+                    border: Border.all(color: appColors.surface, width: 2.5),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withValues(alpha: 0.3),
@@ -103,15 +99,6 @@ class ProfileHeaderCard extends StatelessWidget {
             letterSpacing: -0.3,
           ),
         ),
-        SizedBox(height: 4.h),
-        Text(
-          l10n.profileUserSubtitle,
-          style: TextStyle(
-            color: appColors.textSecondary,
-            fontSize: 12.sp,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
         SizedBox(height: 16.h),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -122,33 +109,28 @@ class ProfileHeaderCard extends StatelessWidget {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: appColors.surfaceContainerLow,
                   foregroundColor: appColors.textPrimary,
-                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 16.w,
+                    vertical: 10.h,
+                  ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12.r),
-                    side: BorderSide(color: appColors.outline.withValues(alpha: 0.15)),
+                    side: BorderSide(
+                      color: appColors.outline.withValues(alpha: 0.15),
+                    ),
                   ),
                   elevation: 0,
                 ),
                 icon: Icon(Icons.edit_note_rounded, size: 18.sp),
                 label: Text(
                   l10n.editLocalAlias,
-                  style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w600),
+                  style: TextStyle(
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-            ),
-            SizedBox(width: 12.w),
-            IconButton(
-              onPressed: onQrPressed,
-              style: IconButton.styleFrom(
-                backgroundColor: appColors.surfaceContainerLow,
-                padding: EdgeInsets.all(12.r),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12.r),
-                  side: BorderSide(color: appColors.outline.withValues(alpha: 0.15)),
-                ),
-              ),
-              icon: Icon(Icons.qr_code_rounded, color: appColors.textSecondary, size: 20.sp),
             ),
           ],
         ),

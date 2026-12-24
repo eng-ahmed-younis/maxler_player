@@ -1,12 +1,15 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:path_provider/path_provider.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/service/audio/api/audio_player_service.dart';
+import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
+import 'package:maxler_player/core/widgets/audio_track_artwork.dart';
+import 'package:maxler_player/core/widgets/local_video_thumbnail.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/navigation/app_routes.dart';
 import 'package:maxler_player/features/profile/bloc/profile_bloc.dart';
@@ -19,11 +22,37 @@ import 'package:maxler_player/core/utils/extention/theme_context_extension.dart'
 import 'package:maxler_player/features/profile/widgets/profile_header_card.dart';
 import 'package:maxler_player/features/profile/widgets/select_photo_bottom_sheet.dart';
 
-
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
-  Future<void> _showEditAliasDialog(BuildContext context, String currentAlias) async {
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  late final ProfileBloc _profileBloc;
+
+  @override
+  void initState() {
+    super.initState();
+    _profileBloc = serviceLocator<ProfileBloc>()
+      ..add(const ProfileEvent.loadProfile());
+    _loadStorage();
+  }
+
+  void _loadStorage({bool force = false}) {
+    _profileBloc.add(
+      ProfileEvent.loadStorage(
+        revision: context.read<HomeBloc>().state.videoLibraryRevision,
+        force: force,
+      ),
+    );
+  }
+
+  Future<void> _showEditAliasDialog(
+    BuildContext context,
+    String currentAlias,
+  ) async {
     final profileBloc = context.read<ProfileBloc>();
 
     final newAlias = await showDialog<String>(
@@ -33,16 +62,13 @@ class ProfileScreen extends StatelessWidget {
 
     if (newAlias != null && newAlias.isNotEmpty && context.mounted) {
       profileBloc.add(ProfileEvent.updateLocalAlias(alias: newAlias));
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(context.currentLocalizations.updatedAliasMsg(newAlias)),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
     }
   }
 
-  Future<void> _showSelectPhotoBottomSheet(BuildContext context, String? currentPhotoPath) async {
+  Future<void> _showSelectPhotoBottomSheet(
+    BuildContext context,
+    String? currentPhotoPath,
+  ) async {
     final profileBloc = context.read<ProfileBloc>();
 
     final result = await SelectPhotoBottomSheet.show(
@@ -57,9 +83,11 @@ class ProfileScreen extends StatelessWidget {
     } else if (result == SelectPhotoBottomSheet.actionGallery) {
       await _pickAndSaveImage(context, profileBloc, ImageSource.gallery);
     } else {
-      profileBloc.add(ProfileEvent.updateUserPhoto(
-        photoPath: result.isNotEmpty ? result : null,
-      ));
+      profileBloc.add(
+        ProfileEvent.updateUserPhoto(
+          photoPath: result.isNotEmpty ? result : null,
+        ),
+      );
     }
   }
 
@@ -70,32 +98,38 @@ class ProfileScreen extends StatelessWidget {
   ) async {
     try {
       final picker = ImagePicker();
-      final xFile = await picker.pickImage(source: source);
+      final xFile = await picker.pickImage(
+        source: source,
+        maxWidth: 512,
+        maxHeight: 512,
+        imageQuality: 85,
+      );
 
       if (xFile != null && context.mounted) {
-        final bytes = await xFile.readAsBytes();
-        final appDir = await getApplicationDocumentsDirectory();
-        final fileName = 'profile_${DateTime.now().millisecondsSinceEpoch}.jpg';
-        final savedFile = File('${appDir.path}/$fileName');
-        await savedFile.writeAsBytes(bytes);
-
-        if (context.mounted) {
-          profileBloc.add(ProfileEvent.updateUserPhoto(photoPath: savedFile.path));
-        }
+        profileBloc.add(
+          ProfileEvent.updateUserPhoto(photoPath: xFile.path, fromPicker: true),
+        );
       }
     } catch (e) {
       debugPrint('Error picking image: $e');
       if (context.mounted) {
-        final isChannelError = e.toString().contains('channel-error') ||
+        final isChannelError =
+            e.toString().contains('channel-error') ||
             e.toString().contains('Unable to establish connection');
 
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(isChannelError
-                ? context.currentLocalizations.cameraPluginError
-                : (source == ImageSource.camera
-                    ? context.currentLocalizations.cameraAccessFailed(e.toString())
-                    : context.currentLocalizations.galleryAccessFailed(e.toString()))),
+            content: Text(
+              isChannelError
+                  ? context.currentLocalizations.cameraPluginError
+                  : (source == ImageSource.camera
+                        ? context.currentLocalizations.cameraAccessFailed(
+                            e.toString(),
+                          )
+                        : context.currentLocalizations.galleryAccessFailed(
+                            e.toString(),
+                          )),
+            ),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -105,350 +139,256 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: serviceLocator<ProfileBloc>()..add(const ProfileEvent.loadProfile()),
-      child: BlocConsumer<ProfileBloc, ProfileState>(
-        listener: (context, state) {
-          if (state.rescanSummary != null) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(state.rescanSummary!),
-                backgroundColor: context.appColors.surfaceContainerLow,
-                behavior: SnackBarBehavior.floating,
-              ),
-            );
-          }
-        },
-        builder: (context, state) {
-          final appColors = context.appColors;
-          final l10n = context.currentLocalizations;
-          final percent = state.totalSpaceGb > 0 ? (state.usedSpaceGb / state.totalSpaceGb) * 100 : 0.0;
-          final freeGb = state.totalSpaceGb - state.usedSpaceGb > 0 ? state.totalSpaceGb - state.usedSpaceGb : 0.0;
-
-          return AnnotatedRegion<SystemUiOverlayStyle>(
-            value: AppSystemBarStyle.styleFor(context),
-            child: Scaffold(
-            backgroundColor: appColors.surface,
-            appBar: AppBar(
-              backgroundColor: Colors.transparent,
-              elevation: 0,
-              leading: IconButton(
-                icon: Icon(
-                  Icons.arrow_back_rounded,
-                  color: appColors.textPrimary,
+    return BlocListener<HomeBloc, HomeState>(
+      listenWhen: (previous, current) =>
+          previous.videoLibraryRevision != current.videoLibraryRevision,
+      listener: (_, _) => _loadStorage(),
+      child: BlocProvider.value(
+        value: _profileBloc,
+        child: BlocConsumer<ProfileBloc, ProfileState>(
+          listenWhen: (previous, current) =>
+              previous.noticeId != current.noticeId,
+          listener: (context, state) {
+            final l10n = context.currentLocalizations;
+            final message = switch (state.notice) {
+              ProfileNotice.aliasSaved => l10n.updatedAliasMsg(state.userAlias),
+              ProfileNotice.photoSaved => l10n.profilePhotoSaved,
+              ProfileNotice.saveFailed => l10n.profileSaveFailed,
+              null => null,
+            };
+            if (message != null) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(message),
+                  behavior: SnackBarBehavior.floating,
                 ),
-                onPressed: () => context.pop(),
-              ),
-              title: Text(
-                l10n.profileTitle,
-                style: TextStyle(
-                  color: appColors.textPrimary,
-                  fontSize: 20.sp,
-                  fontWeight: FontWeight.w700,
+              );
+            }
+          },
+          builder: (context, state) {
+            final appColors = context.appColors;
+            final l10n = context.currentLocalizations;
+            return AnnotatedRegion<SystemUiOverlayStyle>(
+              value: AppSystemBarStyle.styleFor(context),
+              child: Scaffold(
+                backgroundColor: appColors.surface,
+                appBar: AppBar(
+                  backgroundColor: Colors.transparent,
+                  elevation: 0,
+                  leading: IconButton(
+                    icon: Icon(
+                      Icons.arrow_back_rounded,
+                      color: appColors.textPrimary,
+                    ),
+                    onPressed: () => context.pop(),
+                  ),
+                  title: Text(
+                    l10n.profileTitle,
+                    style: TextStyle(
+                      color: appColors.textPrimary,
+                      fontSize: 20.sp,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                 ),
-              ),
-            ),
-            body: state.isLoading
-                ? Center(
-                    child: CircularProgressIndicator(color: appColors.primaryGold),
-                  )
-                : SingleChildScrollView(
-                    physics: const BouncingScrollPhysics(),
-                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        // User Avatar & Header Card
-                        ProfileHeaderCard(
-                          userAlias: state.userAlias,
-                          userPhotoPath: state.userPhotoPath,
-                          onEditAliasPressed: () => _showEditAliasDialog(context, state.userAlias),
-                          onEditPhotoPressed: () => _showSelectPhotoBottomSheet(context, state.userPhotoPath),
-                          onQrPressed: () => context.push(AppRoutes.about),
+                body: SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 16.w,
+                    vertical: 12.h,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      // User Avatar & Header Card
+                      ProfileHeaderCard(
+                        userAlias: state.userAlias.isEmpty
+                            ? l10n.profileLocalUser
+                            : state.userAlias,
+                        userPhotoPath: state.userPhotoPath,
+                        onEditAliasPressed: () =>
+                            _showEditAliasDialog(context, state.userAlias),
+                        onEditPhotoPressed: () => _showSelectPhotoBottomSheet(
+                          context,
+                          state.userPhotoPath,
                         ),
-                        SizedBox(height: 24.h),
+                      ),
+                      SizedBox(height: 24.h),
 
-                        // Storage Vault Card
-                        Container(
+                      _buildStorageCard(context, state),
+                      SizedBox(height: 16.h),
+                      const _ContinuePlaybackSection(),
+
+                      // Listening & Viewing History Card
+                      InkWell(
+                        onTap: () async {
+                          await context.push(AppRoutes.history);
+                          if (context.mounted) {
+                            context.read<HomeBloc>().add(
+                              const RefreshRecentMediaEvent(),
+                            );
+                          }
+                        },
+                        borderRadius: BorderRadius.circular(16.r),
+                        child: Container(
                           width: double.infinity,
                           padding: EdgeInsets.all(16.r),
                           decoration: BoxDecoration(
-                            color: appColors.surfaceContainerLow.withValues(alpha: 0.35),
+                            color: appColors.surfaceContainerLow.withValues(
+                              alpha: 0.35,
+                            ),
                             borderRadius: BorderRadius.circular(16.r),
-                            border: Border.all(color: appColors.outline.withValues(alpha: 0.12)),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Icon(Icons.sd_storage_rounded, color: appColors.primaryGold, size: 20.sp),
-                                      SizedBox(width: 8.w),
-                                      Text(
-                                        l10n.localVaultStorage,
-                                        style: TextStyle(
-                                          color: appColors.textPrimary,
-                                          fontSize: 16.sp,
-                                          fontWeight: FontWeight.w700,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  Text(
-                                    l10n.indexed,
-                                    style: TextStyle(
-                                      color: appColors.primaryGold,
-                                      fontSize: 10.sp,
-                                      fontWeight: FontWeight.w800,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              SizedBox(height: 14.h),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    '${state.usedSpaceGb.toStringAsFixed(1)} GB / ${state.totalSpaceGb.toStringAsFixed(0)} GB',
-                                    style: TextStyle(
-                                      color: appColors.textPrimary,
-                                      fontSize: 18.sp,
-                                      fontWeight: FontWeight.w800,
-                                    ),
-                                  ),
-                                  Text(
-                                    l10n.percentFull(percent.toStringAsFixed(1)),
-                                    style: TextStyle(
-                                      color: appColors.primaryGold,
-                                      fontSize: 12.sp,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              SizedBox(height: 8.h),
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(4.r),
-                                child: LinearProgressIndicator(
-                                  value: state.totalSpaceGb > 0 ? (state.usedSpaceGb / state.totalSpaceGb).clamp(0.0, 1.0) : 0.0,
-                                  minHeight: 6.h,
-                                  backgroundColor: appColors.surfaceContainerLow,
-                                  color: appColors.primaryGold,
-                                ),
-                              ),
-                              SizedBox(height: 12.h),
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: _buildStorageStatPill(
-                                      appColors: appColors,
-                                      dotColor: appColors.primaryGold,
-                                      label: l10n.musicLabel,
-                                      gbText: '${state.musicGb.toStringAsFixed(1)} GB',
-                                      countText: l10n.tracksCount(state.tracksCount.toString()),
-                                    ),
-                                  ),
-                                  SizedBox(width: 8.w),
-                                  Expanded(
-                                    child: _buildStorageStatPill(
-                                      appColors: appColors,
-                                      dotColor: Colors.amber.shade700,
-                                      label: l10n.videoLabel,
-                                      gbText: '${state.videoGb.toStringAsFixed(1)} GB',
-                                      countText: l10n.filesCount(state.videosCount.toString()),
-                                    ),
-                                  ),
-                                  SizedBox(width: 8.w),
-                                  Expanded(
-                                    child: _buildStorageStatPill(
-                                      appColors: appColors,
-                                      dotColor: appColors.textSecondary.withValues(alpha: 0.4),
-                                      label: l10n.freeSpaceLabel,
-                                      gbText: '${freeGb.toStringAsFixed(1)} GB',
-                                      countText: l10n.availableLabel,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                        SizedBox(height: 16.h),
-
-                        // Listening & Viewing History Card
-                        InkWell(
-                          onTap: () async {
-                            await context.push(AppRoutes.history);
-                            if (context.mounted) {
-                              context.read<HomeBloc>().add(const HomeEvent.loadHomeMedia());
-                            }
-                          },
-                          borderRadius: BorderRadius.circular(16.r),
-                          child: Container(
-                            width: double.infinity,
-                            padding: EdgeInsets.all(16.r),
-                            decoration: BoxDecoration(
-                              color: appColors.surfaceContainerLow.withValues(alpha: 0.35),
-                              borderRadius: BorderRadius.circular(16.r),
-                              border: Border.all(color: appColors.outline.withValues(alpha: 0.12)),
+                            border: Border.all(
+                              color: appColors.outline.withValues(alpha: 0.12),
                             ),
-                            child: Row(
-                              children: [
-                                Container(
-                                  padding: EdgeInsets.all(10.r),
-                                  decoration: BoxDecoration(
-                                    color: appColors.primaryGold.withValues(alpha: 0.15),
-                                    borderRadius: BorderRadius.circular(12.r),
-                                  ),
-                                  child: Icon(Icons.history_rounded, color: appColors.primaryGold, size: 22.sp),
-                                ),
-                                SizedBox(width: 14.w),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        l10n.historyTitle,
-                                        style: TextStyle(
-                                          color: appColors.textPrimary,
-                                          fontSize: 15.sp,
-                                          fontWeight: FontWeight.w700,
-                                        ),
-                                      ),
-                                      SizedBox(height: 2.h),
-                                      Text(
-                                        l10n.historySubtitle,
-                                        style: TextStyle(
-                                          color: appColors.textSecondary,
-                                          fontSize: 12.sp,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                Icon(
-                                  Directionality.of(context) == TextDirection.rtl
-                                      ? Icons.chevron_left_rounded
-                                      : Icons.chevron_right_rounded,
-                                  color: appColors.textSecondary,
-                                  size: 22.sp,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: 16.h),
-
-                        // About App Card
-                        InkWell(
-                          onTap: () => context.push(AppRoutes.about),
-                          borderRadius: BorderRadius.circular(16.r),
-                          child: Container(
-                            width: double.infinity,
-                            padding: EdgeInsets.all(16.r),
-                            decoration: BoxDecoration(
-                              color: appColors.surfaceContainerLow.withValues(alpha: 0.35),
-                              borderRadius: BorderRadius.circular(16.r),
-                              border: Border.all(color: appColors.outline.withValues(alpha: 0.12)),
-                            ),
-                            child: Row(
-                              children: [
-                                Container(
-                                  padding: EdgeInsets.all(10.r),
-                                  decoration: BoxDecoration(
-                                    color: appColors.primaryGold.withValues(alpha: 0.15),
-                                    borderRadius: BorderRadius.circular(12.r),
-                                  ),
-                                  child: Icon(Icons.info_outline_rounded, color: appColors.primaryGold, size: 22.sp),
-                                ),
-                                SizedBox(width: 14.w),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        l10n.aboutMaxlerPlayer,
-                                        style: TextStyle(
-                                          color: appColors.textPrimary,
-                                          fontSize: 15.sp,
-                                          fontWeight: FontWeight.w700,
-                                        ),
-                                      ),
-                                      SizedBox(height: 2.h),
-                                      Text(
-                                        l10n.aboutMaxlerPlayerDesc,
-                                        style: TextStyle(
-                                          color: appColors.textSecondary,
-                                          fontSize: 12.sp,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                Icon(
-                                  Directionality.of(context) == TextDirection.rtl
-                                      ? Icons.chevron_left_rounded
-                                      : Icons.chevron_right_rounded,
-                                  color: appColors.textSecondary,
-                                  size: 22.sp,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: 16.h),
-
-                        // Privacy Guarantee Card
-                        Container(
-                          width: double.infinity,
-                          padding: EdgeInsets.all(16.r),
-                          decoration: BoxDecoration(
-                            color: appColors.surfaceContainerLow.withValues(alpha: 0.6),
-                            borderRadius: BorderRadius.circular(16.r),
-                            border: Border.all(color: appColors.primaryGold.withValues(alpha: 0.2)),
                           ),
                           child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Icon(Icons.security_rounded, color: appColors.primaryGold, size: 24.sp),
-                              SizedBox(width: 12.w),
+                              Container(
+                                padding: EdgeInsets.all(10.r),
+                                decoration: BoxDecoration(
+                                  color: appColors.primaryGold.withValues(
+                                    alpha: 0.15,
+                                  ),
+                                  borderRadius: BorderRadius.circular(12.r),
+                                ),
+                                child: Icon(
+                                  Icons.history_rounded,
+                                  color: appColors.primaryGold,
+                                  size: 22.sp,
+                                ),
+                              ),
+                              SizedBox(width: 14.w),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      l10n.vaultPrivacyGuarantee,
+                                      l10n.historyTitle,
                                       style: TextStyle(
                                         color: appColors.textPrimary,
-                                        fontSize: 14.sp,
+                                        fontSize: 15.sp,
                                         fontWeight: FontWeight.w700,
                                       ),
                                     ),
-                                    SizedBox(height: 4.h),
+                                    SizedBox(height: 2.h),
                                     Text(
-                                      l10n.vaultPrivacyDesc,
+                                      l10n.historySubtitle,
                                       style: TextStyle(
                                         color: appColors.textSecondary,
-                                        fontSize: 11.sp,
-                                        height: 1.3,
+                                        fontSize: 12.sp,
                                       ),
                                     ),
                                   ],
                                 ),
                               ),
+                              Icon(
+                                Directionality.of(context) == TextDirection.rtl
+                                    ? Icons.chevron_left_rounded
+                                    : Icons.chevron_right_rounded,
+                                color: appColors.textSecondary,
+                                size: 22.sp,
+                              ),
                             ],
                           ),
                         ),
-                        SizedBox(height: 32.h),
-                      ],
-                    ),
+                      ),
+                      SizedBox(height: 16.h),
+
+                      SizedBox(height: 32.h),
+                    ],
                   ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStorageCard(BuildContext context, ProfileState state) {
+    final colors = context.appColors;
+    final l10n = context.currentLocalizations;
+    final disk = state.diskUsage;
+    final library = state.libraryUsage;
+    final usedFraction = disk == null ? null : 1 - disk.freeGb / disk.totalGb;
+
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(16.r),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLow.withValues(alpha: 0.35),
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(color: colors.outline.withValues(alpha: 0.12)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.deviceStorageLabel,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          SizedBox(height: 8.h),
+          if (disk != null && usedFraction != null) ...[
+            LinearProgressIndicator(
+              value: usedFraction,
+              color: colors.primaryGold,
             ),
-          );
-        },
+            SizedBox(height: 8.h),
+            Text(
+              l10n.profileFreeOfTotal(
+                disk.freeGb.toStringAsFixed(1),
+                disk.totalGb.toStringAsFixed(1),
+              ),
+            ),
+          ] else if (!state.isLoadingStorage)
+            Text(l10n.profileStorageUnavailable),
+          SizedBox(height: 16.h),
+          Text(
+            l10n.profileIndexedMedia,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          SizedBox(height: 8.h),
+          if (library != null)
+            Row(
+              children: [
+                Expanded(
+                  child: _buildStorageStatPill(
+                    appColors: colors,
+                    dotColor: colors.primaryGold,
+                    label: l10n.musicLabel,
+                    gbText: l10n.profileGigabytes(
+                      library.audioGb.toStringAsFixed(2),
+                    ),
+                    countText: l10n.tracksCount(library.audioCount.toString()),
+                  ),
+                ),
+                SizedBox(width: 8.w),
+                Expanded(
+                  child: _buildStorageStatPill(
+                    appColors: colors,
+                    dotColor: colors.primaryGold,
+                    label: l10n.videoLabel,
+                    gbText: l10n.profileGigabytes(
+                      library.videoGb.toStringAsFixed(2),
+                    ),
+                    countText: l10n.filesCount(library.videoCount.toString()),
+                  ),
+                ),
+              ],
+            )
+          else if (!state.isLoadingStorage)
+            Text(l10n.profileMediaSummaryUnavailable),
+          if (state.isLoadingStorage) ...[
+            SizedBox(height: 8.h),
+            LinearProgressIndicator(color: colors.primaryGold),
+          ] else if (disk == null || library == null)
+            TextButton(
+              onPressed: () => _loadStorage(force: true),
+              child: Text(l10n.retry),
+            ),
+        ],
       ),
     );
   }
@@ -465,9 +405,7 @@ class ProfileScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: appColors.surfaceContainerLow,
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(
-          color: appColors.outline.withValues(alpha: 0.12),
-        ),
+        border: Border.all(color: appColors.outline.withValues(alpha: 0.12)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -511,14 +449,119 @@ class ProfileScreen extends StatelessWidget {
           SizedBox(height: 2.h),
           Text(
             countText,
-            style: TextStyle(
-              color: appColors.textSecondary,
-              fontSize: 10.sp,
-            ),
+            style: TextStyle(color: appColors.textSecondary, fontSize: 10.sp),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _ContinuePlaybackSection extends StatelessWidget {
+  const _ContinuePlaybackSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final video = context.select(
+      (HomeBloc bloc) => bloc.state.recentVideos.firstOrNull,
+    );
+    final audioPlayer = serviceLocator<AudioPlayerService>();
+    final l10n = context.currentLocalizations;
+    final artworkSize = 48.r;
+
+    // Use the live audio session and the shared list of saved video positions.
+    return StreamBuilder<LocalAudioTrack>(
+      stream: audioPlayer.trackStream,
+      builder: (context, _) {
+        final audio = audioPlayer.currentTrack;
+        if (audio == null && video == null) return const SizedBox.shrink();
+
+        return Column(
+          children: [
+            if (audio != null)
+              _resumeTile(
+                context,
+                artwork: AudioTrackArtwork(
+                  track: audio,
+                  size: artworkSize,
+                  placeholder: _artworkPlaceholder(
+                    context,
+                    Icons.headphones_rounded,
+                  ),
+                ),
+                label: l10n.profileContinueListening,
+                mediaTitle: audio.title,
+                onTap: () {
+                  if (audioPlayer.currentTrack == null) return;
+                  if (!audioPlayer.isPlaying) {
+                    context.read<HomeBloc>().add(const TogglePlayPauseEvent());
+                  }
+                  context.push(AppRoutes.player);
+                },
+              ),
+            if (video != null)
+              _resumeTile(
+                context,
+                artwork: LocalVideoThumbnail(
+                  video: video,
+                  placeholder: _artworkPlaceholder(
+                    context,
+                    Icons.videocam_outlined,
+                  ),
+                ),
+                label: l10n.continueWatching,
+                mediaTitle: video.title,
+                onTap: () => context.push(AppRoutes.videoPlayer, extra: video),
+              ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _artworkPlaceholder(BuildContext context, IconData icon) {
+    final colors = context.appColors;
+    return ColoredBox(
+      color: colors.primaryGold.withValues(alpha: 0.12),
+      child: Center(child: Icon(icon, color: colors.primaryGold)),
+    );
+  }
+
+  Widget _resumeTile(
+    BuildContext context, {
+    required Widget artwork,
+    required String label,
+    required String mediaTitle,
+    required VoidCallback onTap,
+  }) {
+    final colors = context.appColors;
+    final radius = BorderRadius.circular(16.r);
+
+    return Padding(
+      padding: EdgeInsets.only(bottom: 12.h),
+      child: Material(
+        color: colors.surfaceContainerLow.withValues(alpha: 0.35),
+        borderRadius: radius,
+        child: ListTile(
+          shape: RoundedRectangleBorder(borderRadius: radius),
+          leading: ClipRRect(
+            borderRadius: BorderRadius.circular(8.r),
+            child: SizedBox.square(dimension: 48.r, child: artwork),
+          ),
+          title: Text(label),
+          subtitle: Text(
+            mediaTitle,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          trailing: Transform.flip(
+            flipX: Directionality.of(context) == TextDirection.rtl,
+            child: const Icon(Icons.play_arrow_rounded),
+          ),
+          onTap: onTap,
+        ),
       ),
     );
   }
@@ -557,9 +600,7 @@ class _EditAliasDialogState extends State<_EditAliasDialog> {
       backgroundColor: appColors.surfaceContainerLow,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20.r),
-        side: BorderSide(
-          color: appColors.primaryGold.withValues(alpha: 0.25),
-        ),
+        side: BorderSide(color: appColors.primaryGold.withValues(alpha: 0.25)),
       ),
       title: Text(
         l10n.editLocalAlias,
@@ -587,7 +628,9 @@ class _EditAliasDialogState extends State<_EditAliasDialog> {
           hintText: l10n.editLocalAliasHint,
           hintStyle: TextStyle(color: appColors.textSecondary),
           enabledBorder: UnderlineInputBorder(
-            borderSide: BorderSide(color: appColors.outline.withValues(alpha: 0.3)),
+            borderSide: BorderSide(
+              color: appColors.outline.withValues(alpha: 0.3),
+            ),
           ),
           focusedBorder: UnderlineInputBorder(
             borderSide: BorderSide(color: appColors.primaryGold),

@@ -1,63 +1,51 @@
-class ProfileState {
-  final bool isLoading;
-  final String userAlias;
-  final String? userPhotoPath;
-  final double totalSpaceGb;
-  final double usedSpaceGb;
-  final double musicGb;
-  final double videoGb;
-  final int tracksCount;
-  final int videosCount;
-  final int playlistsCount;
-  final bool isRescanning;
-  final String? rescanSummary;
-  final List<String> mountedDirectories;
+typedef ProfileDiskUsage = ({double totalGb, double freeGb});
+typedef ProfileLibraryUsage = ({
+  double audioGb,
+  double videoGb,
+  int audioCount,
+  int videoCount,
+});
 
+enum ProfileNotice { aliasSaved, photoSaved, saveFailed }
+
+class ProfileState {
   const ProfileState({
-    this.isLoading = false,
-    this.userAlias = 'Alex (Local User)',
+    this.userAlias = '',
     this.userPhotoPath,
-    this.totalSpaceGb = 128.0,
-    this.usedSpaceGb = 12.5,
-    this.musicGb = 0.0,
-    this.videoGb = 0.0,
-    this.tracksCount = 0,
-    this.videosCount = 0,
-    this.playlistsCount = 0,
-    this.isRescanning = false,
-    this.rescanSummary,
-    this.mountedDirectories = const [],
+    this.isLoadingStorage = true,
+    this.diskUsage,
+    this.libraryUsage,
+    this.notice,
+    this.noticeId = 0,
   });
 
+  final String userAlias;
+  final String? userPhotoPath;
+  final bool isLoadingStorage;
+  final ProfileDiskUsage? diskUsage;
+  final ProfileLibraryUsage? libraryUsage;
+  final ProfileNotice? notice;
+  final int noticeId;
+
   ProfileState copyWith({
-    bool? isLoading,
     String? userAlias,
     String? Function()? userPhotoPath,
-    double? totalSpaceGb,
-    double? usedSpaceGb,
-    double? musicGb,
-    double? videoGb,
-    int? tracksCount,
-    int? videosCount,
-    int? playlistsCount,
-    bool? isRescanning,
-    String? rescanSummary,
-    List<String>? mountedDirectories,
+    bool? isLoadingStorage,
+    ProfileDiskUsage? Function()? diskUsage,
+    ProfileLibraryUsage? Function()? libraryUsage,
+    ProfileNotice? notice,
+    int? noticeId,
   }) {
     return ProfileState(
-      isLoading: isLoading ?? this.isLoading,
       userAlias: userAlias ?? this.userAlias,
-      userPhotoPath: userPhotoPath != null ? userPhotoPath() : this.userPhotoPath,
-      totalSpaceGb: totalSpaceGb ?? this.totalSpaceGb,
-      usedSpaceGb: usedSpaceGb ?? this.usedSpaceGb,
-      musicGb: musicGb ?? this.musicGb,
-      videoGb: videoGb ?? this.videoGb,
-      tracksCount: tracksCount ?? this.tracksCount,
-      videosCount: videosCount ?? this.videosCount,
-      playlistsCount: playlistsCount ?? this.playlistsCount,
-      isRescanning: isRescanning ?? this.isRescanning,
-      rescanSummary: rescanSummary,
-      mountedDirectories: mountedDirectories ?? this.mountedDirectories,
+      userPhotoPath: userPhotoPath == null
+          ? this.userPhotoPath
+          : userPhotoPath(),
+      isLoadingStorage: isLoadingStorage ?? this.isLoadingStorage,
+      diskUsage: diskUsage == null ? this.diskUsage : diskUsage(),
+      libraryUsage: libraryUsage == null ? this.libraryUsage : libraryUsage(),
+      notice: notice ?? this.notice,
+      noticeId: noticeId ?? this.noticeId,
     );
   }
 }

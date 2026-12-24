@@ -1,4 +1,12 @@
 {
+  "profileLocalUser": "Local user",
+  "profilePhotoSaved": "Profile photo updated.",
+  "profileSaveFailed": "Could not save your changes.",
+  "profileStorageUnavailable": "Device storage information is unavailable.",
+  "profileIndexedMedia": "Indexed media",
+  "profileMediaSummaryUnavailable": "Indexed media information is unavailable.",
+  "profileFreeOfTotal": "{free} GB free of {total} GB",
+  "profileGigabytes": "{size} GB",
   "clearAudioCacheFailed": "Unable to clear the audio cache.",
   "exportPlaylistFile": "Export playlist as M3U8",
   "playlistCoverSaveFailed": "Unable to save the playlist cover.",
@@ -68,6 +76,7 @@
       "videos": {"type": "String"}
     }
   },
+  "profileContinueListening": "Continue Listening",
   "continueWatching": "Continue Watching",
   "inProgress": "{count} in progress",
   "@inProgress": {
@@ -376,8 +385,8 @@
   "losslessAudioEngineSub": "Direct hardware rendering for FLAC, ALAC, DSD, and 32-bit / 384kHz masters.",
   "cinemaVaultTitle": "Cinema Vault & HDR",
   "cinemaVaultSub": "Dolby Vision & 4K offline playback with zero-latency buffer management.",
-  "offlinePrivacyTitle": "100% Offline Privacy",
-  "offlinePrivacySub": "Zero cloud telemetry. Your media library stays securely on your device storage.",
+  "offlinePrivacyTitle": "Local library and online streaming",
+  "offlinePrivacySub": "Your local library is stored on your device. Online search and streaming use an internet connection.",
   "engineAndArchitectureHeading": "ENGINE & ARCHITECTURE",
   "losslessCodecTitle": "Lossless Codec Suite",
   "losslessCodecSub": "Native playback for 24-bit/192kHz FLAC, DSD, WAV & 4K HDR",
