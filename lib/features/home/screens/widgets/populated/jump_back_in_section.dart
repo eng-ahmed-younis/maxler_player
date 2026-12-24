@@ -126,14 +126,14 @@ class JumpBackInSection extends StatelessWidget {
                       track: track,
                       size: 155.w,
                       placeholder: Container(
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           gradient: LinearGradient(
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                             colors: [
-                              Color(0xFF231F19),
-                              Color(0xFF141311),
-                              Color(0xFF0C0B0A),
+                              appColors.audioCardGradientStart,
+                              appColors.audioCardGradientMid,
+                              appColors.audioCardGradientEnd,
                             ],
                           ),
                         ),

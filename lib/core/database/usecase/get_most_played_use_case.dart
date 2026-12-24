@@ -11,4 +11,7 @@ class GetMostPlayedUseCase {
   Future<List<PlaybackStat>> execute({int limit = 100}) {
     return _repository.getMostPlayed(limit: limit);
   }
+
+  Stream<List<PlaybackStat>> watch({int limit = 100}) =>
+      _repository.watchMostPlayed(limit: limit);
 }

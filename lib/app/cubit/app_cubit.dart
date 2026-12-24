@@ -5,6 +5,7 @@ import 'package:maxler_player/app/cubit/app_state.dart';
 import 'package:maxler_player/core/constants/storage_keys.dart';
 import 'package:maxler_player/core/l10n/enum/app_language.dart';
 import 'package:maxler_player/core/service/storage/storage_service.dart';
+import 'package:maxler_player/core/theme/app_palette.dart';
 
 @lazySingleton
 class AppCubit extends Cubit<AppState> {
@@ -20,14 +21,26 @@ class AppCubit extends Cubit<AppState> {
 
     final themeModeStr = await _storageService.getThemeMode();
     final themeMode = _parseThemeMode(themeModeStr);
+    final storedPalette = await _storageService.getString(
+      LocalStorageKeys.themePaletteKey,
+    );
+    final palette = AppPalette.values.firstWhere(
+      (palette) => palette.name == storedPalette,
+      orElse: () => AppPalette.classic,
+    );
 
-    final oledBlack = await _storageService.getBool(LocalStorageKeys.oledBlackModeKey) ?? true;
+    final oledBlack =
+        await _storageService.getBool(LocalStorageKeys.oledBlackModeKey) ??
+        true;
 
-    emit(state.copyWith(
-      language: language,
-      themeMode: themeMode,
-      oledBlackMode: oledBlack,
-    ));
+    emit(
+      state.copyWith(
+        language: language,
+        themeMode: themeMode,
+        palette: palette,
+        oledBlackMode: oledBlack,
+      ),
+    );
   }
 
   ThemeMode _parseThemeMode(String mode) {
@@ -61,5 +74,13 @@ class AppCubit extends Cubit<AppState> {
   Future<void> setOledBlack(bool enabled) async {
     await _storageService.setBool(LocalStorageKeys.oledBlackModeKey, enabled);
     emit(state.copyWith(oledBlackMode: enabled));
+  }
+
+  Future<void> setPalette(AppPalette palette) async {
+    await _storageService.setString(
+      LocalStorageKeys.themePaletteKey,
+      palette.name,
+    );
+    emit(state.copyWith(palette: palette));
   }
 }

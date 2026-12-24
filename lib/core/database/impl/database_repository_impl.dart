@@ -164,12 +164,18 @@ class DatabaseRepositoryImpl implements DatabaseRepository {
   }
 
   @override
-  Future<List<PlaybackStat>> getMostPlayed({int limit = 10}) {
-    return (_db.select(_db.playbackStats)
-          ..orderBy([(s) => OrderingTerm.desc(s.playCount)])
-          ..limit(limit))
-        .get();
-  }
+  Future<List<PlaybackStat>> getMostPlayed({int limit = 10}) =>
+      _mostPlayed(limit).get();
+
+  @override
+  Stream<List<PlaybackStat>> watchMostPlayed({int limit = 10}) =>
+      _mostPlayed(limit).watch();
+
+  SimpleSelectStatement<PlaybackStats, PlaybackStat> _mostPlayed(int limit) =>
+      _db.select(_db.playbackStats)
+        ..where((stats) => stats.playCount.isBiggerThanValue(0))
+        ..orderBy([(stats) => OrderingTerm.desc(stats.playCount)])
+        ..limit(limit);
 
   @override
   Future<List<PlaybackStat>> getRecentPlayed({int limit = 10}) {

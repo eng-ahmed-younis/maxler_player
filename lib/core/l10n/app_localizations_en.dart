@@ -556,7 +556,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hiResLossless => 'Hi-Res Lossless';
+  String get hiResLossless => 'Lossless Audio';
 
   @override
   String hiResLosslessCountSpec(String count) {
@@ -1075,27 +1075,72 @@ class AppLocalizationsEn extends AppLocalizations {
       'Scan your device storage to load local audio tracks.';
 
   @override
-  String get hiResLosslessVault => 'Hi-Res Lossless Vault';
+  String get hiResLosslessVault => 'Lossless Audio Library';
 
   @override
-  String get hiResLosslessSub =>
-      '24-Bit / 96kHz+ Bit-Perfect Direct PCM Stream';
+  String get hiResLosslessSub => 'Local tracks in recognized lossless formats';
 
   @override
-  String get searchHiResHint => 'Search Hi-Res FLAC, DSD or WAV tracks...';
+  String get searchHiResHint => 'Search lossless tracks...';
 
   @override
-  String get noHiResTracks => 'No Hi-Res Lossless Tracks';
+  String get noHiResTracks => 'No Lossless Tracks';
 
   @override
   String get hiResEmptyDesc =>
-      'Store 24-bit FLAC, DSD, ALAC or WAV files in your device storage to index them here.';
+      'Add FLAC, ALAC, DSD, APE, or PCM files to your device library.';
 
   @override
   String get codecAllLossless => 'All Lossless';
 
   @override
   String get themeModeLabel => 'Theme Mode';
+
+  @override
+  String get themePaletteLabel => 'Color Palette';
+
+  @override
+  String get themePalettePreview => 'Preview';
+
+  @override
+  String get themePalettePreviewTitle => 'Preview color palettes';
+
+  @override
+  String get themePaletteApply => 'Apply';
+
+  @override
+  String get themePaletteSaveFailed => 'Could not save the color palette.';
+
+  @override
+  String get themePaletteClassic => 'Classic';
+
+  @override
+  String get themePalettePrism => 'Prism';
+
+  @override
+  String get themePaletteClassicDescription => 'Maxler’s original gold accents';
+
+  @override
+  String get themePalettePrismDescription => 'Violet, teal, and coral accents';
+
+  @override
+  String get themePaletteAurora => 'Aurora';
+
+  @override
+  String get themePaletteAuroraDescription => 'Cool blue, mint, and lavender';
+
+  @override
+  String get themePaletteMosaic => 'Mosaic';
+
+  @override
+  String get themePaletteMosaicDescription => 'Rose, cobalt, and amber accents';
+
+  @override
+  String get themePaletteSunset => 'Sunset';
+
+  @override
+  String get themePaletteSunsetDescription =>
+      'Warm orange, pink, and honey tones';
 
   @override
   String get themeSystem => 'System';

@@ -1079,7 +1079,7 @@ abstract class AppLocalizations {
   /// No description provided for @hiResLossless.
   ///
   /// In en, this message translates to:
-  /// **'Hi-Res Lossless'**
+  /// **'Lossless Audio'**
   String get hiResLossless;
 
   /// No description provided for @hiResLosslessCountSpec.
@@ -2039,31 +2039,31 @@ abstract class AppLocalizations {
   /// No description provided for @hiResLosslessVault.
   ///
   /// In en, this message translates to:
-  /// **'Hi-Res Lossless Vault'**
+  /// **'Lossless Audio Library'**
   String get hiResLosslessVault;
 
   /// No description provided for @hiResLosslessSub.
   ///
   /// In en, this message translates to:
-  /// **'24-Bit / 96kHz+ Bit-Perfect Direct PCM Stream'**
+  /// **'Local tracks in recognized lossless formats'**
   String get hiResLosslessSub;
 
   /// No description provided for @searchHiResHint.
   ///
   /// In en, this message translates to:
-  /// **'Search Hi-Res FLAC, DSD or WAV tracks...'**
+  /// **'Search lossless tracks...'**
   String get searchHiResHint;
 
   /// No description provided for @noHiResTracks.
   ///
   /// In en, this message translates to:
-  /// **'No Hi-Res Lossless Tracks'**
+  /// **'No Lossless Tracks'**
   String get noHiResTracks;
 
   /// No description provided for @hiResEmptyDesc.
   ///
   /// In en, this message translates to:
-  /// **'Store 24-bit FLAC, DSD, ALAC or WAV files in your device storage to index them here.'**
+  /// **'Add FLAC, ALAC, DSD, APE, or PCM files to your device library.'**
   String get hiResEmptyDesc;
 
   /// No description provided for @codecAllLossless.
@@ -2077,6 +2077,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Theme Mode'**
   String get themeModeLabel;
+
+  /// No description provided for @themePaletteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Color Palette'**
+  String get themePaletteLabel;
+
+  /// No description provided for @themePalettePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get themePalettePreview;
+
+  /// No description provided for @themePalettePreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview color palettes'**
+  String get themePalettePreviewTitle;
+
+  /// No description provided for @themePaletteApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get themePaletteApply;
+
+  /// No description provided for @themePaletteSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the color palette.'**
+  String get themePaletteSaveFailed;
+
+  /// No description provided for @themePaletteClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get themePaletteClassic;
+
+  /// No description provided for @themePalettePrism.
+  ///
+  /// In en, this message translates to:
+  /// **'Prism'**
+  String get themePalettePrism;
+
+  /// No description provided for @themePaletteClassicDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Maxler’s original gold accents'**
+  String get themePaletteClassicDescription;
+
+  /// No description provided for @themePalettePrismDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Violet, teal, and coral accents'**
+  String get themePalettePrismDescription;
+
+  /// No description provided for @themePaletteAurora.
+  ///
+  /// In en, this message translates to:
+  /// **'Aurora'**
+  String get themePaletteAurora;
+
+  /// No description provided for @themePaletteAuroraDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Cool blue, mint, and lavender'**
+  String get themePaletteAuroraDescription;
+
+  /// No description provided for @themePaletteMosaic.
+  ///
+  /// In en, this message translates to:
+  /// **'Mosaic'**
+  String get themePaletteMosaic;
+
+  /// No description provided for @themePaletteMosaicDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Rose, cobalt, and amber accents'**
+  String get themePaletteMosaicDescription;
+
+  /// No description provided for @themePaletteSunset.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset'**
+  String get themePaletteSunset;
+
+  /// No description provided for @themePaletteSunsetDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm orange, pink, and honey tones'**
+  String get themePaletteSunsetDescription;
 
   /// No description provided for @themeSystem.
   ///

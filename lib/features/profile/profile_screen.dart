@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/service/audio/api/audio_player_service.dart';
+import 'package:maxler_player/core/service/media/audio_resume_store.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/widgets/audio_track_artwork.dart';
@@ -17,6 +18,7 @@ import 'package:maxler_player/features/profile/bloc/profile_event.dart';
 import 'package:maxler_player/features/profile/bloc/profile_state.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
+import 'package:maxler_player/core/utils/default_values.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/profile/widgets/profile_header_card.dart';
@@ -459,8 +461,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 }
 
-class _ContinuePlaybackSection extends StatelessWidget {
+class _ContinuePlaybackSection extends StatefulWidget {
   const _ContinuePlaybackSection();
+
+  @override
+  State<_ContinuePlaybackSection> createState() => _ContinuePlaybackSectionState();
+}
+
+class _ContinuePlaybackSectionState extends State<_ContinuePlaybackSection> {
+  final Future<AudioResumeEntry?> _savedPlayback = AudioResumeStore.read();
 
   @override
   Widget build(BuildContext context) {
@@ -471,11 +480,14 @@ class _ContinuePlaybackSection extends StatelessWidget {
     final l10n = context.currentLocalizations;
     final artworkSize = 48.r;
 
-    // Use the live audio session and the shared list of saved video positions.
-    return StreamBuilder<LocalAudioTrack>(
+    // Prefer the live session. After a cold start, use the saved local source.
+    return FutureBuilder<AudioResumeEntry?>(
+      future: _savedPlayback,
+      builder: (context, saved) => StreamBuilder<LocalAudioTrack>(
       stream: audioPlayer.trackStream,
       builder: (context, _) {
-        final audio = audioPlayer.currentTrack;
+        final resume = saved.data;
+        final audio = audioPlayer.currentTrack ?? resume?.track;
         if (audio == null && video == null) return const SizedBox.shrink();
 
         return Column(
@@ -492,11 +504,16 @@ class _ContinuePlaybackSection extends StatelessWidget {
                   ),
                 ),
                 label: l10n.profileContinueListening,
-                mediaTitle: audio.title,
+                mediaTitle: audio.displayTitle(context),
                 onTap: () {
-                  if (audioPlayer.currentTrack == null) return;
-                  if (!audioPlayer.isPlaying) {
-                    context.read<HomeBloc>().add(const TogglePlayPauseEvent());
+                  final home = context.read<HomeBloc>();
+                  if (audioPlayer.currentTrack == null && resume != null) {
+                    home.add(HomeEvent.playTrack(
+                      track: resume.track,
+                      initialPosition: resume.position,
+                    ));
+                  } else if (!audioPlayer.isPlaying) {
+                    home.add(const TogglePlayPauseEvent());
                   }
                   context.push(AppRoutes.player);
                 },
@@ -518,6 +535,7 @@ class _ContinuePlaybackSection extends StatelessWidget {
           ],
         );
       },
+      ),
     );
   }
 

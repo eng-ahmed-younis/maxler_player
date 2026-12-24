@@ -45,15 +45,6 @@ class MostPlayedBloc extends Bloc<MostPlayedEvent, MostPlayedState> {
         }
       }
 
-      // If no play stats recorded yet, show available tracks with default counts
-      if (sortedTracks.isEmpty && allTracks.isNotEmpty) {
-        for (var i = 0; i < allTracks.length; i++) {
-          final t = allTracks[i];
-          sortedTracks.add(t);
-          countsMap[t.id] = 1;
-        }
-      }
-
       List<LocalAudioTrack> filtered = sortedTracks;
       if (state.searchQuery.isNotEmpty) {
         final query = state.searchQuery.toLowerCase();

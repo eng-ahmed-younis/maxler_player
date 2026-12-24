@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/utils/app_share_helper.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
@@ -33,24 +32,16 @@ class NowPlayingOptionsSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
+    final activeTrack = context.read<HomeBloc>().state.activePlayingTrack;
+    final formatSpec = activeTrack?.formatWithAudioSpec ?? '';
 
     final options = [
+      if (activeTrack != null)
       _OptionItem(
         icon: Icons.playlist_add_rounded,
         label: context.currentLocalizations.addToPlaylist,
         onTap: () {
           Navigator.pop(context);
-          final activeTrack = context.read<HomeBloc>().state.activePlayingTrack ??
-              LocalAudioTrack(
-                id: 0,
-                title: title,
-                artist: artist,
-                album: 'Now Playing',
-                durationMs: 180000,
-                path: '',
-                fileSize: 1024,
-                fileFormat: 'MP3',
-              );
           AddToPlaylistBottomSheet.show(context: context, track: activeTrack);
         },
       ),
@@ -68,29 +59,20 @@ class NowPlayingOptionsSheet extends StatelessWidget {
           Navigator.pop(context);
         },
       ),
+      if (formatSpec.isNotEmpty)
       _OptionItem(
         icon: Icons.info_outline_rounded,
-        label: '${context.currentLocalizations.audioFormatSpecs} (FLAC 96kHz/24-Bit)',
+        label: '${context.currentLocalizations.audioFormatSpecs} ($formatSpec)',
         onTap: () {
           Navigator.pop(context);
         },
       ),
+      if (activeTrack != null)
       _OptionItem(
         icon: Icons.share_outlined,
         label: context.currentLocalizations.shareTrack,
         onTap: () async {
           Navigator.pop(context);
-          final activeTrack = context.read<HomeBloc>().state.activePlayingTrack ??
-              LocalAudioTrack(
-                id: 0,
-                title: title,
-                artist: artist,
-                album: 'Now Playing',
-                durationMs: 180000,
-                path: '',
-                fileSize: 1024,
-                fileFormat: 'MP3',
-              );
           await AppShareHelper.shareAudioTrack(activeTrack);
         },
       ),

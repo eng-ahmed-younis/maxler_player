@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/core/widgets/marquee_text.dart';
 
@@ -17,7 +16,7 @@ class NowPlayingTrackInfo extends StatelessWidget {
     this.title = 'Midnight Echoes',
     this.artist = 'Aura Nova',
     this.album = 'Transcendent Horizons',
-    this.badgeText = 'LOSSLESS',
+    this.badgeText = '',
     this.isFavorite = true,
     this.onFavoriteToggle,
   });
@@ -53,8 +52,8 @@ class NowPlayingTrackInfo extends StatelessWidget {
                         ),
                       ),
                     ),
+                    if (badgeText.isNotEmpty) ...[
                     SizedBox(width: 10.w),
-
                     // LOSSLESS Badge Pill
                     Container(
                       padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
@@ -67,7 +66,7 @@ class NowPlayingTrackInfo extends StatelessWidget {
                         ),
                       ),
                       child: Text(
-                        badgeText.isNotEmpty ? badgeText : context.currentLocalizations.losslessBadge,
+                        badgeText,
                         style: TextStyle(
                           color: appColors.textSecondary,
                           fontSize: 10.sp,
@@ -76,6 +75,7 @@ class NowPlayingTrackInfo extends StatelessWidget {
                         ),
                       ),
                     ),
+                    ],
                   ],
                 ),
                 SizedBox(height: 6.h),

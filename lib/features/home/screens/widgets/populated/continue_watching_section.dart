@@ -135,14 +135,14 @@ class ContinueWatchingSection extends StatelessWidget {
                     LocalVideoThumbnail(
                       video: video,
                       placeholder: Container(
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
                             colors: [
-                              Color(0xFF2C271D),
-                              Color(0xFF1B1914),
-                              Color(0xFF100F0D),
+                              appColors.cardGradientStart,
+                              appColors.cardGradientMid,
+                              appColors.cardGradientEnd,
                             ],
                           ),
                         ),
@@ -226,7 +226,7 @@ class ContinueWatchingSection extends StatelessWidget {
                         width: 50.r,
                         height: 50.r,
                         decoration: BoxDecoration(
-                          color: appColors.primaryGold,
+                          color: appColors.primaryGoldLight,
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(

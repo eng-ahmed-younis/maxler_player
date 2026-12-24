@@ -7,6 +7,7 @@ import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/core/widgets/fade_slide_in.dart';
+import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_bloc.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_event.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_state.dart';
@@ -51,6 +52,9 @@ class PlaylistsScreen extends StatelessWidget {
 
               // Smart Crates Section (✨ Smart Crates | ON-DEVICE)
               SmartCratesSection(
+                libraryRevision: context.select(
+                  (HomeBloc bloc) => bloc.state.videoLibraryRevision,
+                ),
                 onCrateTap: (crateId) {
                   if (crateId == 'favorites') {
                     context.push(AppRoutes.favorites);

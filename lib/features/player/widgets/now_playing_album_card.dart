@@ -13,7 +13,7 @@ class NowPlayingAlbumCard extends StatefulWidget {
   const NowPlayingAlbumCard({
     super.key,
     this.activeTrack,
-    this.formatSpec = 'FLAC 96KHZ/24-BIT',
+    this.formatSpec = '',
     this.isPlaying = true,
   });
 
@@ -188,7 +188,7 @@ class _NowPlayingAlbumCardState extends State<NowPlayingAlbumCard>
             ),
 
             // Bottom Right Spec Badge Pill: Format Spec
-            Positioned(
+            if (widget.formatSpec.isNotEmpty) Positioned(
               bottom: 16.h,
               right: 16.w,
               child: Container(

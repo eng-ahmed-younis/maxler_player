@@ -22,6 +22,7 @@ sealed class HomeEvent {
   const factory HomeEvent.playTrack({
     required LocalAudioTrack track,
     List<LocalAudioTrack>? queue,
+    Duration? initialPosition,
   }) = PlayTrackEvent;
 
   const factory HomeEvent.togglePlayPause() = TogglePlayPauseEvent;
@@ -78,7 +79,8 @@ final class FilterByCategoryEvent extends HomeEvent {
 final class PlayTrackEvent extends HomeEvent {
   final LocalAudioTrack track;
   final List<LocalAudioTrack>? queue;
-  const PlayTrackEvent({required this.track, this.queue});
+  final Duration? initialPosition;
+  const PlayTrackEvent({required this.track, this.queue, this.initialPosition});
 }
 
 final class TogglePlayPauseEvent extends HomeEvent {

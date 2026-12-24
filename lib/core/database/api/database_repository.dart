@@ -40,6 +40,7 @@ abstract class DatabaseRepository {
   // --- Playback Stats (Most Played & Recent) ---
   Future<void> recordPlay({required String songId});
   Future<List<PlaybackStat>> getMostPlayed({int limit = 10});
+  Stream<List<PlaybackStat>> watchMostPlayed({int limit = 10});
   Future<List<PlaybackStat>> getRecentPlayed({int limit = 10});
   Future<void> clearHistory();
 }

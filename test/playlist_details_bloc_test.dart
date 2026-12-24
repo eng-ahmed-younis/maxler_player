@@ -126,6 +126,10 @@ class FakeDatabaseRepository implements DatabaseRepository {
   Future<List<PlaybackStat>> getMostPlayed({int limit = 10}) async => [];
 
   @override
+  Stream<List<PlaybackStat>> watchMostPlayed({int limit = 10}) =>
+      const Stream.empty();
+
+  @override
   Future<List<PlaybackStat>> getRecentPlayed({int limit = 10}) async => [];
 
   @override

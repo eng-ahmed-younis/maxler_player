@@ -19,7 +19,13 @@ abstract class AudioPlayerService {
   bool get isPlaying;
 
   /// Plays the specified local audio track
-  Future<void> playTrack(LocalAudioTrack track, {List<LocalAudioTrack>? queue});
+  Future<void> playTrack(
+    LocalAudioTrack track, {
+    List<LocalAudioTrack>? queue,
+    Duration? initialPosition,
+  });
+
+  Future<void> savePlaybackPosition();
 
   List<LocalAudioTrack> get queue;
   bool get shouldAdvanceOnCompletion;

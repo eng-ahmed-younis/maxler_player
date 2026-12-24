@@ -10,11 +10,13 @@ import 'package:maxler_player/app/cubit/app_state.dart';
 import 'package:maxler_player/core/l10n/enum/app_language.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/navigation/app_routes.dart';
+import 'package:maxler_player/core/theme/app_palette.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
+import 'package:maxler_player/features/settings/widgets/theme_palette_dialog.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -24,6 +26,34 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
+  bool _isChoosingPalette = false;
+
+  Future<void> _showPalettePreview() async {
+    if (_isChoosingPalette) return;
+    _isChoosingPalette = true;
+    final cubit = context.read<AppCubit>();
+    final state = cubit.state;
+
+    try {
+      final choice = await showDialog<AppPalette>(
+        context: context,
+        builder: (_) => ThemePaletteDialog(
+          currentPalette: state.palette,
+          oledBlack: state.oledBlackMode,
+        ),
+      );
+      if (mounted && choice != null && choice != cubit.state.palette) {
+        await cubit.setPalette(choice);
+      }
+    } on Exception {
+      if (mounted) {
+        _showSnackBar(context.currentLocalizations.themePaletteSaveFailed);
+      }
+    } finally {
+      _isChoosingPalette = false;
+    }
+  }
+
   void _showSnackBar(String message) {
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
@@ -252,6 +282,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                 l10n.themeModeChangedMsg(newMode.name));
                           }
                         },
+                      ),
+                    ),
+                    _buildDivider(appColors),
+                    _buildTile(
+                      appColors: appColors,
+                      icon: Icons.palette_outlined,
+                      title: l10n.themePaletteLabel,
+                      subtitle: state.palette.labels(l10n).name,
+                      onTap: _showPalettePreview,
+                      trailing: TextButton(
+                        onPressed: _showPalettePreview,
+                        child: Text(l10n.themePalettePreview),
                       ),
                     ),
                     _buildDivider(appColors),

@@ -98,9 +98,8 @@ class _MainScreenState extends State<MainScreen> {
                           DefaultValues.getDefaultQuranTrack(context).displayTitle(context),
                       artist: activeTrack?.displayArtist(context) ??
                           DefaultValues.getDefaultQuranTrack(context).displayArtist(context),
-                      format: activeTrack?.fileFormat.toUpperCase() ?? 'FLAC',
-                      audioSpec:
-                          activeTrack?.formattedAudioSpec ?? '24-bit / 96kHz',
+                      format: activeTrack?.formatLabel ?? '',
+                      audioSpec: activeTrack?.audioMetadataLabel ?? '',
                       onTap: () {
                         context.push(AppRoutes.player);
                       },

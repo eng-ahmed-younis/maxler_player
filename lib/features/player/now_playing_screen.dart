@@ -89,9 +89,8 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
           final title = activeTrack?.displayTitle(context) ?? defaultTrack.displayTitle(context);
           final artist = activeTrack?.displayArtist(context) ?? defaultTrack.displayArtist(context);
           final album = activeTrack?.displayAlbum(context) ?? defaultTrack.displayAlbum(context);
-          final formatSpec = activeTrack != null
-              ? '${activeTrack.fileFormat.toUpperCase()} ${activeTrack.formattedAudioSpec}'
-              : 'FLAC 96KHZ/24-BIT';
+          final displayedTrack = activeTrack ?? defaultTrack;
+          final formatSpec = displayedTrack.formatWithAudioSpec;
 
           return Scaffold(
             backgroundColor: appColors.surface,
@@ -170,7 +169,9 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                                 title: title,
                                 artist: artist,
                                 album: album,
-                                badgeText: context.currentLocalizations.losslessBadge,
+                                badgeText: displayedTrack.hasLosslessFormat
+                                    ? context.currentLocalizations.losslessBadge
+                                    : '',
                                 isFavorite: _isFavorite,
                                 onFavoriteToggle: () async {
                                   if (activeTrack != null) {

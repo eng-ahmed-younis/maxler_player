@@ -9,6 +9,7 @@ import 'package:just_audio/just_audio.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
+import 'package:maxler_player/core/service/media/audio_resume_store.dart';
 import 'package:maxler_player/core/service/audio/api/audio_player_service.dart';
 import 'package:maxler_player/core/service/audio/impl/audio_player_handler.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
@@ -21,6 +22,9 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   List<LocalAudioTrack> _queue = const [];
   Future<void> _loadTail = Future.value();
   bool _isSessionConfigured = false;
+  StreamSubscription<Duration>? _positionCheckpoints;
+  LocalAudioTrack? _checkpointTrack;
+  Duration? _lastCheckpoint;
 
   Timer? _sleepTimer;
   Duration? _remainingSleepTime;
@@ -75,8 +79,9 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   Future<void> playTrack(
     LocalAudioTrack track, {
     List<LocalAudioTrack>? queue,
+    Duration? initialPosition,
   }) {
-    final request = _loadTail.then((_) => _openTrack(track, queue));
+    final request = _loadTail.then((_) => _openTrack(track, queue, initialPosition));
     // Source changes run in order. A failed load does not block the next one.
     _loadTail = request.then<void>(
       (_) {},
@@ -88,11 +93,16 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   Future<void> _openTrack(
     LocalAudioTrack track,
     List<LocalAudioTrack>? queue,
+    Duration? initialPosition,
   ) async {
     await _ensureAudioSessionActive();
     var uri = Uri.parse(track.path);
     if (track.path.isEmpty) throw ArgumentError('Empty audio source');
     await _player.pause();
+    await savePlaybackPosition();
+    _checkpointTrack = null;
+    await _positionCheckpoints?.cancel();
+    _positionCheckpoints = null;
 
     if (track.path.startsWith('assets/') || uri.scheme == 'asset') {
       final assetPath = uri.scheme == 'asset'
@@ -138,6 +148,12 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
     }
 
     try {
+      if (initialPosition != null && initialPosition > Duration.zero) {
+        final duration = _player.duration;
+        if (duration == null || initialPosition < duration) {
+          await _player.seek(initialPosition);
+        }
+      }
       await _startPlayback();
     } catch (_) {
       await _player.pause();
@@ -148,6 +164,16 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
         ? List<LocalAudioTrack>.unmodifiable(queue)
         : List<LocalAudioTrack>.unmodifiable([track]);
     _tracks.add(track);
+    if (AudioResumeStore.supports(track)) {
+      _checkpointTrack = track;
+      _lastCheckpoint = initialPosition ?? Duration.zero;
+      _positionCheckpoints = _player.positionStream.listen((position) {
+        if ((position - (_lastCheckpoint ?? Duration.zero)).abs() >=
+            const Duration(seconds: 3)) {
+          unawaited(_checkpoint(position));
+        }
+      });
+    }
 
     if (serviceLocator.isRegistered<AudioPlayerHandler>()) {
       await serviceLocator<AudioPlayerHandler>()
@@ -201,6 +227,7 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   @override
   Future<void> pause() async {
     await _player.pause();
+    await savePlaybackPosition();
   }
 
   @override
@@ -212,6 +239,10 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   @override
   Future<void> stop() async {
     await _player.pause();
+    await savePlaybackPosition();
+    _checkpointTrack = null;
+    await _positionCheckpoints?.cancel();
+    _positionCheckpoints = null;
     await _player.seek(Duration.zero);
     await _player.stop();
   }
@@ -222,7 +253,7 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
       await _player.seek(Duration.zero);
       if (!_player.playing) await play();
     } else if (_player.playing) {
-      await _player.pause();
+      await pause();
     } else if (_currentTrack != null &&
         _player.processingState == ProcessingState.idle) {
       await playTrack(_currentTrack!, queue: _queue);
@@ -234,6 +265,20 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   @override
   Future<void> seek(Duration position) async {
     await _player.seek(position);
+    await savePlaybackPosition();
+  }
+
+  @override
+  Future<void> savePlaybackPosition() async {
+    if (_checkpointTrack != null) await _checkpoint(_player.position);
+  }
+
+  Future<void> _checkpoint(Duration position) async {
+    final track = _checkpointTrack;
+    if (track == null || _lastCheckpoint == position) return;
+    final duration = _player.duration ?? Duration(milliseconds: track.durationMs);
+    _lastCheckpoint = position;
+    await AudioResumeStore.save(track, position: position, duration: duration);
   }
 
   @override

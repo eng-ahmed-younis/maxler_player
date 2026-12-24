@@ -554,7 +554,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get hiResLossless => 'صوتيات فائقة الدقة';
+  String get hiResLossless => 'صوتيات بدون فقدان';
 
   @override
   String hiResLosslessCountSpec(String count) {
@@ -1064,27 +1064,74 @@ class AppLocalizationsAr extends AppLocalizations {
       'قم بمَسح تخزين جهازك لتحميل المقاطع الصوتية المحلية.';
 
   @override
-  String get hiResLosslessVault => 'خزينة الصوتيات فائقة الدقة';
+  String get hiResLosslessVault => 'مكتبة الصوت بدون فقدان';
 
   @override
-  String get hiResLosslessSub => 'دفق مباشر PCM نقي بدقة 24-بت / 96 كيلوهرتز+';
+  String get hiResLosslessSub => 'ملفات محلية بصيغ صوت بدون فقدان';
 
   @override
-  String get searchHiResHint =>
-      'البحث في مقاطع FLAC، الدار أو WAV عالية الدقة...';
+  String get searchHiResHint => 'ابحث في المقاطع بدون فقدان...';
 
   @override
-  String get noHiResTracks => 'لا توجد مقاطع صوتية فائقة الدقة';
+  String get noHiResTracks => 'لا توجد مقاطع بصيغ بدون فقدان';
 
   @override
   String get hiResEmptyDesc =>
-      'قم بتخزين ملفات FLAC، DSD، ALAC أو WAV بدقة 24-bit في ذاكرة جهازك لفهرستها هنا.';
+      'أضف ملفات FLAC أو ALAC أو DSD أو APE أو PCM إلى مكتبة الجهاز.';
 
   @override
   String get codecAllLossless => 'جميع الملفات النقية';
 
   @override
   String get themeModeLabel => 'وضع المظهر';
+
+  @override
+  String get themePaletteLabel => 'لوحة الألوان';
+
+  @override
+  String get themePalettePreview => 'معاينة';
+
+  @override
+  String get themePalettePreviewTitle => 'معاينة لوحات الألوان';
+
+  @override
+  String get themePaletteApply => 'تطبيق';
+
+  @override
+  String get themePaletteSaveFailed => 'تعذّر حفظ لوحة الألوان.';
+
+  @override
+  String get themePaletteClassic => 'كلاسيكي';
+
+  @override
+  String get themePalettePrism => 'بريزم';
+
+  @override
+  String get themePaletteClassicDescription =>
+      'اللمسات الذهبية الأصلية لماكسلر';
+
+  @override
+  String get themePalettePrismDescription => 'لمسات بنفسجية وفيروزية ومرجانية';
+
+  @override
+  String get themePaletteAurora => 'أورورا';
+
+  @override
+  String get themePaletteAuroraDescription =>
+      'أزرق بارد وأخضر نعناعي وبنفسجي فاتح';
+
+  @override
+  String get themePaletteMosaic => 'موزاييك';
+
+  @override
+  String get themePaletteMosaicDescription => 'لمسات وردية وزرقاء وعنبرية';
+
+  @override
+  String get themePaletteSunset => 'سانسِت';
+
+  @override
+  String get themePaletteSunsetDescription =>
+      'درجات دافئة من البرتقالي والوردي والعسلي';
 
   @override
   String get themeSystem => 'النظام';
