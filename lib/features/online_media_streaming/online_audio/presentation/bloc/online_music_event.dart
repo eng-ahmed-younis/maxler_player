@@ -10,12 +10,13 @@ sealed class OnlineMusicEvent extends Equatable {
     String? genre,
   }) = FetchOnlineTracks;
 
-  const factory OnlineMusicEvent.fetchTrendingArtists({
-    int limit,
-  }) = FetchTrendingArtists;
+  const factory OnlineMusicEvent.fetchTrendingArtists({int limit}) =
+      FetchTrendingArtists;
 
-  const factory OnlineMusicEvent.searchOnlineTracks(String query) =
-      SearchOnlineTracks;
+  const factory OnlineMusicEvent.searchOnlineTracks(
+    String query, {
+    bool debounce,
+  }) = SearchOnlineTracks;
 
   const factory OnlineMusicEvent.selectRegionFilter(OnlineMusicRegion region) =
       SelectRegionFilter;
@@ -36,10 +37,7 @@ final class FetchOnlineTracks extends OnlineMusicEvent {
   final TrendingTime time;
   final String? genre;
 
-  const FetchOnlineTracks({
-    this.time = TrendingTime.week,
-    this.genre,
-  });
+  const FetchOnlineTracks({this.time = TrendingTime.week, this.genre});
 
   @override
   List<Object?> get props => [time, genre];
@@ -56,11 +54,12 @@ final class FetchTrendingArtists extends OnlineMusicEvent {
 
 final class SearchOnlineTracks extends OnlineMusicEvent {
   final String query;
+  final bool debounce;
 
-  const SearchOnlineTracks(this.query);
+  const SearchOnlineTracks(this.query, {this.debounce = false});
 
   @override
-  List<Object?> get props => [query];
+  List<Object?> get props => [query, debounce];
 }
 
 final class SelectRegionFilter extends OnlineMusicEvent {

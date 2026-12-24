@@ -10,6 +10,24 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get clearAudioCacheFailed => 'Unable to clear the audio cache.';
+
+  @override
+  String get exportPlaylistFile => 'Export playlist as M3U8';
+
+  @override
+  String get playlistCoverSaveFailed => 'Unable to save the playlist cover.';
+
+  @override
+  String get playlistExportFailed => 'Unable to export the playlist.';
+
+  @override
+  String get unableToPlayAudio => 'Unable to play this audio.';
+
+  @override
+  String get videoFileUpdateFailed => 'Unable to update the video file.';
+
+  @override
   String get skip => 'Skip';
 
   @override
@@ -931,7 +949,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearTempAudioCacheDesc =>
-      'Free up temp buffer files and temporary waveform indexes';
+      'Remove temporary copies created for bundled audio';
 
   @override
   String get oledPureBlackTheme => 'OLED Pure Black Theme';

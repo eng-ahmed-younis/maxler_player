@@ -1,7 +1,6 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:on_audio_query/on_audio_query.dart';
+import 'package:maxler_player/core/widgets/audio_track_artwork.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
@@ -59,7 +58,6 @@ class _NowPlayingAlbumCardState extends State<NowPlayingAlbumCard>
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
-    final trackId = widget.activeTrack?.id;
 
     return Center(
       child: Container(
@@ -153,7 +151,11 @@ class _NowPlayingAlbumCardState extends State<NowPlayingAlbumCard>
                         ],
                       ),
                       child: ClipOval(
-                        child: _buildArtworkContent(appColors, trackId),
+                        child: AudioTrackArtwork(
+                          track: widget.activeTrack,
+                          size: 104.w,
+                          placeholder: _buildDefaultLabel(appColors),
+                        ),
                       ),
                     ),
 
@@ -225,47 +227,6 @@ class _NowPlayingAlbumCardState extends State<NowPlayingAlbumCard>
         ),
       ),
     );
-  }
-
-  Widget _buildArtworkContent(AppThemeColors appColors, int? trackId) {
-    final track = widget.activeTrack;
-    if (track != null && track.albumArtUri != null && track.albumArtUri!.isNotEmpty) {
-      if (track.albumArtUri!.startsWith('assets/') || track.albumArtUri!.startsWith('asset:///')) {
-        final assetPath = track.albumArtUri!.replaceFirst('asset:///', '');
-        return Image.asset(
-          assetPath,
-          width: 104.w,
-          height: 104.w,
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) => _buildFallbackQueryWidget(appColors, trackId),
-        );
-      } else if (File(track.albumArtUri!).existsSync()) {
-        return Image.file(
-          File(track.albumArtUri!),
-          width: 104.w,
-          height: 104.w,
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) => _buildFallbackQueryWidget(appColors, trackId),
-        );
-      }
-    }
-    return _buildFallbackQueryWidget(appColors, trackId);
-  }
-
-  Widget _buildFallbackQueryWidget(AppThemeColors appColors, int? trackId) {
-    if (trackId != null && trackId > 0) {
-      return QueryArtworkWidget(
-        id: trackId,
-        type: ArtworkType.AUDIO,
-        artworkWidth: 104.w,
-        artworkHeight: 104.w,
-        quality: 100,
-        artworkFit: BoxFit.cover,
-        nullArtworkWidget: _buildDefaultLabel(appColors),
-        errorBuilder: (context, error, stackTrace) => _buildDefaultLabel(appColors),
-      );
-    }
-    return _buildDefaultLabel(appColors);
   }
 
   Widget _buildDefaultLabel(AppThemeColors appColors) {

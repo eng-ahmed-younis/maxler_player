@@ -161,7 +161,7 @@ class FavoritesScreen extends StatelessWidget {
                                         isPlaying: isActive && homeState.isAudioPlaying,
                                         onTap: () {
                                           context.read<HomeBloc>().add(
-                                                HomeEvent.playTrack(track: track),
+                                                HomeEvent.playTrack(track: track, queue: state.favoriteTracks),
                                               );
                                         },
                                       );
@@ -278,7 +278,7 @@ class FavoritesScreen extends StatelessWidget {
                       final shuffled = List<LocalAudioTrack>.from(state.favoriteTracks)..shuffle();
                       if (shuffled.isNotEmpty) {
                         context.read<HomeBloc>().add(
-                              HomeEvent.playTrack(track: shuffled.first),
+                              HomeEvent.playTrack(track: shuffled.first, queue: shuffled),
                             );
                       }
                     },
@@ -307,7 +307,7 @@ class FavoritesScreen extends StatelessWidget {
                     onPressed: () {
                       if (state.favoriteTracks.isNotEmpty) {
                         context.read<HomeBloc>().add(
-                              HomeEvent.playTrack(track: state.favoriteTracks.first),
+                              HomeEvent.playTrack(track: state.favoriteTracks.first, queue: state.favoriteTracks),
                             );
                       }
                     },

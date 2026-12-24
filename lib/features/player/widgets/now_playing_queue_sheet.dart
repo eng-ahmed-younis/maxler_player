@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:maxler_player/core/service/audio/api/audio_player_service.dart';
+import 'package:maxler_player/core/service/di/service_locator.dart';
+import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
@@ -25,43 +29,31 @@ class NowPlayingQueueSheet extends StatelessWidget {
 
   const NowPlayingQueueSheet({
     super.key,
-    this.queueItems = const [
-      QueueItem(
-        title: 'Midnight Echoes',
-        artist: 'Aura Nova',
-        duration: '4:02',
-        isCurrentlyPlaying: true,
-      ),
-      QueueItem(
-        title: 'Starlight Drift',
-        artist: 'Neon Wave',
-        duration: '3:45',
-      ),
-      QueueItem(
-        title: 'Retrograde',
-        artist: 'Solstice',
-        duration: '3:18',
-      ),
-      QueueItem(
-        title: 'Cyber Pulse',
-        artist: 'Kroma',
-        duration: '3:05',
-      ),
-      QueueItem(
-        title: 'Acoustic Horizon',
-        artist: 'Solstice',
-        duration: '4:12',
-      ),
-    ],
+    required this.queueItems,
     this.onItemTap,
   });
 
   static Future<void> show(BuildContext context) {
+    final player = serviceLocator<AudioPlayerService>();
+    final home = context.read<HomeBloc>();
+    final tracks = player.queue;
+    final items = tracks.map((track) => QueueItem(
+      title: track.title,
+      artist: track.artist,
+      duration: track.durationFormatted,
+      isCurrentlyPlaying: track == player.currentTrack,
+    )).toList();
     return showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
-      builder: (context) => const NowPlayingQueueSheet(),
+      builder: (context) => NowPlayingQueueSheet(
+        queueItems: items,
+        onItemTap: (item) {
+          Navigator.pop(context);
+          home.add(HomeEvent.playTrack(track: tracks[items.indexOf(item)], queue: tracks));
+        },
+      ),
     );
   }
 

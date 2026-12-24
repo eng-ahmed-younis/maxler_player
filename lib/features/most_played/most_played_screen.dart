@@ -160,6 +160,7 @@ class MostPlayedScreen extends StatelessWidget {
                                         appColors: appColors,
                                         rank: index + 1,
                                         track: track,
+                                        queue: state.filteredTracks,
                                         playCount: playCount,
                                         isActive: isActive,
                                         isPlaying: isActive && homeState.isAudioPlaying,
@@ -277,7 +278,7 @@ class MostPlayedScreen extends StatelessWidget {
                       final shuffled = List<LocalAudioTrack>.from(state.mostPlayedTracks)..shuffle();
                       if (shuffled.isNotEmpty) {
                         context.read<HomeBloc>().add(
-                              HomeEvent.playTrack(track: shuffled.first),
+                              HomeEvent.playTrack(track: shuffled.first, queue: shuffled),
                             );
                       }
                     },
@@ -306,7 +307,7 @@ class MostPlayedScreen extends StatelessWidget {
                     onPressed: () {
                       if (state.mostPlayedTracks.isNotEmpty) {
                         context.read<HomeBloc>().add(
-                              HomeEvent.playTrack(track: state.mostPlayedTracks.first),
+                              HomeEvent.playTrack(track: state.mostPlayedTracks.first, queue: state.mostPlayedTracks),
                             );
                       }
                     },
@@ -343,6 +344,7 @@ class MostPlayedScreen extends StatelessWidget {
     required AppThemeColors appColors,
     required int rank,
     required LocalAudioTrack track,
+    required List<LocalAudioTrack> queue,
     required int playCount,
     required bool isActive,
     required bool isPlaying,
@@ -382,7 +384,7 @@ class MostPlayedScreen extends StatelessWidget {
             playCount: playCount,
             onTap: () {
               context.read<HomeBloc>().add(
-                    HomeEvent.playTrack(track: track),
+                    HomeEvent.playTrack(track: track, queue: queue),
                   );
             },
           ),

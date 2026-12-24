@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
+import 'package:maxler_player/core/utils/app_share_helper.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
@@ -77,8 +78,20 @@ class NowPlayingOptionsSheet extends StatelessWidget {
       _OptionItem(
         icon: Icons.share_outlined,
         label: context.currentLocalizations.shareTrack,
-        onTap: () {
+        onTap: () async {
           Navigator.pop(context);
+          final activeTrack = context.read<HomeBloc>().state.activePlayingTrack ??
+              LocalAudioTrack(
+                id: 0,
+                title: title,
+                artist: artist,
+                album: 'Now Playing',
+                durationMs: 180000,
+                path: '',
+                fileSize: 1024,
+                fileFormat: 'MP3',
+              );
+          await AppShareHelper.shareAudioTrack(activeTrack);
         },
       ),
       _OptionItem(

@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/database/usecase/watch_playlist_songs_use_case.dart';
+import 'package:maxler_player/core/service/di/service_locator.dart';
+import 'package:maxler_player/features/playlists/utils/export_playlist.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_state.dart';
@@ -285,18 +288,19 @@ class PlaylistOptionsSheet extends StatelessWidget {
                 color: Colors.transparent,
                 borderRadius: BorderRadius.circular(16.r),
                 child: InkWell(
-                  onTap: () {
-                    Navigator.pop(context);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          isRtl
-                              ? 'تم تصدير القائمة إلى ملف .M3U بنجاح'
-                              : 'Exported "${playlist.title}" to .M3U file',
-                        ),
-                        behavior: SnackBarBehavior.floating,
-                      ),
-                    );
+                  onTap: () async {
+                    final id = playlist.id;
+                    if (id == null) return;
+                    try {
+                      final songs = await serviceLocator<WatchPlaylistSongsUseCase>().execute(id).first;
+                      if (!context.mounted) return;
+                      await exportPlaylist(context, id: id, title: playlist.title, songs: songs);
+                    } catch (_) {
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                        content: Text(context.currentLocalizations.playlistExportFailed),
+                      ));
+                    }
                   },
                   borderRadius: BorderRadius.circular(16.r),
                   child: Container(

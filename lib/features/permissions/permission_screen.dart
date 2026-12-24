@@ -9,12 +9,12 @@ import 'package:maxler_player/core/service/navigation/app_routes.dart';
 import 'package:maxler_player/core/service/permission/api/permission_manager.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/theme/system/app_system_bar_style.dart';
+import 'package:maxler_player/core/utils/app_side_effect.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/widgets/fade_slide_in.dart';
 import 'package:maxler_player/features/permissions/bloc/permission_bloc.dart';
 import 'package:maxler_player/features/permissions/widgets/on_device_privacy_illustration.dart';
-
-import '../../core/utils/app_side_effect.dart';
 
 class PermissionScreen extends StatelessWidget {
   const PermissionScreen({super.key});
@@ -51,47 +51,76 @@ class PermissionScreen extends StatelessWidget {
           backgroundColor: appColors.surface,
           body: SafeArea(
             child: SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   const SizedBox(height: 16),
-                  _buildHeader(context, appColors),
-                  _buildBannerImage(),
-                  _buildTitleAndDescription(context, appColors),
+                  FadeSlideIn(
+                    delay: const Duration(milliseconds: 50),
+                    offset: const Offset(0, -0.1),
+                    child: _buildHeader(context, appColors),
+                  ),
+                  FadeSlideIn(
+                    delay: const Duration(milliseconds: 150),
+                    child: _buildBannerImage(),
+                  ),
+                  FadeSlideIn(
+                    delay: const Duration(milliseconds: 250),
+                    child: _buildTitleAndDescription(context, appColors),
+                  ),
                   SizedBox(height: 24.h),
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                     child: Column(
                       children: [
-                        _buildFeatureCard(
-                          appColors: appColors,
-                          icon: Icons.folder_shared_outlined,
-                          title: context.currentLocalizations.permissionFeature1Title,
-                          subtitle: context.currentLocalizations.permissionFeature1Subtitle,
-                          trailingIcon: Icons.check_circle_outline,
+                        FadeSlideIn(
+                          delay: const Duration(milliseconds: 350),
+                          child: _buildFeatureCard(
+                            appColors: appColors,
+                            icon: Icons.folder_shared_outlined,
+                            title: context.currentLocalizations.permissionFeature1Title,
+                            subtitle: context.currentLocalizations.permissionFeature1Subtitle,
+                            trailingIcon: Icons.check_circle_outline,
+                          ),
                         ),
                         SizedBox(height: 12.h),
-                        _buildFeatureCard(
-                          appColors: appColors,
-                          icon: Icons.speed_rounded,
-                          title: context.currentLocalizations.permissionFeature2Title,
-                          subtitle: context.currentLocalizations.permissionFeature2Subtitle,
-                          trailingIcon: Icons.auto_awesome,
+                        FadeSlideIn(
+                          delay: const Duration(milliseconds: 450),
+                          child: _buildFeatureCard(
+                            appColors: appColors,
+                            icon: Icons.speed_rounded,
+                            title: context.currentLocalizations.permissionFeature2Title,
+                            subtitle: context.currentLocalizations.permissionFeature2Subtitle,
+                            trailingIcon: Icons.auto_awesome,
+                          ),
                         ),
                         SizedBox(height: 12.h),
-                        _buildFeatureCard(
-                          appColors: appColors,
-                          icon: Icons.verified_user_outlined,
-                          title: context.currentLocalizations.permissionFeature3Title,
-                          subtitle: context.currentLocalizations.permissionFeature3Subtitle,
-                          trailingIcon: Icons.shield_outlined,
+                        FadeSlideIn(
+                          delay: const Duration(milliseconds: 550),
+                          child: _buildFeatureCard(
+                            appColors: appColors,
+                            icon: Icons.verified_user_outlined,
+                            title: context.currentLocalizations.permissionFeature3Title,
+                            subtitle: context.currentLocalizations.permissionFeature3Subtitle,
+                            trailingIcon: Icons.shield_outlined,
+                          ),
                         ),
                         SizedBox(height: 24.h),
-                        _buildInfoBanner(context, appColors),
+                        FadeSlideIn(
+                          delay: const Duration(milliseconds: 650),
+                          child: _buildInfoBanner(context, appColors),
+                        ),
                         SizedBox(height: 24.h),
-                        _buildAllowButton(context, appColors),
+                        FadeSlideIn(
+                          delay: const Duration(milliseconds: 750),
+                          child: _AnimatedAllowButton(appColors: appColors),
+                        ),
                         SizedBox(height: 16.h),
-                        _buildContinueWithoutPermission(context, appColors),
+                        FadeSlideIn(
+                          delay: const Duration(milliseconds: 850),
+                          child: _buildContinueWithoutPermission(context, appColors),
+                        ),
                         SizedBox(height: 32.h),
                       ],
                     ),
@@ -269,23 +298,13 @@ class PermissionScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Text(
-                      title,
-                      style: TextStyle(
-                        color: appColors.textPrimary,
-                        fontSize: 18.sp,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    // SizedBox(width: 6.w),
-                    // Icon(
-                    //   trailingIcon,
-                    //   color: appColors.primaryGold,
-                    //   size: 14.sp,
-                    // ),
-                  ],
+                Text(
+                  title,
+                  style: TextStyle(
+                    color: appColors.textPrimary,
+                    fontSize: 18.sp,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 SizedBox(height: 6.h),
                 Text(
@@ -355,54 +374,6 @@ class PermissionScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildAllowButton(BuildContext context, AppThemeColors appColors) {
-    return Container(
-      width: double.infinity,
-      height: 56.h,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(18.r),
-        boxShadow: [
-          BoxShadow(
-            color: appColors.primaryGold.withValues(alpha: 0.25),
-            blurRadius: 16,
-            offset: const Offset(0, 6),
-          ),
-        ],
-      ),
-      child: Material(
-        color: appColors.primaryGold,
-        borderRadius: BorderRadius.circular(18.r),
-        child: InkWell(
-          onTap: () {
-            context.read<PermissionBloc>().add(const PermissionEvent.requestPermission());
-          },
-          borderRadius: BorderRadius.circular(18.r),
-          child: Center(
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.folder_open_rounded,
-                  color: Colors.black,
-                  size: 22.sp,
-                ),
-                SizedBox(width: 10.w),
-                Text(
-                  context.currentLocalizations.allowMediaAccess,
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
   Widget _buildContinueWithoutPermission(BuildContext context, AppThemeColors appColors) {
     return GestureDetector(
       onTap: () {
@@ -419,6 +390,103 @@ class PermissionScreen extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _AnimatedAllowButton extends StatefulWidget {
+  final AppThemeColors appColors;
+
+  const _AnimatedAllowButton({required this.appColors});
+
+  @override
+  State<_AnimatedAllowButton> createState() => _AnimatedAllowButtonState();
+}
+
+class _AnimatedAllowButtonState extends State<_AnimatedAllowButton>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _scaleAnimation;
+  late Animation<double> _glowAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2000),
+    )..repeat(reverse: true);
+
+    _scaleAnimation = Tween<double>(begin: 1.0, end: 1.025).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+
+    _glowAnimation = Tween<double>(begin: 0.2, end: 0.45).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, child) {
+        return Transform.scale(
+          scale: _scaleAnimation.value,
+          child: Container(
+            width: double.infinity,
+            height: 56.h,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(18.r),
+              boxShadow: [
+                BoxShadow(
+                  color: widget.appColors.primaryGold.withValues(alpha: _glowAnimation.value),
+                  blurRadius: 18,
+                  spreadRadius: 1,
+                  offset: const Offset(0, 6),
+                ),
+              ],
+            ),
+            child: Material(
+              color: widget.appColors.primaryGold,
+              borderRadius: BorderRadius.circular(18.r),
+              child: InkWell(
+                onTap: () {
+                  context.read<PermissionBloc>().add(const PermissionEvent.requestPermission());
+                },
+                borderRadius: BorderRadius.circular(18.r),
+                child: Center(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.folder_open_rounded,
+                        color: Colors.black,
+                        size: 22.sp,
+                      ),
+                      SizedBox(width: 10.w),
+                      Text(
+                        context.currentLocalizations.allowMediaAccess,
+                        style: TextStyle(
+                          color: Colors.black,
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

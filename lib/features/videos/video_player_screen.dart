@@ -7,10 +7,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/service/audio/impl/audio_player_handler.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/media/model/local_video_file.dart';
+import 'package:maxler_player/core/service/media/video_resume_store.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
+import 'package:maxler_player/core/utils/app_share_helper.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
 
 class VideoPlayerScreen extends StatefulWidget {
@@ -34,6 +35,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   double _volume = 1.0;
   Timer? _hideControlsTimer;
   Timer? _seekFeedbackTimer;
+  Timer? _saveProgressTimer;
+  int? _lastSavedPosition;
   bool _showSeekFeedback = false;
   String _seekFeedbackText = '';
 
@@ -53,6 +56,17 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   }
 
   Future<void> _initPlayer() async {
+    _saveProgressTimer?.cancel();
+    final previous = _controller;
+    if (previous != null) {
+      _controller = null;
+      previous.removeListener(_onPlayerStateChanged);
+      if (serviceLocator.isRegistered<AudioPlayerHandler>()) {
+        serviceLocator<AudioPlayerHandler>().detachVideoController(previous);
+      }
+      await previous.dispose();
+      if (!mounted) return;
+    }
     setState(() {
       _hasError = false;
       _isInitialized = false;
@@ -69,6 +83,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
       } else {
         final file = File(path);
         if (await file.exists()) {
+          if (!mounted) return;
           _controller = VideoPlayerController.file(file);
         } else {
           throw Exception('Local video file does not exist at path: $path');
@@ -76,6 +91,13 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
       }
 
       await _controller!.initialize();
+      try {
+        final savedPosition = await VideoResumeStore.positionFor(widget.videoFile);
+        if (mounted && savedPosition != null && savedPosition < _controller!.value.duration) {
+          await _controller!.seekTo(savedPosition);
+        }
+      } catch (_) {}
+      if (!mounted) return;
       _controller!.addListener(_onPlayerStateChanged);
 
       if (mounted) {
@@ -84,6 +106,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
           _hasError = false;
         });
         _controller!.play();
+        _saveProgressTimer = Timer.periodic(const Duration(seconds: 5), (_) {
+          if (_controller?.value.isPlaying ?? false) _saveProgress();
+        });
         _startHideControlsTimer();
         _attachAudioService();
       }
@@ -113,9 +138,24 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   }
 
   void _onPlayerStateChanged() {
+    final value = _controller?.value;
+    if (value != null && value.isCompleted) _saveProgress();
     if (mounted) {
       setState(() {});
     }
+  }
+
+  void _saveProgress() {
+    final value = _controller?.value;
+    if (value == null || !value.isInitialized) return;
+    final milliseconds = value.position.inMilliseconds;
+    if (milliseconds == _lastSavedPosition) return;
+    _lastSavedPosition = milliseconds;
+    unawaited(VideoResumeStore.save(
+      widget.videoFile,
+      position: value.position,
+      duration: value.duration,
+    ).catchError((Object _, StackTrace _) {}));
   }
 
   void _startHideControlsTimer() {
@@ -188,32 +228,15 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   }
 
   Future<void> _shareVideo() async {
-    try {
-      final path = widget.videoFile.path;
-      if (path.startsWith('http://') || path.startsWith('https://')) {
-        await SharePlus.instance.share(
-          ShareParams(uri: Uri.parse(path)),
-        );
-      } else {
-        await SharePlus.instance.share(
-          ShareParams(
-            files: [XFile(path)],
-            text: widget.videoFile.title,
-          ),
-        );
-      }
-      _startHideControlsTimer();
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.currentLocalizations.couldNotShareVideo(e.toString()))),
-        );
-      }
-    }
+    await AppShareHelper.shareVideoFile(widget.videoFile);
+    _startHideControlsTimer();
   }
 
   @override
   void dispose() {
+    _saveProgressTimer?.cancel();
+    _saveProgress();
+    unawaited(VideoResumeStore.notifyWhenSaved());
     _hideControlsTimer?.cancel();
     _seekFeedbackTimer?.cancel();
     if (_controller != null) {

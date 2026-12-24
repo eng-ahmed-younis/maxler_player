@@ -95,7 +95,7 @@ class _PlayUrlBottomSheetState extends State<PlayUrlBottomSheet>
     }
   }
 
-  void _handlePlay(BuildContext context) {
+  Future<void> _handlePlay(BuildContext context) async {
     final url = _urlController.text.trim();
     if (url.isEmpty) return;
 
@@ -142,7 +142,17 @@ class _PlayUrlBottomSheetState extends State<PlayUrlBottomSheet>
     );
 
     final audioPlayerService = serviceLocator<AudioPlayerService>();
-    audioPlayerService.playTrack(track.toLocalAudioTrack());
+    try {
+      await audioPlayerService.playTrack(track.toLocalAudioTrack());
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.currentLocalizations.unableToPlayAudio)),
+        );
+      }
+      return;
+    }
+    if (!context.mounted) return;
 
     Navigator.of(context).pop();
     OnlineTrackPlayerSheet.show(context, track);

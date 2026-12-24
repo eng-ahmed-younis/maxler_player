@@ -5,6 +5,7 @@ import 'package:maxler_player/core/service/media/model/local_video_file.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/widgets/local_video_thumbnail.dart';
 import 'package:maxler_player/features/videos/video_player_screen.dart';
 import 'package:maxler_player/features/videos/widgets/video_options_sheet.dart';
 
@@ -131,40 +132,9 @@ class ContinueWatchingSection extends StatelessWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    if (video.thumbnailBytes != null)
-                      Image.memory(
-                        video.thumbnailBytes!,
-                        fit: BoxFit.cover,
-                      )
-                    else if (video.thumbnailUrl != null &&
-                        video.thumbnailUrl!.isNotEmpty)
-                      Image.network(
-                        video.thumbnailUrl!,
-                        fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) => Container(
-                          decoration: const BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                Color(0xFF2C271D),
-                                Color(0xFF1B1914),
-                                Color(0xFF100F0D),
-                              ],
-                            ),
-                          ),
-                          child: Center(
-                            child: Icon(
-                              Icons.movie_creation_outlined,
-                              color:
-                                  appColors.primaryGold.withValues(alpha: 0.2),
-                              size: 48.sp,
-                            ),
-                          ),
-                        ),
-                      )
-                    else
-                      Container(
+                    LocalVideoThumbnail(
+                      video: video,
+                      placeholder: Container(
                         decoration: const BoxDecoration(
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
@@ -184,6 +154,7 @@ class ContinueWatchingSection extends StatelessWidget {
                           ),
                         ),
                       ),
+                    ),
                     Container(
                       decoration: BoxDecoration(
                         gradient: LinearGradient(

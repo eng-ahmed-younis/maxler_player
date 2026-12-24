@@ -15,7 +15,7 @@
 | **DI** | `get_it` + `injectable` | `lib/core/service/di/service_locator.dart` |
 | **Local Database** | Drift SQLite (`maxler_player.sqlite`, schema v1) | `lib/core/database/app_database.dart` |
 | **Key-Value Prefs** | `shared_preferences` | `lib/core/constants/storage_keys.dart` |
-| **Local Media** | `on_audio_query` + `photo_manager` + filesystem fallback + `get_thumbnail_video` | `lib/core/service/media/impl/local_media_service_impl.dart` |
+| **Local Media** | `on_audio_query` + `photo_manager` + filesystem fallback + `get_thumbnail_video` | `local_audio_service_impl.dart`, `local_video_service_impl.dart` |
 | **Audio Engine** | `just_audio` + `audio_session` + `audio_service` | `lib/core/service/audio/impl/audio_player_service_impl.dart` |
 | **Video Engine** | `video_player` | `lib/features/videos/video_player_screen.dart` |
 | **Networking** | `dio` + `talker_dio_logger` + `connectivity_plus` | `lib/core/network/endpoints/api_endpoints.dart` (`https://api.audius.co/v1`) |
@@ -102,14 +102,14 @@
 ## 4. Business Rules Discovered in Code
 
 1. **Startup Routing (`AppStartupManager`):** Onboarding flag checked before permissions flag; once both are true, app lands on `/home`.
-2. **Audio Media Discovery (`LocalMediaServiceImpl`):**
+2. **Audio Media Discovery (`LocalAudioServiceImpl`):**
    - Queries Android `MediaStore` via `on_audio_query` first (request-deduplicated).
    - Falls back to recursive filesystem scan over `Music`, `Download`, `Downloads`, `Podcasts`, `Audio`, `DCIM` for `.flac`, `.mp3`, `.wav`, `.aac`, `.m4a`, `.ogg`, `.opus`, `.dsd`.
-   - Sorts cached tracks in a background isolate (`_sortAudioTracksInIsolate`) by `title`, `artist`, `album`, `duration`, `fileSize` — **`dateAdded` returns `cmp = 0` (no-op when cached)**.
-3. **Video Media Discovery (`LocalMediaServiceImpl`):**
-   - Queries `PhotoManager` (`page: 0`, `size: 200`, requests `videos` + `storage` permissions).
+   - Shares one audio scan, including empty results, until rescan. Keeps the native date-added order as the base for request-specific sorting.
+3. **Video Media Discovery (`LocalVideoServiceImpl`):**
+   - Requests video and storage permissions, then reads PhotoManager metadata in pages of 50 as the consumer requests it.
    - Falls back to recursive scan over `Download`, `Downloads`, `Movies`, `DCIM`, `Videos` for `.mp4`, `.mkv`, `.avi`, `.mov`, `.webm`, `.3gp`.
-   - Calls `VideoThumbnail.thumbnailData` when asset thumbnail is null; assigns Unsplash fallback `_coverWallpapers`.
+   - Video cards request previews through `VideoThumbnailLoader`, which can extract a frame from the file or use the existing fallback artwork.
    - Generates resolution tag as `'${asset.width}p'` (uses **width**, not standard height — e.g., vertical `464×832` displays `464p`).
 4. **Destructive Video Operations:**
    - `renameVideo()` physically renames the file on disk (copy+delete fallback) and calls `scanMedia`.
@@ -154,7 +154,7 @@
 | `DISC-002` | Accessibility | **Fixed (New Regression `DISC-017`)** | `MainBottomNavBar` now uses `Semantics(button: true, selected: isSelected, label: item.label)` — verified live: tabs are `android.widget.Button` and active tab reports `selected: true`. |
 | `DISC-017` | Accessibility / Testability | **Confirmed Bug (New Regression)** | Because `MainBottomNavBar` wraps `Text(item.label)` inside `Semantics(label: item.label)` without `excludeSemantics: true`, Android merges both labels into **duplicated text** (`a11y: "الرئيسية\nالرئيسية"`, `"الموسيقى\nالموسيقى"`, etc.). Verified live (`14:35`). |
 | `DISC-003` | Accessibility / Testability | **Confirmed Bug (Still Open)** | Root `android.view.View` (`[0,0][1080,2340]`) is `clickable: true` and duplicates the active tab's `a11y` label (verified live: `"قوائم التشغيل"` at `14:35`). |
-| `DISC-004` | Functional / Media Badge | **Fixed in Code (Pending Runtime Verify)** | `local_media_service_impl.dart` now computes `minDim`/`maxDim` for `resTag = '${minDim}p'` and `resolution = '${maxDim}x$minDim'`. |
+| `DISC-004` | Functional / Media Badge | **Fixed in Code (Pending Runtime Verify)** | `local_video_service_impl.dart` now computes `minDim`/`maxDim` for `resTag = '${minDim}p'` and `resolution = '${maxDim}x$minDim'`. |
 | `DISC-005` | Playlists | **Partially Fixed** | `PlaylistsScreen` now mounts `PlaylistsHeaderActions` + `CustomPlaylistsSection` (live verified: `قوائم مخصصة (5)`); fake default seeding removed from `PlaylistsBloc`. `PlayPlaylistEvent`, `BatchEditPlaylistsEvent`, and `BackupPlaylistsMetadataEvent` remain empty no-ops. |
 | `DISC-006` | Smart Crates | **Implementation Gap / Stub (Open)** | `SmartCratesSection` still displays hardcoded counts (`'128'`, `'45'`, `'64'`, `'88'`; verified live at `14:35`: `64 مقطع • استماع مكثف`, `88 مقطع • 24-bit / 96kHz+`). |
 | `DISC-007` | Settings / DSP & Cache | **Partially Fixed** | `clearTempAudioCache` now deletes/recreates `getTemporaryDirectory()` (pending runtime verify). `AudioPlayerServiceImpl` persists `dsp_gapless` in `SharedPreferences`, **but the `SettingsScreen` switch is a local boolean**! |

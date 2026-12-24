@@ -31,8 +31,21 @@ class _HomeScreenState extends State<HomeScreen>
     return BlocConsumer<HomeBloc, HomeState>(
       listenWhen: (previous, current) =>
           previous.effectId != current.effectId &&
-          current.effect == AppSideEffect.showMessage,
+          (current.effect == AppSideEffect.showMessage ||
+              current.effect == AppSideEffect.showError ||
+              current.effect == AppSideEffect.mediaFileError),
       listener: (context, state) {
+        if (state.effect != AppSideEffect.showMessage) {
+          final l10n = context.currentLocalizations;
+          final playback = state.effect == AppSideEffect.showError;
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text(playback ? l10n.unableToPlayAudio : l10n.videoFileUpdateFailed),
+            action: playback
+                ? SnackBarAction(label: l10n.retry, onPressed: context.read<HomeBloc>().retryPlayback)
+                : null,
+          ));
+          return;
+        }
         final appColors = context.appColors;
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
         ScaffoldMessenger.of(context).showSnackBar(
@@ -114,9 +127,7 @@ class _HomeScreenState extends State<HomeScreen>
         final recentAudios = state.recentAudios.isNotEmpty
             ? state.recentAudios
             : state.audioTracks;
-        final recentVideos = state.recentVideos.isNotEmpty
-            ? state.recentVideos
-            : state.videoFiles;
+        final recentVideos = state.recentVideos;
 
         return SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
@@ -142,7 +153,7 @@ class _HomeScreenState extends State<HomeScreen>
                     if (state.audioTracks.isNotEmpty) {
                       final shuffled = List<LocalAudioTrack>.from(state.audioTracks)..shuffle();
                       context.read<HomeBloc>().add(HomeEvent.playTrack(
-                            track: shuffled.first,
+                            track: shuffled.first, queue: shuffled,
                           ));
                       ScaffoldMessenger.of(context).clearSnackBars();
                       ScaffoldMessenger.of(context).showSnackBar(

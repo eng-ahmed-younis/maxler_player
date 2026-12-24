@@ -1,12 +1,13 @@
 import 'dart:io';
 import 'dart:async';
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:injectable/injectable.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/service/audio/api/audio_player_service.dart';
 import 'package:maxler_player/core/service/audio/impl/audio_player_handler.dart';
@@ -16,6 +17,9 @@ import 'package:maxler_player/core/service/di/service_locator.dart';
 class AudioPlayerServiceImpl implements AudioPlayerService {
   final AudioPlayer _player;
   LocalAudioTrack? _currentTrack;
+  final _tracks = StreamController<LocalAudioTrack>.broadcast();
+  List<LocalAudioTrack> _queue = const [];
+  Future<void> _loadTail = Future.value();
   bool _isSessionConfigured = false;
 
   Timer? _sleepTimer;
@@ -23,18 +27,7 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   final _sleepTimerController = StreamController<Duration?>.broadcast();
   StreamSubscription<PlayerState>? _sleepPlayerStateSub;
 
-  bool _isGaplessPlaybackEnabled = true;
-
-  AudioPlayerServiceImpl(this._player) {
-    _loadStoredPreferences();
-  }
-
-  Future<void> _loadStoredPreferences() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      _isGaplessPlaybackEnabled = prefs.getBool('dsp_gapless') ?? true;
-    } catch (_) {}
-  }
+  AudioPlayerServiceImpl(this._player);
 
   Future<void> _ensureAudioSessionActive() async {
     try {
@@ -60,6 +53,9 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   LocalAudioTrack? get currentTrack => _currentTrack;
 
   @override
+  Stream<LocalAudioTrack> get trackStream => _tracks.stream;
+
+  @override
   bool get isPlaying => _player.playing;
 
   @override
@@ -69,72 +65,136 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   Stream<double> get volumeStream => _player.volumeStream;
 
   @override
-  Future<void> playTrack(LocalAudioTrack track) async {
+  List<LocalAudioTrack> get queue => _queue;
+
+  @override
+  bool get shouldAdvanceOnCompletion =>
+      _player.loopMode == LoopMode.off && _sleepPlayerStateSub == null;
+
+  @override
+  Future<void> playTrack(
+    LocalAudioTrack track, {
+    List<LocalAudioTrack>? queue,
+  }) {
+    final request = _loadTail.then((_) => _openTrack(track, queue));
+    // Source changes run in order. A failed load does not block the next one.
+    _loadTail = request.then<void>(
+      (_) {},
+      onError: (Object _, StackTrace _) {},
+    );
+    return request;
+  }
+
+  Future<void> _openTrack(
+    LocalAudioTrack track,
+    List<LocalAudioTrack>? queue,
+  ) async {
     await _ensureAudioSessionActive();
+    var uri = Uri.parse(track.path);
+    if (track.path.isEmpty) throw ArgumentError('Empty audio source');
+    await _player.pause();
 
+    if (track.path.startsWith('assets/') || uri.scheme == 'asset') {
+      final assetPath = uri.scheme == 'asset'
+          ? uri.path.substring(1)
+          : track.path;
+      try {
+        final tempDir = await getTemporaryDirectory();
+        final audioCache = Directory.fromUri(
+          tempDir.uri.resolve('audio_assets/'),
+        );
+        await audioCache.create(recursive: true);
+        final cacheName = base64Url.encode(utf8.encode(assetPath));
+        final extension = assetPath.split('.').last;
+        final tempFile = File.fromUri(
+          audioCache.uri.resolve(
+            '$cacheName.${Uri.encodeComponent(extension)}',
+          ),
+        );
+        if (!await tempFile.exists()) {
+          final data = await rootBundle.load(assetPath);
+          await tempFile.writeAsBytes(
+            data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+            flush: true,
+          );
+        }
+        await _player.setFilePath(tempFile.path);
+      } on Exception {
+        await _player.setAudioSource(AudioSource.asset(assetPath));
+      }
+    } else if (uri.scheme == 'http' ||
+        uri.scheme == 'https' ||
+        uri.scheme == 'content' ||
+        uri.scheme == 'file') {
+      if (uri.host == 'api.audius.co' &&
+          !uri.queryParameters.containsKey('app_name')) {
+        uri = uri.replace(
+          queryParameters: {...uri.queryParameters, 'app_name': 'MaxlerPlayer'},
+        );
+      }
+      await _player.setAudioSource(AudioSource.uri(uri));
+    } else {
+      await _player.setAudioSource(AudioSource.uri(Uri.file(track.path)));
+    }
+
+    try {
+      await _startPlayback();
+    } catch (_) {
+      await _player.pause();
+      rethrow;
+    }
     _currentTrack = track;
-    try {
-      if (serviceLocator.isRegistered<AudioPlayerHandler>()) {
-        final handler = serviceLocator<AudioPlayerHandler>();
-        await handler.updateTrack(track);
+    _queue = queue != null && queue.contains(track)
+        ? List<LocalAudioTrack>.unmodifiable(queue)
+        : List<LocalAudioTrack>.unmodifiable([track]);
+    _tracks.add(track);
+
+    if (serviceLocator.isRegistered<AudioPlayerHandler>()) {
+      await serviceLocator<AudioPlayerHandler>()
+          .updateTrack(track)
+          .catchError(
+            (Object error) =>
+                debugPrint('Unable to update audio metadata: $error'),
+          );
+    }
+  }
+
+  Future<void> _startPlayback() async {
+    // just_audio's play future lasts until playback ends or pauses. Wait for
+    // the new source to advance instead, so callers can record a real start.
+    final started = Completer<void>();
+    final positions = _player.positionStream.listen((position) {
+      if (_player.playing && position > Duration.zero && !started.isCompleted) {
+        started.complete();
       }
-    } catch (_) {}
-
-    try {
-      if (_player.volume <= 0.001) {
-        await _player.setVolume(1.0);
-      }
-
-      String url = track.path;
-
-      if (url.startsWith('assets/') || url.startsWith('asset:///')) {
-        final assetPath = url.startsWith('asset:///')
-            ? url.replaceFirst('asset:///', '')
-            : url;
-        try {
-          final tempDir = await getTemporaryDirectory();
-          final fileName = assetPath.split('/').last;
-          final tempFile = File('${tempDir.path}/$fileName');
-          if (!await tempFile.exists()) {
-            final ByteData data = await rootBundle.load(assetPath);
-            final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
-            await tempFile.writeAsBytes(bytes, flush: true);
+    });
+    unawaited(
+      _player.play().then<void>(
+        (_) {
+          if (!started.isCompleted) {
+            started.completeError(
+              StateError('Audio stopped before playback started'),
+            );
           }
-          await _player.setFilePath(tempFile.path);
-        } catch (_) {
-          await _player.setAudioSource(AudioSource.asset(assetPath));
-        }
-      } else if (url.startsWith('http://') || url.startsWith('https://')) {
-        if (url.contains('api.audius.co') && !url.contains('app_name=')) {
-          url = '$url?app_name=MaxlerPlayer';
-        }
-        await _player.setAudioSource(AudioSource.uri(Uri.parse(url)));
-      } else if (url.startsWith('content://') || url.startsWith('file://')) {
-        await _player.setAudioSource(AudioSource.uri(Uri.parse(url)));
-      } else {
-        final file = File(url);
-        if (await file.exists()) {
-          try {
-            await _player.setFilePath(url);
-          } catch (_) {
-            await _player.setAudioSource(AudioSource.uri(Uri.file(url)));
+        },
+        onError: (Object error, StackTrace stack) {
+          if (!started.isCompleted) {
+            started.completeError(error, stack);
+          } else {
+            debugPrint('Audio playback failed: $error');
           }
-        } else {
-          await _player.setAudioSource(AudioSource.uri(Uri.file(url)));
-        }
-      }
-
-      await _player.play();
-    } catch (e) {
-      debugPrint('Error playing custom stream URL: $e');
+        },
+      ),
+    );
+    try {
+      await started.future.timeout(const Duration(seconds: 10));
+    } finally {
+      await positions.cancel();
     }
   }
 
   Future<void> play() async {
     await _ensureAudioSessionActive();
-    if (_player.volume <= 0.001) {
-      await _player.setVolume(1.0);
-    }
     await _player.play();
   }
 
@@ -146,9 +206,6 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   @override
   Future<void> resume() async {
     await _ensureAudioSessionActive();
-    if (_player.volume <= 0.001) {
-      await _player.setVolume(1.0);
-    }
     await _player.play();
   }
 
@@ -161,10 +218,14 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
 
   @override
   Future<void> togglePlayPause() async {
-    if (_player.playing) {
+    if (_player.processingState == ProcessingState.completed) {
+      await _player.seek(Duration.zero);
+      if (!_player.playing) await play();
+    } else if (_player.playing) {
       await _player.pause();
-    } else if (_currentTrack != null && _player.processingState == ProcessingState.idle) {
-      await playTrack(_currentTrack!);
+    } else if (_currentTrack != null &&
+        _player.processingState == ProcessingState.idle) {
+      await playTrack(_currentTrack!, queue: _queue);
     } else {
       await play();
     }
@@ -230,7 +291,9 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
           timer.cancel();
           pause();
         } else {
-          _remainingSleepTime = Duration(seconds: _remainingSleepTime!.inSeconds - 1);
+          _remainingSleepTime = Duration(
+            seconds: _remainingSleepTime!.inSeconds - 1,
+          );
           _sleepTimerController.add(_remainingSleepTime);
         }
       });
@@ -260,14 +323,5 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   @override
   Future<void> setLoopMode(LoopMode loopMode) async {
     await _player.setLoopMode(loopMode);
-  }
-
-  @override
-  bool get isGaplessPlaybackEnabled => _isGaplessPlaybackEnabled;
-
-  @override
-  void setGaplessPlaybackEnabled(bool enabled) {
-    _isGaplessPlaybackEnabled = enabled;
-    SharedPreferences.getInstance().then((prefs) => prefs.setBool('dsp_gapless', enabled));
   }
 }

@@ -1,5 +1,6 @@
 import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart';
+import 'package:maxler_player/core/service/media/impl/video_thumbnail_loader.dart';
 
 import 'service_locator.config.dart';
 
@@ -15,4 +16,9 @@ final GetIt serviceLocator = GetIt.instance;
   // generates init() as an extension on GetIt, so you call it as serviceLocator.init()
   asExtension: true,
 )
-void setupServiceLocator() => serviceLocator.init();
+void setupServiceLocator() {
+  serviceLocator.init();
+  serviceLocator.registerLazySingleton<VideoThumbnailLoader>(
+    VideoThumbnailLoader.new,
+  );
+}

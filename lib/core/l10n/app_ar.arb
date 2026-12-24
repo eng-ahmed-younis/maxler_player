@@ -1,4 +1,10 @@
 {
+  "clearAudioCacheFailed": "تعذّر مسح ذاكرة الصوت المؤقتة.",
+  "exportPlaylistFile": "تصدير قائمة التشغيل بصيغة M3U8",
+  "playlistCoverSaveFailed": "تعذّر حفظ غلاف قائمة التشغيل.",
+  "playlistExportFailed": "تعذّر تصدير قائمة التشغيل.",
+  "unableToPlayAudio": "تعذّر تشغيل هذا الصوت.",
+  "videoFileUpdateFailed": "تعذّر تعديل ملف الفيديو.",
   "@@locale": "ar",
 
   "skip": "تخطي",

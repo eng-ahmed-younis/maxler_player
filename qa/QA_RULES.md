@@ -16,7 +16,7 @@
    - Commands such as `adb shell pm clear com.example.maxler_player`, Maestro `clearState: true`, or uninstalling/reinstalling the app are **strictly prohibited** on the physical device (`RKCY700M05L` / Samsung SM-A366B).
    - First-run flows (onboarding, permission prompt) requiring clean state must be run only on an isolated emulator or dedicated disposable test device/profile.
 3. **Never delete, modify, or expose personal media files.**
-   - Never invoke `LocalMediaServiceImpl.deleteVideo()` or `renameVideo()` against any personal user file.
+   - Never invoke `LocalVideoServiceImpl.deleteVideo()` or `renameVideo()` against any personal user file.
    - Never run `adb shell rm`, `mv`, or destructive filesystem operations outside a dedicated disposable test folder (e.g., `/storage/emulated/0/MaxlerQATest/`).
    - Never print, log, or commit personal media filenames, call recordings, phone numbers, WhatsApp filenames, or private metadata in QA reports, screenshots shared externally, or YAML flows. Refer to personal media generically (e.g., `<existing_audio_track>`, `<existing_video_file>`).
 4. **Use disposable test data.**

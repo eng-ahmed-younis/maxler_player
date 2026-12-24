@@ -9,7 +9,9 @@ import 'package:maxler_player/features/online_media_streaming/online_audio/prese
 import 'package:maxler_player/features/online_media_streaming/online_audio/presentation/bloc/online_music_state.dart';
 
 class OnlineMusicRegionChips extends StatelessWidget {
-  const OnlineMusicRegionChips({super.key});
+  const OnlineMusicRegionChips({super.key, this.onRegionSelected});
+
+  final VoidCallback? onRegionSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +30,7 @@ class OnlineMusicRegionChips extends StatelessWidget {
                 padding: EdgeInsets.only(left: 8.w),
                 child: InkWell(
                   onTap: () {
+                    onRegionSelected?.call();
                     context
                         .read<OnlineMusicBloc>()
                         .add(SelectRegionFilter(region));

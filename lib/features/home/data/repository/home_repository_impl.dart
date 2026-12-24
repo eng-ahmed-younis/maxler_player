@@ -22,6 +22,16 @@ class HomeRepositoryImpl implements HomeRepository {
   }
 
   @override
+  Stream<LocalVideoFile> scanVideos() => _localDataSource.scanVideos();
+
+  @override
+  Future<Map<String, LocalVideoFile>> findVideos(Set<String> identifiers) =>
+      _localDataSource.findVideos(identifiers);
+
+  @override
+  Future<int> getVideoCount() => _localDataSource.getVideoCount();
+
+  @override
   Future<List<LocalVideoFile>> getVideoFiles() {
     return _localDataSource.getVideoFiles();
   }

@@ -1,17 +1,23 @@
-import 'package:flutter/foundation.dart';
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/service/di/service_locator.dart';
+import 'package:maxler_player/core/service/media/api/local_video_service.dart';
 import 'package:maxler_player/core/service/media/model/local_video_file.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/widgets/local_video_thumbnail.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/videos/video_player_screen.dart';
 import 'package:maxler_player/features/videos/widgets/widgets.dart';
 
 class VideosScreen extends StatefulWidget {
-  const VideosScreen({super.key});
+  const VideosScreen({super.key, this.isActive = true});
+
+  final bool isActive;
 
   @override
   State<VideosScreen> createState() => _VideosScreenState();
@@ -19,12 +25,92 @@ class VideosScreen extends StatefulWidget {
 
 class _VideosScreenState extends State<VideosScreen>
     with AutomaticKeepAliveClientMixin {
+  static const _pageSize = 50;
+
   final TextEditingController _searchController = TextEditingController();
+  final ScrollController _scrollController = ScrollController();
+  StreamIterator<LocalVideoFile>? _iterator;
+  List<LocalVideoFile> _videos = const [];
+  LocalVideoFile? _nextVideo;
   String _searchQuery = '';
+  int _page = 0;
+  bool _isLoading = false;
+  bool _loadFailed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.isActive) unawaited(_loadPage(0));
+  }
+
+  @override
+  void didUpdateWidget(covariant VideosScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.isActive && _iterator == null) unawaited(_loadPage(0));
+  }
+
+  Future<void> _loadPage(int page, {bool advance = false}) async {
+    if (_scrollController.hasClients) _scrollController.jumpTo(0);
+
+    // Forward navigation resumes the stream. A new search or a previous
+    // page starts a fresh stream and discards results before that page.
+    if (!advance) {
+      final previous = _iterator;
+      if (previous != null) unawaited(previous.cancel());
+      _iterator = StreamIterator(
+        serviceLocator<LocalVideoService>()
+            .searchVideos(_searchQuery)
+            .skip(page * _pageSize),
+      );
+      _nextVideo = null;
+    }
+    final iterator = _iterator!;
+    final videos = <LocalVideoFile>[?_nextVideo];
+
+    setState(() {
+      _page = page;
+      _videos = const [];
+      _isLoading = true;
+      _loadFailed = false;
+      _nextVideo = null;
+    });
+
+    try {
+      while (videos.length < _pageSize && await iterator.moveNext()) {
+        videos.add(iterator.current);
+      }
+      // Keep one lookahead result to decide whether Next should be enabled.
+      final nextVideo = videos.length == _pageSize && await iterator.moveNext()
+          ? iterator.current
+          : null;
+      if (!mounted || !identical(_iterator, iterator)) return;
+      setState(() {
+        _videos = videos;
+        _nextVideo = nextVideo;
+        _isLoading = false;
+      });
+    } catch (_) {
+      if (!mounted || !identical(_iterator, iterator)) return;
+      setState(() {
+        _isLoading = false;
+        _loadFailed = true;
+      });
+    }
+  }
+
+  void _search(String query) {
+    final normalized = query.trim();
+    if (normalized == _searchQuery) return;
+    _searchQuery = normalized;
+    unawaited(_loadPage(0));
+  }
 
   @override
   void dispose() {
+    final iterator = _iterator;
+    if (iterator != null) unawaited(iterator.cancel());
     _searchController.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -36,89 +122,97 @@ class _VideosScreenState extends State<VideosScreen>
     super.build(context);
     final appColors = context.appColors;
 
-    return BlocBuilder<HomeBloc, HomeState>(
+    return BlocConsumer<HomeBloc, HomeState>(
+      listenWhen: (previous, current) =>
+          previous.videoLibraryRevision != current.videoLibraryRevision,
+      listener: (context, state) {
+        if (widget.isActive) {
+          unawaited(_loadPage(0));
+        } else {
+          final iterator = _iterator;
+          _iterator = null;
+          if (iterator != null) unawaited(iterator.cancel());
+        }
+      },
       buildWhen: (previous, current) =>
-          !listEquals(previous.videoFiles, current.videoFiles) ||
-          previous.videoCount != current.videoCount ||
-          previous.searchQuery != current.searchQuery,
+          previous.videoCount != current.videoCount,
       builder: (context, state) {
-        final allVideos = state.videoFiles;
-        final filteredVideos = _searchQuery.isEmpty
-            ? allVideos
-            : allVideos.where((v) {
-                final query = _searchQuery.toLowerCase();
-                return v.title.toLowerCase().contains(query) ||
-                    v.path.toLowerCase().contains(query) ||
-                    v.tags.any((tag) => tag.toLowerCase().contains(query));
-              }).toList();
-
-        return SingleChildScrollView(
+        final l10n = context.currentLocalizations;
+        return CustomScrollView(
+          controller: _scrollController,
           physics: const BouncingScrollPhysics(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: 12.h),
+          slivers: [
+            SliverToBoxAdapter(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(height: 12.h),
 
-              // Section Header
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      context.currentLocalizations.moviesAndShows,
-                      style: TextStyle(
-                        color: appColors.textPrimary,
-                        fontSize: 18.sp,
-                        fontWeight: FontWeight.w700,
-                      ),
+                  // Section Header
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          context.currentLocalizations.moviesAndShows,
+                          style: TextStyle(
+                            color: appColors.textPrimary,
+                            fontSize: 18.sp,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        Text(
+                          context.currentLocalizations.filesCount(
+                            (_searchQuery.isEmpty
+                                    ? state.videoCount
+                                    : _videos.length)
+                                .toString(),
+                          ),
+                          style: TextStyle(
+                            color: appColors.primaryGold,
+                            fontSize: 13.sp,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
                     ),
-                    Text(
-                      context.currentLocalizations.filesCount(
-                        filteredVideos.isNotEmpty
-                            ? filteredVideos.length.toString()
-                            : (_searchQuery.isEmpty
-                                ? state.videoCount.toString()
-                                : '0'),
-                      ),
-                      style: TextStyle(
-                        color: appColors.primaryGold,
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
+                  ),
+                  SizedBox(height: 12.h),
+
+                  // Search Bar
+                  VideoSearchBar(
+                    controller: _searchController,
+                    onChanged: _search,
+                    onClear: () => _search(''),
+                  ),
+                  if (_page > 0 || _nextVideo != null)
+                    _buildPageControls(context),
+                  SizedBox(height: 16.h),
+                ],
+              ),
+            ),
+            // Video List or Empty State
+            if (_isLoading)
+              const SliverToBoxAdapter(
+                child: Center(child: CircularProgressIndicator()),
+              )
+            else if (_loadFailed)
+              SliverToBoxAdapter(
+                child: Center(
+                  child: TextButton(
+                    onPressed: () => unawaited(_loadPage(_page)),
+                    child: Text(l10n.retry),
+                  ),
                 ),
-              ),
-              SizedBox(height: 12.h),
-
-              // Search Bar
-              VideoSearchBar(
-                controller: _searchController,
-                onChanged: (query) {
-                  setState(() {
-                    _searchQuery = query;
-                  });
-                  context
-                      .read<HomeBloc>()
-                      .add(HomeEvent.searchMedia(query: query));
-                },
-                onClear: () {
-                  setState(() {
-                    _searchQuery = '';
-                  });
-                  context
-                      .read<HomeBloc>()
-                      .add(const HomeEvent.searchMedia(query: ''));
-                },
-              ),
-              SizedBox(height: 16.h),
-
-              // Video List or Empty State
-              if (allVideos.isEmpty)
-                Padding(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
+              )
+            else if (_videos.isEmpty && _searchQuery.isEmpty)
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 16.w,
+                    vertical: 24.h,
+                  ),
                   child: Center(
                     child: Text(
                       context.currentLocalizations.selectTrackOrScan,
@@ -128,11 +222,15 @@ class _VideosScreenState extends State<VideosScreen>
                       ),
                     ),
                   ),
-                )
-              else if (filteredVideos.isEmpty)
-                Padding(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 36.h),
+                ),
+              )
+            else if (_videos.isEmpty)
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 16.w,
+                    vertical: 36.h,
+                  ),
                   child: Center(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -155,24 +253,51 @@ class _VideosScreenState extends State<VideosScreen>
                       ],
                     ),
                   ),
-                )
-              else
-                ListView.separated(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  itemCount: filteredVideos.length,
-                  separatorBuilder: (context, index) => SizedBox(height: 14.h),
-                  itemBuilder: (context, index) {
-                    final video = filteredVideos[index];
-                    return _buildRealVideoCard(context, appColors, video);
-                  },
                 ),
-              SizedBox(height: 24.h),
-            ],
-          ),
+              )
+            else
+              // Build cards near the viewport so opening the tab does not
+              // request a thumbnail for every video.
+              SliverPadding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                sliver: SliverList.separated(
+                  itemCount: _videos.length,
+                  separatorBuilder: (context, index) => SizedBox(height: 14.h),
+                  itemBuilder: (context, index) =>
+                      _buildRealVideoCard(context, appColors, _videos[index]),
+                ),
+              ),
+            if (_videos.isNotEmpty && (_page > 0 || _nextVideo != null))
+              SliverToBoxAdapter(child: _buildPageControls(context)),
+            SliverToBoxAdapter(child: SizedBox(height: 24.h)),
+          ],
         );
       },
+    );
+  }
+
+  Widget _buildPageControls(BuildContext context) {
+    final material = MaterialLocalizations.of(context);
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        IconButton(
+          tooltip: material.previousPageTooltip,
+          onPressed: !_isLoading && _page > 0
+              ? () => unawaited(_loadPage(_page - 1))
+              : null,
+          icon: Icon(isRtl ? Icons.chevron_right : Icons.chevron_left),
+        ),
+        Text(material.formatDecimal(_page + 1)),
+        IconButton(
+          tooltip: material.nextPageTooltip,
+          onPressed: !_isLoading && _nextVideo != null
+              ? () => unawaited(_loadPage(_page + 1, advance: true))
+              : null,
+          icon: Icon(isRtl ? Icons.chevron_left : Icons.chevron_right),
+        ),
+      ],
     );
   }
 
@@ -206,45 +331,14 @@ class _VideosScreenState extends State<VideosScreen>
               height: 150.h,
               width: double.infinity,
               child: ClipRRect(
-                borderRadius:
-                    BorderRadius.vertical(top: Radius.circular(16.r)),
+                borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    if (video.thumbnailBytes != null)
-                      Image.memory(
-                        video.thumbnailBytes!,
-                        fit: BoxFit.cover,
-                      )
-                    else if (video.thumbnailUrl != null &&
-                        video.thumbnailUrl!.isNotEmpty)
-                      Image.network(
-                        video.thumbnailUrl!,
-                        fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) => Container(
-                          decoration: const BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                Color(0xFF2B251A),
-                                Color(0xFF191712),
-                                Color(0xFF0F0E0C),
-                              ],
-                            ),
-                          ),
-                          child: Center(
-                            child: Icon(
-                              Icons.movie_creation_outlined,
-                              color: appColors.primaryGold
-                                  .withValues(alpha: 0.25),
-                              size: 48.sp,
-                            ),
-                          ),
-                        ),
-                      )
-                    else
-                      Container(
+                    LocalVideoThumbnail(
+                      video: video,
+                      enabled: widget.isActive,
+                      placeholder: Container(
                         decoration: const BoxDecoration(
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
@@ -259,11 +353,14 @@ class _VideosScreenState extends State<VideosScreen>
                         child: Center(
                           child: Icon(
                             Icons.movie_creation_outlined,
-                            color: appColors.primaryGold.withValues(alpha: 0.25),
+                            color: appColors.primaryGold.withValues(
+                              alpha: 0.25,
+                            ),
                             size: 48.sp,
                           ),
                         ),
                       ),
+                    ),
 
                     // Top Left Badges
                     Positioned(

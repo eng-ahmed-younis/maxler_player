@@ -113,6 +113,7 @@ class _VideoSearchBarState extends State<VideoSearchBar> {
                 if (hasText) {
                   return GestureDetector(
                     onTap: () {
+                      _debounce?.cancel();
                       widget.controller.clear();
                       widget.onChanged('');
                       widget.onClear?.call();

@@ -140,8 +140,7 @@ class _MusicScreenState extends State<MusicScreen>
                         isActive: isActive,
                         isPlaying: isActive && isAudioPlaying,
                         onTap: () {
-                          musicBloc.add(MusicEvent.playTrack(track: track));
-                          context.read<HomeBloc>().add(HomeEvent.playTrack(track: track));
+                          context.read<HomeBloc>().add(HomeEvent.playTrack(track: track, queue: tracks));
                           widget.onPlayTrack?.call();
                         },
                       );
@@ -166,8 +165,7 @@ class _MusicScreenState extends State<MusicScreen>
                           isActive: isActive,
                           isPlaying: isActive && isAudioPlaying,
                           onTap: () {
-                            musicBloc.add(MusicEvent.playTrack(track: track));
-                            context.read<HomeBloc>().add(HomeEvent.playTrack(track: track));
+                            context.read<HomeBloc>().add(HomeEvent.playTrack(track: track, queue: tracks));
                             widget.onPlayTrack?.call();
                           },
                         ),

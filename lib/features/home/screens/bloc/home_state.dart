@@ -16,6 +16,7 @@ final class HomeState {
   final List<LocalVideoFile> recentVideos;
   final int audioCount;
   final int videoCount;
+  final int videoLibraryRevision;
   final LocalAudioTrack? activePlayingTrack;
   final bool isAudioPlaying;
   final double volume;
@@ -38,6 +39,7 @@ final class HomeState {
     this.recentVideos = const [],
     this.audioCount = 0,
     this.videoCount = 0,
+    this.videoLibraryRevision = 0,
     this.activePlayingTrack = DefaultValues.defaultQuranTrack,
     this.isAudioPlaying = false,
     this.volume = 1.0,
@@ -61,6 +63,7 @@ final class HomeState {
     List<LocalVideoFile>? recentVideos,
     int? audioCount,
     int? videoCount,
+    int? videoLibraryRevision,
     LocalAudioTrack? activePlayingTrack,
     bool? isAudioPlaying,
     double? volume,
@@ -84,6 +87,7 @@ final class HomeState {
       recentVideos: recentVideos ?? this.recentVideos,
       audioCount: audioCount ?? this.audioCount,
       videoCount: videoCount ?? this.videoCount,
+      videoLibraryRevision: videoLibraryRevision ?? this.videoLibraryRevision,
       activePlayingTrack: activePlayingTrack ?? this.activePlayingTrack,
       isAudioPlaying: isAudioPlaying ?? this.isAudioPlaying,
       volume: volume ?? this.volume,
@@ -112,6 +116,7 @@ final class HomeState {
           listEquals(recentVideos, other.recentVideos) &&
           audioCount == other.audioCount &&
           videoCount == other.videoCount &&
+          videoLibraryRevision == other.videoLibraryRevision &&
           activePlayingTrack == other.activePlayingTrack &&
           isAudioPlaying == other.isAudioPlaying &&
           volume == other.volume &&
@@ -135,6 +140,7 @@ final class HomeState {
         Object.hashAll(recentVideos),
         audioCount,
         videoCount,
+        videoLibraryRevision,
         activePlayingTrack,
         isAudioPlaying,
         volume,

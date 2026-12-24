@@ -11,6 +11,9 @@ class LocalVideoFile extends Equatable {
   final String mimeType;
   final List<String> tags;
   final Uint8List? thumbnailBytes;
+
+  /// PhotoManager ID used to request a preview after the scan.
+  final String? thumbnailAssetId;
   final String? thumbnailUrl;
 
   const LocalVideoFile({
@@ -23,6 +26,7 @@ class LocalVideoFile extends Equatable {
     required this.mimeType,
     this.tags = const [],
     this.thumbnailBytes,
+    this.thumbnailAssetId,
     this.thumbnailUrl,
   });
 
@@ -58,6 +62,7 @@ class LocalVideoFile extends Equatable {
         mimeType,
         tags,
         thumbnailBytes,
+        thumbnailAssetId,
         thumbnailUrl,
       ];
 }

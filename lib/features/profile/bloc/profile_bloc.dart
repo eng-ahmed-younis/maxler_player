@@ -45,24 +45,19 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
 
       final results = await Future.wait([
         _getAudioTracksUseCase.execute(),
-        _getVideoFilesUseCase.execute(),
+        _getVideoFilesUseCase.summarizeStorage(),
       ]);
 
       final tracks = results[0] as List;
-      final videos = results[1] as List;
+      final videoStorage = results[1] as ({int count, int bytes});
 
       int musicBytes = 0;
       for (final track in tracks) {
         musicBytes += (track.fileSize as int);
       }
 
-      int videoBytes = 0;
-      for (final video in videos) {
-        videoBytes += (video.fileSize as int);
-      }
-
       final musicGb = musicBytes / (1024 * 1024 * 1024);
-      final videoGb = videoBytes / (1024 * 1024 * 1024);
+      final videoGb = videoStorage.bytes / (1024 * 1024 * 1024);
       final scannedUsedGb = musicGb + videoGb;
 
       double totalSpaceGb = 128.0;
@@ -100,10 +95,10 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
           musicGb: musicGb,
           videoGb: videoGb,
           tracksCount: tracks.length,
-          videosCount: videos.length,
+          videosCount: videoStorage.count,
           playlistsCount: 4,
           mountedDirectories: mountedPaths,
-          rescanSummary: isRescan ? 'Scanned ${tracks.length + videos.length} files • Today' : null,
+          rescanSummary: isRescan ? 'Scanned ${tracks.length + videoStorage.count} files • Today' : null,
         ),
       );
     } catch (e) {

@@ -98,6 +98,42 @@ abstract class AppLocalizations {
     Locale('en'),
   ];
 
+  /// No description provided for @clearAudioCacheFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to clear the audio cache.'**
+  String get clearAudioCacheFailed;
+
+  /// No description provided for @exportPlaylistFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Export playlist as M3U8'**
+  String get exportPlaylistFile;
+
+  /// No description provided for @playlistCoverSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to save the playlist cover.'**
+  String get playlistCoverSaveFailed;
+
+  /// No description provided for @playlistExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to export the playlist.'**
+  String get playlistExportFailed;
+
+  /// No description provided for @unableToPlayAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to play this audio.'**
+  String get unableToPlayAudio;
+
+  /// No description provided for @videoFileUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to update the video file.'**
+  String get videoFileUpdateFailed;
+
   /// No description provided for @skip.
   ///
   /// In en, this message translates to:
@@ -1781,7 +1817,7 @@ abstract class AppLocalizations {
   /// No description provided for @clearTempAudioCacheDesc.
   ///
   /// In en, this message translates to:
-  /// **'Free up temp buffer files and temporary waveform indexes'**
+  /// **'Remove temporary copies created for bundled audio'**
   String get clearTempAudioCacheDesc;
 
   /// No description provided for @oledPureBlackTheme.

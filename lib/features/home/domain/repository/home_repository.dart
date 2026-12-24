@@ -14,6 +14,12 @@ abstract class HomeRepository {
   /// Fetches all available local video files.
   Future<List<LocalVideoFile>> getVideoFiles();
 
+  Stream<LocalVideoFile> scanVideos();
+
+  Future<Map<String, LocalVideoFile>> findVideos(Set<String> identifiers);
+
+  Future<int> getVideoCount();
+
   /// Filters local audio tracks by artist name.
   Future<List<LocalAudioTrack>> getAudioTracksByArtist(String artist);
 

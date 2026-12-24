@@ -10,6 +10,24 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get clearAudioCacheFailed => 'تعذّر مسح ذاكرة الصوت المؤقتة.';
+
+  @override
+  String get exportPlaylistFile => 'تصدير قائمة التشغيل بصيغة M3U8';
+
+  @override
+  String get playlistCoverSaveFailed => 'تعذّر حفظ غلاف قائمة التشغيل.';
+
+  @override
+  String get playlistExportFailed => 'تعذّر تصدير قائمة التشغيل.';
+
+  @override
+  String get unableToPlayAudio => 'تعذّر تشغيل هذا الصوت.';
+
+  @override
+  String get videoFileUpdateFailed => 'تعذّر تعديل ملف الفيديو.';
+
+  @override
   String get skip => 'تخطي';
 
   @override

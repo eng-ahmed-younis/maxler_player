@@ -1,4 +1,5 @@
 import 'package:bloc/bloc.dart';
+import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:maxler_player/core/constants/online_media/online_music_region.dart';
 import 'package:maxler_player/core/domain/domain.dart';
@@ -38,6 +39,12 @@ class OnlineMusicBloc extends Bloc<OnlineMusicEvent, OnlineMusicState> {
   final SearchOnlineTracksUseCase _searchOnlineTracksUseCase;
   final AudioPlayerService _audioPlayerService;
 
+  static const _trendingPageSize = 20;
+  static const _searchPageSize = 10;
+
+  CancelToken? _tracksToken;
+  FetchOnlineTracks _trendingFilter = const FetchOnlineTracks();
+
   OnlineMusicBloc(
     this._getTrendingTracksUseCase,
     this._getTrendingArtistsUseCase,
@@ -57,41 +64,106 @@ class OnlineMusicBloc extends Bloc<OnlineMusicEvent, OnlineMusicState> {
     add(const FetchOnlineTracks());
   }
 
+  @override
+  Future<void> close() {
+    _tracksToken?.cancel();
+    return super.close();
+  }
+
   Future<void> _onFetchOnlineTracks(
     FetchOnlineTracks event,
     Emitter<OnlineMusicState> emit,
-  ) async {
-    emit(state.copyWith(
-      status: OnlineMusicStatus.loading,
-      hasReachedMax: false,
-      isFetchingMore: false,
-    ));
+  ) {
+    _trendingFilter = event;
+    return _loadFirstPage(emit, region: state.selectedRegion, query: '');
+  }
 
-    final result = await _getTrendingTracksUseCase.execute(
+  Future<Result<List<OnlineTrack>>> _fetchTracks({
+    required String query,
+    required OnlineMusicRegion region,
+    required int offset,
+    required CancelToken token,
+  }) {
+    if (query.isNotEmpty) {
+      return _searchOnlineTracksUseCase.execute(
+        request: SearchTracksRequest(
+          query: query,
+          limit: _searchPageSize,
+          offset: offset,
+        ),
+        cancelToken: token,
+      );
+    }
+
+    return _getTrendingTracksUseCase.execute(
       request: TrendingTracksRequest(
-        limit: 20,
-        offset: 0,
-        time: event.time,
-        genre: event.genre,
-        countryCode: state.selectedRegion.countryCode,
+        limit: _trendingPageSize,
+        offset: offset,
+        time: _trendingFilter.time,
+        genre: _trendingFilter.genre,
+        countryCode: region.countryCode,
+      ),
+      cancelToken: token,
+    );
+  }
+
+  int _pageSize(String query) =>
+      query.isEmpty ? _trendingPageSize : _searchPageSize;
+
+  Future<void> _loadFirstPage(
+    Emitter<OnlineMusicState> emit, {
+    required OnlineMusicRegion region,
+    required String query,
+    bool debounce = false,
+  }) async {
+    // All track requests for the current results share a cancellation token.
+    // Changing the query or region also invalidates a pending next page.
+    _tracksToken?.cancel();
+    final token = CancelToken();
+    _tracksToken = token;
+    emit(
+      state.copyWith(
+        selectedRegion: region,
+        searchQuery: query,
+        status: OnlineMusicStatus.loading,
+        hasReachedMax: false,
+        isFetchingMore: false,
       ),
     );
 
+    if (debounce) {
+      await Future<void>.delayed(const Duration(milliseconds: 400));
+      if (token.isCancelled || emit.isDone) return;
+    }
+
+    final result = await _fetchTracks(
+      query: query,
+      region: region,
+      offset: 0,
+      token: token,
+    );
+    // A cached or already-completed response can beat transport cancellation.
+    if (token.isCancelled || emit.isDone) return;
+
     switch (result) {
       case Success(:final data):
-        emit(state.copyWith(
-          status: OnlineMusicStatus.success,
-          tracks: data,
-          hasReachedMax: data.length < 20,
-        ));
+        emit(
+          state.copyWith(
+            status: OnlineMusicStatus.success,
+            tracks: data,
+            hasReachedMax: data.length < _pageSize(query),
+          ),
+        );
         add(const SyncActiveTrack());
       case Error(:final failure):
-        emit(state.copyWith(
-          status: OnlineMusicStatus.failure,
-          failure: failure,
-          effect: AppSideEffect.showMessage,
-          effectId: DateTime.now().millisecondsSinceEpoch,
-        ));
+        emit(
+          state.copyWith(
+            status: OnlineMusicStatus.failure,
+            failure: failure,
+            effect: AppSideEffect.showMessage,
+            effectId: DateTime.now().millisecondsSinceEpoch,
+          ),
+        );
     }
   }
 
@@ -99,34 +171,33 @@ class OnlineMusicBloc extends Bloc<OnlineMusicEvent, OnlineMusicState> {
     FetchMoreOnlineTracks event,
     Emitter<OnlineMusicState> emit,
   ) async {
-    if (state.isFetchingMore || state.hasReachedMax) return;
+    final token = _tracksToken;
+    if (token == null ||
+        state.status != OnlineMusicStatus.success ||
+        state.isFetchingMore ||
+        state.hasReachedMax) {
+      return;
+    }
 
+    final query = state.searchQuery;
     emit(state.copyWith(isFetchingMore: true));
-
-    final result = await _getTrendingTracksUseCase.execute(
-      request: TrendingTracksRequest(
-        limit: 20,
-        offset: state.tracks.length,
-        genre: state.selectedRegion.searchQuery,
-        countryCode: state.selectedRegion.countryCode,
-      ),
+    final result = await _fetchTracks(
+      query: query,
+      region: state.selectedRegion,
+      offset: state.tracks.length,
+      token: token,
     );
+    if (token.isCancelled || emit.isDone) return;
 
     switch (result) {
       case Success(:final data):
-        if (data.isEmpty) {
-          emit(state.copyWith(
+        emit(
+          state.copyWith(
+            tracks: [...state.tracks, ...data],
             isFetchingMore: false,
-            hasReachedMax: true,
-          ));
-        } else {
-          final newTracks = List<OnlineTrack>.from(state.tracks)..addAll(data);
-          emit(state.copyWith(
-            tracks: newTracks,
-            isFetchingMore: false,
-            hasReachedMax: data.length < 20,
-          ));
-        }
+            hasReachedMax: data.length < _pageSize(query),
+          ),
+        );
       case Error():
         emit(state.copyWith(isFetchingMore: false));
     }
@@ -147,48 +218,30 @@ class OnlineMusicBloc extends Bloc<OnlineMusicEvent, OnlineMusicState> {
   Future<void> _onSearchOnlineTracks(
     SearchOnlineTracks event,
     Emitter<OnlineMusicState> emit,
-  ) async {
-    if (event.query.trim().isEmpty) {
-      add(const FetchOnlineTracks());
-      return;
-    }
-
-    emit(state.copyWith(
-      status: OnlineMusicStatus.loading,
-      searchQuery: event.query,
-    ));
-
-    final result = await _searchOnlineTracksUseCase.execute(
-      request: SearchTracksRequest(query: event.query),
+  ) {
+    final query = event.query.trim();
+    final region = state.selectedRegion;
+    return _loadFirstPage(
+      emit,
+      region: region,
+      query: query.isEmpty && region != OnlineMusicRegion.all
+          ? region.searchQuery
+          : query,
+      debounce: event.debounce && query.isNotEmpty,
     );
-
-    switch (result) {
-      case Success(:final data):
-        emit(state.copyWith(
-          status: OnlineMusicStatus.success,
-          tracks: data,
-        ));
-        add(const SyncActiveTrack());
-      case Error(:final failure):
-        emit(state.copyWith(
-          status: OnlineMusicStatus.failure,
-          failure: failure,
-          effect: AppSideEffect.showMessage,
-          effectId: DateTime.now().millisecondsSinceEpoch,
-        ));
-    }
   }
 
-  void _onSelectRegionFilter(
+  Future<void> _onSelectRegionFilter(
     SelectRegionFilter event,
     Emitter<OnlineMusicState> emit,
   ) {
-    emit(state.copyWith(selectedRegion: event.region));
-    if (event.region == OnlineMusicRegion.all) {
-      add(const FetchOnlineTracks());
-    } else {
-      add(SearchOnlineTracks(event.region.searchQuery));
-    }
+    return _loadFirstPage(
+      emit,
+      region: event.region,
+      query: event.region == OnlineMusicRegion.all
+          ? ''
+          : event.region.searchQuery,
+    );
   }
 
   Future<void> _onPlayOnlineTrack(
@@ -202,18 +255,20 @@ class OnlineMusicBloc extends Bloc<OnlineMusicEvent, OnlineMusicState> {
       orElse: () => state.tracks.first,
     );
 
-    emit(state.copyWith(activePlayingTrackId: track.id));
-
     try {
-      await _audioPlayerService.playTrack(track.toLocalAudioTrack());
+      final queue = state.tracks.map((item) => item.toLocalAudioTrack()).toList();
+      await _audioPlayerService.playTrack(track.toLocalAudioTrack(), queue: queue);
+      emit(state.copyWith(activePlayingTrackId: track.id));
     } catch (e) {
       final failure = NetworkError.fromException(e).toFailure();
-      emit(state.copyWith(
-        failure: failure,
-        errorMessage: 'تعذّر بث المقطع الصوتي حالياً.',
-        effect: AppSideEffect.showMessage,
-        effectId: DateTime.now().millisecondsSinceEpoch,
-      ));
+      emit(
+        state.copyWith(
+          failure: failure,
+          errorMessage: 'تعذّر بث المقطع الصوتي حالياً.',
+          effect: AppSideEffect.showMessage,
+          effectId: DateTime.now().millisecondsSinceEpoch,
+        ),
+      );
     }
   }
 
@@ -224,7 +279,10 @@ class OnlineMusicBloc extends Bloc<OnlineMusicEvent, OnlineMusicState> {
     final currentLocalTrack = _audioPlayerService.currentTrack;
     if (currentLocalTrack != null && state.tracks.isNotEmpty) {
       final matchingTrack = state.tracks.cast<OnlineTrack?>().firstWhere(
-        (t) => t != null && (t.title == currentLocalTrack.title || t.id.hashCode == currentLocalTrack.id),
+        (t) =>
+            t != null &&
+            (t.title == currentLocalTrack.title ||
+                t.id.hashCode == currentLocalTrack.id),
         orElse: () => null,
       );
 

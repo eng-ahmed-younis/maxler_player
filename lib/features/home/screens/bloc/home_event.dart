@@ -19,7 +19,10 @@ sealed class HomeEvent {
 
   const factory HomeEvent.filterByCategory({required int categoryIndex}) = FilterByCategoryEvent;
 
-  const factory HomeEvent.playTrack({required LocalAudioTrack track}) = PlayTrackEvent;
+  const factory HomeEvent.playTrack({
+    required LocalAudioTrack track,
+    List<LocalAudioTrack>? queue,
+  }) = PlayTrackEvent;
 
   const factory HomeEvent.togglePlayPause() = TogglePlayPauseEvent;
 
@@ -46,6 +49,10 @@ final class LoadHomeMediaEvent extends HomeEvent {
   const LoadHomeMediaEvent();
 }
 
+final class RefreshRecentMediaEvent extends HomeEvent {
+  const RefreshRecentMediaEvent();
+}
+
 final class ScanDeviceStorageEvent extends HomeEvent {
   final AudioSortType? sortType;
   final AudioSortOrder? sortOrder;
@@ -70,7 +77,8 @@ final class FilterByCategoryEvent extends HomeEvent {
 
 final class PlayTrackEvent extends HomeEvent {
   final LocalAudioTrack track;
-  const PlayTrackEvent({required this.track});
+  final List<LocalAudioTrack>? queue;
+  const PlayTrackEvent({required this.track, this.queue});
 }
 
 final class TogglePlayPauseEvent extends HomeEvent {

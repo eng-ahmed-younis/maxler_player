@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -22,8 +24,6 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  bool _gaplessPlayback = true;
-
   void _showSnackBar(String message) {
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
@@ -71,41 +71,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           SizedBox(height: 24.h),
 
-          // Section 1: Audio Engine & DSP
-          _buildSectionHeader(
-            context,
-            appColors,
-            title: l10n.audioEngineAndDsp,
-            icon: Icons.graphic_eq_rounded,
-          ),
-          SizedBox(height: 12.h),
-          _buildSettingsCard(
-            appColors: appColors,
-            child: Column(
-              children: [
-                _buildTile(
-                  appColors: appColors,
-                  icon: Icons.all_inclusive_rounded,
-                  title: l10n.gaplessPlayback,
-                  subtitle: l10n.gaplessPlaybackDesc,
-                  trailing: Switch(
-                    value: _gaplessPlayback,
-                    onChanged: (val) {
-                      setState(() {
-                        _gaplessPlayback = val;
-                      });
-                      _showSnackBar(val
-                          ? l10n.gaplessEnabledMsg
-                          : l10n.gaplessDisabledMsg);
-                    },
-                    activeThumbColor: appColors.primaryGold,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          SizedBox(height: 28.h),
-
           // Section 2: Storage & Media Vault
           _buildSectionHeader(
             context,
@@ -152,12 +117,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   onTap: () async {
                     try {
                       final tempDir = await getTemporaryDirectory();
-                      if (await tempDir.exists()) {
-                        await tempDir.delete(recursive: true);
-                        await tempDir.create();
-                      }
-                    } catch (_) {}
-                    _showSnackBar(l10n.tempCacheClearedMsg);
+                      final cache = Directory.fromUri(tempDir.uri.resolve('audio_assets/'));
+                      if (await cache.exists()) await cache.delete(recursive: true);
+                      if (mounted) _showSnackBar(l10n.tempCacheClearedMsg);
+                    } on FileSystemException {
+                      if (mounted) _showSnackBar(l10n.clearAudioCacheFailed);
+                    }
                   },
                 ),
               ],

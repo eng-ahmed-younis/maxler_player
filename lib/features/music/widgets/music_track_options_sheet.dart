@@ -7,11 +7,11 @@ import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
+import 'package:maxler_player/core/utils/app_share_helper.dart';
 import 'package:maxler_player/features/home/screens/bloc/home_bloc.dart';
 import 'package:maxler_player/features/music/bloc/music_bloc.dart';
 import 'package:maxler_player/features/music/bloc/music_event.dart';
 import 'package:on_audio_query/on_audio_query.dart';
-import 'package:share_plus/share_plus.dart';
 
 class MusicTrackOptionsSheet extends StatelessWidget {
   final LocalAudioTrack track;
@@ -176,7 +176,6 @@ class MusicTrackOptionsSheet extends StatelessWidget {
                 child: InkWell(
                   onTap: () {
                     Navigator.pop(context);
-                    context.read<MusicBloc>().add(MusicEvent.playTrack(track: track));
                     context.read<HomeBloc>().add(HomeEvent.playTrack(track: track));
                   },
                   borderRadius: BorderRadius.circular(16.r),
@@ -279,21 +278,7 @@ class MusicTrackOptionsSheet extends StatelessWidget {
                           : 'Send audio file via external apps',
                       onTap: () async {
                         Navigator.pop(context);
-                        try {
-                          final path = track.path;
-                          if (path.startsWith('http://') ||
-                              path.startsWith('https://')) {
-                            await SharePlus.instance
-                                .share(ShareParams(uri: Uri.parse(path)));
-                          } else {
-                            await SharePlus.instance.share(
-                              ShareParams(
-                                files: [XFile(path)],
-                                text: track.title,
-                              ),
-                            );
-                          }
-                        } catch (_) {}
+                        await AppShareHelper.shareAudioTrack(track);
                       },
                     ),
                     Divider(

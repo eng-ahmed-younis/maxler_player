@@ -54,7 +54,7 @@
 
 - `test/widget_test.dart` — Contains 3 clean unit tests covering `AppStartupManager.determineInitialRoute()` (onboarding → permissions → home). **Good foundation, very limited scope.**
 - `integration_test/` — Empty (0 files).
-- **Missing unit/BLoC/DB coverage:** `HomeBloc`, `MusicBloc`, `PlaylistsBloc`, `FavoritesBloc`, `HiResBloc`, `ProfileBloc`, `FmRadioBloc`, `OnlineMusicBloc`, `AppCubit`, Drift repositories, `LocalMediaServiceImpl` sorting (`dateAdded` bug), `AudioPlayerServiceImpl` (volume reset, sleep timer, empty path).
+- **Missing unit/BLoC/DB coverage:** `HomeBloc`, `MusicBloc`, `PlaylistsBloc`, `FavoritesBloc`, `HiResBloc`, `ProfileBloc`, `FmRadioBloc`, `OnlineMusicBloc`, `AppCubit`, Drift repositories, `LocalAudioServiceImpl` sorting (`dateAdded` bug), `AudioPlayerServiceImpl` (volume reset, sleep timer, empty path).
 
 ---
 

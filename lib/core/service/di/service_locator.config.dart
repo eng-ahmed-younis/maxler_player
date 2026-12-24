@@ -97,8 +97,10 @@ import '../../network/client/api_client.dart' as _i12;
 import '../../network/network.dart' as _i602;
 import '../audio/api/audio_player_service.dart' as _i771;
 import '../audio/impl/audio_player_service_impl.dart' as _i714;
-import '../media/api/local_media_service.dart' as _i956;
-import '../media/impl/local_media_service_impl.dart' as _i62;
+import '../media/api/local_audio_service.dart' as _i425;
+import '../media/api/local_video_service.dart' as _i1022;
+import '../media/impl/local_audio_service_impl.dart' as _i678;
+import '../media/impl/local_video_service_impl.dart' as _i110;
 import '../permission/api/permission_manager.dart' as _i781;
 import '../permission/impl/permission_manager_impl.dart' as _i165;
 import '../storage/local_storage_service.dart' as _i744;
@@ -133,9 +135,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i458.DatabaseRepository>(
       () => _i988.DatabaseRepositoryImpl(gh<_i234.AppDatabase>()),
     );
-    gh.lazySingleton<_i956.LocalMediaService>(
-      () => _i62.LocalMediaServiceImpl(gh<_i859.OnAudioQuery>()),
-    );
     gh.lazySingleton<_i781.PermissionManager>(
       () => _i165.PermissionManagerImpl(),
     );
@@ -146,9 +145,15 @@ extension GetItInjectableX on _i174.GetIt {
       () => networkModule.audiusDio,
       instanceName: 'audius',
     );
+    gh.lazySingleton<_i425.LocalAudioService>(
+      () => _i678.LocalAudioServiceImpl(gh<_i859.OnAudioQuery>()),
+    );
     gh.lazySingleton<_i12.ApiClient>(() => _i12.ApiClient(gh<_i361.Dio>()));
     gh.lazySingleton<_i771.AudioPlayerService>(
       () => _i714.AudioPlayerServiceImpl(gh<_i501.AudioPlayer>()),
+    );
+    gh.lazySingleton<_i1022.LocalVideoService>(
+      () => _i110.LocalVideoServiceImpl(gh<_i859.OnAudioQuery>()),
     );
     gh.lazySingleton<_i942.AddSongToPlaylistUseCase>(
       () => _i942.AddSongToPlaylistUseCase(gh<_i458.DatabaseRepository>()),
@@ -204,13 +209,16 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i164.OnlineAudioRemoteDataSource>(
       () => _i991.OnlineAudioRemoteDataSourceImpl(gh<_i602.ApiClient>()),
     );
+    gh.lazySingleton<_i846.HomeLocalDataSource>(
+      () => _i846.HomeLocalDataSourceImpl(
+        gh<_i425.LocalAudioService>(),
+        gh<_i1022.LocalVideoService>(),
+      ),
+    );
     gh.lazySingleton<_i549.OnlineAudioRepository>(
       () => _i522.OnlineAudioRepositoryImpl(
         gh<_i164.OnlineAudioRemoteDataSource>(),
       ),
-    );
-    gh.lazySingleton<_i846.HomeLocalDataSource>(
-      () => _i846.HomeLocalDataSourceImpl(gh<_i956.LocalMediaService>()),
     );
     gh.factory<_i775.PermissionBloc>(
       () => _i775.PermissionBloc(

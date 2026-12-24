@@ -100,13 +100,7 @@ class HistoryScreen extends StatelessWidget {
                                         borderRadius: BorderRadius.circular(12.r),
                                         child: InkWell(
                                           onTap: () {
-                                            context.read<HomeBloc>().add(HomeEvent.playTrack(track: track));
-                                            ScaffoldMessenger.of(context).showSnackBar(
-                                              SnackBar(
-                                                content: Text(l10n.playingTrackMsg(track.title)),
-                                                behavior: SnackBarBehavior.floating,
-                                              ),
-                                            );
+                                            context.read<HomeBloc>().add(HomeEvent.playTrack(track: track, queue: state.recentAudios));
                                           },
                                           borderRadius: BorderRadius.circular(12.r),
                                           child: Padding(

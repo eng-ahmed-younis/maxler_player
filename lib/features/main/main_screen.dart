@@ -68,8 +68,9 @@ class _MainScreenState extends State<MainScreen> {
                       // Tab 1: Music Library
                       const MusicScreen(),
 
-                      // Tab 2: Videos Deck
-                      const VideosScreen(),
+                      // IndexedStack keeps hidden tabs mounted. Wait until the
+                      // Videos tab is selected before loading its thumbnails.
+                      VideosScreen(isActive: _selectedNavIndex == 2),
 
                       // Tab 3: Playlists & Queue
                       const PlaylistsScreen(),

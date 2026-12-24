@@ -13,12 +13,16 @@ abstract class AudioPlayerService {
 
   /// Currently playing audio track
   LocalAudioTrack? get currentTrack;
+  Stream<LocalAudioTrack> get trackStream;
 
   /// Whether audio is currently playing
   bool get isPlaying;
 
   /// Plays the specified local audio track
-  Future<void> playTrack(LocalAudioTrack track);
+  Future<void> playTrack(LocalAudioTrack track, {List<LocalAudioTrack>? queue});
+
+  List<LocalAudioTrack> get queue;
+  bool get shouldAdvanceOnCompletion;
 
   /// Toggles play / pause
   Future<void> togglePlayPause();
@@ -69,8 +73,4 @@ abstract class AudioPlayerService {
 
   /// Stream of remaining sleep timer duration
   Stream<Duration?> get sleepTimerStream;
-
-  /// Gapless playback setting
-  bool get isGaplessPlaybackEnabled;
-  void setGaplessPlaybackEnabled(bool enabled);
 }

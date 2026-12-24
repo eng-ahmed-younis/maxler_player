@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
@@ -79,7 +80,6 @@ class OnDevicePrivacyIllustration extends StatelessWidget {
                 right: 0,
                 child: Center(child: _MediaOrbit()),
               ),
-
               Positioned(
                 left: 0,
                 right: 0,
@@ -111,8 +111,31 @@ class OnDevicePrivacyIllustration extends StatelessWidget {
   }
 }
 
-class _MediaOrbit extends StatelessWidget {
+class _MediaOrbit extends StatefulWidget {
   const _MediaOrbit();
+
+  @override
+  State<_MediaOrbit> createState() => _MediaOrbitState();
+}
+
+class _MediaOrbitState extends State<_MediaOrbit>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _rotationController;
+
+  @override
+  void initState() {
+    super.initState();
+    _rotationController = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 14),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _rotationController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -120,47 +143,69 @@ class _MediaOrbit extends StatelessWidget {
 
     return SizedBox.square(
       dimension: 122,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Container(
-            width: 114,
-            height: 114,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: colors.primaryGold.withValues(alpha: 0.45),
+      child: AnimatedBuilder(
+        animation: _rotationController,
+        builder: (context, child) {
+          final angle = _rotationController.value * 2 * math.pi;
+          final pulseScale = 1.0 + (math.sin(angle * 2) * 0.04);
+
+          return Stack(
+            alignment: Alignment.center,
+            children: [
+              // Outer Glowing Dashed/Solid Ring
+              Transform.rotate(
+                angle: -angle * 0.5,
+                child: Container(
+                  width: 114,
+                  height: 114,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: colors.primaryGold.withValues(alpha: 0.4),
+                      width: 1.2,
+                    ),
+                  ),
+                ),
               ),
-            ),
-          ),
-          _MediaCircle(
-            icon: Icons.folder_special_outlined,
-            diameter: 82,
-            iconSize: 43,
-            glowing: true,
-            colors: colors,
-          ),
-          PositionedDirectional(
-            top: 0,
-            end: 2,
-            child: _MediaCircle(
-              icon: Icons.music_note_rounded,
-              diameter: 34,
-              iconSize: 21,
-              colors: colors,
-            ),
-          ),
-          PositionedDirectional(
-            bottom: 2,
-            start: 0,
-            child: _MediaCircle(
-              icon: Icons.movie_outlined,
-              diameter: 34,
-              iconSize: 19,
-              colors: colors,
-            ),
-          ),
-        ],
+
+              // Central Pulsing Folder Circle
+              Transform.scale(
+                scale: pulseScale,
+                child: _MediaCircle(
+                  icon: Icons.folder_special_outlined,
+                  diameter: 82,
+                  iconSize: 43,
+                  glowing: true,
+                  colors: colors,
+                ),
+              ),
+
+              // Orbiting Music Note Icon
+              Positioned(
+                left: 61 + 52 * math.cos(angle) - 17,
+                top: 61 + 52 * math.sin(angle) - 17,
+                child: _MediaCircle(
+                  icon: Icons.music_note_rounded,
+                  diameter: 34,
+                  iconSize: 21,
+                  colors: colors,
+                ),
+              ),
+
+              // Orbiting Movie Icon (Opposite Side)
+              Positioned(
+                left: 61 + 52 * math.cos(angle + math.pi) - 17,
+                top: 61 + 52 * math.sin(angle + math.pi) - 17,
+                child: _MediaCircle(
+                  icon: Icons.movie_outlined,
+                  diameter: 34,
+                  iconSize: 19,
+                  colors: colors,
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -213,9 +258,6 @@ class _MediaCircle extends StatelessWidget {
     );
   }
 }
-
-
-
 
 class _PrivacyPill extends StatelessWidget {
   const _PrivacyPill({

@@ -18,6 +18,7 @@ import 'package:maxler_player/features/playlist_details/bloc/playlist_details_st
 import 'package:maxler_player/features/playlist_details/utils/playlist_song_extension.dart';
 import 'package:maxler_player/features/playlist_details/widgets/widgets.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_state.dart';
+import 'package:maxler_player/features/playlists/utils/export_playlist.dart';
 
 class PlaylistDetailsScreen extends StatelessWidget {
   final CustomPlaylistItemData playlist;
@@ -91,6 +92,15 @@ class PlaylistDetailsView extends StatelessWidget {
             ),
           ),
           actions: [
+            BlocBuilder<PlaylistDetailsBloc, PlaylistDetailsState>(
+              builder: (context, state) => IconButton(
+                tooltip: l10n.exportPlaylistFile,
+                icon: const Icon(Icons.ios_share_rounded),
+                onPressed: state.playlistId == null || state.songs.isEmpty
+                    ? null
+                    : () => exportPlaylist(context, id: state.playlistId!, title: playlist.title, songs: state.songs),
+              ),
+            ),
             IconButton(
               icon: const Icon(Icons.delete_outline_rounded,
                   color: Colors.redAccent),
@@ -138,7 +148,11 @@ class PlaylistDetailsView extends StatelessWidget {
             ),
           ],
         ),
-        body: BlocBuilder<PlaylistDetailsBloc, PlaylistDetailsState>(
+        body: BlocConsumer<PlaylistDetailsBloc, PlaylistDetailsState>(
+          listenWhen: (previous, current) => previous.coverSaveFailures != current.coverSaveFailures,
+          listener: (context, state) => ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(l10n.playlistCoverSaveFailed)),
+          ),
           builder: (context, state) {
             if (state.status == PlaylistDetailsStatus.loading) {
               return Center(
@@ -164,7 +178,7 @@ class PlaylistDetailsView extends StatelessWidget {
                       },
                       onPlayAllTap: () {
                         if (state.songs.isNotEmpty) {
-                          state.songs.first.play(context, playlist.title);
+                          state.songs.first.play(context, playlist.title, state.songs);
                         }
                       },
                       onAddTracksTap: () => _showAddSongsModal(context, state),
@@ -195,7 +209,7 @@ class PlaylistDetailsView extends StatelessWidget {
                     delay: const Duration(milliseconds: 150),
                     child: PlaylistDetailsTracksList(
                       songs: state.songs,
-                      onSongTap: (song) => song.play(context, playlist.title),
+                      onSongTap: (song) => song.play(context, playlist.title, state.songs),
                       onRemoveSongTap: (song) {
                         context
                             .read<PlaylistDetailsBloc>()

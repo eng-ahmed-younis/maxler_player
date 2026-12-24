@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
@@ -15,9 +17,31 @@ import 'package:maxler_player/features/online_media_streaming/online_audio/data/
 @LazySingleton(as: OnlineAudioRemoteDataSource)
 class OnlineAudioRemoteDataSourceImpl implements OnlineAudioRemoteDataSource {
   final ApiClient _apiClient;
-  final Map<String, List<OnlineTrackDto>> _tracksCache = {};
+  static const _maxCachedTrackPages = 32;
+  final _tracksCache = <Object, List<OnlineTrackDto>>{};
 
   OnlineAudioRemoteDataSourceImpl(this._apiClient);
+
+  List<OnlineTrackDto>? _readCachedTracks(Object key) {
+    // Move a hit to the end so the oldest unused page is evicted first.
+    final tracks = _tracksCache.remove(key);
+    if (tracks != null) _tracksCache[key] = tracks;
+    return tracks;
+  }
+
+  void _cacheTracks(
+    Object key,
+    List<OnlineTrackDto> tracks,
+    CancelToken? cancelToken,
+  ) {
+    if (cancelToken?.isCancelled ?? false) return;
+
+    _tracksCache.remove(key);
+    _tracksCache[key] = List.unmodifiable(tracks);
+    if (_tracksCache.length > _maxCachedTrackPages) {
+      _tracksCache.remove(_tracksCache.keys.first);
+    }
+  }
 
   @override
   Future<List<OnlineTrackDto>> getTrendingTracks({
@@ -25,11 +49,19 @@ class OnlineAudioRemoteDataSourceImpl implements OnlineAudioRemoteDataSource {
     CancelToken? cancelToken,
   }) async {
     final country = request.countryCode ?? CountryProvider.countryCode;
-    final cacheKey = 'trending_${request.genre}_${request.time.name}_${request.offset}_${request.limit}_$country';
+    final cacheKey = (
+      'trending',
+      request.genre,
+      request.time,
+      request.offset,
+      request.limit,
+      request.userId,
+      request.countryCode,
+      country,
+    );
 
-    if (_tracksCache.containsKey(cacheKey)) {
-      return _tracksCache[cacheKey]!;
-    }
+    final cached = _readCachedTracks(cacheKey);
+    if (cached != null) return cached;
 
     try {
       final response = await _apiClient.get<Map<String, dynamic>>(
@@ -48,10 +80,12 @@ class OnlineAudioRemoteDataSourceImpl implements OnlineAudioRemoteDataSource {
           .toList();
 
       if (results.isNotEmpty) {
-        _tracksCache[cacheKey] = results;
+        _cacheTracks(cacheKey, results, cancelToken);
         return results;
       }
-    } catch (_) {}
+    } catch (_) {
+      if (cancelToken?.cancelError case final error?) throw error;
+    }
 
     final response = await _apiClient.get<Map<String, dynamic>>(
       ApiEndpoints.trendingTracks,
@@ -64,7 +98,7 @@ class OnlineAudioRemoteDataSourceImpl implements OnlineAudioRemoteDataSource {
         .map((json) => OnlineTrackDto.fromJson(json as Map<String, dynamic>))
         .toList();
 
-    _tracksCache[cacheKey] = results;
+    _cacheTracks(cacheKey, results, cancelToken);
     return results;
   }
 
@@ -167,11 +201,16 @@ class OnlineAudioRemoteDataSourceImpl implements OnlineAudioRemoteDataSource {
     CancelToken? cancelToken,
   }) async {
     final resolvedQuery = _resolveSearchQuery(request.query);
-    final cacheKey = 'search_${resolvedQuery}_${request.offset}_${request.limit}';
+    final cacheKey = (
+      'search',
+      resolvedQuery,
+      request.query,
+      request.offset,
+      request.limit,
+    );
 
-    if (_tracksCache.containsKey(cacheKey)) {
-      return _tracksCache[cacheKey]!;
-    }
+    final cached = _readCachedTracks(cacheKey);
+    if (cached != null) return cached;
 
     final response = await _apiClient.get<Map<String, dynamic>>(
       ApiEndpoints.searchTracks,
@@ -189,6 +228,7 @@ class OnlineAudioRemoteDataSourceImpl implements OnlineAudioRemoteDataSource {
         .toList();
 
     if (results.isEmpty && resolvedQuery != request.query) {
+      if (cancelToken?.cancelError case final error?) throw error;
       final fallbackResponse = await _apiClient.get<Map<String, dynamic>>(
         ApiEndpoints.searchTracks,
         queryParameters: {
@@ -204,7 +244,7 @@ class OnlineAudioRemoteDataSourceImpl implements OnlineAudioRemoteDataSource {
           .toList();
     }
 
-    _tracksCache[cacheKey] = results;
+    _cacheTracks(cacheKey, results, cancelToken);
     return results;
   }
 
@@ -213,10 +253,9 @@ class OnlineAudioRemoteDataSourceImpl implements OnlineAudioRemoteDataSource {
     required LatestTracksRequest request,
     CancelToken? cancelToken,
   }) async {
-    final cacheKey = 'latest_${request.offset}_${request.limit}';
-    if (_tracksCache.containsKey(cacheKey)) {
-      return _tracksCache[cacheKey]!;
-    }
+    final cacheKey = ('latest', jsonEncode(request.toJson()));
+    final cached = _readCachedTracks(cacheKey);
+    if (cached != null) return cached;
 
     final response = await _apiClient.get<Map<String, dynamic>>(
       ApiEndpoints.trendingTracks,
@@ -229,7 +268,7 @@ class OnlineAudioRemoteDataSourceImpl implements OnlineAudioRemoteDataSource {
         .map((json) => OnlineTrackDto.fromJson(json as Map<String, dynamic>))
         .toList();
 
-    _tracksCache[cacheKey] = results;
+    _cacheTracks(cacheKey, results, cancelToken);
     return results;
   }
 
@@ -238,10 +277,9 @@ class OnlineAudioRemoteDataSourceImpl implements OnlineAudioRemoteDataSource {
     required RecommendedTracksRequest request,
     CancelToken? cancelToken,
   }) async {
-    final cacheKey = 'recommended_${request.genre}_${request.limit}';
-    if (_tracksCache.containsKey(cacheKey)) {
-      return _tracksCache[cacheKey]!;
-    }
+    final cacheKey = ('recommended', jsonEncode(request.toJson()));
+    final cached = _readCachedTracks(cacheKey);
+    if (cached != null) return cached;
 
     final response = await _apiClient.get<Map<String, dynamic>>(
       ApiEndpoints.recommendedTracks,
@@ -254,7 +292,7 @@ class OnlineAudioRemoteDataSourceImpl implements OnlineAudioRemoteDataSource {
         .map((json) => OnlineTrackDto.fromJson(json as Map<String, dynamic>))
         .toList();
 
-    _tracksCache[cacheKey] = results;
+    _cacheTracks(cacheKey, results, cancelToken);
     return results;
   }
 

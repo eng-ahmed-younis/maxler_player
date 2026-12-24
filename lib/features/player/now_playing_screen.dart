@@ -38,8 +38,6 @@ class NowPlayingScreen extends StatefulWidget {
 }
 
 class _NowPlayingScreenState extends State<NowPlayingScreen> {
-  bool _isShuffle = false;
-  bool _isRepeat = false;
   bool _isFavorite = false;
   String _sleepTimerText = '30 min';
   String? _lastCheckedSongId;
@@ -77,6 +75,8 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
       value: AppSystemBarStyle.styleFor(context),
       child: BlocBuilder<HomeBloc, HomeState>(
         builder: (context, state) {
+          final isShuffle = audioPlayerService.isShuffleModeEnabled;
+          final isRepeat = audioPlayerService.loopMode == LoopMode.one;
           final activeTrack = state.activePlayingTrack;
           if (activeTrack != null) {
             _checkFavorite(activeTrack.id.toString());
@@ -270,8 +270,8 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                               // Playback Controls Row (Shuffle, Previous, Play/Pause, Next, Repeat)
                               NowPlayingControls(
                                 isPlaying: isPlaying,
-                                isShuffle: _isShuffle,
-                                isRepeat: _isRepeat,
+                                isShuffle: isShuffle,
+                                isRepeat: isRepeat,
                                 onPlayPausePressed: () {
                                   context
                                       .read<HomeBloc>()
@@ -287,22 +287,20 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                                       .read<HomeBloc>()
                                       .add(const HomeEvent.playNextTrack());
                                 },
-                                onShuffleToggle: () {
-                                  setState(() {
-                                    _isShuffle = !_isShuffle;
-                                  });
-                                  audioPlayerService.setShuffleModeEnabled(_isShuffle);
+                                onShuffleToggle: () async {
+                                  await audioPlayerService.setShuffleModeEnabled(!isShuffle);
+                                  if (!mounted) return;
+                                  setState(() {});
                                   _showSnackBar(
-                                    _isShuffle ? 'Shuffle On' : 'Shuffle Off',
+                                    !isShuffle ? 'Shuffle On' : 'Shuffle Off',
                                   );
                                 },
-                                onRepeatToggle: () {
-                                  setState(() {
-                                    _isRepeat = !_isRepeat;
-                                  });
-                                  audioPlayerService.setLoopMode(_isRepeat ? LoopMode.one : LoopMode.off);
+                                onRepeatToggle: () async {
+                                  await audioPlayerService.setLoopMode(isRepeat ? LoopMode.off : LoopMode.one);
+                                  if (!mounted) return;
+                                  setState(() {});
                                   _showSnackBar(
-                                    _isRepeat ? 'Repeat Track On' : 'Repeat Off',
+                                    !isRepeat ? 'Repeat Track On' : 'Repeat Off',
                                   );
                                 },
                               ),
@@ -371,9 +369,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
 
                       // Bottom Up Next Queue Hint Bar
                       NowPlayingUpNextHint(
-                        queueCount: state.audioTracks.isNotEmpty
-                            ? state.audioTracks.length
-                            : 14,
+                        queueCount: audioPlayerService.queue.length,
                         onTap: () {
                           NowPlayingQueueSheet.show(context);
                         },

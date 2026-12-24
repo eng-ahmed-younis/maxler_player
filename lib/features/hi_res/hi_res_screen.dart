@@ -170,7 +170,7 @@ class HiResScreen extends StatelessWidget {
                                         isPlaying: isActive && homeState.isAudioPlaying,
                                         onTap: () {
                                           context.read<HomeBloc>().add(
-                                                HomeEvent.playTrack(track: track),
+                                                HomeEvent.playTrack(track: track, queue: state.hiResTracks),
                                               );
                                         },
                                       );
@@ -287,7 +287,7 @@ class HiResScreen extends StatelessWidget {
                       final shuffled = List<LocalAudioTrack>.from(state.hiResTracks)..shuffle();
                       if (shuffled.isNotEmpty) {
                         context.read<HomeBloc>().add(
-                              HomeEvent.playTrack(track: shuffled.first),
+                              HomeEvent.playTrack(track: shuffled.first, queue: shuffled),
                             );
                       }
                     },
@@ -316,7 +316,7 @@ class HiResScreen extends StatelessWidget {
                     onPressed: () {
                       if (state.hiResTracks.isNotEmpty) {
                         context.read<HomeBloc>().add(
-                              HomeEvent.playTrack(track: state.hiResTracks.first),
+                              HomeEvent.playTrack(track: state.hiResTracks.first, queue: state.hiResTracks),
                             );
                       }
                     },

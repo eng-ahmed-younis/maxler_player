@@ -6,6 +6,7 @@ import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
 import 'package:maxler_player/core/widgets/animated_equalizer_bars.dart';
 import 'package:maxler_player/core/widgets/bouncy_pressable.dart';
+import 'package:maxler_player/core/widgets/audio_track_artwork.dart';
 
 class JumpBackInSection extends StatelessWidget {
   final List<LocalAudioTrack> tracks;
@@ -121,23 +122,29 @@ class JumpBackInSection extends StatelessWidget {
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(16.r),
-                    child: Container(
-                      decoration: const BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: [
-                            Color(0xFF231F19),
-                            Color(0xFF141311),
-                            Color(0xFF0C0B0A),
-                          ],
+                    child: AudioTrackArtwork(
+                      track: track,
+                      size: 155.w,
+                      placeholder: Container(
+                        decoration: const BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [
+                              Color(0xFF231F19),
+                              Color(0xFF141311),
+                              Color(0xFF0C0B0A),
+                            ],
+                          ),
                         ),
-                      ),
-                      child: Center(
-                        child: Icon(
-                          Icons.music_note_rounded,
-                          color: appColors.primaryGold.withValues(alpha: 0.25),
-                          size: 52.sp,
+                        child: Center(
+                          child: Icon(
+                            Icons.music_note_rounded,
+                            color: appColors.primaryGold.withValues(
+                              alpha: 0.25,
+                            ),
+                            size: 52.sp,
+                          ),
                         ),
                       ),
                     ),

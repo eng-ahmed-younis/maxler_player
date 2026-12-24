@@ -1,6 +1,9 @@
 import 'dart:async';
+import 'dart:io';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:maxler_player/core/database/app_database.dart';
 import 'package:maxler_player/core/database/usecase/add_song_to_playlist_use_case.dart';
 import 'package:maxler_player/core/database/usecase/delete_playlist_use_case.dart';
@@ -36,11 +39,59 @@ class PlaylistDetailsBloc
     on<UpdatePlaylistImageEvent>(_onUpdateImage);
   }
 
-  void _onUpdateImage(
+  int _coverRequest = 0;
+
+  String _coverKey(int playlistId) => 'playlist_cover_$playlistId';
+
+  Future<String?> _readCover(int playlistId) async {
+    try {
+      final preferences = await SharedPreferences.getInstance();
+      final path = preferences.getString(_coverKey(playlistId));
+      if (path != null && await File(path).exists()) return path;
+    } catch (_) {}
+    return null;
+  }
+
+  Future<void> _onUpdateImage(
     UpdatePlaylistImageEvent event,
     Emitter<PlaylistDetailsState> emit,
-  ) {
-    emit(state.copyWith(customImagePath: event.imagePath));
+  ) async {
+    final playlistId = state.playlistId;
+    if (playlistId == null) return;
+    final request = ++_coverRequest;
+    try {
+      final documents = await getApplicationDocumentsDirectory();
+      final directory = Directory.fromUri(documents.uri.resolve('playlist_covers/'));
+      await directory.create(recursive: true);
+      final file = await File(event.imagePath).copy(
+        directory.uri.resolve('${playlistId}_${DateTime.now().microsecondsSinceEpoch}.image').toFilePath(),
+      );
+      final preferences = await SharedPreferences.getInstance();
+      if (emit.isDone || request != _coverRequest) {
+        await file.delete();
+        return;
+      }
+      final key = _coverKey(playlistId);
+      final previous = preferences.getString(key);
+      if (!await preferences.setString(key, file.path)) {
+        await file.delete();
+        throw StateError('Playlist cover could not be stored');
+      }
+      if (request == _coverRequest && !emit.isDone) {
+        emit(state.copyWith(customImagePath: file.path));
+      }
+      if (previous != null && previous != file.path && File(previous).parent.uri == directory.uri) {
+        try {
+          await File(previous).delete();
+        } on FileSystemException {
+          // The new cover is already saved. A stale file can be left for cleanup.
+        }
+      }
+    } catch (_) {
+      if (!emit.isDone && request == _coverRequest) {
+        emit(state.copyWith(coverSaveFailures: state.coverSaveFailures + 1));
+      }
+    }
   }
 
   @override
@@ -91,11 +142,13 @@ class PlaylistDetailsBloc
           },
         );
 
+        final coverPath = await _readCover(targetId);
         final songs = await _watchPlaylistSongsUseCase.execute(targetId).first;
         emit(state.copyWith(
           status: PlaylistDetailsStatus.success,
           playlistId: targetId,
           songs: songs,
+          customImagePath: coverPath,
         ));
       } else {
         emit(state.copyWith(

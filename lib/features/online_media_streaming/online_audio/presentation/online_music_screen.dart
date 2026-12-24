@@ -41,16 +41,6 @@ class _OnlineMusicScreenState extends State<OnlineMusicScreen> {
   final _searchController = TextEditingController();
 
   @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<OnlineMusicBloc>().add(const FetchTrendingArtists());
-      context.read<OnlineMusicBloc>().add(const FetchOnlineTracks());
-      context.read<OnlineMusicBloc>().add(const SyncActiveTrack());
-    });
-  }
-
-  @override
   void dispose() {
     _searchController.dispose();
     super.dispose();
@@ -61,6 +51,13 @@ class _OnlineMusicScreenState extends State<OnlineMusicScreen> {
     return previous.effectId != current.effectId &&
         current.effect == AppSideEffect.showMessage &&
         current.failure != null;
+  }
+
+  void _retry(BuildContext context) {
+    final bloc = context.read<OnlineMusicBloc>();
+    final query = bloc.state.searchQuery;
+    bloc.add(query.isEmpty ? const FetchOnlineTracks() : SearchOnlineTracks(query));
+    bloc.add(const FetchTrendingArtists());
   }
 
   @override
@@ -80,29 +77,27 @@ class _OnlineMusicScreenState extends State<OnlineMusicScreen> {
             AppErrorDialog.show(
               context,
               failure: failure,
-              onRetry: () {
-                context.read<OnlineMusicBloc>().add(const FetchOnlineTracks());
-                context.read<OnlineMusicBloc>().add(const FetchTrendingArtists());
-              },
+              onRetry: () => _retry(context),
             );
           },
           builder: (context, state) {
-            if (state.status == OnlineMusicStatus.loading && state.tracks.isEmpty) {
+            if (state.status == OnlineMusicStatus.loading &&
+                state.tracks.isEmpty &&
+                state.searchQuery.isEmpty) {
               return Center(
                 child: CircularProgressIndicator(color: appColors.primaryGold),
               );
             }
 
-            if (state.status == OnlineMusicStatus.failure && state.tracks.isEmpty) {
+            if (state.status == OnlineMusicStatus.failure &&
+                state.tracks.isEmpty &&
+                state.searchQuery.isEmpty) {
               return AppErrorStateWidget(
                 failure: state.failure,
                 isOffline: true,
                 title: l10n.onlineAudioTitle,
                 message: l10n.onlineAudioRequiredMessage,
-                onRetry: () {
-                  context.read<OnlineMusicBloc>().add(const FetchOnlineTracks());
-                  context.read<OnlineMusicBloc>().add(const FetchTrendingArtists());
-                },
+                onRetry: () => _retry(context),
               );
             }
 
@@ -146,7 +141,9 @@ class _OnlineMusicScreenState extends State<OnlineMusicScreen> {
                                   ],
                                 ),
                                 SizedBox(height: 8.h),
-                                const OnlineMusicRegionChips(),
+                                OnlineMusicRegionChips(
+                                  onRegionSelected: _searchController.clear,
+                                ),
                               ],
                             ),
                           ),

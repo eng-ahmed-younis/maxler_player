@@ -257,7 +257,8 @@ Maxler Player enforces strict **Clean Architecture** boundaries paired with **BL
                                      ▼
  ┌────────────────────────────────────────────────────────────────────────┐
  │                       INFRASTRUCTURE & SERVICES                        │
- │  • LocalMediaService (OnAudioQuery, PhotoManager, Directory Scans)     │
+ │  • LocalAudioService (OnAudioQuery, filesystem scan)                   │
+ │  • LocalVideoService (PhotoManager, filesystem scan)                   │
  │  • AudioPlayerService (just_audio, audio_session)                      │
  │  • LocalStorageService (SharedPreferencesAsync)                        │
  └────────────────────────────────────────────────────────────────────────┘
@@ -275,7 +276,7 @@ sequenceDiagram
     participant UseCase as 🎯 GetAudioTracksUseCase
     participant Repo as 📦 HomeRepositoryImpl
     participant DS as 💾 HomeLocalDataSourceImpl
-    participant MediaService as 🎧 LocalMediaService
+    participant MediaService as 🎧 LocalAudioService
     participant Native as 🤖 Android/iOS Native (OnAudioQuery)
 
     UI->>Bloc: Add(LoadHomeMediaEvent)

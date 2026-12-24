@@ -1,4 +1,10 @@
 {
+  "clearAudioCacheFailed": "Unable to clear the audio cache.",
+  "exportPlaylistFile": "Export playlist as M3U8",
+  "playlistCoverSaveFailed": "Unable to save the playlist cover.",
+  "playlistExportFailed": "Unable to export the playlist.",
+  "unableToPlayAudio": "Unable to play this audio.",
+  "videoFileUpdateFailed": "Unable to update the video file.",
   "@@locale": "en",
 
   "skip": "Skip",
@@ -399,7 +405,7 @@
   "gaplessPlaybackDesc": "Eliminate silence between album tracks for live sessions",
   "storageAndMediaVault": "Storage & Media Vault",
   "clearTempAudioCache": "Clear Temporary Audio Cache",
-  "clearTempAudioCacheDesc": "Free up temp buffer files and temporary waveform indexes",
+  "clearTempAudioCacheDesc": "Remove temporary copies created for bundled audio",
   "oledPureBlackTheme": "OLED Pure Black Theme",
   "oledPureBlackThemeDesc": "Ultra-dark background optimized for AMOLED screens",
   "gaplessEnabledMsg": "Gapless Playback Enabled",

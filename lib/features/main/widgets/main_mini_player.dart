@@ -1,7 +1,8 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:on_audio_query/on_audio_query.dart';
+import 'package:maxler_player/core/widgets/audio_track_artwork.dart';
+import 'package:maxler_player/core/service/audio/api/audio_player_service.dart';
+import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/media/model/local_audio_track.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
@@ -63,10 +64,8 @@ class MainMiniPlayer extends StatelessWidget {
           borderRadius: BorderRadius.circular(16.r),
           child: AnimatedSwitcher(
             duration: const Duration(milliseconds: 200),
-            transitionBuilder: (child, animation) => FadeTransition(
-              opacity: animation,
-              child: child,
-            ),
+            transitionBuilder: (child, animation) =>
+                FadeTransition(opacity: animation, child: child),
             child: hasActiveTrack
                 ? KeyedSubtree(
                     key: const ValueKey('active_track_content'),
@@ -96,10 +95,7 @@ class MainMiniPlayer extends StatelessWidget {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: appColors.surfaceContainer,
-            border: Border.all(
-              color: appColors.primaryGold,
-              width: 1.5,
-            ),
+            border: Border.all(color: appColors.primaryGold, width: 1.5),
           ),
           child: Center(
             child: Icon(
@@ -280,22 +276,13 @@ class MainMiniPlayer extends StatelessWidget {
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                  if (isPlaying) ...[
+                  if (serviceLocator.isRegistered<AudioPlayerService>()) ...[
                     SizedBox(width: 6.w),
-                    Container(
-                      padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 1.h),
-                      decoration: BoxDecoration(
-                        color: appColors.primaryGold.withValues(alpha: 0.15),
-                        borderRadius: BorderRadius.circular(4.r),
-                      ),
-                      child: Text(
-                        'PLAYING',
-                        style: TextStyle(
-                          color: appColors.primaryGold,
-                          fontSize: 9.sp,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0.8,
-                        ),
+                    Flexible(
+                      child: _MiniPlaybackTime(
+                        key: ValueKey(activeTrack?.path),
+                        player: serviceLocator<AudioPlayerService>(),
+                        track: activeTrack,
                       ),
                     ),
                   ],
@@ -333,6 +320,81 @@ class MainMiniPlayer extends StatelessWidget {
         ),
       ],
     );
+  }
+}
+
+class _MiniPlaybackTime extends StatefulWidget {
+  const _MiniPlaybackTime({
+    super.key,
+    required this.player,
+    required this.track,
+  });
+
+  final AudioPlayerService player;
+  final LocalAudioTrack? track;
+
+  @override
+  State<_MiniPlaybackTime> createState() => _MiniPlaybackTimeState();
+}
+
+class _MiniPlaybackTimeState extends State<_MiniPlaybackTime> {
+  late Stream<int> _positionSeconds;
+
+  @override
+  void initState() {
+    super.initState();
+    _listenToPosition();
+  }
+
+  @override
+  void didUpdateWidget(covariant _MiniPlaybackTime oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.player != widget.player) _listenToPosition();
+  }
+
+  void _listenToPosition() {
+    _positionSeconds = widget.player.positionStream
+        .map((position) => position.inSeconds)
+        .distinct();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder<Duration?>(
+      stream: widget.player.durationStream,
+      builder: (context, duration) => StreamBuilder<int>(
+        stream: _positionSeconds,
+        builder: (context, position) {
+          final isCurrentTrack = widget.player.currentTrack == widget.track;
+          final elapsed = isCurrentTrack ? position.data ?? 0 : 0;
+          final total = isCurrentTrack ? duration.data?.inSeconds : null;
+          final fallback = (widget.track?.durationMs ?? 0) ~/ 1000;
+          final seconds = total != null && total > 0 ? total : fallback;
+          return Text(
+            seconds > 0
+                ? '${_format(elapsed)} / ${_format(seconds)}'
+                : _format(elapsed),
+            textDirection: TextDirection.ltr,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: context.appColors.textSecondary,
+              fontSize: 10.sp,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  String _format(int seconds) {
+    final hours = seconds ~/ 3600;
+    final minutes = (seconds ~/ 60) % 60;
+    final remainder = (seconds % 60).toString().padLeft(2, '0');
+    return hours > 0
+        ? '$hours:${minutes.toString().padLeft(2, '0')}:$remainder'
+        : '$minutes:$remainder';
   }
 }
 
@@ -390,47 +452,6 @@ class _RotatingVinylDiscState extends State<_RotatingVinylDisc>
 
   @override
   Widget build(BuildContext context) {
-    final track = widget.activeTrack;
-    Widget defaultArtwork = Icon(
-      Icons.album_rounded,
-      color: widget.goldColor,
-      size: 28.sp,
-    );
-
-    Widget artworkWidget = defaultArtwork;
-
-    if (track != null && track.albumArtUri != null && track.albumArtUri!.isNotEmpty) {
-      if (track.albumArtUri!.startsWith('assets/') || track.albumArtUri!.startsWith('asset:///')) {
-        final assetPath = track.albumArtUri!.replaceFirst('asset:///', '');
-        artworkWidget = Image.asset(
-          assetPath,
-          width: 44.r,
-          height: 44.r,
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) => defaultArtwork,
-        );
-      } else if (File(track.albumArtUri!).existsSync()) {
-        artworkWidget = Image.file(
-          File(track.albumArtUri!),
-          width: 44.r,
-          height: 44.r,
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) => defaultArtwork,
-        );
-      }
-    } else if (track != null && track.id > 0) {
-      artworkWidget = QueryArtworkWidget(
-        id: track.id,
-        type: ArtworkType.AUDIO,
-        artworkWidth: 44.r,
-        artworkHeight: 44.r,
-        artworkBorder: BorderRadius.circular(22.r),
-        artworkFit: BoxFit.cover,
-        nullArtworkWidget: defaultArtwork,
-        errorBuilder: (context, error, stackTrace) => defaultArtwork,
-      );
-    }
-
     return Container(
       width: 44.r,
       height: 44.r,
@@ -438,10 +459,7 @@ class _RotatingVinylDiscState extends State<_RotatingVinylDisc>
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: widget.surfaceColor,
-        border: Border.all(
-          color: widget.goldColor,
-          width: 1.5,
-        ),
+        border: Border.all(color: widget.goldColor, width: 1.5),
         boxShadow: widget.isPlaying
             ? [
                 BoxShadow(
@@ -455,7 +473,15 @@ class _RotatingVinylDiscState extends State<_RotatingVinylDisc>
       child: RotationTransition(
         turns: _rotationController,
         child: ClipOval(
-          child: artworkWidget,
+          child: AudioTrackArtwork(
+            track: widget.activeTrack,
+            size: 44.r,
+            placeholder: Icon(
+              Icons.album_rounded,
+              color: widget.goldColor,
+              size: 28.sp,
+            ),
+          ),
         ),
       ),
     );

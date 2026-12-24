@@ -5,6 +5,7 @@ class LocalAudioTrack extends Equatable {
   final String title;
   final String artist;
   final String album;
+  final int? albumId;
   final int durationMs;
   final String path;
   final int fileSize;
@@ -18,6 +19,7 @@ class LocalAudioTrack extends Equatable {
     required this.title,
     required this.artist,
     required this.album,
+    this.albumId,
     required this.durationMs,
     required this.path,
     required this.fileSize,
@@ -68,6 +70,7 @@ class LocalAudioTrack extends Equatable {
         title,
         artist,
         album,
+        albumId,
         durationMs,
         path,
         fileSize,

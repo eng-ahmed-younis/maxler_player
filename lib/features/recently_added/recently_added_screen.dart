@@ -166,7 +166,7 @@ class RecentlyAddedScreen extends StatelessWidget {
                                         isPlaying: isActive && homeState.isAudioPlaying,
                                         onTap: () {
                                           context.read<HomeBloc>().add(
-                                                HomeEvent.playTrack(track: track),
+                                                HomeEvent.playTrack(track: track, queue: state.recentTracks),
                                               );
                                         },
                                       );
@@ -283,7 +283,7 @@ class RecentlyAddedScreen extends StatelessWidget {
                       final shuffled = List<LocalAudioTrack>.from(state.recentTracks)..shuffle();
                       if (shuffled.isNotEmpty) {
                         context.read<HomeBloc>().add(
-                              HomeEvent.playTrack(track: shuffled.first),
+                              HomeEvent.playTrack(track: shuffled.first, queue: shuffled),
                             );
                       }
                     },
@@ -312,7 +312,7 @@ class RecentlyAddedScreen extends StatelessWidget {
                     onPressed: () {
                       if (state.recentTracks.isNotEmpty) {
                         context.read<HomeBloc>().add(
-                              HomeEvent.playTrack(track: state.recentTracks.first),
+                              HomeEvent.playTrack(track: state.recentTracks.first, queue: state.recentTracks),
                             );
                       }
                     },
