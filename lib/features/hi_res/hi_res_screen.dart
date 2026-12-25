@@ -354,7 +354,8 @@ class HiResScreen extends StatelessWidget {
       {'id': 'flac', 'label': 'FLAC'},
       {'id': 'dsd', 'label': 'DSD'},
       {'id': 'alac', 'label': 'ALAC'},
-      {'id': 'wav', 'label': 'WAV'},
+      {'id': 'ape', 'label': 'APE'},
+      {'id': 'pcm', 'label': 'PCM'},
     ];
 
     return SizedBox(

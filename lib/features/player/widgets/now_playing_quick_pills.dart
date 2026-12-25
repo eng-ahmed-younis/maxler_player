@@ -13,7 +13,7 @@ class NowPlayingQuickPills extends StatelessWidget {
 
   const NowPlayingQuickPills({
     super.key,
-    this.sleepTimerText = '30 min',
+    required this.sleepTimerText,
     this.speedText = '1.0x',
     this.onTimerPressed,
     this.onSpeedPressed,
@@ -45,9 +45,7 @@ class NowPlayingQuickPills extends StatelessWidget {
             _buildPill(
               appColors: appColors,
               icon: Icons.nightlight_round_outlined,
-              label: sleepTimerText.isNotEmpty
-                  ? sleepTimerText
-                  : context.currentLocalizations.sleepTimer('30'),
+              label: sleepTimerText,
               onTap: onTimerPressed,
             ),
             SizedBox(width: 8.w),

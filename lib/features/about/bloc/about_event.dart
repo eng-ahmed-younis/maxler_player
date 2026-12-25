@@ -24,10 +24,6 @@ final class OpenSocialLinkEvent extends AboutEvent {
   List<Object?> get props => [url];
 }
 
-final class CheckUpdateEvent extends AboutEvent {
-  const CheckUpdateEvent();
-}
-
 final class CopyAppLinkEvent extends AboutEvent {
   const CopyAppLinkEvent();
 }

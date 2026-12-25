@@ -12,6 +12,8 @@ abstract final class AppRoutes {
   static const hiRes = '/hiRes';
   static const playlistDetail = '/playlistDetail';
   static const more = '/more';
+  static const openLocalMedia = '/open-local-media';
+  static const playMediaLink = '/play-media-link';
   static const about = '/about';
   static const player = '/player';
   static const videoPlayer = '/videoPlayer';

@@ -4,7 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
-import 'package:maxler_player/core/widgets/fade_slide_in.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_bloc.dart';
 import 'package:maxler_player/features/playlists/bloc/playlists_event.dart';
 import 'package:maxler_player/features/playlist_details/playlist_details_screen.dart';
@@ -12,6 +11,7 @@ import 'package:maxler_player/features/playlists/bloc/playlists_state.dart';
 
 class CustomPlaylistsSection extends StatelessWidget {
   final List<CustomPlaylistItemData> playlists;
+  final bool isGridView;
   final VoidCallback? onBatchEditTap;
   final ValueChanged<CustomPlaylistItemData>? onPlaylistPlayTap;
   final ValueChanged<CustomPlaylistItemData>? onPlaylistOptionsTap;
@@ -19,6 +19,7 @@ class CustomPlaylistsSection extends StatelessWidget {
   const CustomPlaylistsSection({
     super.key,
     required this.playlists,
+    required this.isGridView,
     this.onBatchEditTap,
     this.onPlaylistPlayTap,
     this.onPlaylistOptionsTap,
@@ -36,7 +37,9 @@ class CustomPlaylistsSection extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              context.currentLocalizations.customPlaylistsHeader(playlists.length.toString()),
+              context.currentLocalizations.customPlaylistsHeader(
+                playlists.length.toString(),
+              ),
               style: TextStyle(
                 color: appColors.textSecondary,
                 fontSize: 11.sp,
@@ -60,17 +63,26 @@ class CustomPlaylistsSection extends StatelessWidget {
         ),
         SizedBox(height: 12.h),
 
-        // Custom Playlists Animated List
-        ListView.separated(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: playlists.length,
-          separatorBuilder: (context, index) => SizedBox(height: 10.h),
-          itemBuilder: (context, index) {
-            final playlist = playlists[index];
-            return FadeSlideIn(
-              delay: Duration(milliseconds: 60 * index),
-              child: _buildCustomPlaylistCard(context, appColors, playlist),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final gap = 10.w;
+            final columns = isGridView && constraints.maxWidth >= 280 ? 2 : 1;
+            final width =
+                (constraints.maxWidth - gap * (columns - 1)) / columns;
+            return Wrap(
+              spacing: gap,
+              runSpacing: gap,
+              children: [
+                for (final playlist in playlists)
+                  SizedBox(
+                    width: width,
+                    child: _buildCustomPlaylistCard(
+                      context,
+                      appColors,
+                      playlist,
+                    ),
+                  ),
+              ],
             );
           },
         ),
@@ -124,11 +136,7 @@ class CustomPlaylistsSection extends StatelessWidget {
                   height: 54.r,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(14.r),
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: playlist.thumbnailGradient,
-                    ),
+                    color: appColors.surfaceContainer,
                     border: Border.all(
                       color: appColors.primaryGold.withValues(alpha: 0.35),
                       width: 1.2,
@@ -136,7 +144,7 @@ class CustomPlaylistsSection extends StatelessWidget {
                   ),
                   child: Center(
                     child: Icon(
-                      playlist.thumbnailIcon,
+                      Icons.queue_music_outlined,
                       color: appColors.primaryGold,
                       size: 26.sp,
                     ),
@@ -176,26 +184,27 @@ class CustomPlaylistsSection extends StatelessWidget {
                 SizedBox(width: 8.w),
 
                 // Play Circle Action Button
-                GestureDetector(
-                  onTap: () => onPlaylistPlayTap?.call(playlist),
-                  child: Container(
-                    width: 38.r,
-                    height: 38.r,
-                    decoration: BoxDecoration(
-                      color: appColors.surfaceContainer,
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: appColors.primaryGold.withValues(alpha: 0.4),
-                        width: 1,
+                if (onPlaylistPlayTap != null)
+                  GestureDetector(
+                    onTap: () => onPlaylistPlayTap?.call(playlist),
+                    child: Container(
+                      width: 38.r,
+                      height: 38.r,
+                      decoration: BoxDecoration(
+                        color: appColors.surfaceContainer,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: appColors.primaryGold.withValues(alpha: 0.4),
+                          width: 1,
+                        ),
+                      ),
+                      child: Icon(
+                        Icons.play_arrow_rounded,
+                        color: appColors.primaryGold,
+                        size: 22.sp,
                       ),
                     ),
-                    child: Icon(
-                      Icons.play_arrow_rounded,
-                      color: appColors.primaryGold,
-                      size: 22.sp,
-                    ),
                   ),
-                ),
                 if (onPlaylistOptionsTap != null) ...[
                   SizedBox(width: 6.w),
                   GestureDetector(

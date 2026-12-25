@@ -116,6 +116,7 @@ class _HomeScreenState extends State<HomeScreen>
         );
       },
       buildWhen: (previous, current) =>
+          previous.status != current.status ||
           previous.isScanning != current.isScanning ||
           previous.isFirstRunEmpty != current.isFirstRunEmpty ||
           previous.audioCount != current.audioCount ||
@@ -177,6 +178,18 @@ class _HomeScreenState extends State<HomeScreen>
               ),
               SizedBox(height: 12.h),
 
+              if ((state.status == HomeStatus.success ||
+                      state.status == HomeStatus.error) &&
+                  state.audioCount == 0 &&
+                  state.videoCount == 0)
+                StartPlayingCard(
+                  scanFailed: state.status == HomeStatus.error,
+                  onOpenFile: () => context.push(AppRoutes.openLocalMedia),
+                  onRescan: () => context.read<HomeBloc>().add(
+                    const HomeEvent.scanDeviceStorage(),
+                  ),
+                ),
+
               // 2. Continue Watching (Recent Videos)
               if (recentVideos.isNotEmpty) ...[
                 FadeSlideIn(
@@ -228,8 +241,8 @@ class _HomeScreenState extends State<HomeScreen>
                       icon: Icons.phone_android_rounded,
                     ),
                     VaultLocationData(
-                      title: context.currentLocalizations.downloadsFolder,
-                      subtitle: context.currentLocalizations.filesCount(state.videoCount.toString()),
+                      title: context.currentLocalizations.recentlyAdded,
+                      subtitle: context.currentLocalizations.tracksCount(state.audioCount.toString()),
                       icon: Icons.folder_special_rounded,
                     ),
                     VaultLocationData(
@@ -244,10 +257,9 @@ class _HomeScreenState extends State<HomeScreen>
                     ),
                   ],
                   onVaultTap: (vault) {
-                    final titleLower = vault.title.toLowerCase();
-                    if (titleLower.contains('favorite') || vault.title.contains('المفضلة')) {
+                    if (vault.icon == Icons.favorite_border_rounded) {
                       context.push(AppRoutes.favorites);
-                    } else if (titleLower.contains('سجل') || titleLower.contains('history')) {
+                    } else if (vault.icon == Icons.history_rounded) {
                       context.push(AppRoutes.history);
                     } else if (vault.icon == Icons.folder_special_rounded) {
                       context.push(AppRoutes.recentlyAdded);
@@ -260,12 +272,6 @@ class _HomeScreenState extends State<HomeScreen>
 
               SizedBox(height: 16.h),
 
-              // 7. Acoustic Tone Generator Test Card
-              const FadeSlideIn(
-                delay: Duration(milliseconds: 250),
-                child: SoundCheckCard(),
-              ),
-              SizedBox(height: 24.h),
             ],
           ),
         );

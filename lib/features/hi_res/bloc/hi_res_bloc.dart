@@ -10,17 +10,6 @@ import 'hi_res_state.dart';
 class HiResBloc extends Bloc<HiResEvent, HiResState> {
   final GetAudioTracksUseCase _getAudioTracksUseCase;
 
-  static const _losslessFormats = {
-    'flac',
-    'dsd',
-    'dsf',
-    'alac',
-    'wav',
-    'aiff',
-    'pcm',
-    'ape',
-  };
-
   HiResBloc(this._getAudioTracksUseCase) : super(const HiResState()) {
     on<LoadHiResEvent>(_onLoadHiRes);
     on<SearchHiResEvent>(_onSearchHiRes);
@@ -35,14 +24,7 @@ class HiResBloc extends Bloc<HiResEvent, HiResState> {
     try {
       final allTracks = await _getAudioTracksUseCase.execute();
 
-      final hiRes = allTracks.where((track) {
-        final fmt = track.fileFormat.toLowerCase();
-        final isLosslessFmt = _losslessFormats.contains(fmt);
-        final isHiBitrate = (track.bitrate != null && track.bitrate! >= 900000);
-        final isHiSample = (track.sampleRate != null && track.sampleRate! >= 44100);
-
-        return isLosslessFmt || isHiBitrate || isHiSample;
-      }).toList();
+      final hiRes = allTracks.where((track) => track.hasLosslessFormat).toList();
 
       int totalBytes = 0;
       for (final t in hiRes) {
@@ -108,7 +90,7 @@ class HiResBloc extends Bloc<HiResEvent, HiResState> {
     if (codec != 'all') {
       result = result.where((t) {
         final fmt = t.fileFormat.toLowerCase();
-        if (codec == 'dsd') return fmt == 'dsd' || fmt == 'dsf';
+        if (codec == 'dsd') return fmt == 'dsd' || fmt == 'dsf' || fmt == 'dff';
         return fmt.contains(codec);
       }).toList();
     }

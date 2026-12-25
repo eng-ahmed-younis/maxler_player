@@ -554,22 +554,6 @@ class _OnlineMusicScreenState extends State<OnlineMusicScreen> {
                     fontWeight: FontWeight.w800,
                   ),
                 ),
-                TextButton(
-                  onPressed: () {},
-                  style: TextButton.styleFrom(
-                    padding: EdgeInsets.zero,
-                    minimumSize: Size.zero,
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
-                  child: Text(
-                    context.currentLocalizations.seeAll,
-                    style: TextStyle(
-                      color: appColors.primaryGold,
-                      fontSize: 13.sp,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
               ],
             ),
             SizedBox(height: 12.h),

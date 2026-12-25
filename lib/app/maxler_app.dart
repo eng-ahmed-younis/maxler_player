@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -5,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:maxler_player/app/cubit/app_cubit.dart';
 import 'package:maxler_player/app/cubit/app_state.dart';
+import 'package:maxler_player/core/service/audio/api/audio_player_service.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/navigation/external_media_bridge.dart';
 import 'package:maxler_player/core/service/navigation/external_media_channel.dart';
@@ -22,10 +25,16 @@ final class MaxlerApplication extends StatefulWidget {
 class _MaxlerApplicationState extends State<MaxlerApplication> {
   late final _router = serviceLocator<GoRouter>();
   ExternalMediaBridge? _mediaBridge;
+  late final AppLifecycleListener _audioLifecycle;
 
   @override
   void initState() {
     super.initState();
+    _audioLifecycle = AppLifecycleListener(onHide: () {
+      if (serviceLocator.isRegistered<AudioPlayerService>()) {
+        unawaited(serviceLocator<AudioPlayerService>().savePlaybackPosition());
+      }
+    });
 
     // Enable external media handling only on Android and iOS.
     if (!kIsWeb &&
@@ -55,6 +64,7 @@ class _MaxlerApplicationState extends State<MaxlerApplication> {
 
   @override
   void dispose() {
+    _audioLifecycle.dispose();
     _mediaBridge?.dispose();
     super.dispose();
   }
@@ -80,8 +90,8 @@ class _MaxlerApplicationState extends State<MaxlerApplication> {
                 // Apply the active locale specified in the application state.
                 locale: state.locale,
                 // Apply dark theme, enabling OLED black mode based on app state.
-                darkTheme: AppThemes.dark(state.oledBlackMode),
-                theme: AppThemes.light,
+                darkTheme: AppThemes.dark(state.oledBlackMode, state.palette),
+                theme: AppThemes.lightFor(state.palette),
                 themeMode: state.themeMode,
                 routerConfig: _router,
                 localizationsDelegates: AppLocalizations.localizationsDelegates,

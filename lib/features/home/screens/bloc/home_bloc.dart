@@ -102,6 +102,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           playerState.processingState != ProcessingState.completed;
       add(AudioPlaybackStateChangedEvent(isPlaying: isPlaying));
       final completed = playerState.processingState == ProcessingState.completed;
+      if (completed && !_wasCompleted) {
+        unawaited(_audioPlayerService.savePlaybackPosition());
+      }
       if (completed && !_wasCompleted && _audioPlayerService.shouldAdvanceOnCompletion) {
         final queue = _audioPlayerService.queue;
         final index = queue.indexWhere((track) => track == _audioPlayerService.currentTrack);
@@ -278,10 +281,22 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     final request = ++_playRequest;
     final queue = event.queue ?? state.audioTracks;
     try {
-      await _audioPlayerService.playTrack(event.track, queue: queue);
+      if (event.initialPosition == null) {
+        await _audioPlayerService.playTrack(event.track, queue: queue);
+      } else {
+        await _audioPlayerService.playTrack(
+          event.track,
+          queue: queue,
+          initialPosition: event.initialPosition,
+        );
+      }
     } catch (_) {
       if (request != _playRequest) return;
-      _failedPlayback = PlayTrackEvent(track: event.track, queue: queue);
+      _failedPlayback = PlayTrackEvent(
+        track: event.track,
+        queue: queue,
+        initialPosition: event.initialPosition,
+      );
       emit(state.copyWith(
         isAudioPlaying: _audioPlayerService.isPlaying,
         effect: AppSideEffect.showError,

@@ -38,86 +38,93 @@ class _MainScreenState extends State<MainScreen> {
         onTap: () => FocusScope.of(context).unfocus(),
         behavior: HitTestBehavior.translucent,
         child: Scaffold(
-          backgroundColor: appColors.surface,
-          body: SafeArea(
-            bottom: false,
-            child: Column(
-              children: [
-                // Top Bar container managing dynamic header title across all tabs
-                MainTopBar(
-                  title: NavTitleHelper.getTitleForIndex(
-                    localizations: context.currentLocalizations,
-                    index: _selectedNavIndex,
+          backgroundColor: appColors.background,
+          body: DecoratedBox(
+            decoration: BoxDecoration(gradient: appColors.pageGradient),
+            child: SafeArea(
+              bottom: false,
+              child: Column(
+                children: [
+                  // Top Bar container managing dynamic header title across all tabs
+                  MainTopBar(
+                    title: NavTitleHelper.getTitleForIndex(
+                      localizations: context.currentLocalizations,
+                      index: _selectedNavIndex,
+                    ),
+                    onProfilePressed: () {
+                      context.push(AppRoutes.profile);
+                    },
+                    onMorePressed: () {
+                      context.push(AppRoutes.more);
+                    },
                   ),
-                  onProfilePressed: () {
-                    context.push(AppRoutes.profile);
-                  },
-                  onMorePressed: () {
-                    context.push(AppRoutes.more);
-                  },
-                ),
 
-                // IndexedStack keeping active tabs alive without unnecessary rebuilds
-                Expanded(
-                  child: IndexedStack(
-                    index: _selectedNavIndex,
-                    children: [
-                      // Tab 0: Home Dashboard Body
-                      const HomeScreen(),
+                  // IndexedStack keeping active tabs alive without unnecessary rebuilds
+                  Expanded(
+                    child: IndexedStack(
+                      index: _selectedNavIndex,
+                      children: [
+                        // Tab 0: Home Dashboard Body
+                        const HomeScreen(),
 
-                      // Tab 1: Music Library
-                      const MusicScreen(),
+                        // Tab 1: Music Library
+                        const MusicScreen(),
 
-                      // IndexedStack keeps hidden tabs mounted. Wait until the
-                      // Videos tab is selected before loading its thumbnails.
-                      VideosScreen(isActive: _selectedNavIndex == 2),
+                        // IndexedStack keeps hidden tabs mounted. Wait until the
+                        // Videos tab is selected before loading its thumbnails.
+                        VideosScreen(isActive: _selectedNavIndex == 2),
 
-                      // Tab 3: Playlists & Queue
-                      const PlaylistsScreen(),
+                        // Tab 3: Playlists & Queue
+                        const PlaylistsScreen(),
 
-                      // Tab 4: Settings & DSP Engine
-                      const SettingsScreen(),
-                    ],
+                        // Tab 4: Settings & DSP Engine
+                        const SettingsScreen(),
+                      ],
+                    ),
                   ),
-                ),
 
-                // Floating Mini Player Bar reactive strictly to playback state
-                BlocBuilder<HomeBloc, HomeState>(
-                  buildWhen: (previous, current) =>
-                      previous.activePlayingTrack != current.activePlayingTrack ||
-                      previous.isAudioPlaying != current.isAudioPlaying ||
-                      previous.isFirstRunEmpty != current.isFirstRunEmpty,
-                  builder: (context, state) {
-                    final activeTrack = state.activePlayingTrack;
+                  // Floating Mini Player Bar reactive strictly to playback state
+                  BlocBuilder<HomeBloc, HomeState>(
+                    buildWhen: (previous, current) =>
+                        previous.activePlayingTrack !=
+                            current.activePlayingTrack ||
+                        previous.isAudioPlaying != current.isAudioPlaying ||
+                        previous.isFirstRunEmpty != current.isFirstRunEmpty,
+                    builder: (context, state) {
+                      final activeTrack = state.activePlayingTrack;
 
-                    return MainMiniPlayer(
-                      hasActiveTrack: activeTrack != null,
-                      isPlaying: state.isAudioPlaying,
-                      activeTrack: activeTrack,
-                      title: activeTrack?.displayTitle(context) ??
-                          DefaultValues.getDefaultQuranTrack(context).displayTitle(context),
-                      artist: activeTrack?.displayArtist(context) ??
-                          DefaultValues.getDefaultQuranTrack(context).displayArtist(context),
-                      format: activeTrack?.fileFormat.toUpperCase() ?? 'FLAC',
-                      audioSpec:
-                          activeTrack?.formattedAudioSpec ?? '24-bit / 96kHz',
-                      onTap: () {
-                        context.push(AppRoutes.player);
-                      },
-                      onPlayPausePressed: () {
-                        context
-                            .read<HomeBloc>()
-                            .add(const HomeEvent.togglePlayPause());
-                      },
-                      onSelectTrackPressed: () {
-                        setState(() {
-                          _selectedNavIndex = 1;
-                        });
-                      },
-                    );
-                  },
-                ),
-              ],
+                      return MainMiniPlayer(
+                        hasActiveTrack: activeTrack != null,
+                        isPlaying: state.isAudioPlaying,
+                        activeTrack: activeTrack,
+                        title:
+                            activeTrack?.displayTitle(context) ??
+                            DefaultValues.getDefaultQuranTrack(context)
+                                .displayTitle(context),
+                        artist:
+                            activeTrack?.displayArtist(context) ??
+                            DefaultValues.getDefaultQuranTrack(context)
+                                .displayArtist(context),
+                        format: activeTrack?.formatLabel ?? '',
+                        audioSpec: activeTrack?.audioMetadataLabel ?? '',
+                        onTap: () {
+                          context.push(AppRoutes.player);
+                        },
+                        onPlayPausePressed: () {
+                          context.read<HomeBloc>().add(
+                            const HomeEvent.togglePlayPause(),
+                          );
+                        },
+                        onSelectTrackPressed: () {
+                          setState(() {
+                            _selectedNavIndex = 1;
+                          });
+                        },
+                      );
+                    },
+                  ),
+                ],
+              ),
             ),
           ),
           bottomNavigationBar: MainBottomNavBar(

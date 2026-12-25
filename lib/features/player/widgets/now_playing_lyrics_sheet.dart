@@ -93,7 +93,7 @@ class _NowPlayingLyricsSheetState extends State<NowPlayingLyricsSheet> {
           stream: audioService.durationStream,
           builder: (context, durSnapshot) {
             final pos = posSnapshot.data?.inMilliseconds ?? 0;
-            final dur = durSnapshot.data?.inMilliseconds ?? (widget.track?.durationMs ?? 180000);
+            final dur = durSnapshot.data?.inMilliseconds ?? widget.track?.durationMs ?? 0;
             if (dur > 0) {
               final progress = (pos / dur).clamp(0.0, 1.0);
               _activeVerseIndex = (progress * (lyricsVerses.length - 1)).round();

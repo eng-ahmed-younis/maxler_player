@@ -33,7 +33,6 @@ class PermissionBloc extends Bloc<PermissionEvent, PermissionState> {
         effectId: DateTime.now().millisecondsSinceEpoch,
       ));
     } else {
-      await _permissionManager.openAppSettings();
       emit(state.copyWith(
         effect: AppSideEffect.openSettings,
         navigation: PermissionNavigation.none,

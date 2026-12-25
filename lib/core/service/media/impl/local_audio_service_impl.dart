@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:on_audio_query/on_audio_query.dart';
+import 'package:permission_handler/permission_handler.dart' as ph;
 import 'package:maxler_player/core/constants/sort/audio_sort_order.dart';
 import 'package:maxler_player/core/constants/sort/audio_sort_type.dart';
 import 'package:maxler_player/core/service/media/api/local_audio_service.dart';
@@ -28,11 +29,11 @@ class LocalAudioServiceImpl implements LocalAudioService {
 
   Future<List<SongModel>> _querySongsSafely() async {
     try {
-      final hasPermission = await _audioQuery.permissionsStatus();
-      if (!hasPermission) {
-        final granted = await _audioQuery.permissionsRequest();
-        if (!granted) return <SongModel>[];
-      }
+      final hasPermission = Platform.isAndroid
+          ? await ph.Permission.audio.isGranted ||
+                await ph.Permission.storage.isGranted
+          : await _audioQuery.permissionsStatus();
+      if (!hasPermission) return <SongModel>[];
 
       return await _audioQuery.querySongs(
         sortType: SongSortType.DATE_ADDED,
@@ -157,7 +158,7 @@ class LocalAudioServiceImpl implements LocalAudioService {
                                   .where((s) => s.isNotEmpty)
                                   .last
                             : 'Local Storage',
-                        durationMs: 180000,
+                        durationMs: 0,
                         path: entity.path,
                         fileSize: await entity.length(),
                         fileFormat: name.split('.').last,

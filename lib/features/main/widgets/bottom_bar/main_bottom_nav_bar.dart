@@ -20,11 +20,26 @@ class MainBottomNavBar extends StatelessWidget {
     final appColors = context.appColors;
 
     final navItems = [
-      NavItem(label: context.currentLocalizations.navHome, icon: Icons.home_filled),
-      NavItem(label: context.currentLocalizations.navMusic, icon: Icons.music_note_rounded),
-      NavItem(label: context.currentLocalizations.navVideos, icon: Icons.slideshow_rounded),
-      NavItem(label: context.currentLocalizations.navPlaylists, icon: Icons.queue_music_rounded),
-      NavItem(label: context.currentLocalizations.navSettings, icon: Icons.tune_rounded),
+      NavItem(
+        label: context.currentLocalizations.navHome,
+        icon: Icons.home_filled,
+      ),
+      NavItem(
+        label: context.currentLocalizations.navMusic,
+        icon: Icons.music_note_rounded,
+      ),
+      NavItem(
+        label: context.currentLocalizations.navVideos,
+        icon: Icons.slideshow_rounded,
+      ),
+      NavItem(
+        label: context.currentLocalizations.navPlaylists,
+        icon: Icons.queue_music_rounded,
+      ),
+      NavItem(
+        label: context.currentLocalizations.navSettings,
+        icon: Icons.tune_rounded,
+      ),
     ];
 
     return Container(
@@ -49,54 +64,67 @@ class MainBottomNavBar extends StatelessWidget {
             final item = navItems[index];
 
             // like Surface in compose
-            return Semantics(
-              key: Key('nav_item_$index'),
-              label: item.label,
-              button: true,
-              selected: isSelected,
-              child: Material(
-                color: Colors.transparent,
-                borderRadius: BorderRadius.circular(16.r),
-                child: InkWell(
-                  onTap: () => onDestinationSelected?.call(index),
+            return Expanded(
+              child: Semantics(
+                key: Key('nav_item_$index'),
+                label: item.label,
+                button: onDestinationSelected != null,
+                selected: isSelected,
+                child: Material(
+                  color: Colors.transparent,
                   borderRadius: BorderRadius.circular(16.r),
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 14.w,
-                            vertical: 6.h,
+                  child: InkWell(
+                    onTap: onDestinationSelected == null
+                        ? null
+                        : () => onDestinationSelected!(index),
+                    borderRadius: BorderRadius.circular(16.r),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 2.w,
+                        vertical: 6.h,
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 14.w,
+                              vertical: 6.h,
+                            ),
+                            decoration: BoxDecoration(
+                              color: isSelected
+                                  ? appColors.primaryGold.withValues(
+                                      alpha: 0.18,
+                                    )
+                                  : Colors.transparent,
+                              borderRadius: BorderRadius.circular(20.r),
+                            ),
+                            child: Icon(
+                              item.icon,
+                              color: isSelected
+                                  ? appColors.primaryGold
+                                  : appColors.textSecondary,
+                              size: 24.sp,
+                            ),
                           ),
-                          decoration: BoxDecoration(
-                            color: isSelected
-                                ? appColors.primaryGold.withValues(alpha: 0.18)
-                                : Colors.transparent,
-                            borderRadius: BorderRadius.circular(20.r),
+                          SizedBox(height: 4.h),
+                          Text(
+                            item.label,
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: isSelected
+                                  ? appColors.primaryGold
+                                  : appColors.textSecondary,
+                              fontSize: 14.sp,
+                              fontWeight: isSelected
+                                  ? FontWeight.w700
+                                  : FontWeight.w500,
+                            ),
                           ),
-                          child: Icon(
-                            item.icon,
-                            color: isSelected
-                                ? appColors.primaryGold
-                                : appColors.textSecondary,
-                            size: 24.sp,
-                          ),
-                        ),
-                        SizedBox(height: 4.h),
-                        Text(
-                          item.label,
-                          style: TextStyle(
-                            color: isSelected
-                                ? appColors.primaryGold
-                                : appColors.textSecondary,
-                            fontSize: 14.sp,
-                            fontWeight:
-                                isSelected ? FontWeight.w700 : FontWeight.w500,
-                          ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),

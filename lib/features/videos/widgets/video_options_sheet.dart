@@ -93,7 +93,7 @@ class VideoOptionsSheet extends StatelessWidget {
                         ),
                         SizedBox(height: 2.h),
                         Text(
-                          '${video.resolution} • ${video.fileSizeFormatted} • ${video.durationFormatted}',
+                          video.detailsLabel(includeDuration: true),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(

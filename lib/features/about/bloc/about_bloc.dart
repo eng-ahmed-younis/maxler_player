@@ -14,7 +14,6 @@ class AboutBloc extends Bloc<AboutEvent, AboutState> {
     on<LoadAboutInfoEvent>(_onLoadAboutInfo);
     on<ShareAppEvent>(_onShareApp);
     on<OpenSocialLinkEvent>(_onOpenSocialLink);
-    on<CheckUpdateEvent>(_onCheckUpdate);
     on<CopyAppLinkEvent>(_onCopyAppLink);
   }
 
@@ -25,12 +24,20 @@ class AboutBloc extends Bloc<AboutEvent, AboutState> {
     emit(state.copyWith(isLoading: true));
     try {
       final packageInfo = await PackageInfo.fromPlatform();
-      emit(state.copyWith(
-        appName: packageInfo.appName.isNotEmpty ? packageInfo.appName : 'Maxler Player',
-        version: packageInfo.version.isNotEmpty ? packageInfo.version : '1.0.0',
-        buildNumber: packageInfo.buildNumber.isNotEmpty ? packageInfo.buildNumber : '1',
-        isLoading: false,
-      ));
+      emit(
+        state.copyWith(
+          appName: packageInfo.appName.isNotEmpty
+              ? packageInfo.appName
+              : 'Maxler Player',
+          version: packageInfo.version.isNotEmpty
+              ? packageInfo.version
+              : '1.0.0',
+          buildNumber: packageInfo.buildNumber.isNotEmpty
+              ? packageInfo.buildNumber
+              : '1',
+          isLoading: false,
+        ),
+      );
     } catch (_) {
       emit(state.copyWith(isLoading: false));
     }
@@ -42,7 +49,10 @@ class AboutBloc extends Bloc<AboutEvent, AboutState> {
   ) async {
     try {
       await SharePlus.instance.share(
-        ShareParams(text: 'Check out Maxler Player - Premium Offline Acoustic Player: ${state.appLink}'),
+        ShareParams(
+          text:
+              'Check out Maxler Player - Premium Offline Acoustic Player: ${state.appLink}',
+        ),
       );
     } catch (_) {}
   }
@@ -57,24 +67,6 @@ class AboutBloc extends Bloc<AboutEvent, AboutState> {
         await launchUrl(uri, mode: LaunchMode.externalApplication);
       }
     } catch (_) {}
-  }
-
-  Future<void> _onCheckUpdate(
-    CheckUpdateEvent event,
-    Emitter<AboutState> emit,
-  ) async {
-    if (state.isCheckingUpdate) return;
-    emit(state.copyWith(
-      isCheckingUpdate: true,
-      updateStatus: () => null,
-    ));
-
-    await Future.delayed(const Duration(milliseconds: 1400));
-
-    emit(state.copyWith(
-      isCheckingUpdate: false,
-      updateStatus: () => 'Maxler Player v${state.version} is up to date • Latest Acoustic Engine',
-    ));
   }
 
   Future<void> _onCopyAppLink(

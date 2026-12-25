@@ -98,6 +98,12 @@ abstract class AppLocalizations {
     Locale('en'),
   ];
 
+  /// No description provided for @privacyLocalDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'Maxler uses device media access to browse and play your local files. Playlists, playback history and profile settings are stored in the app. Online music, radio and links connect to their providers when used.'**
+  String get privacyLocalDisclosure;
+
   /// No description provided for @profileLocalUser.
   ///
   /// In en, this message translates to:
@@ -611,7 +617,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Local Media Hub • 100% Offline, bit-perfect, and zero-tracking playback engineered for pure acoustic warmth.'**
+  /// **'Browse and play audio and video stored on your device.'**
   String get welcomeSubtitle;
 
   /// No description provided for @scanDeviceStorage.
@@ -740,6 +746,108 @@ abstract class AppLocalizations {
   /// **'+ Browse Videos'**
   String get browseVideos;
 
+  /// No description provided for @openLocalMediaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a file'**
+  String get openLocalMediaTitle;
+
+  /// No description provided for @mediaLinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Play from a link'**
+  String get mediaLinkTitle;
+
+  /// No description provided for @mediaLinkDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a direct link to an audio file, video file, or stream.'**
+  String get mediaLinkDescription;
+
+  /// No description provided for @mediaLinkField.
+  ///
+  /// In en, this message translates to:
+  /// **'Media link'**
+  String get mediaLinkField;
+
+  /// No description provided for @mediaLinkPaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste link'**
+  String get mediaLinkPaste;
+
+  /// No description provided for @mediaLinkAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get mediaLinkAuto;
+
+  /// No description provided for @mediaLinkAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio'**
+  String get mediaLinkAudio;
+
+  /// No description provided for @mediaLinkInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid HTTP or HTTPS media link.'**
+  String get mediaLinkInvalid;
+
+  /// No description provided for @mediaLinkChooseType.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Audio or Video to open this link.'**
+  String get mediaLinkChooseType;
+
+  /// No description provided for @mediaLinkOpenYouTube.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in YouTube'**
+  String get mediaLinkOpenYouTube;
+
+  /// No description provided for @mediaLinkYouTubeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the YouTube link.'**
+  String get mediaLinkYouTubeFailed;
+
+  /// No description provided for @openLocalMediaHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Play audio or video'**
+  String get openLocalMediaHeading;
+
+  /// No description provided for @openLocalMediaDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file to play from your device’s file browser.'**
+  String get openLocalMediaDescription;
+
+  /// No description provided for @openLocalMediaBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse files'**
+  String get openLocalMediaBrowse;
+
+  /// No description provided for @openLocalMediaWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening file…'**
+  String get openLocalMediaWaiting;
+
+  /// No description provided for @openLocalMediaUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a supported audio or video file.'**
+  String get openLocalMediaUnsupported;
+
+  /// No description provided for @openLocalMediaUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open the file. Try again or choose another file.'**
+  String get openLocalMediaUnavailable;
+
   /// No description provided for @playlistsQueue.
   ///
   /// In en, this message translates to:
@@ -806,23 +914,47 @@ abstract class AppLocalizations {
   /// **'Precision DSP with 10-band graphic EQ & tone curves'**
   String get principle3;
 
-  /// No description provided for @noTracksStoredYet.
+  /// No description provided for @homeStartPlaying.
   ///
   /// In en, this message translates to:
-  /// **'No Tracks Stored Yet?'**
-  String get noTracksStoredYet;
+  /// **'Start playing'**
+  String get homeStartPlaying;
 
-  /// No description provided for @acousticTestDesc.
+  /// No description provided for @homeLibraryEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Generate synthetic acoustic frequency test files to inspect your audio hardware or DAC output right now.'**
-  String get acousticTestDesc;
+  /// **'No audio or video files were found. Open a file directly or scan again.'**
+  String get homeLibraryEmpty;
 
-  /// No description provided for @runNoiseTest.
+  /// No description provided for @homeLibraryAccessNeeded.
   ///
   /// In en, this message translates to:
-  /// **'Run 1kHz & Pink Noise Test'**
-  String get runNoiseTest;
+  /// **'Open a single file, or allow media access to scan your library.'**
+  String get homeLibraryAccessNeeded;
+
+  /// No description provided for @homeLibraryScanFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your library couldn’t be scanned. Open a file directly or try scanning again.'**
+  String get homeLibraryScanFailed;
+
+  /// No description provided for @showAsList.
+  ///
+  /// In en, this message translates to:
+  /// **'Show as list'**
+  String get showAsList;
+
+  /// No description provided for @showAsGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Show as grid'**
+  String get showAsGrid;
+
+  /// No description provided for @playlistsEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use New playlist to group tracks you want to play together.'**
+  String get playlistsEmptyHint;
 
   /// No description provided for @playerReady.
   ///
@@ -1079,7 +1211,7 @@ abstract class AppLocalizations {
   /// No description provided for @hiResLossless.
   ///
   /// In en, this message translates to:
-  /// **'Hi-Res Lossless'**
+  /// **'Lossless Audio'**
   String get hiResLossless;
 
   /// No description provided for @hiResLosslessCountSpec.
@@ -1523,7 +1655,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupExportValue.
   ///
   /// In en, this message translates to:
-  /// **'Local .m3u8 files • 24 curated sets'**
+  /// **'Export playlists as M3U8 files'**
   String get backupExportValue;
 
   /// No description provided for @rescanMediaDirectory.
@@ -1535,7 +1667,7 @@ abstract class AppLocalizations {
   /// No description provided for @rescanMediaValue.
   ///
   /// In en, this message translates to:
-  /// **'Scanned 1,518 files in 1.4s • Today 14:22'**
+  /// **'Refresh your audio and video library'**
   String get rescanMediaValue;
 
   /// No description provided for @scanNow.
@@ -1595,7 +1727,7 @@ abstract class AppLocalizations {
   /// No description provided for @pureAcousticEngineBadge.
   ///
   /// In en, this message translates to:
-  /// **'PURE ACOUSTIC ENGINE • 32-BIT / 384kHz'**
+  /// **'LOCAL MEDIA PLAYER'**
   String get pureAcousticEngineBadge;
 
   /// No description provided for @checkingUpdate.
@@ -1679,7 +1811,7 @@ abstract class AppLocalizations {
   /// No description provided for @losslessAudioEngineSub.
   ///
   /// In en, this message translates to:
-  /// **'Direct hardware rendering for FLAC, ALAC, DSD, and 32-bit / 384kHz masters.'**
+  /// **'Play supported lossless audio files on compatible devices.'**
   String get losslessAudioEngineSub;
 
   /// No description provided for @cinemaVaultTitle.
@@ -2039,31 +2171,31 @@ abstract class AppLocalizations {
   /// No description provided for @hiResLosslessVault.
   ///
   /// In en, this message translates to:
-  /// **'Hi-Res Lossless Vault'**
+  /// **'Lossless Audio Library'**
   String get hiResLosslessVault;
 
   /// No description provided for @hiResLosslessSub.
   ///
   /// In en, this message translates to:
-  /// **'24-Bit / 96kHz+ Bit-Perfect Direct PCM Stream'**
+  /// **'Local tracks in recognized lossless formats'**
   String get hiResLosslessSub;
 
   /// No description provided for @searchHiResHint.
   ///
   /// In en, this message translates to:
-  /// **'Search Hi-Res FLAC, DSD or WAV tracks...'**
+  /// **'Search lossless tracks...'**
   String get searchHiResHint;
 
   /// No description provided for @noHiResTracks.
   ///
   /// In en, this message translates to:
-  /// **'No Hi-Res Lossless Tracks'**
+  /// **'No Lossless Tracks'**
   String get noHiResTracks;
 
   /// No description provided for @hiResEmptyDesc.
   ///
   /// In en, this message translates to:
-  /// **'Store 24-bit FLAC, DSD, ALAC or WAV files in your device storage to index them here.'**
+  /// **'Add FLAC, ALAC, DSD, APE, or PCM files to your device library.'**
   String get hiResEmptyDesc;
 
   /// No description provided for @codecAllLossless.
@@ -2077,6 +2209,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Theme Mode'**
   String get themeModeLabel;
+
+  /// No description provided for @themePaletteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Color Palette'**
+  String get themePaletteLabel;
+
+  /// No description provided for @themePalettePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get themePalettePreview;
+
+  /// No description provided for @themePalettePreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview color palettes'**
+  String get themePalettePreviewTitle;
+
+  /// No description provided for @themePaletteApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get themePaletteApply;
+
+  /// No description provided for @themePaletteSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the color palette.'**
+  String get themePaletteSaveFailed;
+
+  /// No description provided for @themePaletteClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get themePaletteClassic;
+
+  /// No description provided for @themePalettePrism.
+  ///
+  /// In en, this message translates to:
+  /// **'Prism'**
+  String get themePalettePrism;
+
+  /// No description provided for @themePaletteClassicDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Maxler’s original gold accents'**
+  String get themePaletteClassicDescription;
+
+  /// No description provided for @themePalettePrismDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Violet, teal, and coral accents'**
+  String get themePalettePrismDescription;
+
+  /// No description provided for @themePaletteAurora.
+  ///
+  /// In en, this message translates to:
+  /// **'Aurora'**
+  String get themePaletteAurora;
+
+  /// No description provided for @themePaletteAuroraDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Cool blue, mint, and lavender'**
+  String get themePaletteAuroraDescription;
+
+  /// No description provided for @themePaletteMosaic.
+  ///
+  /// In en, this message translates to:
+  /// **'Mosaic'**
+  String get themePaletteMosaic;
+
+  /// No description provided for @themePaletteMosaicDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Rose, cobalt, and amber accents'**
+  String get themePaletteMosaicDescription;
+
+  /// No description provided for @themePaletteSunset.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset'**
+  String get themePaletteSunset;
+
+  /// No description provided for @themePaletteSunsetDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm orange, pink, and honey tones'**
+  String get themePaletteSunsetDescription;
 
   /// No description provided for @themeSystem.
   ///
@@ -2987,7 +3209,7 @@ abstract class AppLocalizations {
   /// No description provided for @pureAcousticEngine.
   ///
   /// In en, this message translates to:
-  /// **'PURE ACOUSTIC ENGINE • 32-BIT / 384kHz'**
+  /// **'LOCAL AUDIO & VIDEO'**
   String get pureAcousticEngine;
 
   /// No description provided for @checkingUpdates.
@@ -3145,6 +3367,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Now Playing'**
   String get nowPlayingHeader;
+
+  /// No description provided for @playerSleepTimerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep timer'**
+  String get playerSleepTimerLabel;
+
+  /// No description provided for @playerPlaybackQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback queue ({count})'**
+  String playerPlaybackQueue(String count);
+
+  /// No description provided for @playerMute.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute'**
+  String get playerMute;
+
+  /// No description provided for @playerUnmute.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmute'**
+  String get playerUnmute;
+
+  /// No description provided for @playerPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get playerPause;
+
+  /// No description provided for @playerShuffle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuffle'**
+  String get playerShuffle;
+
+  /// No description provided for @playerPreviousTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous track'**
+  String get playerPreviousTrack;
+
+  /// No description provided for @playerNextTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Next track'**
+  String get playerNextTrack;
+
+  /// No description provided for @playerRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat track'**
+  String get playerRepeat;
 
   /// No description provided for @urlPastedSuccess.
   ///

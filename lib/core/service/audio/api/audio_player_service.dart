@@ -19,7 +19,13 @@ abstract class AudioPlayerService {
   bool get isPlaying;
 
   /// Plays the specified local audio track
-  Future<void> playTrack(LocalAudioTrack track, {List<LocalAudioTrack>? queue});
+  Future<void> playTrack(
+    LocalAudioTrack track, {
+    List<LocalAudioTrack>? queue,
+    Duration? initialPosition,
+  });
+
+  Future<void> savePlaybackPosition();
 
   List<LocalAudioTrack> get queue;
   bool get shouldAdvanceOnCompletion;
@@ -70,6 +76,7 @@ abstract class AudioPlayerService {
 
   /// Remaining sleep timer duration if active
   Duration? get remainingSleepTime;
+  bool get sleepTimerEndsWithTrack;
 
   /// Stream of remaining sleep timer duration
   Stream<Duration?> get sleepTimerStream;

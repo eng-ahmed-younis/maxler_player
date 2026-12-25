@@ -30,6 +30,7 @@ class LocalAudioTrack extends Equatable {
   });
 
   String get durationFormatted {
+    if (durationMs <= 0) return '—';
     final duration = Duration(milliseconds: durationMs);
     final minutes = duration.inMinutes.remainder(60).toString().padLeft(2, '0');
     final seconds = duration.inSeconds.remainder(60).toString().padLeft(2, '0');
@@ -51,15 +52,29 @@ class LocalAudioTrack extends Equatable {
   }
 
   String get formattedAudioSpec {
+    final metadata = audioMetadataLabel;
+    return metadata.isEmpty ? formatLabel : metadata;
+  }
+
+  String get formatLabel => fileFormat.trim().toUpperCase();
+
+  // Container extensions such as M4A and WAV do not identify their codec.
+  bool get hasLosslessFormat => const {
+    'FLAC', 'ALAC', 'APE', 'PCM', 'DSD', 'DSF', 'DFF',
+  }.contains(formatLabel);
+
+  String get formatWithAudioSpec => [
+    formatLabel,
+    audioMetadataLabel,
+  ].where((part) => part.isNotEmpty).join(' • ');
+
+  String get audioMetadataLabel {
     final parts = <String>[];
     if (bitrate != null && bitrate! > 0) {
       parts.add('${(bitrate! / 1000).round()} kbps');
     }
     if (sampleRate != null && sampleRate! > 0) {
       parts.add('${(sampleRate! / 1000).toStringAsFixed(1)} kHz');
-    }
-    if (parts.isEmpty) {
-      return fileFormat.toUpperCase();
     }
     return parts.join(' / ');
   }

@@ -53,39 +53,28 @@ class AboutScreen extends StatelessWidget {
                       appName: state.appName,
                       version: state.version,
                       buildNumber: state.buildNumber,
-                      isCheckingUpdate: state.isCheckingUpdate,
-                      updateStatus: state.updateStatus,
-                      onCheckUpdate: () {
-                        aboutBloc.add(const CheckUpdateEvent());
-                      },
                     ),
                     SizedBox(height: 32.h),
                     AboutFeaturesCard(appColors: appColors),
                     SizedBox(height: 32.h),
                     AboutSpecsSection(appColors: appColors),
                     SizedBox(height: 32.h),
-                    AboutQrCard(
-                      appColors: appColors,
-                      appLink: state.appLink,
-                      isLinkCopied: state.isLinkCopied,
-                      onSharePressed: () {
-                        aboutBloc.add(const ShareAppEvent());
-                      },
-                      onCopyPressed: () {
-                        aboutBloc.add(const CopyAppLinkEvent());
-                      },
-                    ),
+                    if (state.appLink.isNotEmpty)
+                      AboutQrCard(
+                        appColors: appColors,
+                        appLink: state.appLink,
+                        isLinkCopied: state.isLinkCopied,
+                        onSharePressed: () {
+                          aboutBloc.add(const ShareAppEvent());
+                        },
+                        onCopyPressed: () {
+                          aboutBloc.add(const CopyAppLinkEvent());
+                        },
+                      ),
                     SizedBox(height: 32.h),
                     AboutQuickActions(
                       appColors: appColors,
                       onActionTap: (url) {
-                        aboutBloc.add(OpenSocialLinkEvent(url: url));
-                      },
-                    ),
-                    SizedBox(height: 32.h),
-                    AboutSocialLinks(
-                      appColors: appColors,
-                      onSocialTap: (url) {
                         aboutBloc.add(OpenSocialLinkEvent(url: url));
                       },
                     ),

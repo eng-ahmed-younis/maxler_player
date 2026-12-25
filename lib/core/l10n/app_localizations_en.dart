@@ -10,6 +10,10 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get privacyLocalDisclosure =>
+      'Maxler uses device media access to browse and play your local files. Playlists, playback history and profile settings are stored in the app. Online music, radio and links connect to their providers when used.';
+
+  @override
   String get profileLocalUser => 'Local user';
 
   @override
@@ -297,7 +301,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get welcomeSubtitle =>
-      'Local Media Hub • 100% Offline, bit-perfect, and zero-tracking playback engineered for pure acoustic warmth.';
+      'Browse and play audio and video stored on your device.';
 
   @override
   String get scanDeviceStorage => 'Scan Device Storage';
@@ -368,6 +372,61 @@ class AppLocalizationsEn extends AppLocalizations {
   String get browseVideos => '+ Browse Videos';
 
   @override
+  String get openLocalMediaTitle => 'Open a file';
+
+  @override
+  String get mediaLinkTitle => 'Play from a link';
+
+  @override
+  String get mediaLinkDescription =>
+      'Paste a direct link to an audio file, video file, or stream.';
+
+  @override
+  String get mediaLinkField => 'Media link';
+
+  @override
+  String get mediaLinkPaste => 'Paste link';
+
+  @override
+  String get mediaLinkAuto => 'Auto';
+
+  @override
+  String get mediaLinkAudio => 'Audio';
+
+  @override
+  String get mediaLinkInvalid => 'Enter a valid HTTP or HTTPS media link.';
+
+  @override
+  String get mediaLinkChooseType => 'Choose Audio or Video to open this link.';
+
+  @override
+  String get mediaLinkOpenYouTube => 'Open in YouTube';
+
+  @override
+  String get mediaLinkYouTubeFailed => 'Could not open the YouTube link.';
+
+  @override
+  String get openLocalMediaHeading => 'Play audio or video';
+
+  @override
+  String get openLocalMediaDescription =>
+      'Choose a file to play from your device’s file browser.';
+
+  @override
+  String get openLocalMediaBrowse => 'Browse files';
+
+  @override
+  String get openLocalMediaWaiting => 'Opening file…';
+
+  @override
+  String get openLocalMediaUnsupported =>
+      'Choose a supported audio or video file.';
+
+  @override
+  String get openLocalMediaUnavailable =>
+      'Couldn’t open the file. Try again or choose another file.';
+
+  @override
   String get playlistsQueue => 'Playlists & Queue';
 
   @override
@@ -405,14 +464,29 @@ class AppLocalizationsEn extends AppLocalizations {
       'Precision DSP with 10-band graphic EQ & tone curves';
 
   @override
-  String get noTracksStoredYet => 'No Tracks Stored Yet?';
+  String get homeStartPlaying => 'Start playing';
 
   @override
-  String get acousticTestDesc =>
-      'Generate synthetic acoustic frequency test files to inspect your audio hardware or DAC output right now.';
+  String get homeLibraryEmpty =>
+      'No audio or video files were found. Open a file directly or scan again.';
 
   @override
-  String get runNoiseTest => 'Run 1kHz & Pink Noise Test';
+  String get homeLibraryAccessNeeded =>
+      'Open a single file, or allow media access to scan your library.';
+
+  @override
+  String get homeLibraryScanFailed =>
+      'Your library couldn’t be scanned. Open a file directly or try scanning again.';
+
+  @override
+  String get showAsList => 'Show as list';
+
+  @override
+  String get showAsGrid => 'Show as grid';
+
+  @override
+  String get playlistsEmptyHint =>
+      'Use New playlist to group tracks you want to play together.';
 
   @override
   String get playerReady => 'Player Ready';
@@ -556,7 +630,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hiResLossless => 'Hi-Res Lossless';
+  String get hiResLossless => 'Lossless Audio';
 
   @override
   String hiResLosslessCountSpec(String count) {
@@ -791,13 +865,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupExportPlaylists => 'Backup & Export Playlists';
 
   @override
-  String get backupExportValue => 'Local .m3u8 files • 24 curated sets';
+  String get backupExportValue => 'Export playlists as M3U8 files';
 
   @override
   String get rescanMediaDirectory => 'Rescan Media Directory';
 
   @override
-  String get rescanMediaValue => 'Scanned 1,518 files in 1.4s • Today 14:22';
+  String get rescanMediaValue => 'Refresh your audio and video library';
 
   @override
   String get scanNow => 'Scan Now';
@@ -829,8 +903,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your recently played tracks and watched videos';
 
   @override
-  String get pureAcousticEngineBadge =>
-      'PURE ACOUSTIC ENGINE • 32-BIT / 384kHz';
+  String get pureAcousticEngineBadge => 'LOCAL MEDIA PLAYER';
 
   @override
   String get checkingUpdate => 'Checking...';
@@ -874,7 +947,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get losslessAudioEngineSub =>
-      'Direct hardware rendering for FLAC, ALAC, DSD, and 32-bit / 384kHz masters.';
+      'Play supported lossless audio files on compatible devices.';
 
   @override
   String get cinemaVaultTitle => 'Cinema Vault & HDR';
@@ -1075,27 +1148,72 @@ class AppLocalizationsEn extends AppLocalizations {
       'Scan your device storage to load local audio tracks.';
 
   @override
-  String get hiResLosslessVault => 'Hi-Res Lossless Vault';
+  String get hiResLosslessVault => 'Lossless Audio Library';
 
   @override
-  String get hiResLosslessSub =>
-      '24-Bit / 96kHz+ Bit-Perfect Direct PCM Stream';
+  String get hiResLosslessSub => 'Local tracks in recognized lossless formats';
 
   @override
-  String get searchHiResHint => 'Search Hi-Res FLAC, DSD or WAV tracks...';
+  String get searchHiResHint => 'Search lossless tracks...';
 
   @override
-  String get noHiResTracks => 'No Hi-Res Lossless Tracks';
+  String get noHiResTracks => 'No Lossless Tracks';
 
   @override
   String get hiResEmptyDesc =>
-      'Store 24-bit FLAC, DSD, ALAC or WAV files in your device storage to index them here.';
+      'Add FLAC, ALAC, DSD, APE, or PCM files to your device library.';
 
   @override
   String get codecAllLossless => 'All Lossless';
 
   @override
   String get themeModeLabel => 'Theme Mode';
+
+  @override
+  String get themePaletteLabel => 'Color Palette';
+
+  @override
+  String get themePalettePreview => 'Preview';
+
+  @override
+  String get themePalettePreviewTitle => 'Preview color palettes';
+
+  @override
+  String get themePaletteApply => 'Apply';
+
+  @override
+  String get themePaletteSaveFailed => 'Could not save the color palette.';
+
+  @override
+  String get themePaletteClassic => 'Classic';
+
+  @override
+  String get themePalettePrism => 'Prism';
+
+  @override
+  String get themePaletteClassicDescription => 'Maxler’s original gold accents';
+
+  @override
+  String get themePalettePrismDescription => 'Violet, teal, and coral accents';
+
+  @override
+  String get themePaletteAurora => 'Aurora';
+
+  @override
+  String get themePaletteAuroraDescription => 'Cool blue, mint, and lavender';
+
+  @override
+  String get themePaletteMosaic => 'Mosaic';
+
+  @override
+  String get themePaletteMosaicDescription => 'Rose, cobalt, and amber accents';
+
+  @override
+  String get themePaletteSunset => 'Sunset';
+
+  @override
+  String get themePaletteSunsetDescription =>
+      'Warm orange, pink, and honey tones';
 
   @override
   String get themeSystem => 'System';
@@ -1563,7 +1681,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Indexing local FLAC, DSD, audio tracks & 4K video files';
 
   @override
-  String get pureAcousticEngine => 'PURE ACOUSTIC ENGINE • 32-BIT / 384kHz';
+  String get pureAcousticEngine => 'LOCAL AUDIO & VIDEO';
 
   @override
   String get checkingUpdates => 'Checking Updates...';
@@ -1663,6 +1781,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nowPlayingHeader => 'Now Playing';
+
+  @override
+  String get playerSleepTimerLabel => 'Sleep timer';
+
+  @override
+  String playerPlaybackQueue(String count) {
+    return 'Playback queue ($count)';
+  }
+
+  @override
+  String get playerMute => 'Mute';
+
+  @override
+  String get playerUnmute => 'Unmute';
+
+  @override
+  String get playerPause => 'Pause';
+
+  @override
+  String get playerShuffle => 'Shuffle';
+
+  @override
+  String get playerPreviousTrack => 'Previous track';
+
+  @override
+  String get playerNextTrack => 'Next track';
+
+  @override
+  String get playerRepeat => 'Repeat track';
 
   @override
   String get urlPastedSuccess => 'URL pasted successfully';

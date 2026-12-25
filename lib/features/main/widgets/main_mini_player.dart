@@ -29,8 +29,8 @@ class MainMiniPlayer extends StatelessWidget {
     this.activeTrack,
     this.title = 'Aura Nova',
     this.artist = 'Aura Nova',
-    this.format = 'FLAC',
-    this.audioSpec = '24-bit / 96kHz',
+    this.format = '',
+    this.audioSpec = '',
     this.onTap,
     this.onPlayPausePressed,
     this.onSelectTrackPressed,
@@ -48,7 +48,7 @@ class MainMiniPlayer extends StatelessWidget {
           color: appColors.miniPlayerBackground,
           borderRadius: BorderRadius.circular(16.r),
           border: Border.all(
-            color: appColors.primaryGold.withValues(alpha: 0.25),
+            color: appColors.goldAccent.withValues(alpha: 0.25),
             width: 1,
           ),
           boxShadow: [
@@ -256,7 +256,9 @@ class MainMiniPlayer extends StatelessWidget {
               SizedBox(
                 height: 20.h,
                 child: MarqueeText(
-                  text: '$title • $audioSpec',
+                  text: audioSpec.isEmpty || audioSpec.toUpperCase() == format.toUpperCase()
+                      ? title
+                      : '$title • $audioSpec',
                   isPlaying: isPlaying,
                   style: TextStyle(
                     color: appColors.textPrimary,
