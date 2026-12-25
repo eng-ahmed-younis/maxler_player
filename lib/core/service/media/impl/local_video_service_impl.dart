@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:injectable/injectable.dart';
 import 'package:on_audio_query/on_audio_query.dart';
-import 'package:permission_handler/permission_handler.dart' as ph;
+import 'package:maxler_player/core/service/permission/video_library_permission.dart';
 import 'package:photo_manager/photo_manager.dart';
 import 'package:maxler_player/core/service/media/api/local_video_service.dart';
 import 'package:maxler_player/core/service/media/model/local_video_file.dart';
@@ -18,15 +18,6 @@ class LocalVideoServiceImpl implements LocalVideoService {
   Future<List<LocalVideoFile>>? _recentVideos;
   Future<({int count, List<LocalVideoFile> recent})>? _filesystemSummary;
 
-  static const List<String> _coverWallpapers = [
-    'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?q=80&w=800&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=800&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=800&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=800&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=800&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=800&auto=format&fit=crop',
-  ];
-
   LocalVideoServiceImpl(this._mediaScanner);
 
   @override
@@ -38,10 +29,9 @@ class LocalVideoServiceImpl implements LocalVideoService {
   }
 
   Future<AssetPathEntity?> _getVideoAlbum() async {
-    await ph.Permission.videos.request();
-    await ph.Permission.storage.request();
-
-    final permission = await PhotoManager.requestPermissionExtend();
+    final permission = await PhotoManager.getPermissionState(
+      requestOption: videoLibraryPermission,
+    );
     if (!permission.hasAccess) return null;
 
     // Request only the virtual "Recent" or "All" album, which gathers
@@ -105,13 +95,12 @@ class LocalVideoServiceImpl implements LocalVideoService {
       return LocalVideoFile(
         id: file.path.hashCode.toString(),
         title: file.uri.pathSegments.last,
-        durationMs: 300000,
+        durationMs: 0,
         path: file.path,
         fileSize: await file.length(),
-        resolution: '1080p',
+        resolution: '',
         mimeType: 'video/$extension'.toLowerCase(),
         tags: ['Local', extension],
-        thumbnailUrl: _coverWallpaper(file.path),
       );
     } on FileSystemException {
       // The file may have been removed while scanning.
@@ -136,19 +125,15 @@ class LocalVideoServiceImpl implements LocalVideoService {
         fileSize: await file.length(),
         resolution: '${maxDim}x$minDim',
         mimeType: asset.mimeType ?? 'video/mp4',
-        tags: ['Local', minDim > 0 ? '${minDim}p' : '1080p'],
+        tags: ['Local', if (minDim > 0) '${minDim}p'],
         // Cards use the asset ID to request thumbnails after discovery.
         thumbnailAssetId: asset.id,
-        thumbnailUrl: _coverWallpaper(file.path),
       );
     } on Exception {
       // A removed or unreadable video should not stop the scan.
       return null;
     }
   }
-
-  String _coverWallpaper(String path) =>
-      _coverWallpapers[path.hashCode % _coverWallpapers.length];
 
   Stream<File> _scanVideoFiles() async* {
     const directories = ['Download', 'Downloads', 'Movies', 'DCIM', 'Videos'];
@@ -313,22 +298,33 @@ class LocalVideoServiceImpl implements LocalVideoService {
     final oldPath = video.path;
     final file = File(oldPath);
     final name = newName.trim();
-    if (name.isEmpty || name == '.' || name == '..' ||
-        name.contains('/') || name.contains(r'\')) {
+    if (name.isEmpty ||
+        name == '.' ||
+        name == '..' ||
+        name.contains('/') ||
+        name.contains(r'\')) {
       throw ArgumentError.value(newName, 'newName', 'Invalid video filename');
     }
-    if (!await file.exists()) throw FileSystemException('Video is missing', oldPath);
+    if (!await file.exists())
+      throw FileSystemException('Video is missing', oldPath);
 
     final extension = file.uri.pathSegments.last.split('.').last;
     final hasExtension = file.uri.pathSegments.last.contains('.');
-    final targetName = hasExtension && !name.toLowerCase().endsWith('.${extension.toLowerCase()}')
+    final targetName =
+        hasExtension &&
+            !name.toLowerCase().endsWith('.${extension.toLowerCase()}')
         ? '$name.$extension'
         : name;
-    final target = File.fromUri(file.parent.uri.resolve(Uri.encodeComponent(targetName)));
+    final target = File.fromUri(
+      file.parent.uri.resolve(Uri.encodeComponent(targetName)),
+    );
     final newPath = target.path;
     if (target.uri != file.uri) {
       if (await target.exists()) {
-        throw FileSystemException('A video with that name already exists', newPath);
+        throw FileSystemException(
+          'A video with that name already exists',
+          newPath,
+        );
       }
       await file.rename(newPath);
       try {

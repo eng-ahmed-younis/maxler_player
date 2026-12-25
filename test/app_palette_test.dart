@@ -63,6 +63,13 @@ void main() {
     );
     final aurora = AppThemes.lightFor(AppPalette.aurora);
     expect(sample.color, aurora.colorScheme.secondary);
+    final preview = tester.widget<DecoratedBox>(
+      find.byKey(const ValueKey('palette-preview-surface')),
+    );
+    expect(
+      (preview.decoration as BoxDecoration).color,
+      aurora.scaffoldBackgroundColor,
+    );
     expect(cubit.state.palette, AppPalette.classic);
     verifyNever(() => storage.setString(key, any()));
 
@@ -85,11 +92,25 @@ void main() {
   test('colored palettes have distinct accents in both brightness modes', () {
     for (final brightness in Brightness.values) {
       final selectedPrimaries = <Color>{};
+      final selectedSurfaces = <Color>{};
+      final selectedNavigationBars = <Color>{};
       for (final palette in AppPalette.values) {
         final theme = brightness == Brightness.light
             ? AppThemes.lightFor(palette)
             : AppThemes.dark(true, palette);
         final scheme = theme.colorScheme;
+        final button = theme.filledButtonTheme.style!;
+        final foreground = button.foregroundColor!.resolve({})!;
+        final background = button.backgroundColor!.resolve({})!;
+        final luminances = [
+          foreground.computeLuminance(),
+          background.computeLuminance(),
+        ]..sort();
+        expect(
+          (luminances.last + 0.05) / (luminances.first + 0.05),
+          greaterThanOrEqualTo(4.5),
+          reason: '${palette.name} ${brightness.name}',
+        );
         expect(
           selectedPrimaries.add(scheme.primary),
           isTrue,
@@ -108,6 +129,16 @@ void main() {
         }, hasLength(3));
         expect(colors.primaryGold, scheme.primary);
         expect(colors.cardGradientStart, isNot(colors.audioCardGradientStart));
+        expect(
+          selectedSurfaces.add(colors.surface),
+          isTrue,
+          reason: palette.name,
+        );
+        expect(
+          selectedNavigationBars.add(colors.bottomNavBackground),
+          isTrue,
+          reason: palette.name,
+        );
       }
     }
   });

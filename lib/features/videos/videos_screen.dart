@@ -3,9 +3,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/constants/storage_keys.dart';
 import 'package:maxler_player/core/service/di/service_locator.dart';
 import 'package:maxler_player/core/service/media/api/local_video_service.dart';
 import 'package:maxler_player/core/service/media/model/local_video_file.dart';
+import 'package:maxler_player/core/service/storage/storage_service.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
@@ -36,11 +38,43 @@ class _VideosScreenState extends State<VideosScreen>
   int _page = 0;
   bool _isLoading = false;
   bool _loadFailed = false;
+  bool _isGridView = false;
+  bool _layoutChanged = false;
 
   @override
   void initState() {
     super.initState();
+    unawaited(_restoreLayout());
     if (widget.isActive) unawaited(_loadPage(0));
+  }
+
+  Future<void> _restoreLayout() async {
+    try {
+      final grid = await serviceLocator<StorageService>().getBool(
+        LocalStorageKeys.videosGridViewKey,
+      );
+      if (mounted && !_layoutChanged && grid != null) {
+        setState(() => _isGridView = grid);
+      }
+    } on Exception {
+      // Use the list when no saved preference can be loaded.
+    }
+  }
+
+  Future<void> _toggleLayout() async {
+    final grid = !_isGridView;
+    setState(() {
+      _layoutChanged = true;
+      _isGridView = grid;
+    });
+    try {
+      await serviceLocator<StorageService>().setBool(
+        LocalStorageKeys.videosGridViewKey,
+        grid,
+      );
+    } on Exception {
+      // Keep the current layout for this session if settings cannot be saved.
+    }
   }
 
   @override
@@ -154,12 +188,14 @@ class _VideosScreenState extends State<VideosScreen>
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          context.currentLocalizations.moviesAndShows,
-                          style: TextStyle(
-                            color: appColors.textPrimary,
-                            fontSize: 18.sp,
-                            fontWeight: FontWeight.w700,
+                        Expanded(
+                          child: Text(
+                            context.currentLocalizations.moviesAndShows,
+                            style: TextStyle(
+                              color: appColors.textPrimary,
+                              fontSize: 18.sp,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
                         Text(
@@ -173,6 +209,18 @@ class _VideosScreenState extends State<VideosScreen>
                             color: appColors.primaryGold,
                             fontSize: 13.sp,
                             fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        IconButton(
+                          onPressed: _toggleLayout,
+                          tooltip: _isGridView
+                              ? l10n.showAsList
+                              : l10n.showAsGrid,
+                          icon: Icon(
+                            _isGridView
+                                ? Icons.view_list_outlined
+                                : Icons.grid_view_outlined,
                           ),
                         ),
                       ],
@@ -260,12 +308,41 @@ class _VideosScreenState extends State<VideosScreen>
               // request a thumbnail for every video.
               SliverPadding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
-                sliver: SliverList.separated(
-                  itemCount: _videos.length,
-                  separatorBuilder: (context, index) => SizedBox(height: 14.h),
-                  itemBuilder: (context, index) =>
-                      _buildRealVideoCard(context, appColors, _videos[index]),
-                ),
+                sliver: _isGridView
+                    ? SliverGrid.builder(
+                        key: const ValueKey('videos-grid'),
+                        gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                          maxCrossAxisExtent: 230,
+                          mainAxisSpacing: 10,
+                          crossAxisSpacing: 10,
+                          mainAxisExtent:
+                              180 +
+                              40 *
+                                  (MediaQuery.textScalerOf(context).scale(14) /
+                                              14 -
+                                          1)
+                                      .clamp(0.0, 2.0)
+                                      .toDouble(),
+                        ),
+                        itemCount: _videos.length,
+                        itemBuilder: (context, index) => _buildRealVideoCard(
+                          context,
+                          appColors,
+                          _videos[index],
+                          compact: true,
+                        ),
+                      )
+                    : SliverList.separated(
+                        key: const ValueKey('videos-list'),
+                        itemCount: _videos.length,
+                        separatorBuilder: (context, index) =>
+                            SizedBox(height: 14.h),
+                        itemBuilder: (context, index) => _buildRealVideoCard(
+                          context,
+                          appColors,
+                          _videos[index],
+                        ),
+                      ),
               ),
             if (_videos.isNotEmpty && (_page > 0 || _nextVideo != null))
               SliverToBoxAdapter(child: _buildPageControls(context)),
@@ -304,8 +381,95 @@ class _VideosScreenState extends State<VideosScreen>
   Widget _buildRealVideoCard(
     BuildContext context,
     AppThemeColors appColors,
-    LocalVideoFile video,
-  ) {
+    LocalVideoFile video, {
+    bool compact = false,
+  }) {
+    final preview = ClipRRect(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          LocalVideoThumbnail(
+            video: video,
+            enabled: widget.isActive,
+            placeholder: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    appColors.cardGradientStart,
+                    appColors.cardGradientMid,
+                    appColors.cardGradientEnd,
+                  ],
+                ),
+              ),
+              child: Center(
+                child: Icon(
+                  Icons.movie_creation_outlined,
+                  color: appColors.primaryGold.withValues(alpha: 0.25),
+                  size: 48.sp,
+                ),
+              ),
+            ),
+          ),
+
+          // Top Left Badges
+          Positioned(
+            top: 10.h,
+            left: 10.w,
+            child: Row(
+              children: (compact ? video.tags.take(1) : video.tags).map((tag) {
+                return Container(
+                  margin: EdgeInsets.only(right: 6.w),
+                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.7),
+                    borderRadius: BorderRadius.circular(6.r),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.15),
+                      width: 0.5,
+                    ),
+                  ),
+                  child: Text(
+                    tag,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 10.sp,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+          ),
+
+          // Center Play Overlay
+          Center(
+            child: Container(
+              width: compact ? 34.r : 48.r,
+              height: compact ? 34.r : 48.r,
+              decoration: BoxDecoration(
+                color: appColors.primaryGold,
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.4),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Icon(
+                Icons.play_arrow_rounded,
+                color: Colors.black,
+                size: compact ? 22.sp : 30.sp,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
     return GestureDetector(
       onTap: () {
         Navigator.of(context).push(
@@ -326,106 +490,14 @@ class _VideosScreenState extends State<VideosScreen>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Thumbnail Preview Container
-            SizedBox(
-              height: 150.h,
-              width: double.infinity,
-              child: ClipRRect(
-                borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    LocalVideoThumbnail(
-                      video: video,
-                      enabled: widget.isActive,
-                      placeholder: Container(
-                        decoration: const BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [
-                              Color(0xFF2B251A),
-                              Color(0xFF191712),
-                              Color(0xFF0F0E0C),
-                            ],
-                          ),
-                        ),
-                        child: Center(
-                          child: Icon(
-                            Icons.movie_creation_outlined,
-                            color: appColors.primaryGold.withValues(
-                              alpha: 0.25,
-                            ),
-                            size: 48.sp,
-                          ),
-                        ),
-                      ),
-                    ),
-
-                    // Top Left Badges
-                    Positioned(
-                      top: 10.h,
-                      left: 10.w,
-                      child: Row(
-                        children: video.tags.map((tag) {
-                          return Container(
-                            margin: EdgeInsets.only(right: 6.w),
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 8.w,
-                              vertical: 4.h,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Colors.black.withValues(alpha: 0.7),
-                              borderRadius: BorderRadius.circular(6.r),
-                              border: Border.all(
-                                color: Colors.white.withValues(alpha: 0.15),
-                                width: 0.5,
-                              ),
-                            ),
-                            child: Text(
-                              tag,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 10.sp,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          );
-                        }).toList(),
-                      ),
-                    ),
-
-                    // Center Play Overlay
-                    Center(
-                      child: Container(
-                        width: 48.r,
-                        height: 48.r,
-                        decoration: BoxDecoration(
-                          color: appColors.primaryGold,
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.4),
-                              blurRadius: 10,
-                              offset: const Offset(0, 4),
-                            ),
-                          ],
-                        ),
-                        child: Icon(
-                          Icons.play_arrow_rounded,
-                          color: Colors.black,
-                          size: 30.sp,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+            if (compact)
+              Expanded(child: preview)
+            else
+              SizedBox(height: 150.h, width: double.infinity, child: preview),
 
             // Details Row
             Padding(
-              padding: EdgeInsets.all(12.r),
+              padding: EdgeInsets.all(compact ? 8.r : 12.r),
               child: Row(
                 children: [
                   Expanded(
@@ -444,7 +516,7 @@ class _VideosScreenState extends State<VideosScreen>
                         ),
                         SizedBox(height: 4.h),
                         Text(
-                          '${video.resolution} • ${video.fileSizeFormatted}',
+                          video.detailsLabel(),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(

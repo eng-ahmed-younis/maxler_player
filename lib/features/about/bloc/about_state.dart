@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:maxler_player/core/constants/release_links.dart';
 
 final class AboutState extends Equatable {
   final String appName;
@@ -6,18 +7,14 @@ final class AboutState extends Equatable {
   final String buildNumber;
   final String appLink;
   final bool isLoading;
-  final bool isCheckingUpdate;
-  final String? updateStatus;
   final bool isLinkCopied;
 
   const AboutState({
     this.appName = 'Maxler Player',
     this.version = '1.0.0',
     this.buildNumber = '1',
-    this.appLink = 'https://maxler.app/download',
+    this.appLink = ReleaseLinks.download,
     this.isLoading = false,
-    this.isCheckingUpdate = false,
-    this.updateStatus,
     this.isLinkCopied = false,
   });
 
@@ -27,8 +24,6 @@ final class AboutState extends Equatable {
     String? buildNumber,
     String? appLink,
     bool? isLoading,
-    bool? isCheckingUpdate,
-    String? Function()? updateStatus,
     bool? isLinkCopied,
   }) {
     return AboutState(
@@ -37,21 +32,17 @@ final class AboutState extends Equatable {
       buildNumber: buildNumber ?? this.buildNumber,
       appLink: appLink ?? this.appLink,
       isLoading: isLoading ?? this.isLoading,
-      isCheckingUpdate: isCheckingUpdate ?? this.isCheckingUpdate,
-      updateStatus: updateStatus != null ? updateStatus() : this.updateStatus,
       isLinkCopied: isLinkCopied ?? this.isLinkCopied,
     );
   }
 
   @override
   List<Object?> get props => [
-        appName,
-        version,
-        buildNumber,
-        appLink,
-        isLoading,
-        isCheckingUpdate,
-        updateStatus,
-        isLinkCopied,
-      ];
+    appName,
+    version,
+    buildNumber,
+    appLink,
+    isLoading,
+    isLinkCopied,
+  ];
 }

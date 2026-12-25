@@ -1,5 +1,6 @@
 {
   "name": "maxler_player/external_media",
   "getInitialMedia": "getInitialMedia",
-  "onMediaOpened": "onMediaOpened"
+  "onMediaOpened": "onMediaOpened",
+  "pickLocalMedia": "pickLocalMedia"
 }

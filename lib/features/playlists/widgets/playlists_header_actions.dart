@@ -23,112 +23,50 @@ class PlaylistsHeaderActions extends StatelessWidget {
   Widget build(BuildContext context) {
     final appColors = context.appColors;
 
-    return Row(
+    final l10n = context.currentLocalizations;
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 12,
+      runSpacing: 8,
       children: [
-        // Sort Pill Button: Date Modified
-        GestureDetector(
-          onTap: onSortTap,
-          child: Container(
-            height: 38.h,
-            padding: EdgeInsets.symmetric(horizontal: 12.w),
-            decoration: BoxDecoration(
-              color: appColors.surfaceContainerLow,
-              borderRadius: BorderRadius.circular(20.r),
-              border: Border.all(
-                color: appColors.outline.withValues(alpha: 0.15),
-                width: 1,
-              ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.swap_vert_rounded,
-                  color: appColors.primaryGold,
-                  size: 18.sp,
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 8,
+          children: [
+            OutlinedButton.icon(
+              onPressed: onSortTap,
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size(0, 40),
+                foregroundColor: appColors.textPrimary,
+                side: BorderSide(
+                  color: appColors.outline.withValues(alpha: 0.2),
                 ),
-                SizedBox(width: 6.w),
-                Text(
-                  currentSortType.isNotEmpty
-                      ? currentSortType
-                      : context.currentLocalizations.dateModified,
-                  style: TextStyle(
-                    color: appColors.textPrimary,
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+              ),
+              icon: Icon(Icons.swap_vert_rounded, size: 16.sp),
+              label: Text(currentSortType),
             ),
-          ),
+            IconButton(
+              onPressed: onViewToggleTap,
+              tooltip: isGridView ? l10n.showAsList : l10n.showAsGrid,
+              style: IconButton.styleFrom(
+                backgroundColor: appColors.surfaceContainerLow,
+              ),
+              icon: Icon(
+                isGridView
+                    ? Icons.view_list_outlined
+                    : Icons.grid_view_outlined,
+                color: appColors.textPrimary,
+                size: 20.sp,
+              ),
+            ),
+          ],
         ),
-        SizedBox(width: 8.w),
-
-        // View Mode Toggle Button (Grid / List)
-        GestureDetector(
-          onTap: onViewToggleTap,
-          child: Container(
-            width: 38.r,
-            height: 38.r,
-            decoration: BoxDecoration(
-              color: appColors.surfaceContainerLow,
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: appColors.outline.withValues(alpha: 0.15),
-                width: 1,
-              ),
-            ),
-            child: Icon(
-              isGridView ? Icons.view_list_rounded : Icons.grid_view_rounded,
-              color: appColors.textPrimary,
-              size: 20.sp,
-            ),
-          ),
-        ),
-
-        const Spacer(),
-
-        // Primary Action: + New Playlist Button
-        Container(
-          height: 38.h,
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          decoration: BoxDecoration(
-            color: appColors.primaryGold,
-            borderRadius: BorderRadius.circular(20.r),
-            boxShadow: [
-              BoxShadow(
-                color: appColors.primaryGold.withValues(alpha: 0.3),
-                blurRadius: 12,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-          child: Material(
-            color: Colors.transparent,
-            borderRadius: BorderRadius.circular(20.r),
-            child: InkWell(
-              onTap: onNewPlaylistTap,
-              borderRadius: BorderRadius.circular(20.r),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.add_rounded,
-                    color: Colors.black,
-                    size: 20.sp,
-                  ),
-                  SizedBox(width: 6.w),
-                  Text(
-                    context.currentLocalizations.newPlaylist,
-                    style: TextStyle(
-                      color: Colors.black,
-                      fontSize: 13.sp,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+        FilledButton.icon(
+          onPressed: onNewPlaylistTap,
+          icon: const Icon(Icons.add_rounded),
+          label: Text(l10n.newPlaylist),
         ),
       ],
     );

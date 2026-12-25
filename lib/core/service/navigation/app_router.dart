@@ -30,6 +30,8 @@ import 'package:maxler_player/features/hi_res/hi_res_screen.dart';
 import 'package:maxler_player/features/videos/video_player_screen.dart';
 import 'package:maxler_player/features/about/about_screen.dart';
 import 'package:maxler_player/features/more/more_screen.dart';
+import 'package:maxler_player/features/more/open_media_screen.dart';
+import 'package:maxler_player/features/more/play_media_link_screen.dart';
 import 'package:maxler_player/features/online_media_streaming/online_audio/presentation/bloc/online_music_bloc.dart';
 import 'package:maxler_player/features/online_media_streaming/online_audio/presentation/bloc/online_music_event.dart';
 import 'package:maxler_player/features/online_media_streaming/online_audio/presentation/online_music_screen.dart';
@@ -97,6 +99,14 @@ GoRouter createAppRouter() {
       GoRoute(
         path: AppRoutes.externalMediaError,
         builder: (context, state) => const _MediaRouteError(),
+      ),
+      GoRoute(
+        path: AppRoutes.openLocalMedia,
+        builder: (context, state) => const OpenMediaScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.playMediaLink,
+        builder: (context, state) => const PlayMediaLinkScreen(),
       ),
       GoRoute(
         path: AppRoutes.splash,

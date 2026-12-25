@@ -153,7 +153,7 @@ class MostPlayedScreen extends StatelessWidget {
                                     itemBuilder: (context, index) {
                                       final track = state.filteredTracks[index];
                                       final isActive = activeTrack?.id == track.id;
-                                      final playCount = state.playCounts[track.id] ?? 1;
+                                      final playCount = state.playCounts[track.id] ?? 0;
 
                                       return _buildRankedTrackTile(
                                         context: context,

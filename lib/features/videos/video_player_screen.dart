@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -29,7 +30,6 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   VideoPlayerController? _controller;
   bool _isInitialized = false;
   bool _hasError = false;
-  String _errorMessage = '';
   bool _showControls = true;
   bool _isLocked = false;
   double _playbackSpeed = 1.0;
@@ -72,7 +72,6 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     setState(() {
       _hasError = false;
       _isInitialized = false;
-      _errorMessage = '';
     });
 
     try {
@@ -97,8 +96,12 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
 
       await _controller!.initialize();
       try {
-        final savedPosition = await VideoResumeStore.positionFor(widget.videoFile);
-        if (mounted && savedPosition != null && savedPosition < _controller!.value.duration) {
+        final savedPosition = await VideoResumeStore.positionFor(
+          widget.videoFile,
+        );
+        if (mounted &&
+            savedPosition != null &&
+            savedPosition < _controller!.value.duration) {
           await _controller!.seekTo(savedPosition);
         }
       } catch (_) {}
@@ -117,12 +120,11 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         _startHideControlsTimer();
         _attachAudioService();
       }
-    } catch (e) {
+    } catch (_) {
       if (mounted) {
         setState(() {
           _isInitialized = false;
           _hasError = true;
-          _errorMessage = 'Unable to play local video file: ${e.toString()}';
         });
       }
     }
@@ -165,11 +167,13 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     final milliseconds = value.position.inMilliseconds;
     if (milliseconds == _lastSavedPosition) return;
     _lastSavedPosition = milliseconds;
-    unawaited(VideoResumeStore.save(
-      widget.videoFile,
-      position: value.position,
-      duration: value.duration,
-    ).catchError((Object _, StackTrace _) {}));
+    unawaited(
+      VideoResumeStore.save(
+        widget.videoFile,
+        position: value.position,
+        duration: value.duration,
+      ).catchError((Object _, StackTrace _) {}),
+    );
   }
 
   void _startHideControlsTimer() {
@@ -256,7 +260,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     if (_controller != null) {
       try {
         if (serviceLocator.isRegistered<AudioPlayerHandler>()) {
-          serviceLocator<AudioPlayerHandler>().detachVideoController(_controller!);
+          serviceLocator<AudioPlayerHandler>().detachVideoController(
+            _controller!,
+          );
         }
       } catch (_) {}
       _controller!.removeListener(_onPlayerStateChanged);
@@ -271,6 +277,10 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   Widget build(BuildContext context) {
     final appColors = context.appColors;
 
+    if (_hasError) {
+      return Scaffold(body: _buildErrorState(appColors));
+    }
+
     return Scaffold(
       backgroundColor: Colors.black,
       body: GestureDetector(
@@ -281,19 +291,17 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
           children: [
             // 1. Cinema Video Player View or Error / Loading State
             Positioned.fill(
-              child: _hasError
-                  ? _buildErrorState(appColors)
-                  : (_isInitialized && _controller != null
-                      ? FittedBox(
-                          fit: _boxFit,
-                          clipBehavior: Clip.hardEdge,
-                          child: SizedBox(
-                            width: _controller!.value.size.width,
-                            height: _controller!.value.size.height,
-                            child: VideoPlayer(_controller!),
-                          ),
-                        )
-                      : _buildLoadingState(appColors)),
+              child: _isInitialized && _controller != null
+                  ? FittedBox(
+                      fit: _boxFit,
+                      clipBehavior: Clip.hardEdge,
+                      child: SizedBox(
+                        width: _controller!.value.size.width,
+                        height: _controller!.value.size.height,
+                        child: VideoPlayer(_controller!),
+                      ),
+                    )
+                  : _buildLoadingState(appColors),
             ),
 
             // 2. Double-tap gesture seeking overlays
@@ -330,8 +338,10 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                   child: BackdropFilter(
                     filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
                     child: Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 20.w,
+                        vertical: 12.h,
+                      ),
                       decoration: BoxDecoration(
                         color: Colors.black.withValues(alpha: 0.65),
                         borderRadius: BorderRadius.circular(24.r),
@@ -341,7 +351,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: appColors.primaryGold.withValues(alpha: 0.25),
+                            color: appColors.primaryGold.withValues(
+                              alpha: 0.25,
+                            ),
                             blurRadius: 16,
                           ),
                         ],
@@ -398,7 +410,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                         child: SafeArea(
                           child: Padding(
                             padding: EdgeInsets.symmetric(
-                                horizontal: 20.w, vertical: 12.h),
+                              horizontal: 20.w,
+                              vertical: 12.h,
+                            ),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
@@ -489,100 +503,57 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     );
   }
 
-  Widget _buildErrorState(AppThemeColors appColors) {
-    return Container(
-      color: const Color(0xFF0B0A08),
-      padding: EdgeInsets.all(24.r),
-      child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 72.r,
-              height: 72.r,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: appColors.surfaceContainerLow,
-                border: Border.all(
-                  color: appColors.errorState.withValues(alpha: 0.6),
-                  width: 2,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: appColors.errorState.withValues(alpha: 0.25),
-                    blurRadius: 20,
+  Widget _buildErrorState(AppThemeColors colors) {
+    final l10n = context.currentLocalizations;
+    final text = Theme.of(context).textTheme;
+    return ColoredBox(
+      color: colors.background,
+      child: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.error_outline_rounded,
+                    color: colors.errorState,
+                    size: 40,
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    l10n.unableToPlayVideo,
+                    style: text.titleLarge,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    l10n.videoInaccessible,
+                    style: text.bodyMedium,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 20),
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 12,
+                    runSpacing: 8,
+                    children: [
+                      OutlinedButton(
+                        onPressed: _closePlayer,
+                        child: Text(l10n.goBack),
+                      ),
+                      FilledButton(
+                        onPressed: _initPlayer,
+                        child: Text(l10n.retry),
+                      ),
+                    ],
                   ),
                 ],
               ),
-              child: Center(
-                child: Icon(
-                  Icons.video_camera_back_outlined,
-                  color: appColors.errorState,
-                  size: 36.sp,
-                ),
-              ),
             ),
-            SizedBox(height: 20.h),
-            Text(
-              context.currentLocalizations.unableToPlayVideo,
-              style: TextStyle(
-                color: appColors.textPrimary,
-                fontSize: 20.sp,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            SizedBox(height: 8.h),
-            Text(
-              _errorMessage.isNotEmpty
-                  ? _errorMessage
-                  : context.currentLocalizations.videoInaccessible,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: appColors.textSecondary,
-                fontSize: 13.sp,
-                height: 1.4,
-              ),
-            ),
-            SizedBox(height: 28.h),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                OutlinedButton.icon(
-                  onPressed: _closePlayer,
-                  style: OutlinedButton.styleFrom(
-                    side: BorderSide(
-                        color: appColors.outline.withValues(alpha: 0.3)),
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16.r),
-                    ),
-                  ),
-                  icon: Icon(
-                    Directionality.of(context) == TextDirection.rtl
-                        ? Icons.arrow_forward_rounded
-                        : Icons.arrow_back_rounded,
-                  ),
-                  label: Text(context.currentLocalizations.goBack),
-                ),
-                SizedBox(width: 14.w),
-                ElevatedButton.icon(
-                  onPressed: _initPlayer,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: appColors.primaryGold,
-                    foregroundColor: Colors.black,
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16.r),
-                    ),
-                  ),
-                  icon: const Icon(Icons.refresh_rounded),
-                  label: Text(context.currentLocalizations.retry),
-                ),
-              ],
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -633,8 +604,10 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
               Row(
                 children: [
                   Container(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 8.w,
+                      vertical: 3.h,
+                    ),
                     decoration: BoxDecoration(
                       color: appColors.primaryGold.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(6.r),
@@ -681,7 +654,11 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
           ),
           child: IconButton(
             padding: EdgeInsets.zero,
-            icon: const Icon(Icons.share_rounded, color: Colors.white, size: 20),
+            icon: const Icon(
+              Icons.share_rounded,
+              color: Colors.white,
+              size: 20,
+            ),
             onPressed: _shareVideo,
           ),
         ),
@@ -874,7 +851,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                     ),
                     SizedBox(width: 6.w),
                     Text(
-                      _volume == 0 ? context.currentLocalizations.muted : context.currentLocalizations.audioOn,
+                      _volume == 0
+                          ? context.currentLocalizations.muted
+                          : context.currentLocalizations.audioOn,
                       style: TextStyle(
                         color: appColors.primaryGold,
                         fontSize: 12.sp,
@@ -894,8 +873,10 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                 GestureDetector(
                   onTap: _cycleSpeed,
                   child: Container(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 12.w,
+                      vertical: 6.h,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.black.withValues(alpha: 0.6),
                       borderRadius: BorderRadius.circular(18.r),
@@ -930,8 +911,10 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                 GestureDetector(
                   onTap: _cycleBoxFit,
                   child: Container(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 12.w,
+                      vertical: 6.h,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.black.withValues(alpha: 0.6),
                       borderRadius: BorderRadius.circular(18.r),

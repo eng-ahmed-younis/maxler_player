@@ -270,7 +270,7 @@ class ContinueWatchingSection extends StatelessWidget {
                         ),
                         SizedBox(height: 4.h),
                         Text(
-                          '${video.resolution} • ${video.fileSizeFormatted}',
+                          video.detailsLabel(),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(

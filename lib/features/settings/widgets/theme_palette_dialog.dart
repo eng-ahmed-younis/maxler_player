@@ -82,7 +82,7 @@ class _ThemePaletteDialogState extends State<ThemePaletteDialog> {
             const SizedBox(height: 16),
             Text(labels.description),
             const SizedBox(height: 12),
-            _MiniPlayerPreview(theme: previewTheme),
+            _PaletteScreenPreview(theme: previewTheme),
           ],
         ),
       ),
@@ -98,6 +98,101 @@ class _ThemePaletteDialogState extends State<ThemePaletteDialog> {
           child: Text(l10n.themePaletteApply),
         ),
       ],
+    );
+  }
+}
+
+class _PaletteScreenPreview extends StatelessWidget {
+  const _PaletteScreenPreview({required this.theme});
+
+  final ThemeData theme;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = theme.extension<AppThemeColors>()!;
+    final l10n = context.currentLocalizations;
+
+    return DecoratedBox(
+      key: const ValueKey('palette-preview-surface'),
+      decoration: BoxDecoration(
+        color: colors.background,
+        gradient: colors.pageGradient,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: colors.outlineVariant),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l10n.navHome, style: theme.textTheme.titleMedium),
+            const SizedBox(height: 8),
+            ExcludeSemantics(
+              child: Row(
+                children: [
+                  for (final (index, icon) in [
+                    Icons.music_note_rounded,
+                    Icons.video_library_outlined,
+                  ].indexed) ...[
+                    if (index != 0) const SizedBox(width: 8),
+                    Expanded(
+                      child: Container(
+                        height: 42,
+                        decoration: BoxDecoration(
+                          color: index == 0
+                              ? colors.surfaceContainerLow
+                              : colors.surfaceContainerHigh,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: colors.outlineVariant),
+                        ),
+                        child: Icon(
+                          icon,
+                          color: index == 0
+                              ? colors.primaryGold
+                              : colors.primaryGoldLight,
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            _MiniPlayerPreview(theme: theme),
+            const SizedBox(height: 8),
+            ExcludeSemantics(
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                decoration: BoxDecoration(
+                  color: colors.bottomNavBackground,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: colors.outlineVariant),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    Icon(
+                      Icons.home_rounded,
+                      color: colors.primaryGold,
+                      size: 20,
+                    ),
+                    Icon(
+                      Icons.music_note_rounded,
+                      color: colors.textSecondary,
+                      size: 20,
+                    ),
+                    Icon(
+                      Icons.tune_rounded,
+                      color: colors.textSecondary,
+                      size: 20,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

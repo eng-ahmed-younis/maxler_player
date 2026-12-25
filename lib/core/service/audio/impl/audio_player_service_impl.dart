@@ -306,6 +306,9 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
   Duration? get remainingSleepTime => _remainingSleepTime;
 
   @override
+  bool get sleepTimerEndsWithTrack => _sleepPlayerStateSub != null;
+
+  @override
   void setSleepTimer(Duration? duration, {bool endOfTrack = false}) {
     cancelSleepTimer();
     if (duration == null && !endOfTrack) return;
@@ -317,6 +320,7 @@ class AudioPlayerServiceImpl implements AudioPlayerService {
           cancelSleepTimer();
         }
       });
+      _sleepTimerController.add(null);
       return;
     }
 

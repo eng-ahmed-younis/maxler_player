@@ -61,20 +61,18 @@ class _NowPlayingAlbumCardState extends State<NowPlayingAlbumCard>
 
     return Center(
       child: Container(
-        width: 310.w,
-        height: 310.w,
+        width: 288.w,
+        height: 288.w,
         decoration: BoxDecoration(
           color: appColors.surfaceContainerLow,
           borderRadius: BorderRadius.circular(32.r),
           border: Border.all(
-            color: appColors.primaryGold.withValues(alpha: 0.4),
-            width: 1.5,
+            color: appColors.outline.withValues(alpha: 0.22),
           ),
           boxShadow: [
             BoxShadow(
-              color: appColors.primaryGold.withValues(alpha: 0.18),
-              blurRadius: 35,
-              spreadRadius: 3,
+              color: appColors.primaryGold.withValues(alpha: 0.07),
+              blurRadius: 22,
             ),
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.15),
@@ -135,8 +133,8 @@ class _NowPlayingAlbumCardState extends State<NowPlayingAlbumCard>
 
                     // Center Album Art Label (Circular label on the vinyl record)
                     Container(
-                      width: 104.w,
-                      height: 104.w,
+                      width: 118.w,
+                      height: 118.w,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
@@ -153,7 +151,7 @@ class _NowPlayingAlbumCardState extends State<NowPlayingAlbumCard>
                       child: ClipOval(
                         child: AudioTrackArtwork(
                           track: widget.activeTrack,
-                          size: 104.w,
+                          size: 118.w,
                           placeholder: _buildDefaultLabel(appColors),
                         ),
                       ),

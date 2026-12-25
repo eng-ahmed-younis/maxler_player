@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/constants/release_links.dart';
 import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/utils/extention/l10n_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
@@ -46,41 +47,57 @@ class AboutQuickActions extends StatelessWidget {
           ),
           child: Column(
             children: [
-              _buildTile(
-                context: context,
-                isRtl: isRtl,
-                icon: Icons.star_outline_rounded,
-                title: l10n.rateAndReview,
-                subtitle: l10n.rateAndReviewSub,
-                onTap: () => onActionTap('https://maxler.app/rate'),
-              ),
-              _buildDivider(),
-              _buildTile(
-                context: context,
-                isRtl: isRtl,
-                icon: Icons.bug_report_outlined,
-                title: l10n.reportIssue,
-                subtitle: l10n.reportIssueSub,
-                onTap: () => onActionTap('mailto:support@maxler.app?subject=Maxler%20Player%20Feedback'),
-              ),
-              _buildDivider(),
+              if (ReleaseLinks.download.isNotEmpty) ...[
+                _buildTile(
+                  context: context,
+                  isRtl: isRtl,
+                  icon: Icons.star_outline_rounded,
+                  title: l10n.rateAndReview,
+                  subtitle: l10n.rateAndReviewSub,
+                  onTap: () => onActionTap(ReleaseLinks.download),
+                ),
+                _buildDivider(),
+              ],
+              if (ReleaseLinks.support.isNotEmpty) ...[
+                _buildTile(
+                  context: context,
+                  isRtl: isRtl,
+                  icon: Icons.bug_report_outlined,
+                  title: l10n.reportIssue,
+                  subtitle: l10n.reportIssueSub,
+                  onTap: () => onActionTap(ReleaseLinks.support),
+                ),
+                _buildDivider(),
+              ],
               _buildTile(
                 context: context,
                 isRtl: isRtl,
                 icon: Icons.shield_outlined,
                 title: l10n.privacyPolicy,
                 subtitle: l10n.privacyPolicySub,
-                onTap: () => onActionTap('https://maxler.app/privacy'),
+                onTap: () {
+                  if (ReleaseLinks.privacy.isNotEmpty) {
+                    onActionTap(ReleaseLinks.privacy);
+                    return;
+                  }
+                  showAboutDialog(
+                    context: context,
+                    applicationName: 'Maxler Player',
+                    children: [Text(l10n.privacyLocalDisclosure)],
+                  );
+                },
               ),
-              _buildDivider(),
-              _buildTile(
-                context: context,
-                isRtl: isRtl,
-                icon: Icons.language_rounded,
-                title: l10n.officialWebsite,
-                subtitle: 'https://maxler.app',
-                onTap: () => onActionTap('https://maxler.app'),
-              ),
+              if (ReleaseLinks.website.isNotEmpty) ...[
+                _buildDivider(),
+                _buildTile(
+                  context: context,
+                  isRtl: isRtl,
+                  icon: Icons.language_rounded,
+                  title: l10n.officialWebsite,
+                  subtitle: ReleaseLinks.website,
+                  onTap: () => onActionTap(ReleaseLinks.website),
+                ),
+              ],
             ],
           ),
         ),
@@ -114,11 +131,7 @@ class AboutQuickActions extends StatelessWidget {
                   width: 1,
                 ),
               ),
-              child: Icon(
-                icon,
-                color: appColors.textPrimary,
-                size: 22.sp,
-              ),
+              child: Icon(icon, color: appColors.textPrimary, size: 22.sp),
             ),
             SizedBox(width: 16.w),
             Expanded(
@@ -146,7 +159,9 @@ class AboutQuickActions extends StatelessWidget {
               ),
             ),
             Icon(
-              isRtl ? Icons.arrow_back_ios_rounded : Icons.arrow_forward_ios_rounded,
+              isRtl
+                  ? Icons.arrow_back_ios_rounded
+                  : Icons.arrow_forward_ios_rounded,
               color: appColors.textSecondary.withValues(alpha: 0.6),
               size: 15.sp,
             ),

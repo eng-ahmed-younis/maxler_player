@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maxler_player/core/service/navigation/app_routes.dart';
+import 'package:maxler_player/core/theme/app_theme_colors.dart';
 import 'package:maxler_player/core/ui_models/more/more_item.dart';
 import 'package:maxler_player/core/utils/extention/rtl_context_extension.dart';
 import 'package:maxler_player/core/utils/extention/theme_context_extension.dart';
@@ -20,14 +22,28 @@ class MoreItemCard extends StatelessWidget {
     final appColors = context.appColors;
     final isRtl = context.isRtl;
 
+    final isMediaAction = item.route == AppRoutes.openLocalMedia ||
+        item.route == AppRoutes.playMediaLink;
+
     return Container(
       decoration: BoxDecoration(
         color: appColors.surfaceContainerLow,
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(
-          color: appColors.outline.withValues(alpha: 0.15),
+          color: isMediaAction
+              ? appColors.primaryGold.withValues(alpha: 0.25)
+              : appColors.outline.withValues(alpha: 0.15),
           width: 1,
         ),
+        boxShadow: isMediaAction
+            ? [
+                BoxShadow(
+                  color: appColors.primaryGold.withValues(alpha: 0.05),
+                  blurRadius: 12,
+                  spreadRadius: 1,
+                ),
+              ]
+            : null,
       ),
       child: Material(
         color: Colors.transparent,
@@ -41,25 +57,31 @@ class MoreItemCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 // Emblem Icon Container (Leading)
-                Container(
-                  width: 48.r,
-                  height: 48.r,
-                  decoration: BoxDecoration(
-                    color: appColors.surfaceContainer,
-                    borderRadius: BorderRadius.circular(14.r),
-                    border: Border.all(
-                      color: appColors.outline.withValues(alpha: 0.15),
-                      width: 1,
+                if (isMediaAction)
+                  _MoreItemAnimatedEmblem(
+                    icon: item.icon,
+                    appColors: appColors,
+                  )
+                else
+                  Container(
+                    width: 48.r,
+                    height: 48.r,
+                    decoration: BoxDecoration(
+                      color: appColors.surfaceContainer,
+                      borderRadius: BorderRadius.circular(14.r),
+                      border: Border.all(
+                        color: appColors.outline.withValues(alpha: 0.15),
+                        width: 1,
+                      ),
+                    ),
+                    child: Center(
+                      child: Icon(
+                        item.icon,
+                        color: appColors.textPrimary,
+                        size: 24.sp,
+                      ),
                     ),
                   ),
-                  child: Center(
-                    child: Icon(
-                      item.icon,
-                      color: appColors.textPrimary,
-                      size: 24.sp,
-                    ),
-                  ),
-                ),
                 SizedBox(width: 14.w),
 
                 // Title & Subtitle Column (Body)
@@ -100,12 +122,14 @@ class MoreItemCard extends StatelessWidget {
                   SizedBox(width: 8.w),
                 ],
 
-                // Directional Chevron Icon (Wrapped in LTR Directionality to prevent double-mirroring)
+                // Directional Chevron Icon
                 Directionality(
                   textDirection: TextDirection.ltr,
                   child: Icon(
                     isRtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
-                    color: appColors.textSecondary.withValues(alpha: 0.6),
+                    color: isMediaAction
+                        ? appColors.primaryGold
+                        : appColors.textSecondary.withValues(alpha: 0.6),
                     size: 22.sp,
                   ),
                 ),
@@ -114,6 +138,80 @@ class MoreItemCard extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _MoreItemAnimatedEmblem extends StatefulWidget {
+  final IconData icon;
+  final AppThemeColors appColors;
+
+  const _MoreItemAnimatedEmblem({
+    required this.icon,
+    required this.appColors,
+  });
+
+  @override
+  State<_MoreItemAnimatedEmblem> createState() =>
+      _MoreItemAnimatedEmblemState();
+}
+
+class _MoreItemAnimatedEmblemState extends State<_MoreItemAnimatedEmblem>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _glowAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1800),
+    )..repeat(reverse: true);
+
+    _glowAnimation = Tween<double>(begin: 0.15, end: 0.45).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, child) {
+        return Container(
+          width: 48.r,
+          height: 48.r,
+          decoration: BoxDecoration(
+            color: widget.appColors.primaryGold.withValues(alpha: 0.12),
+            borderRadius: BorderRadius.circular(14.r),
+            border: Border.all(
+              color: widget.appColors.primaryGold.withValues(alpha: _glowAnimation.value),
+              width: 1.2,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: widget.appColors.primaryGold.withValues(alpha: _glowAnimation.value * 0.3),
+                blurRadius: 8,
+                spreadRadius: 1,
+              ),
+            ],
+          ),
+          child: Center(
+            child: Icon(
+              widget.icon,
+              color: widget.appColors.primaryGold,
+              size: 24.sp,
+            ),
+          ),
+        );
+      },
     );
   }
 }

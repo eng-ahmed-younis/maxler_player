@@ -10,7 +10,7 @@ class NowPlayingProgressBar extends StatelessWidget {
   const NowPlayingProgressBar({
     super.key,
     this.currentPositionMs = 0.0,
-    this.totalDurationMs = 242000,
+    this.totalDurationMs = 0,
     this.onSeek,
   });
 
@@ -21,8 +21,6 @@ class NowPlayingProgressBar extends StatelessWidget {
     final progress = totalDurationMs > 0
         ? (currentPositionMs / totalDurationMs).clamp(0.0, 1.0)
         : 0.0;
-
-    final remainingMs = (totalDurationMs - currentPositionMs).clamp(0.0, double.infinity);
 
     return Directionality(
       textDirection: TextDirection.ltr,
@@ -43,9 +41,9 @@ class NowPlayingProgressBar extends StatelessWidget {
               ),
               child: Slider(
                 value: progress,
-                onChanged: (val) {
-                  onSeek?.call(val * totalDurationMs);
-                },
+                onChanged: totalDurationMs > 0 && onSeek != null
+                    ? (val) => onSeek!(val * totalDurationMs)
+                    : null,
               ),
             ),
 
@@ -64,7 +62,7 @@ class NowPlayingProgressBar extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '-${_formatTime(remainingMs)}',
+                    totalDurationMs > 0 ? _formatTime(totalDurationMs) : '—',
                     style: TextStyle(
                       color: appColors.textSecondary,
                       fontSize: 12.sp,

@@ -9,9 +9,6 @@ class AboutHeaderSection extends StatefulWidget {
   final String appName;
   final String version;
   final String buildNumber;
-  final bool isCheckingUpdate;
-  final String? updateStatus;
-  final VoidCallback onCheckUpdate;
 
   const AboutHeaderSection({
     super.key,
@@ -19,9 +16,6 @@ class AboutHeaderSection extends StatefulWidget {
     required this.appName,
     required this.version,
     required this.buildNumber,
-    required this.isCheckingUpdate,
-    this.updateStatus,
-    required this.onCheckUpdate,
   });
 
   @override
@@ -42,10 +36,7 @@ class _AboutHeaderSectionState extends State<AboutHeaderSection>
     )..repeat(reverse: true);
 
     _pulseAnimation = Tween<double>(begin: 0.25, end: 0.7).animate(
-      CurvedAnimation(
-        parent: _pulseController,
-        curve: Curves.easeInOut,
-      ),
+      CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
     );
   }
 
@@ -74,7 +65,9 @@ class _AboutHeaderSectionState extends State<AboutHeaderSection>
                 borderRadius: BorderRadius.circular(32.r),
                 boxShadow: [
                   BoxShadow(
-                    color: appColors.primaryGold.withValues(alpha: _pulseAnimation.value * 0.45),
+                    color: appColors.primaryGold.withValues(
+                      alpha: _pulseAnimation.value * 0.45,
+                    ),
                     blurRadius: 32,
                     spreadRadius: 3,
                   ),
@@ -135,10 +128,7 @@ class _AboutHeaderSectionState extends State<AboutHeaderSection>
                   color: appColors.primaryGold,
                   shape: BoxShape.circle,
                   boxShadow: [
-                    BoxShadow(
-                      color: appColors.primaryGold,
-                      blurRadius: 8,
-                    ),
+                    BoxShadow(color: appColors.primaryGold, blurRadius: 8),
                   ],
                 ),
               ),
@@ -158,7 +148,7 @@ class _AboutHeaderSectionState extends State<AboutHeaderSection>
 
         SizedBox(height: 18.h),
 
-        // Version & Build Badge Row + Check Updates button
+        // Version and build badge
         Wrap(
           spacing: 12.w,
           runSpacing: 10.h,
@@ -183,92 +173,8 @@ class _AboutHeaderSectionState extends State<AboutHeaderSection>
                 ),
               ),
             ),
-            InkWell(
-              onTap: widget.isCheckingUpdate ? null : widget.onCheckUpdate,
-              borderRadius: BorderRadius.circular(14.r),
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
-                decoration: BoxDecoration(
-                  color: appColors.surfaceContainer,
-                  borderRadius: BorderRadius.circular(14.r),
-                  border: Border.all(
-                    color: appColors.primaryGold.withValues(alpha: 0.4),
-                  ),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (widget.isCheckingUpdate) ...[
-                      SizedBox(
-                        width: 14.r,
-                        height: 14.r,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: appColors.primaryGold,
-                        ),
-                      ),
-                      SizedBox(width: 8.w),
-                    ] else ...[
-                      Icon(
-                        Icons.sync_rounded,
-                        color: appColors.primaryGold,
-                        size: 15.sp,
-                      ),
-                      SizedBox(width: 6.w),
-                    ],
-                    Text(
-                      widget.isCheckingUpdate
-                          ? context.currentLocalizations.checkingUpdates
-                          : context.currentLocalizations.checkForUpdates,
-                      style: TextStyle(
-                        color: appColors.primaryGold,
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
           ],
         ),
-
-        if (widget.updateStatus != null) ...[
-          SizedBox(height: 14.h),
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 300),
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
-            decoration: BoxDecoration(
-              color: appColors.success.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(12.r),
-              border: Border.all(
-                color: appColors.success.withValues(alpha: 0.4),
-              ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.check_circle_rounded,
-                  color: appColors.success,
-                  size: 16.sp,
-                ),
-                SizedBox(width: 8.w),
-                Flexible(
-                  child: Text(
-                    widget.updateStatus!,
-                    style: TextStyle(
-                      color: appColors.textPrimary,
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w600,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
       ],
     );
   }

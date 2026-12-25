@@ -155,6 +155,14 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
   final Color avatarGradientMid;
   final Color avatarGradientEnd;
 
+  LinearGradient? get pageGradient => background == Colors.black
+      ? null
+      : LinearGradient(
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
+          colors: [gradientStart, gradientMid, gradientEnd],
+        );
+
   @override
   AppThemeColors copyWith({
     Color? surface,

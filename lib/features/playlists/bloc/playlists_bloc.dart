@@ -41,21 +41,12 @@ class PlaylistsBloc extends Bloc<PlaylistsEvent, PlaylistsState> {
   ) async {
     emit(state.copyWith(status: PlaylistsStatus.loading));
     try {
-      var dbPlaylists = await _getAllPlaylistsUseCase.execute();
-
-      // One-time cleanup of ONLY old hardcoded default sample playlists if they are empty
-      for (final p in List.of(dbPlaylists)) {
-        if (p.name == 'Late Night Chill' ||
-            p.name == 'Roadtrip Heavy Bass' ||
-            p.name == 'Acoustic & Classical Sessions' ||
-            p.name == 'Offline Video Mixtape') {
-          final songs = await _watchPlaylistSongsUseCase.execute(p.id).first;
-          if (songs.isEmpty) {
-            await _deletePlaylistUseCase.execute(p.id);
-          }
-        }
-      }
-      dbPlaylists = await _getAllPlaylistsUseCase.execute();
+      final dbPlaylists = [...await _getAllPlaylistsUseCase.execute()]
+        ..sort((a, b) {
+          final newest = (b.createdAt?.millisecondsSinceEpoch ?? -1)
+              .compareTo(a.createdAt?.millisecondsSinceEpoch ?? -1);
+          return newest == 0 ? b.id.compareTo(a.id) : newest;
+        });
 
       final customPlaylists = <CustomPlaylistItemData>[];
       for (final p in dbPlaylists) {
@@ -81,8 +72,7 @@ class PlaylistsBloc extends Bloc<PlaylistsEvent, PlaylistsState> {
       ));
     } catch (e) {
       emit(state.copyWith(
-        status: PlaylistsStatus.success,
-        customPlaylists: const [],
+        status: PlaylistsStatus.error,
       ));
     }
   }

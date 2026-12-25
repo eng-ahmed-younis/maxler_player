@@ -17,7 +17,11 @@ class NowPlayingOptionsSheet extends StatelessWidget {
     this.artist = 'Aura Nova',
   });
 
-  static Future<void> show(BuildContext context, {String? title, String? artist}) {
+  static Future<void> show(
+    BuildContext context, {
+    String? title,
+    String? artist,
+  }) {
     return showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
@@ -37,53 +41,29 @@ class NowPlayingOptionsSheet extends StatelessWidget {
 
     final options = [
       if (activeTrack != null)
-      _OptionItem(
-        icon: Icons.playlist_add_rounded,
-        label: context.currentLocalizations.addToPlaylist,
-        onTap: () {
-          Navigator.pop(context);
-          AddToPlaylistBottomSheet.show(context: context, track: activeTrack);
-        },
-      ),
-      _OptionItem(
-        icon: Icons.person_outline_rounded,
-        label: context.currentLocalizations.viewArtist(artist),
-        onTap: () {
-          Navigator.pop(context);
-        },
-      ),
-      _OptionItem(
-        icon: Icons.album_outlined,
-        label: context.currentLocalizations.viewAlbum,
-        onTap: () {
-          Navigator.pop(context);
-        },
-      ),
+        _OptionItem(
+          icon: Icons.playlist_add_rounded,
+          label: context.currentLocalizations.addToPlaylist,
+          onTap: () {
+            Navigator.pop(context);
+            AddToPlaylistBottomSheet.show(context: context, track: activeTrack);
+          },
+        ),
       if (formatSpec.isNotEmpty)
-      _OptionItem(
-        icon: Icons.info_outline_rounded,
-        label: '${context.currentLocalizations.audioFormatSpecs} ($formatSpec)',
-        onTap: () {
-          Navigator.pop(context);
-        },
-      ),
+        _OptionItem(
+          icon: Icons.info_outline_rounded,
+          label:
+              '${context.currentLocalizations.audioFormatSpecs} ($formatSpec)',
+        ),
       if (activeTrack != null)
-      _OptionItem(
-        icon: Icons.share_outlined,
-        label: context.currentLocalizations.shareTrack,
-        onTap: () async {
-          Navigator.pop(context);
-          await AppShareHelper.shareAudioTrack(activeTrack);
-        },
-      ),
-      _OptionItem(
-        icon: Icons.delete_outline_rounded,
-        label: context.currentLocalizations.deleteFromDeviceStorage,
-        isDestructive: true,
-        onTap: () {
-          Navigator.pop(context);
-        },
-      ),
+        _OptionItem(
+          icon: Icons.share_outlined,
+          label: context.currentLocalizations.shareTrack,
+          onTap: () async {
+            Navigator.pop(context);
+            await AppShareHelper.shareAudioTrack(activeTrack);
+          },
+        ),
     ];
 
     return Container(
@@ -186,17 +166,13 @@ class NowPlayingOptionsSheet extends StatelessWidget {
                 ),
                 leading: Icon(
                   opt.icon,
-                  color: opt.isDestructive
-                      ? appColors.errorState
-                      : appColors.primaryGold,
+                  color: appColors.primaryGold,
                   size: 22.sp,
                 ),
                 title: Text(
                   opt.label,
                   style: TextStyle(
-                    color: opt.isDestructive
-                        ? appColors.errorState
-                        : appColors.textPrimary,
+                    color: appColors.textPrimary,
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w600,
                   ),
@@ -214,13 +190,7 @@ class NowPlayingOptionsSheet extends StatelessWidget {
 class _OptionItem {
   final IconData icon;
   final String label;
-  final VoidCallback onTap;
-  final bool isDestructive;
+  final VoidCallback? onTap;
 
-  const _OptionItem({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-    this.isDestructive = false,
-  });
+  const _OptionItem({required this.icon, required this.label, this.onTap});
 }

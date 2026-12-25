@@ -135,36 +135,13 @@ class FmHeroPlayerCard extends StatelessWidget {
               // Station Info & Artwork Row
               Row(
                 children: [
-                  Container(
-                    width: 42.r,
-                    height: 42.r,
-                    decoration: BoxDecoration(
-                      color: colors.surfaceContainer,
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: colors.primaryGold.withValues(alpha: 0.3),
-                      ),
-                    ),
-                    child: IconButton(
-                      padding: EdgeInsets.zero,
-                      icon: Icon(
-                        Icons.star_rounded,
-                        color: colors.primaryGold,
-                        size: 22.sp,
-                      ),
-                      onPressed: () {},
-                    ),
-                  ),
-
-                  SizedBox(width: 14.w),
-
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text(
                           station?.name ?? l10n.selectStation,
-                          textAlign: TextAlign.right,
+                          textAlign: TextAlign.end,
                           style: TextStyle(
                             color: colors.textPrimary,
                             fontSize: 18.sp,
@@ -176,7 +153,7 @@ class FmHeroPlayerCard extends StatelessWidget {
                           station != null
                               ? l10n.stationFrequencyDesc(station.frequencyLabel)
                               : l10n.fmTunerTitle,
-                          textAlign: TextAlign.right,
+                          textAlign: TextAlign.end,
                           style: TextStyle(
                             color: colors.primaryGold,
                             fontSize: 13.sp,
@@ -371,14 +348,6 @@ class FmHeroPlayerCard extends StatelessWidget {
                         context.read<FmRadioBloc>().add(const NextStation());
                       },
                     ),
-                  ),
-                  IconButton(
-                    icon: Icon(
-                      Icons.radio_button_checked_rounded,
-                      color: colors.textSecondary,
-                      size: 24.sp,
-                    ),
-                    onPressed: () {},
                   ),
                 ],
               ),

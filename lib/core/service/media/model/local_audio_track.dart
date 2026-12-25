@@ -30,6 +30,7 @@ class LocalAudioTrack extends Equatable {
   });
 
   String get durationFormatted {
+    if (durationMs <= 0) return '—';
     final duration = Duration(milliseconds: durationMs);
     final minutes = duration.inMinutes.remainder(60).toString().padLeft(2, '0');
     final seconds = duration.inSeconds.remainder(60).toString().padLeft(2, '0');

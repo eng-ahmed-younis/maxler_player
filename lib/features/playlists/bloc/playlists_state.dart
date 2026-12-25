@@ -62,8 +62,8 @@ final class PlaylistsState {
   const PlaylistsState({
     this.status = PlaylistsStatus.initial,
     this.selectedFilterIndex = 0,
-    this.isGridView = false,
-    this.currentSortType = 'Date Modified',
+    this.isGridView = true,
+    this.currentSortType = 'dateAdded',
     this.customPlaylists = const [],
     this.errorMessage,
     this.effect = AppSideEffect.none,

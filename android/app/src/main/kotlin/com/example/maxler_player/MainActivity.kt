@@ -9,7 +9,9 @@ import com.example.maxler_player.external_media.ExternalMediaHandler
 class MainActivity : AudioServiceActivity() {
 
     private val mediaHandler by lazy {
-        ExternalMediaHandler(applicationContext)
+        ExternalMediaHandler(applicationContext) { picker ->
+            startActivityForResult(picker, PICK_MEDIA_REQUEST)
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,5 +45,16 @@ class MainActivity : AudioServiceActivity() {
         mediaHandler.detach()
 
         super.cleanUpFlutterEngine(flutterEngine)
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == PICK_MEDIA_REQUEST) {
+            mediaHandler.onPickerResult(resultCode == RESULT_OK, data)
+        }
+    }
+
+    private companion object {
+        const val PICK_MEDIA_REQUEST = 7024
     }
 }

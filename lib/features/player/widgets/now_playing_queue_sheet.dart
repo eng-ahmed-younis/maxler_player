@@ -114,17 +114,6 @@ class NowPlayingQueueSheet extends StatelessWidget {
                       ),
                     ],
                   ),
-                  TextButton(
-                    onPressed: () {},
-                    child: Text(
-                      isRtl ? 'مسح الكل' : 'Clear All',
-                      style: TextStyle(
-                        color: appColors.primaryGold,
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
                 ],
               ),
             ),

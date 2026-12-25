@@ -1,4 +1,5 @@
 import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -41,16 +42,12 @@ class NowPlayingScreen extends StatefulWidget {
 
 class _NowPlayingScreenState extends State<NowPlayingScreen> {
   bool _isFavorite = false;
-  String _sleepTimerText = '30 min';
   String? _lastCheckedSongId;
 
   void _showSnackBar(String message) {
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        duration: const Duration(seconds: 2),
-      ),
+      SnackBar(content: Text(message), duration: const Duration(seconds: 2)),
     );
   }
 
@@ -65,6 +62,21 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
         });
       }
     } catch (_) {}
+  }
+
+  Future<void> _chooseSleepTimer(AudioPlayerService audio) async {
+    final selected = audio.sleepTimerEndsWithTrack
+        ? SleepTimerOption.endOfTrack
+        : SleepTimerOption.values
+              .where((option) => option != SleepTimerOption.endOfTrack)
+              .where((option) => option.duration == audio.remainingSleepTime)
+              .firstOrNull;
+    final choice = await NowPlayingTimerSheet.show(context, selected: selected);
+    if (!mounted || choice == null) return;
+    audio.setSleepTimer(
+      choice.duration,
+      endOfTrack: choice == SleepTimerOption.endOfTrack,
+    );
   }
 
   @override
@@ -86,9 +98,15 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
           final isPlaying = state.isAudioPlaying;
 
           final defaultTrack = DefaultValues.getDefaultQuranTrack(context);
-          final title = activeTrack?.displayTitle(context) ?? defaultTrack.displayTitle(context);
-          final artist = activeTrack?.displayArtist(context) ?? defaultTrack.displayArtist(context);
-          final album = activeTrack?.displayAlbum(context) ?? defaultTrack.displayAlbum(context);
+          final title =
+              activeTrack?.displayTitle(context) ??
+              defaultTrack.displayTitle(context);
+          final artist =
+              activeTrack?.displayArtist(context) ??
+              defaultTrack.displayArtist(context);
+          final album =
+              activeTrack?.displayAlbum(context) ??
+              defaultTrack.displayAlbum(context);
           final displayedTrack = activeTrack ?? defaultTrack;
           final formatSpec = displayedTrack.formatWithAudioSpec;
 
@@ -121,9 +139,9 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                         end: Alignment.bottomCenter,
                         colors: isDark
                             ? [
-                                Colors.black.withValues(alpha: 0.65),
-                                Colors.black.withValues(alpha: 0.84),
-                                Colors.black.withValues(alpha: 0.96),
+                                appColors.gradientStart.withValues(alpha: 0.72),
+                                appColors.surface.withValues(alpha: 0.86),
+                                appColors.background.withValues(alpha: 0.97),
                               ]
                             : [
                                 appColors.surface.withValues(alpha: 0.85),
@@ -176,16 +194,26 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                                 onFavoriteToggle: () async {
                                   if (activeTrack != null) {
                                     try {
-                                      await serviceLocator<ToggleFavoriteUseCase>().execute(
-                                        songId: activeTrack.id.toString(),
-                                        title: activeTrack.title,
-                                        artist: activeTrack.artist,
-                                        album: activeTrack.album,
-                                        path: activeTrack.path,
-                                        durationMs: activeTrack.durationMs,
-                                        albumArtUri: activeTrack.albumArtUri,
-                                      );
-                                      final isFav = await serviceLocator<IsFavoriteUseCase>().execute(activeTrack.id.toString());
+                                      await serviceLocator<
+                                            ToggleFavoriteUseCase
+                                          >()
+                                          .execute(
+                                            songId: activeTrack.id.toString(),
+                                            title: activeTrack.title,
+                                            artist: activeTrack.artist,
+                                            album: activeTrack.album,
+                                            path: activeTrack.path,
+                                            durationMs: activeTrack.durationMs,
+                                            albumArtUri:
+                                                activeTrack.albumArtUri,
+                                          );
+                                      final isFav =
+                                          await serviceLocator<
+                                                IsFavoriteUseCase
+                                              >()
+                                              .execute(
+                                                activeTrack.id.toString(),
+                                              );
                                       setState(() {
                                         _isFavorite = isFav;
                                       });
@@ -195,7 +223,9 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                                             : 'Removed from Favorites',
                                       );
                                     } catch (e) {
-                                      _showSnackBar('Failed to update favorite');
+                                      _showSnackBar(
+                                        'Failed to update favorite',
+                                      );
                                     }
                                   }
                                 },
@@ -210,38 +240,37 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                                   return StreamBuilder<Duration?>(
                                     stream: audioPlayerService.durationStream,
                                     initialData: activeTrack != null
-                                        ? Duration(milliseconds: activeTrack.durationMs)
+                                        ? Duration(
+                                            milliseconds:
+                                                activeTrack.durationMs,
+                                          )
                                         : null,
                                     builder: (context, durationSnapshot) {
-                                      final currentPosMs = (positionSnapshot
-                                                  .data?.inMilliseconds ??
-                                              0)
-                                          .toDouble();
+                                      final currentPosMs =
+                                          (positionSnapshot
+                                                      .data
+                                                      ?.inMilliseconds ??
+                                                  0)
+                                              .toDouble();
 
-                                      final fallbackDurationMs =
-                                          activeTrack?.durationMs != null &&
-                                                  activeTrack!.durationMs > 0
-                                              ? activeTrack.durationMs.toDouble()
-                                              : 242000.0;
-
-                                      final totalDurationMs = durationSnapshot
-                                                  .data?.inMilliseconds !=
-                                              null
-                                          ? durationSnapshot.data!.inMilliseconds
-                                              .toDouble()
-                                          : fallbackDurationMs;
+                                      final totalDurationMs =
+                                          (durationSnapshot
+                                                      .data
+                                                      ?.inMilliseconds ??
+                                                  displayedTrack.durationMs)
+                                              .toDouble();
 
                                       return NowPlayingProgressBar(
                                         currentPositionMs: currentPosMs,
                                         totalDurationMs: totalDurationMs,
                                         onSeek: (newPosMs) {
                                           context.read<HomeBloc>().add(
-                                                HomeEvent.seekTo(
-                                                  position: Duration(
-                                                    milliseconds: newPosMs.round(),
-                                                  ),
-                                                ),
-                                              );
+                                            HomeEvent.seekTo(
+                                              position: Duration(
+                                                milliseconds: newPosMs.round(),
+                                              ),
+                                            ),
+                                          );
                                         },
                                       );
                                     },
@@ -249,6 +278,50 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                                 },
                               ),
                               SizedBox(height: 4.h),
+
+                              // Playback Controls Row (Shuffle, Previous, Play/Pause, Next, Repeat)
+                              NowPlayingControls(
+                                isPlaying: isPlaying,
+                                isShuffle: isShuffle,
+                                isRepeat: isRepeat,
+                                onPlayPausePressed: () {
+                                  context.read<HomeBloc>().add(
+                                    const HomeEvent.togglePlayPause(),
+                                  );
+                                },
+                                onPreviousPressed: () {
+                                  context.read<HomeBloc>().add(
+                                    const HomeEvent.playPreviousTrack(),
+                                  );
+                                },
+                                onNextPressed: () {
+                                  context.read<HomeBloc>().add(
+                                    const HomeEvent.playNextTrack(),
+                                  );
+                                },
+                                onShuffleToggle: () async {
+                                  await audioPlayerService
+                                      .setShuffleModeEnabled(!isShuffle);
+                                  if (!mounted) return;
+                                  setState(() {});
+                                  _showSnackBar(
+                                    !isShuffle ? 'Shuffle On' : 'Shuffle Off',
+                                  );
+                                },
+                                onRepeatToggle: () async {
+                                  await audioPlayerService.setLoopMode(
+                                    isRepeat ? LoopMode.off : LoopMode.one,
+                                  );
+                                  if (!mounted) return;
+                                  setState(() {});
+                                  _showSnackBar(
+                                    !isRepeat
+                                        ? 'Repeat Track On'
+                                        : 'Repeat Off',
+                                  );
+                                },
+                              ),
+                              SizedBox(height: 12.h),
 
                               // Audio Volume Control Bar
                               StreamBuilder<double>(
@@ -262,103 +335,58 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                                     volume: currentVol,
                                     onVolumeChanged: (newVol) {
                                       context.read<HomeBloc>().add(
-                                            HomeEvent.setVolume(volume: newVol),
-                                          );
+                                        HomeEvent.setVolume(volume: newVol),
+                                      );
                                     },
                                   );
                                 },
                               ),
                               SizedBox(height: 8.h),
 
-                              // Playback Controls Row (Shuffle, Previous, Play/Pause, Next, Repeat)
-                              NowPlayingControls(
-                                isPlaying: isPlaying,
-                                isShuffle: isShuffle,
-                                isRepeat: isRepeat,
-                                onPlayPausePressed: () {
-                                  context
-                                      .read<HomeBloc>()
-                                      .add(const HomeEvent.togglePlayPause());
-                                },
-                                onPreviousPressed: () {
-                                  context
-                                      .read<HomeBloc>()
-                                      .add(const HomeEvent.playPreviousTrack());
-                                },
-                                onNextPressed: () {
-                                  context
-                                      .read<HomeBloc>()
-                                      .add(const HomeEvent.playNextTrack());
-                                },
-                                onShuffleToggle: () async {
-                                  await audioPlayerService.setShuffleModeEnabled(!isShuffle);
-                                  if (!mounted) return;
-                                  setState(() {});
-                                  _showSnackBar(
-                                    !isShuffle ? 'Shuffle On' : 'Shuffle Off',
-                                  );
-                                },
-                                onRepeatToggle: () async {
-                                  await audioPlayerService.setLoopMode(isRepeat ? LoopMode.off : LoopMode.one);
-                                  if (!mounted) return;
-                                  setState(() {});
-                                  _showSnackBar(
-                                    !isRepeat ? 'Repeat Track On' : 'Repeat Off',
-                                  );
-                                },
-                              ),
-                              SizedBox(height: 12.h),
-
                               // Quick Action Pills
                               StreamBuilder<double>(
                                 stream: audioPlayerService.speedStream,
                                 initialData: audioPlayerService.speed,
                                 builder: (context, speedSnapshot) {
-                                  final currentSpeed = speedSnapshot.data ?? 1.0;
-                                  final speedText = '${currentSpeed.toStringAsFixed(currentSpeed.truncateToDouble() == currentSpeed ? 1 : 2)}x';
+                                  final currentSpeed =
+                                      speedSnapshot.data ?? 1.0;
+                                  final speedText =
+                                      '${currentSpeed.toStringAsFixed(currentSpeed.truncateToDouble() == currentSpeed ? 1 : 2)}x';
 
-                                  return NowPlayingQuickPills(
-                                    speedText: speedText,
-                                    sleepTimerText: _sleepTimerText,
-                                    onSpeedPressed: () {
-                                      NowPlayingSpeedSheet.show(context);
-                                    },
-                                    onTimerPressed: () {
-                                      NowPlayingTimerSheet.show(
-                                        context,
-                                        onTimerSelected: (timer) {
-                                          setState(() {
-                                            _sleepTimerText = timer;
-                                          });
-                                          final audioService = serviceLocator<AudioPlayerService>();
-                                          if (timer == 'Off') {
-                                            audioService.setSleepTimer(null);
-                                            _showSnackBar('Sleep Timer turned off');
-                                          } else if (timer == '15 min') {
-                                            audioService.setSleepTimer(const Duration(minutes: 15));
-                                            _showSnackBar('Sleep Timer set to 15 minutes');
-                                          } else if (timer == '30 min') {
-                                            audioService.setSleepTimer(const Duration(minutes: 30));
-                                            _showSnackBar('Sleep Timer set to 30 minutes');
-                                          } else if (timer == '45 min') {
-                                            audioService.setSleepTimer(const Duration(minutes: 45));
-                                            _showSnackBar('Sleep Timer set to 45 minutes');
-                                          } else if (timer == '60 min') {
-                                            audioService.setSleepTimer(const Duration(minutes: 60));
-                                            _showSnackBar('Sleep Timer set to 60 minutes');
-                                          } else if (timer == 'End of Current Track') {
-                                            audioService.setSleepTimer(null, endOfTrack: true);
-                                            _showSnackBar('Sleep Timer set to end of current track');
-                                          }
-                                        },
-                                      );
-                                    },
-                                    onLyricsPressed: () {
-                                      NowPlayingLyricsSheet.show(
-                                        context,
-                                        track: activeTrack,
-                                        title: title,
-                                        artist: artist,
+                                  return StreamBuilder<Duration?>(
+                                    stream: audioPlayerService.sleepTimerStream,
+                                    initialData:
+                                        audioPlayerService.remainingSleepTime,
+                                    builder: (context, timer) {
+                                      final l10n = context.currentLocalizations;
+                                      final remaining = timer.data;
+                                      final timerText =
+                                          audioPlayerService
+                                              .sleepTimerEndsWithTrack
+                                          ? l10n.timerEndOfTrack
+                                          : remaining == null
+                                          ? l10n.playerSleepTimerLabel
+                                          : l10n.sleepTimer(
+                                              (remaining.inSeconds / 60)
+                                                  .ceil()
+                                                  .toString(),
+                                            );
+
+                                      return NowPlayingQuickPills(
+                                        speedText: speedText,
+                                        sleepTimerText: timerText,
+                                        onSpeedPressed: () =>
+                                            NowPlayingSpeedSheet.show(context),
+                                        onTimerPressed: () => _chooseSleepTimer(
+                                          audioPlayerService,
+                                        ),
+                                        onLyricsPressed: () =>
+                                            NowPlayingLyricsSheet.show(
+                                              context,
+                                              track: activeTrack,
+                                              title: title,
+                                              artist: artist,
+                                            ),
                                       );
                                     },
                                   );
@@ -405,65 +433,36 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
               color: appColors.textPrimary,
               size: 28.sp,
             ),
-            onPressed: widget.onClose ?? () {
-              if (context.canPop()) {
-                context.pop();
-              } else {
-                context.go(AppRoutes.home);
-              }
+            onPressed:
+                widget.onClose ??
+                () {
+                  if (context.canPop()) {
+                    context.pop();
+                  } else {
+                    context.go(AppRoutes.home);
+                  }
+                },
+          ),
+          Expanded(
+            child: Text(
+              context.currentLocalizations.nowPlayingHeader,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ),
+          IconButton(
+            icon: Icon(
+              Icons.more_vert_rounded,
+              color: appColors.textPrimary,
+              size: 22.sp,
+            ),
+            onPressed: () {
+              NowPlayingOptionsSheet.show(
+                context,
+                title: title,
+                artist: artist,
+              );
             },
-          ),
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                context.currentLocalizations.nowPlayingTitle,
-                style: TextStyle(
-                  color: appColors.primaryGold,
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1.2,
-                ),
-              ),
-              SizedBox(height: 2.h),
-              Text(
-                context.currentLocalizations.playingFrom('Recently'),
-                style: TextStyle(
-                  color: appColors.textSecondary,
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ],
-          ),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              IconButton(
-                icon: Icon(
-                  Icons.playlist_play_rounded,
-                  color: appColors.textPrimary,
-                  size: 26.sp,
-                ),
-                onPressed: () {
-                  NowPlayingQueueSheet.show(context);
-                },
-              ),
-              IconButton(
-                icon: Icon(
-                  Icons.more_vert_rounded,
-                  color: appColors.textPrimary,
-                  size: 22.sp,
-                ),
-                onPressed: () {
-                  NowPlayingOptionsSheet.show(
-                    context,
-                    title: title,
-                    artist: artist,
-                  );
-                },
-              ),
-            ],
           ),
         ],
       ),

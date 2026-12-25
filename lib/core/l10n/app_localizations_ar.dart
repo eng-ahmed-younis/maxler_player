@@ -10,6 +10,10 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get privacyLocalDisclosure =>
+      'يستخدم ماكسلر إذن الوسائط لتصفّح ملفات جهازك وتشغيلها. تُحفظ قوائم التشغيل والسجل وإعدادات الملف الشخصي داخل التطبيق. تتصل ميزات الموسيقى أونلاين والراديو والروابط بمزوّديها عند استخدامها.';
+
+  @override
   String get profileLocalUser => 'مستخدم محلي';
 
   @override
@@ -295,8 +299,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get welcomeToMaxler => 'مرحباً بك في ماكسلر';
 
   @override
-  String get welcomeSubtitle =>
-      'مركز الوسائط المحلي • ١٠٠٪ بدون إنترنت، تشغيل عالي الدقة وخالي من التتبع مصمم لنقاء صوتي تام.';
+  String get welcomeSubtitle => 'تصفّح ملفات الصوت والفيديو على جهازك وشغّلها.';
 
   @override
   String get scanDeviceStorage => 'مسح تخزين الجهاز';
@@ -367,6 +370,61 @@ class AppLocalizationsAr extends AppLocalizations {
   String get browseVideos => '+ تصفح الفيديوهات';
 
   @override
+  String get openLocalMediaTitle => 'فتح ملف';
+
+  @override
+  String get mediaLinkTitle => 'تشغيل من رابط';
+
+  @override
+  String get mediaLinkDescription =>
+      'الصق رابطًا مباشرًا لملف صوت أو فيديو أو بث.';
+
+  @override
+  String get mediaLinkField => 'رابط الوسائط';
+
+  @override
+  String get mediaLinkPaste => 'لصق الرابط';
+
+  @override
+  String get mediaLinkAuto => 'تلقائي';
+
+  @override
+  String get mediaLinkAudio => 'صوت';
+
+  @override
+  String get mediaLinkInvalid =>
+      'أدخل رابط وسائط صالحًا يبدأ بـ HTTP أو HTTPS.';
+
+  @override
+  String get mediaLinkChooseType => 'اختر صوت أو فيديو لفتح الرابط.';
+
+  @override
+  String get mediaLinkOpenYouTube => 'فتح في يوتيوب';
+
+  @override
+  String get mediaLinkYouTubeFailed => 'تعذّر فتح رابط يوتيوب.';
+
+  @override
+  String get openLocalMediaHeading => 'تشغيل صوت أو فيديو';
+
+  @override
+  String get openLocalMediaDescription =>
+      'اختر ملفًا للتشغيل من مدير ملفات جهازك.';
+
+  @override
+  String get openLocalMediaBrowse => 'تصفّح الملفات';
+
+  @override
+  String get openLocalMediaWaiting => 'جارٍ فتح الملف…';
+
+  @override
+  String get openLocalMediaUnsupported => 'اختر ملف صوت أو فيديو بصيغة مدعومة.';
+
+  @override
+  String get openLocalMediaUnavailable =>
+      'تعذّر فتح الملف. حاول مرة تانية أو اختر ملفًا آخر.';
+
+  @override
   String get playlistsQueue => 'قوائم التشغيل والطابور';
 
   @override
@@ -403,14 +461,29 @@ class AppLocalizationsAr extends AppLocalizations {
       'معالجة صوتية دقيقة مع معادل صوتي ١٠ نطاقات ومُنحنيات النغمة';
 
   @override
-  String get noTracksStoredYet => 'لا توجد مقاطع مخزنة بعد؟';
+  String get homeStartPlaying => 'ابدأ التشغيل';
 
   @override
-  String get acousticTestDesc =>
-      'قم بإنشاء ملفات اختبار الترددات الصوتية لفحص عتاد الصوت أو مخرج DAC الآن.';
+  String get homeLibraryEmpty =>
+      'لم يتم العثور على ملفات صوت أو فيديو. افتح ملفًا مباشرة أو أعد المسح.';
 
   @override
-  String get runNoiseTest => 'تشغيل اختبار 1kHz والضوضاء الوردية';
+  String get homeLibraryAccessNeeded =>
+      'افتح ملفًا واحدًا، أو اسمح بالوصول للوسائط لمسح مكتبتك.';
+
+  @override
+  String get homeLibraryScanFailed =>
+      'تعذّر مسح مكتبتك. افتح ملفًا مباشرة أو أعد المحاولة.';
+
+  @override
+  String get showAsList => 'عرض كقائمة';
+
+  @override
+  String get showAsGrid => 'عرض كشبكة';
+
+  @override
+  String get playlistsEmptyHint =>
+      'اضغط «قائمة جديدة» لجمع المقاطع اللي تحب تسمعها مع بعض.';
 
   @override
   String get playerReady => 'المشغل جاهز';
@@ -789,13 +862,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get backupExportPlaylists => 'نسخ احتياطي وتصدير قوائم التشغيل';
 
   @override
-  String get backupExportValue => 'ملفات .m3u8 محلية • 24 مجموعة';
+  String get backupExportValue => 'تصدير قوائم التشغيل كملفات M3U8';
 
   @override
   String get rescanMediaDirectory => 'إعادة مسح مجلد الوسائط';
 
   @override
-  String get rescanMediaValue => 'تم مسح 1,518 ملف في 1.4 ثانية • اليوم 14:22';
+  String get rescanMediaValue => 'تحديث مكتبة الصوت والفيديو';
 
   @override
   String get scanNow => 'امسح الآن';
@@ -826,7 +899,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get historySubtitle => 'مقاطعك الصوتية ومقاطع الفيديو المشاهدة مؤخراً';
 
   @override
-  String get pureAcousticEngineBadge => 'محرك صوتي نقي • 32-بت / 384 كيلوهرتز';
+  String get pureAcousticEngineBadge => 'مشغّل وسائط محلي';
 
   @override
   String get checkingUpdate => 'جاري التحقق...';
@@ -869,7 +942,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get losslessAudioEngineSub =>
-      'معالجة مباشرة للعتاد لملفات FLAC و ALAC و DSD و 32-بت / 384 كيلوهرتز.';
+      'شغّل ملفات الصوت بدون فقدان بالصيغ المدعومة على جهازك.';
 
   @override
   String get cinemaVaultTitle => 'مستودع السينما و HDR';
@@ -1601,7 +1674,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'فهرسة ملفات FLAC، DSD، الصوتيات ومقاطع الفيديو محلياً';
 
   @override
-  String get pureAcousticEngine => 'محرك صوتي نقي • 32-بت / 384 كيلوهرتز';
+  String get pureAcousticEngine => 'الصوت والفيديو المحلي';
 
   @override
   String get checkingUpdates => 'جاري التحقق من التحديثات...';
@@ -1701,6 +1774,35 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nowPlayingHeader => 'جاري التشغيل الآن';
+
+  @override
+  String get playerSleepTimerLabel => 'مؤقت النوم';
+
+  @override
+  String playerPlaybackQueue(String count) {
+    return 'قائمة التشغيل ($count)';
+  }
+
+  @override
+  String get playerMute => 'كتم الصوت';
+
+  @override
+  String get playerUnmute => 'إلغاء كتم الصوت';
+
+  @override
+  String get playerPause => 'إيقاف مؤقت';
+
+  @override
+  String get playerShuffle => 'تشغيل عشوائي';
+
+  @override
+  String get playerPreviousTrack => 'المقطع السابق';
+
+  @override
+  String get playerNextTrack => 'المقطع التالي';
+
+  @override
+  String get playerRepeat => 'تكرار المقطع';
 
   @override
   String get urlPastedSuccess => 'تم لصق الرابط بنجاح';

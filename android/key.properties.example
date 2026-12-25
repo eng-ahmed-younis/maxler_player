@@ -1,0 +1,6 @@
+# Copy to key.properties locally and use your Play upload keystore.
+# storeFile is relative to the android folder unless it is absolute.
+storeFile=
+storePassword=
+keyAlias=
+keyPassword=

@@ -3,10 +3,12 @@ import UIKit
 import UniformTypeIdentifiers
 
 @main
-@objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
+@objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate,
+  UIDocumentPickerDelegate {
   private var mediaChannel: FlutterMethodChannel?
   private var mediaOpenedEvent: String?
   private var pendingMediaURL: URL?
+  private var pickerResult: FlutterResult?
   private let mediaImports = DispatchQueue(label: "com.maxler.player.media-import")
 
   override func application(
@@ -27,7 +29,8 @@ import UniformTypeIdentifiers
           let contract = (try? JSONDecoder().decode([String: String].self, from: contractData)),
           let name = contract["name"],
           let getInitialMedia = contract["getInitialMedia"],
-          let onMediaOpened = contract["onMediaOpened"] else {
+          let onMediaOpened = contract["onMediaOpened"],
+          let pickLocalMedia = contract["pickLocalMedia"] else {
       return
     }
     let channel = FlutterMethodChannel(
@@ -37,6 +40,14 @@ import UniformTypeIdentifiers
     mediaChannel = channel
     mediaOpenedEvent = onMediaOpened
     channel.setMethodCallHandler { [weak self] call, result in
+      if call.method == pickLocalMedia {
+        guard let self else {
+          result(FlutterError(code: "picker_unavailable", message: nil, details: nil))
+          return
+        }
+        self.pickLocalMedia(result)
+        return
+      }
       guard call.method == getInitialMedia else {
         result(FlutterMethodNotImplemented)
         return
@@ -46,14 +57,60 @@ import UniformTypeIdentifiers
         return
       }
       self.pendingMediaURL = nil
-      self.mediaImports.async {
-        do {
-          let payload = try Self.mediaPayload(for: url)
-          DispatchQueue.main.async { result(payload) }
-        } catch {
-          DispatchQueue.main.async {
-            result(FlutterError(code: "media_import_failed", message: nil, details: nil))
-          }
+      self.sendMediaPayload(for: url, result: result)
+    }
+  }
+
+  private func pickLocalMedia(_ result: @escaping FlutterResult) {
+    guard pickerResult == nil else {
+      result(FlutterError(code: "picker_busy", message: nil, details: nil))
+      return
+    }
+    let scene = UIApplication.shared.connectedScenes
+      .compactMap { $0 as? UIWindowScene }
+      .first { $0.activationState == .foregroundActive }
+    guard var presenter = scene?.keyWindow?.rootViewController else {
+      result(FlutterError(code: "picker_unavailable", message: nil, details: nil))
+      return
+    }
+    while let presented = presenter.presentedViewController {
+      presenter = presented
+    }
+    let picker = UIDocumentPickerViewController(
+      forOpeningContentTypes: [.audio, .movie, .video], asCopy: false
+    )
+    picker.delegate = self
+    picker.allowsMultipleSelection = false
+    pickerResult = result
+    presenter.present(picker, animated: true)
+  }
+
+  func documentPicker(
+    _ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]
+  ) {
+    guard let result = pickerResult else { return }
+    pickerResult = nil
+    guard let url = urls.first else {
+      result(nil)
+      return
+    }
+    sendMediaPayload(for: url, result: result)
+  }
+
+  func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+    let result = pickerResult
+    pickerResult = nil
+    result?(nil)
+  }
+
+  private func sendMediaPayload(for url: URL, result: @escaping FlutterResult) {
+    mediaImports.async {
+      do {
+        let payload = try Self.mediaPayload(for: url)
+        DispatchQueue.main.async { result(payload) }
+      } catch {
+        DispatchQueue.main.async {
+          result(FlutterError(code: "media_import_failed", message: nil, details: nil))
         }
       }
     }

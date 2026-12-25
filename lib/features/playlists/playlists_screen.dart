@@ -16,7 +16,10 @@ import 'package:maxler_player/features/playlists/widgets/widgets.dart';
 class PlaylistsScreen extends StatelessWidget {
   const PlaylistsScreen({super.key});
 
-  Future<void> _handleNewPlaylist(BuildContext context, PlaylistsBloc bloc) async {
+  Future<void> _handleNewPlaylist(
+    BuildContext context,
+    PlaylistsBloc bloc,
+  ) async {
     final result = await CreatePlaylistBottomSheet.show(context: context);
     if (result != null) {
       bloc.add(
@@ -28,6 +31,34 @@ class PlaylistsScreen extends StatelessWidget {
     }
   }
 
+  Future<void> _chooseSort(BuildContext context, PlaylistsBloc bloc) async {
+    final l10n = context.currentLocalizations;
+    final choice = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final (id, title, icon) in [
+              ('dateAdded', l10n.sortDateAdded, Icons.calendar_today_outlined),
+              ('title', l10n.sortTitle, Icons.sort_by_alpha_rounded),
+            ])
+              ListTile(
+                leading: Icon(icon),
+                title: Text(title),
+                selected: id == bloc.state.currentSortType,
+                onTap: () => Navigator.of(context).pop(id),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (context.mounted && choice != null) {
+      bloc.add(PlaylistsEvent.selectSortOrder(sortType: choice));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final appColors = context.appColors;
@@ -35,6 +66,14 @@ class PlaylistsScreen extends StatelessWidget {
     return BlocBuilder<PlaylistsBloc, PlaylistsState>(
       builder: (context, state) {
         final playlistsBloc = context.read<PlaylistsBloc>();
+        final l10n = context.currentLocalizations;
+        final byTitle = state.currentSortType == 'title';
+        final playlists = byTitle
+            ? ([...state.customPlaylists]..sort(
+                (a, b) =>
+                    a.title.toLowerCase().compareTo(b.title.toLowerCase()),
+              ))
+            : state.customPlaylists;
 
         return SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
@@ -44,14 +83,19 @@ class PlaylistsScreen extends StatelessWidget {
             children: [
               // Header Actions Row (Sort | View | + New Playlist)
               PlaylistsHeaderActions(
-                currentSortType: context.currentLocalizations.dateModified,
-                isGridView: false,
-                onNewPlaylistTap: () => _handleNewPlaylist(context, playlistsBloc),
+                currentSortType: byTitle ? l10n.sortTitle : l10n.sortDateAdded,
+                onSortTap: () => _chooseSort(context, playlistsBloc),
+                isGridView: state.isGridView,
+                onViewToggleTap: () =>
+                    playlistsBloc.add(const PlaylistsEvent.toggleViewMode()),
+                onNewPlaylistTap: () =>
+                    _handleNewPlaylist(context, playlistsBloc),
               ),
               SizedBox(height: 20.h),
 
               // Smart Crates Section (✨ Smart Crates | ON-DEVICE)
               SmartCratesSection(
+                isGridView: state.isGridView,
                 libraryRevision: context.select(
                   (HomeBloc bloc) => bloc.state.videoLibraryRevision,
                 ),
@@ -70,14 +114,22 @@ class PlaylistsScreen extends StatelessWidget {
               SizedBox(height: 24.h),
 
               // User Custom Playlists Section or Animated Empty State
+              if (state.status == PlaylistsStatus.error)
+                TextButton.icon(
+                  onPressed: () =>
+                      playlistsBloc.add(const LoadPlaylistsEvent()),
+                  icon: const Icon(Icons.refresh_rounded),
+                  label: Text(l10n.retry),
+                ),
               if (state.customPlaylists.isNotEmpty)
                 CustomPlaylistsSection(
-                  playlists: state.customPlaylists,
+                  playlists: playlists,
+                  isGridView: state.isGridView,
                 )
-              else
+              else if (state.status == PlaylistsStatus.success)
                 FadeSlideIn(
                   delay: const Duration(milliseconds: 100),
-                  child: _buildEmptyCustomPlaylistsCard(context, appColors, playlistsBloc),
+                  child: _buildEmptyCustomPlaylistsCard(context, appColors),
                 ),
             ],
           ),
@@ -89,93 +141,33 @@ class PlaylistsScreen extends StatelessWidget {
   Widget _buildEmptyCustomPlaylistsCard(
     BuildContext context,
     AppThemeColors appColors,
-    PlaylistsBloc playlistsBloc,
   ) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(22.r),
+    final l10n = context.currentLocalizations;
+    final text = Theme.of(context).textTheme;
+    return DecoratedBox(
       decoration: BoxDecoration(
         color: appColors.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(22.r),
-        border: Border.all(
-          color: appColors.primaryGold.withValues(alpha: 0.25),
-          width: 1.2,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: appColors.primaryGold.withValues(alpha: 0.05),
-            blurRadius: 16,
-            spreadRadius: 1,
-          ),
-        ],
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: appColors.outline.withValues(alpha: 0.14)),
       ),
-      child: Column(
-        children: [
-          Container(
-            width: 64.r,
-            height: 64.r,
-            decoration: BoxDecoration(
-              color: appColors.surfaceContainer,
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: appColors.primaryGold.withValues(alpha: 0.4),
-                width: 1.5,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: appColors.primaryGold.withValues(alpha: 0.2),
-                  blurRadius: 12,
-                ),
-              ],
-            ),
-            child: Icon(
-              Icons.queue_music_rounded,
-              color: appColors.primaryGold,
-              size: 32.sp,
-            ),
-          ),
-          SizedBox(height: 16.h),
-          Text(
-            context.currentLocalizations.noCustomPlaylistsYet,
-            style: TextStyle(
-              color: appColors.textPrimary,
-              fontSize: 17.sp,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          SizedBox(height: 6.h),
-          Text(
-            context.currentLocalizations.craftPersonalizedSets,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: appColors.textSecondary,
-              fontSize: 12.5.sp,
-              height: 1.4,
-            ),
-          ),
-          SizedBox(height: 18.h),
-          ElevatedButton.icon(
-            onPressed: () => _handleNewPlaylist(context, playlistsBloc),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: appColors.primaryGold,
-              foregroundColor: Colors.black,
-              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14.r),
-              ),
-              elevation: 4,
-              shadowColor: appColors.primaryGold.withValues(alpha: 0.35),
-            ),
-            icon: Icon(Icons.add_rounded, size: 20.sp),
-            label: Text(
-              context.currentLocalizations.createFirstPlaylist,
-              style: TextStyle(
-                fontSize: 13.5.sp,
-                fontWeight: FontWeight.w800,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            Icon(Icons.playlist_add_outlined, color: appColors.primaryGold),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l10n.noCustomPlaylistsYet, style: text.titleSmall),
+                  const SizedBox(height: 4),
+                  Text(l10n.playlistsEmptyHint, style: text.bodySmall),
+                ],
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

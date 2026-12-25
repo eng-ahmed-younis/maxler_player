@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+
 import 'package:equatable/equatable.dart';
 
 class LocalVideoFile extends Equatable {
@@ -51,18 +52,24 @@ class LocalVideoFile extends Equatable {
     return '${gb.toStringAsFixed(1)} GB';
   }
 
+  String detailsLabel({bool includeDuration = false}) => [
+    if (resolution.isNotEmpty) resolution,
+    if (fileSize > 0) fileSizeFormatted,
+    if (includeDuration && durationMs > 0) durationFormatted,
+  ].join(' • ');
+
   @override
   List<Object?> get props => [
-        id,
-        title,
-        durationMs,
-        path,
-        fileSize,
-        resolution,
-        mimeType,
-        tags,
-        thumbnailBytes,
-        thumbnailAssetId,
-        thumbnailUrl,
-      ];
+    id,
+    title,
+    durationMs,
+    path,
+    fileSize,
+    resolution,
+    mimeType,
+    tags,
+    thumbnailBytes,
+    thumbnailAssetId,
+    thumbnailUrl,
+  ];
 }

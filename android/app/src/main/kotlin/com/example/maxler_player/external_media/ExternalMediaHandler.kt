@@ -18,7 +18,10 @@ import org.json.JSONObject
  * • Handles initial media payload caching when the app is launched cold before Flutter attaches.
  * • Signals `onMediaOpened` after storing an intent for Flutter to consume.
  */
-class ExternalMediaHandler(private val context: Context) : MethodChannel.MethodCallHandler {
+class ExternalMediaHandler(
+    private val context: Context,
+    private val launchPicker: (Intent) -> Unit
+) : MethodChannel.MethodCallHandler {
 
     private val resolver = MediaMetadataResolver(context)
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -36,6 +39,7 @@ class ExternalMediaHandler(private val context: Context) : MethodChannel.MethodC
 
     private var channel: MethodChannel? = null
     private var pendingIntent: Intent? = null
+    private var pickerResult: MethodChannel.Result? = null
 
     /**
      * Attaches the method channel handler to the Flutter engine's binary messenger.
@@ -50,6 +54,8 @@ class ExternalMediaHandler(private val context: Context) : MethodChannel.MethodC
      * Detaches the method channel handler when the Flutter engine cleans up to prevent memory leaks.
      */
     fun detach() {
+        pickerResult?.success(null)
+        pickerResult = null
         channel?.setMethodCallHandler(null)
         channel = null
     }
@@ -83,6 +89,7 @@ class ExternalMediaHandler(private val context: Context) : MethodChannel.MethodC
         // • Return null if no new media is waiting.
         // • else -> result.notImplemented(): Tells Dart that no handler exists for any unknown method name.
         when (call.method) {
+            contract.getString("pickLocalMedia") -> pickLocalMedia(result)
             contract.getString("getInitialMedia") -> {
                 val intent = pendingIntent
                 pendingIntent = null
@@ -98,6 +105,50 @@ class ExternalMediaHandler(private val context: Context) : MethodChannel.MethodC
             }
             else -> result.notImplemented()
         }
+    }
+
+    private fun pickLocalMedia(result: MethodChannel.Result) {
+        if (pickerResult != null) {
+            result.error("picker_busy", null, null)
+            return
+        }
+        pickerResult = result
+        try {
+            launchPicker(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = "*/*"
+                putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("audio/*", "video/*"))
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            })
+        } catch (_: RuntimeException) {
+            pickerResult = null
+            result.error("picker_unavailable", null, null)
+        }
+    }
+
+    fun onPickerResult(accepted: Boolean, data: Intent?) {
+        val result = pickerResult ?: return
+        pickerResult = null
+        if (!accepted) {
+            result.success(null)
+            return
+        }
+        val uri = data?.data
+        if (uri == null) {
+            result.error("media_import_failed", null, null)
+            return
+        }
+        val selected = Intent(Intent.ACTION_VIEW).setDataAndType(uri, data.type)
+        Thread {
+            val payload = resolver.resolve(selected)
+            mainHandler.post {
+                if (payload == null) {
+                    result.error("media_import_failed", null, null)
+                } else {
+                    result.success(payload)
+                }
+            }
+        }.start()
     }
 
 }
